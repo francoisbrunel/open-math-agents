@@ -1019,6 +1019,58 @@ $I(h)$ décroît jusqu'à $3/2$ et reste strictement positif à cette
 borne rationnelle. La chaîne arithmétique pour $h\ne2$ n'a pas
 été vérifiée par le noyau Lean.
 
+\paragraph{Deux seuils distincts dans le calcul de référence.}
+On peut aussi choisir séparément le seuil standard $T$ et le décalage
+$h=T-d$ de la variable $r=\log_wJ+h-a$. À un nœud supérieur on
+retient l'enfant de dernier exposant $x$ si $r_{\rm enfant}\ge2x$
+pour $x>T$, ou si $r_{\rm enfant}\ge x+h$ pour $x\le T$.
+Pour $2\le T\le3$ et $0\le d\le1$, les fenêtres d'omission
+du calcul au bord ont maintenant pour extrémités supérieures
+$(A_m-d)/T$. L'extrémité inférieure est $0$ si $m=1$, $1$ si
+$m=2$, et $(A_{m-2}-d)/T$ ensuite, sous réserve de la contrainte
+$y\ge1$ aux rangs pairs. L'ordre des extrémités de même parité
+résulte encore de $3-T\ge0$. Le préfixe libre donne les mêmes
+moments que précédemment avec borne supérieure $T$.
+
+Même en ignorant la troncature $y\ge1$, on obtient un \emph{minorant}
+de l'intégrale signée. En effet, une erreur n'est possible qu'aux
+rangs $2$ et $4$ car $A_4-d\ge5-d>T$. Fixons les deux premières
+coordonnées $x_1\ge x_2$ avec $z=(x_1+2x_2-d)/T<1$. Le calcul
+non tronqué ajoute à la perte au rang $2$ la quantité positive
+$P(z)=\int_1^z(y^2-1)\,dy$, avec le facteur $T/x_2$ et la mesure
+du préfixe. Il soustrait la même quantité au rang $4$ avec le facteur
+intégré
+\[
+ T\int_1^{x_2}\frac{dx_3}{x_3}\int_1^{x_3}\frac{dx_4}{x_4^2}
+       =T(\log x_2+1/x_2-1).
+\]
+Celui-ci est inférieur à $T/x_2$ car $x_2<(T+d)/3\le4/3<e$.
+La perte totale non tronquée majore donc la perte réelle.
+
+À $T=27/10$, $d=11/20$, le polynôme intégré, avec
+$l=\log(27/10)$, donne le minorant de référence
+\[
+ I_{T,d}\ \ge\ 7637/3240-(110801/34992)l+(1849/2160)l^2
+     >0.0564 .
+\]
+Les coefficients sont produits par \texttt{frontiere\_variable\_687.py},
+en décalant de $-d$ les deux extrémités polynomiales, sauf les
+extrémités inférieures initiales $0$ et $1$. Pour l'encadrement
+numérique $l\le2.7/e<0.99328$ suffit, par $\log t\le t-1$ en
+$t=2.7/e$. Avec $M_g<4.57$ et $a=1/10000$, le seuil de référence
+$h+TI_{T,d}/M_g-a$ dépasse $2.183$.
+
+Il reste à distinguer dans le transfert la coupure discontinue en $T$
+de la coupure continue du paragraphe précédent. Les chemins sont
+contenus dans les chemins standards d'état initial augmenté de $d$,
+car chaque enfant inférieur vérifie $r_{\rm enfant}+d\ge2x$.
+Dans les estimations aux arrêts l'effet de ce déplacement sur le
+rapport est $d/b$. Pour traiter les boîtes qui traverseraient la
+discontinuité, on peut placer $T$ à l'extrémité de la maille
+immédiatement précédente et faire tendre cette extrémité vers $T$.
+La valeur $2.183$ ci-dessus est ici celle du calcul de référence;
+la comparaison arithmétique complète à ces deux seuils reste à vérifier.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et

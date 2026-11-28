@@ -11,7 +11,7 @@ from itertools import product
 from integrale_renouvellement_687 import integrate_inner
 
 
-def at_cutoff(degree):
+def at_cutoff(degree, shift=F(0)):
     """First-omission contribution at depth 1, 2, or summed depths >= 3."""
     size = degree + 1
     def monomial(coefficient=1, **powers):
@@ -35,15 +35,16 @@ def at_cutoff(degree):
     common['c'] = -2
     density = monomial(**common)
     if degree == 1:
-        add(density, monomial(F(8,3), c=3, h=-2))
+        upper = monomial(2, c=1) + monomial(shift)
+        add(density, monomial(F(1,3), h=-2), upper, upper, upper)
     else:
-        upper = monomial(b=1) + monomial(2, c=1)
+        upper = monomial(b=1) + monomial(2, c=1) + monomial(shift)
         lower = monomial(h=1)
         masses = [monomial(), [], []]
         odd = monomial()
         if degree == 3:
             upper += monomial(a=1)
-            lower = monomial(2, a=1)
+            lower = monomial(2, a=1) + monomial(shift)
             masses = [
                 monomial(h=1, a=-1),
                 monomial(h=2, a=-1) + monomial(-1, h=1),
@@ -61,10 +62,10 @@ def at_cutoff(degree):
     return kernel
 
 
-def signed_integral():
+def signed_integral(shift=F(0)):
     result = defaultdict(F, {((0,),0): F(8,3)})
     for depth in (1, 2, 3):
-        for key, value in at_cutoff(depth).items():
+        for key, value in at_cutoff(depth, shift).items():
             result[key] -= value
     return {key: val for key, val in sorted(result.items()) if val}
 

@@ -459,6 +459,54 @@ As $1-c_p\ge1-1/U$ on these primes, the product formula for $A$
 gives $A\gg (\log w/L)v$ as claimed. This restriction makes no
 assumption about independence between different surviving vertices.
 
+\paragraph{Arbitrarily correlated choices of the primes assigned zero.}
+The obstruction within one iterated logarithm survives a dependence
+between all decisions to select zero. Select an arbitrary random set
+$Q$ of primes in $(w,x/2]$, using any joint law. Assign zero at $Q$
+and at primes through $w$. Conditional on $Q$, select the other
+rows independently and uniformly from their \emph{nonzero} residues.
+This representation also includes independent tilts by conditioning
+on their actual zero rows. Write
+\[
+ A_Q=\prod_{w<p\le x/2,\ p\notin Q}\left(1-\frac1{p-1}\right),
+ \quad A_0=\prod_{w<p\le x/2}\left(1-\frac1{p-1}\right)
+       \asymp\frac{\log w}{L},\qquad \bar A=\mathbb E A_Q .
+\]
+Here $A_Q$ is the conditional survival of a prime in $(x,xB]$.
+Under the same unconditional marginal cap $C/L$ on admissible
+composites outside a deterministic exception set of expected surviving
+mass $O(x/L)$, and for $L/U^D\ll B\le L$, one still has
+\[
+                         \bar A\gg A_0 U/\log U.
+\]
+Only the nonzero residues, conditional on the set $Q$, require
+independence. The claim does not restrict how $Q$ itself is sampled.
+
+To see this, use the probability law $d\nu=A_Q\,d\mathbb P/\bar A$.
+If a squarefree composite has no factor in $Q$, its conditional
+survival is at least $A_Q$: a zero residue at a prime outside $Q$
+survives automatically. Set $X=xB$, $v=\lfloor U/(20\log U)\rfloor$.
+Let $\mathcal V$ consist of the squarefree products in $(X/2,X]$
+with all factors in $(X^{1/v},\sqrt X]$. By the upper sieve for
+rough integers, $|\mathcal V|\ll vX/L$. Call $Q$ bad if its
+complementary primes in this range have reciprocal mass at least
+$3/4$. The product theorem used above gives at least
+$X/(L\exp(4v\log(2v)))$ members of $\mathcal V$ with no factor
+in any such $Q$. Consequently the total unconditional expected
+surviving mass in $\mathcal V$ is at least
+$\bar A\nu(\mathrm{bad})X/(L\exp(4v\log(2v)))$.
+The marginal cap and allowed exceptions bound the same quantity by
+$O(vX/L^2+x/L)$. Since $L\bar A\gg e^U$,
+\[
+ \nu(\mathrm{bad})\ll e^{4v\log(2v)}
+          (v+L/B)e^{-U}=o(1/v).
+\]
+For every good $Q$, Mertens gives $\sum_{p\in Q}1/p\ge\log v-O(1)$,
+so $A_Q/A_0\gg v$. Always $A_Q\ge A_0$. Transforming back to
+the original law now gives $A_0/\bar A=\mathbb E_\nu(A_0/A_Q)
+\ll1/v$. The proof tests the same set of candidate integers for every
+realization of $Q$, which is essential when the zero choices are correlated.
+
 \paragraph{Enlarging the initial zero interval.}
 The same obstruction on $t$ holds for every varying
 $L^2\le w\le x/2$ under the preceding assumptions on $t,B$.
