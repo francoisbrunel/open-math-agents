@@ -1131,3 +1131,61 @@ can be replaced by those of $k$. The same argument applies to
 the arbitrary-interval Jacobsthal function by taking the prime
 divisors of its modulus and allowing for the conventional offset
 of one. For the original cutoff at $x$ one may take $k=\pi(x)$.
+
+\paragraph{Covering whole intervals around many factorization targets.}
+The lower construction can use a growing family of additive shifts
+with the \emph{same} assigned classes. Let $0<\alpha<1<t<2$,
+$\beta>1$, $\sigma,c\ge0$ and suppose
+\[
+ c+\sigma+\max(0,h(\alpha),t-\beta\log t)<T=2/(3e^2-1).
+\]
+For each sufficiently large $x$ choose any set $J$ of at most
+$1+L^\sigma$ integers in $[-x/2,x/2]$. One assignment covers
+every $n\in(x,xL^{1+c}]$ for which at least one $j\in J$ has
+$\Omega(n-j)\le\alpha L_2$ or $\Omega(n-j)\ge\beta L_2$.
+For example take $c=1/100$, $\sigma=3/50$, $\alpha=1/1000$,
+$\beta=3$, $t=19/10$. Taking all integer shifts between $0$
+and $L^{3/50}$ covers each entire interval from a qualifying
+integer through its next $\lfloor L^{3/50}\rfloor$ neighbors,
+within the target range. In particular this applies around every
+prime there, irrespective of the factor counts of its neighbors.
+
+Use the growing-tail proof with independent uniform \emph{full}
+classes at the preliminary random primes. Then one-point survival
+after every exposed prefix is exactly the product of $1-1/s$ over
+the remaining random primes. For two blocks, distinct forbidden
+residues at a row give nonpositive dependence. A shared residue
+requires a difference divisible by that prime and costs at most
+the same collision factor as above since its mass is $1/s$.
+Conditional on survival of a common root the other residues have
+mass at most $1/(s-1)$; a residue coinciding with the root is
+already avoided. The single-block inverse bound and the previous
+second-moment estimates therefore apply to these full choices.
+No alignment of the shifts at the smallest primes is required.
+
+In the envelope estimates sum over shifts. For each fixed shift
+write $n'=j+mq$, with $q$ the largest prime divisor of $n'-j$.
+This integer is between $x/2$ and $2X$. Because $t<2$, the
+Euler moment over \emph{all} primes is $\ll_t L^t$ even when
+$n'-j$ has small repeated factors. Choose a constant $R$ with
+$1+c+\sigma+t-R\log t<-1$. After summing over $J$, the number
+of exceptional vertices with any $\Omega(n'-j)>R L_2$ is
+$O(xL^{1+c+\sigma+t-R\log t})=o(x/L)$ by Rankin's bound.
+Else $q>(x/2)^{1/(R L_2)}$. For the unrooted estimate translate
+the residue modulo $d$ by $-j$. For the rooted estimate at $u$
+the prime forms come from $u-j+hp=mq$; the nonzero determinant
+has the same expression with $u$ replaced by $u-j$. Its absolute
+value and the exceptional-prime product have the same uniform
+bounds, since $x/2<u-j<2X$. The high-multiplicity condition on
+the divided multiplier $b$ contributes $O_{t,H}(L^{t-\beta\log t})$,
+and the low condition contributes $O_H(L^{h(\alpha)})$ as before.
+Choose $d_0,D$ strictly between the left side of the hypothesis
+and $T$, in that order. Summing the progression bounds over at
+most $1+L^\sigma$ shifts gives the same envelopes
+$xL^{d_0}/\varphi(d)$ and $(x/L)L^{d_0}2^{\omega(d)}/d$
+for the union. Each vertex is included just once when partitioning
+the union into blocks. The degree estimate and final individual
+assignments now apply as above. Even for consecutive shifts, this
+union of target sets has cardinality $O(xL^{d_0})=o(X)$ before
+the preliminary choices, so a proof for the full interval needs
+additional targets.

@@ -930,6 +930,12 @@ Additional two-sided interval information and the counting threshold
   upper theorem gives Y(x) = O(x^2/(log x)^2.128). Both native
   Lean 4.34.1 audit outputs list only propext, Classical.choice
   and Quot.sound.
+  VoisinagesFacteurs687 imports MomentsFacteurs687. Its count theorem
+  bounds the actual cardinality of a union of integer translates by
+  a prime Euler product and counts overlaps just once. Native Lean
+  4.34.1 reports only propext, Classical.choice and Quot.sound. The
+  final growing-shifts covering argument in couverture_par_echelles_687.tex
+  is on paper; the count theorem checks its finite exceptional-set input.
   The final part of couverture_par_echelles_687.tex gives a
   paper proof covering all n of any prescribed fixed order
   Omega(n) <= r in (x,x (log x)^(1+c)], for c<2/(3 exp(2)-1).
