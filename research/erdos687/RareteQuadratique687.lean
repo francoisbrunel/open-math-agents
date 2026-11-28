@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Positivity
 
 /-! Square-sum sparsity for finite covering rounds and the factorial
 moment cost of a residue with many surviving vertices. -/
@@ -40,6 +41,7 @@ theorem excess (s j : ℕ) : s ≤ j + s.choose (j+1) := by
     by_cases h : j ≤ s
     · have hpos := Nat.choose_pos h
       rw [Nat.choose_succ_succ]
+      simp only [Nat.succ_eq_add_one]
       omega
     · omega
 

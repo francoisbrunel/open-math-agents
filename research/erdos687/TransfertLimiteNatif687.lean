@@ -25,37 +25,48 @@ private theorem scales {d : ℝ} (hd : 0 < d) (hhalf : d ≤ 1/2) {x : ℕ}
     div_le_self hxp.le (Real.one_le_rpow (by linarith) hd.le), hlog, lower⟩
   linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)]
 
-private theorem sharp_band {d : ℝ} (hd : 0 < d) (hhalf : d ≤ 1/2) :
+theorem sharp_band {d κ : ℝ} (hk : 1 < κ) (hd : 0 < d) (hhalf : d ≤ 1/2) :
     ∀ᶠ x : ℕ in atTop,
       (∑ p ∈ x.primesLE \ (⌊top d x⌋₊).primesLE, (1:ℝ)/p) ≤
-        (21/20)*d*Real.log (Real.log x) / Real.log x := by
+        κ*d*Real.log (Real.log x) / Real.log x := by
   have hinf : Tendsto (fun x : ℕ => Real.log (x:ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  have logsmall := Real.isLittleO_log_id_atTop.bound (show 0 < (1/50:ℝ) by norm_num)
+  let e := (κ-1)/(κ+1)
+  have den : 0 < κ+1 := by linarith
+  have he : 0 < e := div_pos (by linarith) den
+  have room : 0 < 1-e := sub_pos.mpr ((div_lt_one den).mpr (by linarith))
+  have identity : κ*(1-e)=1+e := by dsimp [e]; field_simp [den.ne']; ring
+  have logsmall := Real.isLittleO_log_id_atTop.bound he
   filter_upwards [hinf.eventually logsmall,hinf.eventually_ge_atTop 4, (Real.tendsto_log_atTop.comp hinf).eventually_ge_atTop
-    (400/d), eventually_ge_atTop (1:ℕ)] with x hsmall hL hLL hx
+    (10/(e*d)), eventually_ge_atTop (1:ℕ)] with x hsmall hL hLL hx
   obtain ⟨hz,hzx,hlog,hlower⟩ := scales hd hhalf hL hx
   let S := ∑ p ∈ x.primesLE \ (⌊top d x⌋₊).primesLE, (1:ℝ)/p
   have hs : 0 ≤ S := Finset.sum_nonneg fun _ _ => by positivity
   have hband := Harmonique687.band_bound hz hzx
   change Real.log (top d x) * S ≤ Real.log x - Real.log (top d x) + 10 at hband
-  have hlim : 400 ≤ Real.log (Real.log x)*d := (div_le_iff₀ hd).1 hLL
+  have hlim : 10 ≤ Real.log (Real.log x)*(e*d) := (div_le_iff₀ (mul_pos he hd)).1 hLL
   have hb : Real.log (top d x)*S ≤ d*Real.log (Real.log x)+10 := by linarith only [hband,hlog]
   change S ≤ _ / Real.log x
   apply (le_div_iff₀ (by change 4 ≤ Real.log (x:ℝ) at hL; linarith)).2
-  have close : (99/100)*Real.log (x:ℝ) ≤ Real.log (top d x) := by
+  have close : (1-e)*Real.log (x:ℝ) ≤ Real.log (top d x) := by
     rw [hlog]
     have Lp : 0 < Real.log (x:ℝ) := by change 4 ≤ Real.log (x:ℝ) at hL; linarith
     have nneg : 0 ≤ Real.log (Real.log x) := Real.log_nonneg (by change 4 ≤ Real.log (x:ℝ) at hL; linarith)
-    change ‖Real.log (Real.log (x:ℝ))‖ ≤ (1/50:ℝ)*‖Real.log (x:ℝ)‖ at hsmall
+    change ‖Real.log (Real.log (x:ℝ))‖ ≤ e*‖Real.log (x:ℝ)‖ at hsmall
     rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg nneg,abs_of_nonneg Lp.le] at hsmall
     linarith only [mul_le_mul_of_nonneg_right hhalf nneg,hsmall]
-  nlinarith only [hb,mul_le_mul_of_nonneg_right close hs,hlim]
+  apply (mul_le_mul_iff_right₀ room).mp
+  calc
+    _ = ((1-e)*Real.log (x:ℝ))*S := by ring
+    _ ≤ Real.log (top d x)*S := mul_le_mul_of_nonneg_right close hs
+    _ ≤ d*Real.log (Real.log x)+10 := hb
+    _ ≤ (1+e)*(d*Real.log (Real.log x)) := by nlinarith only [hlim]
+    _ = _ := by rw [← identity]; ring
 
 open OMA.R_Erdos687_erdos_687_variants_iwaniec_R2
 
-theorem transfer {c K d : ℝ} (hK : 0 < K) (hd : 0 < d) (hhalf : d ≤ 1/2)
-    (hdel : (21/20)*d*K < c) (stock : stockBound c d) (progression : progressionBound K d) :
+theorem transfer_with {c K d κ : ℝ} (hk : 1 < κ) (hK : 0 < K) (hd : 0 < d) (hhalf : d ≤ 1/2)
+    (hdel : κ*d*K < c) (stock : stockBound c d) (progression : progressionBound K d) :
     (fun x : ℕ => (Erdos687.Y x : ℝ)) =O[atTop]
       (fun x : ℕ => (x:ℝ)^2/(Real.log x)^(2+2*d)) := by
 
@@ -65,7 +76,7 @@ theorem transfer {c K d : ℝ} (hK : 0 < K) (hd : 0 < d) (hhalf : d ≤ 1/2)
   apply Asymptotics.IsBigO.of_bound 1
   have hinf : Tendsto (fun x : ℕ => Real.log (x:ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
-  filter_upwards [stock, progression, sharp_band hd hhalf, hinf.eventually_ge_atTop 4,
+  filter_upwards [stock, progression, sharp_band hk hd hhalf, hinf.eventually_ge_atTop 4,
     eventually_ge_atTop (1:ℕ)] with x hstock hprog hh hL hx
   obtain ⟨hz,_,_,_⟩ := scales hd hhalf hL hx
   have hl : 0 < Real.log (x:ℝ) := by change 4 ≤ Real.log (x:ℝ) at hL; linarith
@@ -84,18 +95,25 @@ theorem transfer {c K d : ℝ} (hK : 0 < K) (hd : 0 < d) (hhalf : d ≤ 1/2)
     let band := x.primesLE \ (⌊top d x⌋₊).primesLE
     let S := survivors ⌊top d x⌋₊ (length d x) a
     change (∑ p ∈ band, charge S a p) < S.card
-    have hh' : (∑ p ∈ band, (1:ℝ)/p) ≤ (21/20)*d*Real.log (Real.log x)/Real.log x := hh
+    have hh' : (∑ p ∈ band, (1:ℝ)/p) ≤ κ*d*Real.log (Real.log x)/Real.log x := hh
     have lt : (∑ p ∈ band, (charge S a p:ℝ)) < (S.card:ℝ) := calc
       _ ≤ ∑ p ∈ band, K*(classUnit d x/p) := Finset.sum_le_sum (hprog a)
       _ = (K*classUnit d x) * (∑ p ∈ band, (1:ℝ)/p) := by
         simp only [Finset.mul_sum, mul_one_div, mul_div_assoc]
-      _ ≤ (K*classUnit d x) * ((21/20)*d*Real.log (Real.log x)/Real.log x) :=
+      _ ≤ (K*classUnit d x) * (κ*d*Real.log (Real.log x)/Real.log x) :=
         mul_le_mul_of_nonneg_left hh' (mul_nonneg hK.le hv.le)
-      _ = ((21/20)*d*K)*stockUnit d x := by unfold stockUnit; ring
+      _ = (κ*d*K)*stockUnit d x := by unfold stockUnit; ring
       _ < c * stockUnit d x := mul_lt_mul_of_pos_right hdel hw
       _ ≤ _ := hstock a
     exact_mod_cast lt
   simpa using (show (Erdos687.Y x : ℝ) ≤ (length d x : ℝ) by exact_mod_cast bound)
 
+theorem transfer {c K d : ℝ} (hK : 0 < K) (hd : 0 < d) (hhalf : d ≤ 1/2)
+    (hdel : (21/20)*d*K < c) (stock : stockBound c d) (progression : progressionBound K d) :
+    (fun x : ℕ => (Erdos687.Y x : ℝ)) =O[atTop]
+      (fun x : ℕ => (x:ℝ)^2/(Real.log x)^(2+2*d)) :=
+  transfer_with (by norm_num : (1:ℝ)<21/20) hK hd hhalf hdel stock progression
+
 end TransfertLimite687
+#print axioms TransfertLimite687.transfer_with
 #print axioms TransfertLimite687.transfer

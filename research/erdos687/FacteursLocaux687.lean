@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace FacteursLocaux687
 open scoped Classical

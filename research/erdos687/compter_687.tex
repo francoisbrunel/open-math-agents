@@ -1001,6 +1001,21 @@ The additional factor $\log_4x$ here depends on proving the two
 displayed smooth-number statistics for a suitable set of leftover
 colors. The count estimate alone above provides neither statistic.
 
+A direct CRT way of certifying smoothness has a precise index cost.
+Suppose $j$ distinct members $a+h_i p\in(x,X]$ of such a fiber
+are certified by giving $z$-smooth divisors $d_i$ with
+$(a+h_i p)/d_i\le z$. Their divisors are pairwise coprime: any
+common prime would exceed $w$, could not divide a nonzero offset
+difference of size $\le 2B$, and could not be the color $p>X/w$.
+The constraints $a+h_i p\equiv0\bmod d_i$ therefore define a
+lattice in the two variables $(a,p)$ of index exactly $\prod_i d_i$:
+the map to $\prod_i\mathbb Z/d_i\mathbb Z$ is already onto when
+only $a$ varies. Each $d_i>x/z$, so this index exceeds $(x/z)^j$.
+For $v\to\infty$, a polynomial-index family of these congruences
+certifies only boundedly many members per fiber. This limits
+forcing every member by an individual divisor certificate; counting
+many different factorizations remains possible.
+
 \paragraph{Enlarging the initial zero interval.}
 The same obstruction on $t$ holds for every varying
 $L^2\le w\le x/2$ under the preceding assumptions on $t,B$.
@@ -1211,6 +1226,74 @@ correlated choices of the final colors are permitted. The necessary
 direction already follows from the deterministic capacity bound:
 removing even all but $O(x/L)$ preliminary composite survivors
 requires that bound, since $B/\log B\to\infty$.
+
+\paragraph{Composite sufficiency with a wider band of final primes.}
+For $B=cL/t$ with $t\asymp\log_3x$, the allowance $\log t$ in the
+three-range obstruction is attainable up to an absolute factor.
+The squarefree rough composite stage works with
+\[
+       t-\log t=\log_3x-\log\log t+C_*
+\]
+for sufficiently large fixed $C_*$. This gives the same order
+$xL/\log_3 x$ of cover lengths, but tests the cost of freeing more
+prime rows in the construction.
+
+Choose $P_C$ to consist of the primes in
+$(x/t^{1/3},x/t^{1/6}]$ and retain the tilt only through $x/t^{1/3}$.
+All removed coordinate primes exceed $X/w$, hence never divide a rough
+composite candidate. Singleton probabilities therefore still satisfy
+$q_n\asymp t e^{-t}\log w/L$ uniformly. The ordinary-prime construction
+uses the top band and its small-set estimates continue to hold after
+truncating the tilt as in the smooth-number argument. For composites
+take $K=\lfloor L/((\log L)\sqrt t)\rfloor$. Split each fiber into
+blocks of at most $K$ and pad each color with labelled empty blocks
+until its population is $B_p=p+\lceil|\mathcal C|/K\rceil$.
+The padding is legitimate since the number of nonempty blocks is
+at most $p+|\mathcal C|/K$. Here $|\mathcal C|/K\asymp x/\sqrt t$
+and thus $B_p=(1+o(1))p$ uniformly in the chosen band. The raw
+fractional degree at every root is exactly
+$M_0=\sum_{p\in P_C}1/B_p\asymp\log t/L$ by Mertens with its
+classical prime-number-theorem error on these intervals.
+
+We give the changes in the second-moment bounds (4.12)--(5.35)
+of the tilted manuscript, since those estimates there were
+stated for a fixed-proportion prime interval. All fiber offsets
+are $O(Bt^{1/3})\ll w$ and products of two distinct colors exceed
+$X$. Members of one block are coprime: a common prime divisor
+would divide the offset or its color, neither of which is possible.
+The uniform inverse probabilities and the exceptional gcd weight
+in (4.27) are $x^{o(1)}$ since $K\log L=o(L)$ and
+$\tau K\log X=O(L\sqrt t/\log L)=o(L)$. For the CRT count of
+unrooted block pairs, the available representatives still lie
+in $[0,x]$, while $B_p(B_p-1)\gg x^2/t^{2/3}$; dummy blocks
+have product one and do not enter a nontrivial gcd count.
+Thus (4.12) retains its divisor bound with an outside factor
+$O(t^{2/3})$ and with $B$ replaced by $O(Bt^{1/3})$ in the
+offset arrays. For the pairs of colors through a fixed vertex the
+CRT count likewise uses $[0,x]^2$. Its denominator is now
+$|P_C|(|P_C|-1)\gg x^2/(t^{1/3}L^2)$, and passing to weights
+proportional to $(B_p B_{p'})^{-1}$ costs at most $O(t^{2/3})$.
+These additional powers of $t$ are $L^{o(1)}$. The products in
+(4.25), (4.31), (5.22) and (5.23) are bounded exactly as there,
+since even the rooted divisor factor inside the Euler product
+is at most $L^{4+o(1)}$ and $w=L^{100}$. The diagonal costs are
+$x^{-1+o(1)}$ also under the new weights. The normalizer variance
+and the relative rooted variance are hence $O(L^{-90}+x^{-1/8})$
+(weakening the power $1/8$ slightly if necessary leaves the result).
+In (5.34)--(5.35), $K|P_C|/(M_0|\mathcal C|)\ll\sqrt t$ suffices:
+its product with the relative error is still $O(L^{-89})$.
+
+It follows that all but $o(x/L)$ surviving composite vertices
+have capped degree $\gg M_0/q_n\gg e^{C_*}$ with probability
+tending to one. Single-color probabilities are $x^{-1+o(1)}$,
+and codegrees obey the same bound by uniqueness of a shared color.
+Choose $C_*$ to reach degree $16$. The constant-degree rounds
+apply with this $K$: in their recursion one may use
+$a_j\ge a_{j-1}^{10000}$ eventually, so
+$m10^m\ll(\log(2\log B))^{1/4}\log\log(2\log B)=o(\sqrt t)$.
+The logarithmic loss $m10^m K\log B$ is then $o(L)$.
+With $P_m=B^{-2}$ the residual count is $o(x/L)$ as before.
+All free colors outside the two stages may be assigned arbitrarily.
 
 \paragraph{A prime-only reduction beyond the known lower scale.}
 Fix $a\ge0$, put $L=\log x$, $L_2=\log L$, $L_3=\log L_2$,
