@@ -2592,3 +2592,100 @@ assignments, at least
           \frac1{p-1}\right)\frac H{\log H}
 \]
 uncovered positions, with the same order of parameter choices.
+
+\paragraph{The stock size with a freely assigned subpower prefix.}
+For every $v=v(H)\ge2$ with $\log v=o(\log H)$, let the rows
+through $v$ be arbitrary and the rows from $v$ to $z=\lceil\sqrt H\rceil$
+all pass through some $b\in[1,H]$. The number surviving the primes
+through $z$ is then $(1+o(1))H/\log H$, uniformly in the rows and
+the center. This also holds if the aligned band contains a set of
+exceptions of reciprocal mass $o(1)$.
+
+Indeed, for \emph{any} assignment through $z$, write $S$ for its
+survivors and $d_{\le v}=\prod_{p\le v}p^{\nu_p(d)}$ for $d\ge1$.
+Uniformly in $b$ and $2\le v\le H^{1/10}$ one has
+\[
+  \sum_{n\in S,\ n\ne b}\log |n-b|_{\le v}
+     \ll H\log(2v)/\log H .
+\]
+Expand valuations as a sum of divisibility indicators. For $p^j\le
+\sqrt H$, the terms $n\equiv b\bmod p^j$ form a progression of
+length $H/p^j+O(1)$. Along it all primes except $p$ still exclude
+one residue. The uniform dimension-one upper sieve through $H^u$
+for a sufficiently small absolute $u>0$ bounds the corresponding
+survivors by $O(H/(p^j\log H))+O(H^{1/8})$. Omitting one prime
+alters the density by at most two. There are at most $O(v\log H)$
+prime powers under consideration, so even weighted by $\log p$
+the total rounding error is negligible. For $\sqrt H<p^j\le H$
+use the trivial $O(H/p^j+1)$ bound; the sum of reciprocals in
+this tail is $O(v/\sqrt H)$ by the geometric series at each prime.
+Finally $\sum_{p\le v,j\ge1}(\log p)/p^j\ll\log(2v)$.
+The omission of $n=b$ ensures that no larger powers are needed.
+
+Fix $e>0$ small. The log-moment bound shows that once
+$\log v=o(\log H)$, the positions with $|n-b|_{\le v}>H^e$
+contribute $o(H/\log H)$ survivors. For all remaining positions
+of an aligned band, the distance either is at most $H^e$ or has
+the unique form $mq$ with $m\le H^e$ supported on the changed
+small primes and $q>z$ prime. Indeed an aligned prime dividing
+the distance kills the position and two prime factors above $z$
+are impossible. The lower and upper fundamental lemmas applied
+to $q$ as in the preceding proof give
+$(1+O(e)+o(1))H/\log H$ for these latter positions: the full
+multiplier mass equals one and its omitted tail is
+$O(\log(2v)/(e\log H))$. Sides shorter than $H/(\log H)^2$
+cost $o(H/\log H)$ even without sieving. Now let $e$ tend to zero.
+For the stability assertion, each position surviving in just one
+of the two profiles belongs to one of the two competing classes
+at some changed prime $p$. In that class all other rows of the
+profile in which it survives still apply. The same progression
+sieve bounds its size by $O(H/(p\log H))+O(H^{1/8})$, since
+$p\le z$; the summed additive error is $o(H/\log H)$.
+
+More generally let $u>1$ be fixed and $z=H^{1/u}$, with the same
+subpower prefix and optional exceptions of reciprocal mass $o(1)$.
+Then the surviving stock is
+\[
+    (\omega(u)+o(1))\frac H{\log z},
+\]
+where $\omega$ is Buchstab's function. In particular this counts
+the uncovered positions after \emph{all} primes through $x$ when
+$H=\lfloor x^u\rfloor$ and the stated profile holds through $x$.
+The log-moment argument still applies, using a sieving power
+$H^a$ with $a<1/u$. In the stability argument choose the sieve
+level $H^c$ with $0<c<(1-1/u)/2$ and a sufficiently smaller
+fixed sieving exponent; its summed rounding error remains negligible.
+
+For completeness, take $e>0$ small in terms of $u$. On a retained
+side, after discarding large small-parts by the log-moment estimate,
+write the distance uniquely as $mR$, where $m\le H^e$ is supported
+on changed small primes and every prime of $R$ exceeds $z$.
+$R=1$ contributes at most $H^e$ positions. Otherwise list its
+prime factors in nondecreasing order; there are at most $\lfloor
+u\rfloor$ of them. Fix all but the last, with product $Q$, allowing
+$Q=1$. The final prime $q$ ranges from the greater of $z$ and the
+previous prime up to $T=h/(mQ)$, with the endpoint chosen to allow
+repeated prime factors. Each small changed prime not dividing $m$
+excludes one reduced class for $q$, since $Q$ is a unit at that
+prime. On this interval use both fundamental lemmas, at level
+$H^{1/(4u)}$. Relative errors in the sieve main terms tend to zero
+since $\log v=o(\log H)$. The main term is $V_m$ times the
+unrestricted prime count on the same interval, up to
+$O(T/(\log H)^4)$ by the prime number theorem. Bounds for the
+interval use the maximal-in-the-endpoint form of Bombieri--Vinogradov;
+its remainder has the same order since $T\ge z$ for all nonempty
+intervals. These additive errors sum to $o(H/\log H)$:
+$\sum 1/m\ll\log H$ and the sum of $1/Q$ is bounded in terms of
+$u$, by the bounded harmonic mass of primes in $(z,H]$ and the
+bounded number of factors. The choice of strict or inclusive lower
+endpoint can equivalently be made at the preceding integer.
+
+Thus the unweighted count at each $m$ before the factor $V_m$ is
+the ordinary rough-number count $\Phi(h/m,z)-1$, without
+multiplicity. Buchstab's estimate is uniform on compact subsets
+of $\log(h/m)/\log z>1$; choose $e$ so that this holds. That
+parameter differs from $u$ by $O_u(e)+o(1)$, and $\omega$ is
+continuous. Sum with $\sum_{m\le H^e}V_m/m=1-o(1)$, add the sides
+and let $e\to0$. For the underlying estimate for $\Phi$, see
+S. Fan, \emph{Numerically explicit estimates for the distribution
+of rough numbers}, \url{https://arxiv.org/abs/2306.03347}.
