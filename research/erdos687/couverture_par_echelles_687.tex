@@ -282,3 +282,87 @@ $(2e^{-\gamma}+o(1))\,vL\rho(v)$. It tends to infinity while
 $o(x/L)$ uncovered mixed vertices can be assigned individual
 unused colors. No availability of the required smooth classes
 has been established by this calculation.
+
+\paragraph{One explicit sufficient inequality for the remaining smooth targets.}
+For example take $v=(1+\eta)L_3/\log L_3$ with fixed $\eta>0$.
+Then $v\rho(v)=L_2^{-1-\eta+o(1)}$.
+Reserve $(3x/4,x]$ for individual exceptions. Use
+$P=\{p:x/2<p\le 3x/4\}$ for smooth blocks, and put
+$k=\lfloor L/L_2^{1+\eta/2}\rfloor$ and $M=\lceil x^{9/10}\rceil$.
+Let $S$ be the smooth survivors after the mixed choices.
+For any nonnegative vertex weights $\lambda$ define $u_{p,r}$ as
+the sum of the $k$ largest weights in the fiber $r\bmod p$ of $S$,
+padding with zero. Sort these $p$ sums in decreasing order and
+write $u_{p,(j)}$ for the result. Consider the single condition
+\[
+ \forall\,\lambda\ge0,\qquad
+       \sum_{p\in P}\frac1M\sum_{1\le j\le M}u_{p,(j)}
+                \ \ge\ 16\sum_{n\in S}\lambda_n.                 \tag{*}
+\]
+If there exist preliminary outcomes with the preceding mixed-layer
+conclusion and (*) for every sufficiently large $x$, then
+$Y(x)\ge \lfloor x\log x\rfloor-\lfloor x\rfloor$ eventually.
+This is a sufficient condition on smooth numbers; its validity is open.
+For comparison, at constant weights its necessary average load
+on the left, per color, is $64e^{-\gamma}vL\rho(v)(1+o(1))$ for
+the typical smooth counts just computed, smaller than $k$ by a
+power of $L_2$.
+
+To verify the implication, allow each color to choose one block of at
+most $k$ from a single residue, with total probability at most $1/M$
+per residue. The compact convex set of achievable degree vectors
+is a finite sum of images of finite polytopes. Its support function
+at $\lambda\ge0$ is exactly the left side of (*): one may choose
+the heaviest block in each residue and give probability $1/M$
+to each of the top $M$ residues. Separation against the translated
+positive orthant (the finite-dimensional lemma
+\texttt{DualiteBlocs687.feasible}) gives a degree vector at least
+$16$ coordinatewise. For one vertex each color contributes at most
+$1/M$; for two distinct vertices at most one color can contribute
+to codegree because their difference has magnitude below $X$.
+The constant-degree covering argument now applies: in its original
+one-color sparsity bound even $\sqrt{x}/M\le x^{-1/10}$, and the
+logarithmic cost is $O(m10^m k\log L)=o(L)$ since
+$m10^m=L_2^{o(1)}$. Thus all but $o(x/L)$ smooth vertices can
+be covered. The remaining mixed and smooth exceptions each receive
+a separate prime in $(3x/4,x]$, which has $\sim x/(4L)$ primes.
+All other integers in $(x,X]$ have a prime divisor in $(z,x/L]$
+and already meet a zero class. Translating the selected residues
+by $-\lfloor x\rfloor$ gives the asserted initial interval.
+
+In fact $16$ in (*) may be replaced by any fixed $1+\delta>1$.
+Here are the schedule details, which also improve the binary range
+of the mixed-block argument. We may assume $\delta\le1$. Choose
+$\sigma=\delta/100$, and divide $[0,\log(1/\sigma)]$ into finitely
+many consecutive intervals $[a_{i-1},a_i]$ with mesh at most
+$\log(1+\delta/8)$. Use initial raw degrees
+$h_i=(a_i-a_{i-1})e^{-a_{i-1}}$. Their sum is at most
+$(1+\delta/8)\int_0^{\log(1/\sigma)}e^{-a}\,da$ by integration
+on each interval. The recurrence for the log inverse survival
+reaches $a_i$ exactly. From there append the earlier fast schedule,
+multiplying every raw $h_j$ there by $\sigma$; the log inverse
+survival now follows its previous trajectory plus $\log(1/\sigma)$.
+The extra raw cost is at most $8\sigma$, since the unscaled
+schedule uses $8\,2^{-j}$, $j\ge1$. Truncate at the same terminal
+level $2\log L$. In total the raw degrees sum to at most
+$1+\delta/4$. For each round independently assign colors across
+rounds by a categorical draw per color, using probabilities
+$h_i/(1+\delta/2)$ and leaving the spare mass unused.
+The expected degree at every vertex in every round exceeds its
+prescribed amount by a fixed relative factor. If the truncated
+last raw degree is tiny, use its untruncated value for the
+partition and thin to the truncated value afterwards; all preceding
+cost bounds used the untruncated geometric tail. Bernstein and
+thinning now work as in the earlier schedule. The number of rounds
+increases by $O_\delta(1)$, leaving the smallness condition intact.
+
+Consequently the binary mixed construction leaves $o(x/L)$ large-factor
+vertices also for $v\sim bL_3$ at every fixed $b<1/2$, $b>0$:
+choose $2<a<1/b$, so its limiting fractional degree $1/(ab)$
+exceeds one. For the homogeneous tilt the analogous full mixed
+conclusion holds whenever $0<c<e^{-\gamma}/2$.
+In the binary case with $v\sim bL_3$ the required smooth load
+$vL\rho(v)$ becomes $L\exp(-(b+o(1))L_3\log L_3)$; (*) can use,
+for example, $k=\lfloor L/L_2^2\rfloor$, since its covering
+cost is still $o(L)$ and the required load is eventually below
+this cap by an unbounded factor.

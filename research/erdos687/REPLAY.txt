@@ -899,3 +899,8 @@ Additional two-sided interval information and the counting threshold
   Its sum_excess and kernel_expansion verify the finite convexity
   and squarefree expansion steps. The native Lean 4.34.1 kernel
   lists only propext, Classical.choice and Quot.sound for both.
+  CoutTours687.schedule verifies the cost of a finite mesh of initial
+  covering rounds. Its kernel axiom audit gives the same list. The
+  note uses this mesh to reach any fixed total fractional degree
+  above one, and specifies a sufficient weighted inequality for the
+  remaining smooth-number fibers.
