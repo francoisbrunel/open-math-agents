@@ -2202,3 +2202,39 @@ comparison cannot by itself yield a fixed power saving in $x$.
 The computation concerns a sum of separate upper bounds; deciding
 how many \emph{distinct} survivors the fresh primes can actually
 cover is a different estimate.
+
+\paragraph{Extremes of joint coverage, uniformly in the early rows.}
+For $S\subset[1,H]$ and a set $P$ of primes with $pq>2H$ for
+distinct $p,q\in P$, put $W_P=\sum_{p\in P}\lfloor H/p\rfloor$.
+Use a common residue $a\bmod p$ throughout $P$, choosing the
+integer $a$ from $(H,2H]$. At a given $n\in S$, at most one prime
+in $P$ divides $a-n$, since $0<a-n<2H$. For each $p$ at least
+$\lfloor H/p\rfloor$ choices of $a$ hit $n$. Thus some $a$
+covers at least $|S|W_P/H$ \emph{distinct} positions, without
+any pair overlap. If $R$ is a disjoint reserve of primes, this
+completes the cover whenever
+$H|S|<|S|W_P+H(|R|+1)$: assign a separate reserve prime to
+each missed position.
+
+For two disjoint prime bands $P,Q$ each satisfying the product
+condition, first choose the anchor for $P$ as above and then
+apply the same argument to the subset hit by $P$, using $Q$.
+There are choices whose coverage has at least
+$|S|W_P W_Q/H^2$ distinct double hits. Every such position is
+counted exactly twice across the two bands. This lower bound
+holds for arbitrary $S$, including every possible early sieve.
+
+In particular take $z=x^\theta$, $1/2<\theta<1$ fixed, and
+$H=\lfloor z^2/(\log z)^2\rfloor$. For $P=(z,x]\cap\mathbb P$,
+$W_P/H=\log(1/\theta)+o(1)$ by Mertens' theorem and
+$\pi(x)/H=o(1)$. Some assignment with zero overlaps therefore
+covers at least $(\log(1/\theta)-o(1))|S|$. On splitting the
+same primes at $x^{\sqrt{\theta}}$, there is an assignment
+on the very same $S$ whose duplicate count is at least
+$(\frac14\log^2(1/\theta)-o(1))|S|$. For the certified early
+stock $|S|\gg H\log\log z/(\log z)^2$ this latter correction
+exceeds the number of fresh primes by an unbounded factor.
+The two assignments serve different extremal purposes. Any
+automatic overlap discount aimed at the worst coverage must
+use information on the sizes of the selected rows beyond these
+unconditional stock and interval hypotheses.

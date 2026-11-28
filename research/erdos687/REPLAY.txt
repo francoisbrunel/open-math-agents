@@ -1050,3 +1050,16 @@ Additional two-sided interval information and the counting threshold
   M = exp(gamma). A fixed-power comparison with z = x^theta at the
   end of the paper explains the limitation of summing the individual
   upper-sieve estimates over the added primes.
+
+  Compile ProfilLibre687 after SurplusLibre687 and StockFinalQuantifie687.
+  For 0 < d <= 1/2, q >= 0 and 2d+q < 2I/C, survivors_bound guarantees
+  at least q times the reference survivor scale after all primes up to x.
+  Compile GrillesDickman687 and MasseGrilles687 for the pointwise grid
+  comparison, the integrated inequalities and the Euler limit. Independently
+  FacteursDickman687 verifies the masses and derivatives of the sparse
+  exponential factors. These statements pass the native axiom audit.
+  TranslationBandes687.packing constructs one external translate whose
+  prime rows are pairwise disjoint inside the entire interval and cover
+  at least the certified fraction of any prescribed set of positions.
+  Native audits of disjoint_at and packing list propext, Classical.choice
+  and Quot.sound.
