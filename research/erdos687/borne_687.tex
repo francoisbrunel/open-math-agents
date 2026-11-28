@@ -844,6 +844,76 @@ Pour la région sans zéro, voir
 \href{https://doi.org/10.1090/gsm/053}{Iwaniec--Kowalski,
 \emph{Analytic Number Theory}, chapitres 5 et 18}.
 
+\paragraph{Une masse de défauts à grande échelle est nécessaire.}
+Fixons $\epsilon,A,C>0$ et $M<\infty$. Supposons $H\ge x^{1+\epsilon}$,
+$q\le(\log H)^A$, $(q,b)=1$, $|b|\le CqH$. Soit $E$ l'ensemble
+des premiers impairs $p\le x$, $p\nmid q$, pour lesquels
+$qa_p+b\not\equiv0\bmod p$, et supposons $\sum_{p\in E}1/p\le M$.
+Il existe $\delta_M>0$ et $\eta_{\epsilon,C,M}>0$ tels que toute
+couverture complète impose, pour $H$ assez grand,
+\[
+                \sum_{\substack{p\in E\\p>H^{\delta_M}}}\frac1p
+                    \ \ge\ \eta_{\epsilon,C,M}.
+\]
+En particulier aucune famille dont les défauts sont contenus dans
+un ensemble fixe de premiers de somme réciproque convergente ne
+peut couvrir de tels intervalles, même si les classes aux premiers
+divisant $q$ sont prescrites librement.
+
+Prenons une portion de $[1,H]$ de longueur $\gg H$ sur laquelle
+$|qn+b|\asymp_C qH$ avec un signe fixe.
+Cherchons $|qn+b|=c\ell$, $\ell$ premier et $c\in\{1,2\}$.
+Si $q$ est pair prenons $c=1$ et traitons $2$ avec les diviseurs de
+$q$. Si $q$ est impair, la parité de $n$ change entre $c=1$ et
+$c=2$ pour tout $\ell$ impair; choisissons celle qui évite $a_2$.
+On a $(c,q)=1$. Les $\ell$ obtenus dépassent $x$ à terme.
+Les premiers impairs alignés et ne divisant pas $q$ ne touchent
+aucun de ces indices. Pour $p\in E$ la classe à exclure pour
+$\ell$ est non nulle modulo $p$.
+
+Les classes permises pour $n$ modulo $R=\operatorname{rad}(q)$
+donnent exactement $\varphi(R)$ classes réduites pour $\ell$
+modulo $qR$ via $c\ell=\pm(qn+b)$. Leur proportion parmi les
+classes réduites est $\varphi(R)/\varphi(qR)=1/q$.
+Posons $\lambda=\sum_{p\in E}1/(p-1)\le 3M/2$.
+Le produit des facteurs $(1-1/(p-1))$ sur tout sous-ensemble
+de $E$ est au moins $e^{-3M}$, car
+$-\log(1-1/(p-1))\le3/p$ pour $p\ge3$.
+Choisissons un entier impair $k=k(M)$ tel que
+$(3M/2)^{k+1}/(k+1)!<e^{-3M}/2$ et posons $\delta_M=1/(4k)$.
+La minoration de Bonferroni à l'ordre $k$ pour les $p\le H^{\delta_M}$
+donne un facteur principal d'au moins $e^{-3M}/2$.
+Les modules utilisés sont $qRd$, $d\le H^{1/4}$; chaque $d$
+est sans facteur carré et premier à $qR$. Pour $q$ fixé, ces
+modules sont distincts. Les erreurs de Bombieri--Vinogradov,
+uniformes en leurs classes et aux deux bornes, même multipliées
+par $\varphi(R)\le (\log H)^A$, sont $o(H)$ en poids logarithmique.
+Il reste donc $\gg_{C}e^{-3M}H/\log H$ témoins premiers.
+
+Pour un $p\in E$ plus grand, Brun--Titchmarsh sur chacune des
+$\varphi(R)$ classes combinées modulo $qRp$ majore le nombre de
+témoins touchés par $O_{\epsilon,C}(H/(p\log H))$. En effet le
+rapport de la longueur de l'intervalle de valeurs de $\ell$ au
+module est $\gg H/(Rp)\gg H^{\epsilon/(1+\epsilon)}/(\log H)^A$,
+et le facteur $\varphi(R)/\varphi(qR)$ annule le $q$ de la longueur.
+La somme de ces majorants prouve l'assertion. La dernière conséquence
+utilise l'uniformité de la borne sur la queue d'une série convergente.
+
+Si les classes ne peuvent prendre que les valeurs $b$ et $b+1$,
+un témoin élémentaire est parfois disponible dès une fenêtre
+de longueur $x$. Supposons que $b+[1,\max(1,x)]$ soit dans la
+fenêtre testée. Si toutes les classes valent $b$, le point $b+1$
+échappe. Sinon soit $p_0$ le plus petit premier dont la classe vaut
+$b+1$. Le point $b+p_0$ échappe: une classe de type $b$ devrait
+avoir pour premier $p_0$, et un premier de type $b+1$, au moins
+égal à $p_0$, ne peut diviser $p_0-1$. Plus généralement on peut
+remplacer $1$ par des décalages variables $r_p\ge0$ lorsque leur
+maximum est strictement inférieur au premier module portant un
+décalage non nul. La même preuve marche en testant
+$p_0-r_p\in[1,p_0-1]$. Les deux déclarations
+\texttt{PetitsDecalages687.witness} et \texttt{adjacent}
+ont été vérifiées par Lean 4.34.1.
+
 \paragraph{Un test nécessaire via le plus petit premier en progression.}
 La réduction de \href{https://arxiv.org/abs/1907.11994}{Ford,
 \emph{Large prime gaps and progressions with few primes}, théorème 1.1}
@@ -879,6 +949,46 @@ produit, alors que l'interpolation a besoin de nombreux produits
 distincts dans la même cellule. Pour cette piste, il faudrait un
 test des petites classes qui laisse varier $q$ ou un argument inverse
 qui travaille directement sur plusieurs cellules.
+
+\paragraph{Un critère quantitatif pour ne figer qu'une partie des petites classes.}
+Voici un moyen de mesurer l'erreur de cette approximation sur une
+\emph{famille} de progressions. Prenons $w_0<w$,
+$M_0=\prod_{p\le w_0}p$ et $V_0=\varphi(M_0)/M_0$.
+Soit $\nu(n)\ge0$ de support dans un intervalle de $N$ entiers,
+évitant une classe à chaque premier $p\le w_0$.
+Posons $U=\sum_n\nu(n)$,
+$S=\sum_{w_0<p\le w}1/p$ et
+$\nu_{p,r}=\sum_{n\equiv r\bmod p}\nu(n)$. Alors
+\[
+ \sum_{w_0<p\le w}\max_r \nu_{p,r}
+ \ \le\ US+
+ \sqrt{S\,\varphi(M_0)(\lceil N/M_0\rceil+O(w^2))
+                 \sum_n\nu(n)^2}.
+\]
+En effet, décomposons $\nu$ suivant les $\varphi(M_0)$ classes
+permises modulo $M_0$. Pour chaque classe $b$, le changement
+$n=b+M_0 j$ permute les résidus modulo chaque $p>w_0$. L'identité
+d'orthogonalité (8.18) et le grand crible additif sur au plus
+$\lceil N/M_0\rceil$ indices majorent
+$\sum_p p\sum_r(\nu^{(b)}_{p,r}-U_b/p)^2$ par
+$(\lceil N/M_0\rceil+O(w^2))\sum_n(\nu^{(b)}(n))^2$.
+Cauchy--Schwarz dans la somme sur $b$ coûte $\varphi(M_0)$;
+une deuxième application avec les poids $1/p$ donne la formule.
+
+Ainsi, lorsque $M_0w^2=o(N)$ et
+$NV_0\sum\nu(n)^2\le K U^2$, les classes omises retirent au plus
+$(S+(1+o(1))\sqrt{KS})U$ de poids, uniformément en leurs résidus.
+Pour $w_0=\log z/(\log\log z)^2$ et
+$w=(\log z)^{1+\varepsilon}$, on a $S\to\log(1+\varepsilon)$.
+Le critère est donc exploitable pour une erreur fixée si $K$ est
+uniformément borné sur les familles pertinentes. Cette borne sur
+$K$ reste à établir pour les incidences de la section 8. Une
+approximation uniforme sur \emph{une seule} courte progression
+est impossible à cette échelle: sur $J=o(w/\log w)$ indices,
+on peut attribuer à chacun un premier distinct de $(w/2,w]$ et
+choisir sa classe pour l'effacer, pour un coût harmonique total
+$O(J/w)=o(1)$. Ces primes n'affectent pourtant aucune donnée
+figée au seuil $w_0$.
 
 \begin{thebibliography}{9}
 \bibitem{survivors} OpenAI, \emph{A quadratic bound for Jacobsthal's
