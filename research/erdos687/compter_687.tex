@@ -1729,6 +1729,106 @@ $\sum_{i\ge u}(-1)^{i-u}\binom{i}{u}\lambda^i/i!
 uniformity claim for the large deviations $u\asymp(\log L)\log\log L$
 needed in the covering construction.
 
+\paragraph{A single occupancy level would suffice at growing rank.}
+At $B=L$ write $H=X-x$, $\lambda_p=H/(pL)$ for the ordinary
+target interval, and $\pi_\lambda(j)=e^{-\lambda}\lambda^j/j!$.
+Let $k=\lceil Ct\log L\rceil$ with large absolute $C$, and take
+$P_Q$ of fixed positive density among the top prime colors. It is
+enough to prove the following two one-sided arithmetic estimates
+at that same $k$:
+\[
+ \#\{r\bmod p:z_{p,r}=k\}\le 2p\,\pi_{\lambda_p}(k)
+                   \quad(p\in P_Q),\qquad
+ \sum_{p\in P_Q}
+   \frac{\mathbf1_{\{z_{p,\ell\bmod p}=k\}}}{p\,\pi_{\lambda_p}(k)}
+       \ge \frac12\sum_{p\in P_Q}
+                \frac{\pi_{\lambda_p}(k-1)}{p\,\pi_{\lambda_p}(k)}
+\]
+for all but $o(x/(LA))$ target primes $\ell$. Indeed take just the
+fibers of size exactly $k$ and weight each by
+$1/(2p\pi_{\lambda_p}(k))$. Their per-color total is at most one,
+and every weight is $x^{-1+o(1)}$ because $\lambda_p\asymp1$ and
+$k\log(2k)=o(L)$. Their degree on every good root is at least
+$kL|P_Q|/(4H)$ by the exact Poisson ratio
+$\pi_\lambda(k-1)/\pi_\lambda(k)=k/\lambda$.
+Choosing $C$ sufficiently large gives $100A$ and the prime-only
+reduction applies. In particular no estimate for the much larger
+factorial weights of fibers of size well above $k$ is needed.
+These bounds concern the actual interval seen by each color,
+and the growing level and stated size of the exceptional set are
+essential. The fixed-level forward-window limits alone do not
+prove either inequality at the required parameters.
+
+For completeness the analogous exact-interval statistics can be
+proved for \emph{every fixed} $k\ge1$, with exceptions of relative
+density $o(1)$. Take here $P=J\cap\mathbb P$ with $J=(3x/4,x]$,
+$B=L$. For all but $o(|P|)$ colors the proportion of fibers with
+occupancy $k$ is $\pi_{\lambda_p}(k)+o(1)$ in probability.
+For a uniformly chosen target prime $\ell$ one also has, in probability,
+\[
+ \frac{x}{|P|}\sum_{p\in P}
+     \frac{\mathbf1_{\{z_{p,\ell\bmod p}=k\}}}{p\,\pi_{\lambda_p}(k)}
+                -\frac{x k L}{H}\longrightarrow 0 .
+\]
+One can drop the $o(|P|)$ exceptional colors in this formula:
+$x/(p\pi_{\lambda_p}(k))$ is bounded in terms of the fixed $k$.
+
+Here are the boundary and uniformity details. In each of the
+two- and three-variable moment expansions just used, sum over all
+admissible offset subsets in $[-2L-3,2L+3]$ with the extra linear
+inequalities that each designated target belongs to $(x,X]$.
+The resulting body per shape is convex. In dimension $d$ take
+the enclosing scale $N_0=4X$ and a constant $T$ much larger
+than the fixed order of the moment. Bodies of volume less than
+$N_0^d/L^T$ contribute a negligible total even by counting lattice
+points trivially, since a convex set in $[-N_0,N_0]^d$ contains
+at most its volume plus $O_d(N_0^{d-1})$ lattice points.
+For instance, add a unit coordinate segment in each direction
+to enclose the disjoint unit cubes about these points; the increase
+at each step is bounded by the corresponding projection volume.
+There are only $O_j(L^{2j})$ shapes. The corresponding discarded
+singular main terms are negligible as well: for fixed $j$ the
+local factors at nonexceptional primes are $1+O_j(1/s^2)$ and
+those at exceptional primes are $1+O_j(1/s)$ away from finitely
+many small $s$. The exceptional primes divide a product of
+nonzero minors of size $L^{O_j(1)}$, giving a uniform bound
+$L^{O_j(1)}$ more than sufficient after increasing $T$.
+For all remaining bodies Bienvenu's relative error is uniform.
+
+Interchange the real integration of the local main terms with
+the finite sum over offsets. At fixed $(r,p)$ the available offsets
+form an integer interval of length $H/p+O(1)$. The unmarked
+$j$-subset singular series sum is
+$(1+o_j(1))(H/p)^j/j!$ uniformly by translation invariance and
+Gallagher's estimate. In the two-copy calculation the two sums
+multiply for every fixed real $p,r,r'$. This shows that the
+normalized binomial moments at a typical color differ by $o(1)$
+in probability from $\lambda_p^j/j!$. More explicitly one may
+first restrict to a fixed subinterval of $J/x$ and approximate
+the continuous target $\lambda_p^j/j!$ by constants in bins,
+then let the mesh tend to zero.
+
+At a root $\ell$ the allowed offsets form an integer interval
+of the same length containing zero. Mark zero, remove it when
+choosing neighbors, and apply Pintz's uniform extension estimate
+beginning with its position in that interval. The singular series
+sum has the same asymptotic there, uniformly even when the mark
+is at an endpoint. The two independently integrated color
+variables give the product of the corresponding asymptotics.
+Thus for any fixed bin in $p/x$ the empirical $j$-th binomial
+moment of $z_{p,\ell\bmod p}-1$ over its prime colors converges
+in mean square over prime roots to the bin average of
+$\lambda_p^j/j!$ (with uniform real measure, or equivalently
+asymptotically the prime-color measure). Inclusion-exclusion
+now recovers the bin average of $\pi_{\lambda_p}(k-1)$ in
+probability. Its truncation errors tend uniformly to zero because
+all $\lambda_p$ lie in a fixed compact subinterval of $(0,\infty)$.
+Approximating the continuous weight $x/(p\pi_{\lambda_p}(k))$
+uniformly on finitely many bins proves the displayed weighted
+formula. This argument covers the true boundaries without a
+Hardy--Littlewood hypothesis, but its fixed-rank uniformity is
+insufficient for the growing-rank lower bound.
+
 \paragraph{How many prime clusters per color are actually needed?}
 There is a substantially smaller sufficient supply in the factorial-moment
 criterion. Keep its cross-color inequality and its value of $k$. Write
