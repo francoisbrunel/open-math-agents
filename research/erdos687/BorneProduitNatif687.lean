@@ -59,7 +59,7 @@ private theorem normalized {b : ℝ} (bp : 0 < b) (source : referenceStock b) :
       field_simp [lw.ne',Lp.ne'] <;> ring
     _ ≤ _ := h.trans (by exact_mod_cast shift)
 
-private theorem stock {b d : ℝ} (bp : 0 < b) (source : referenceStock b) (hd : 0 < d) (hh : d ≤ 1/2) :
+theorem stock {b d : ℝ} (bp : 0 < b) (source : referenceStock b) (hd : 0 < d) (hh : d ≤ 1/2) :
     stockBound ((9801/10100)*b) d := by
   have hcut := StockFin687.cutoff_properties hd hh
   have hinf := Real.tendsto_log_atTop.comp
