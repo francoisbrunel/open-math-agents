@@ -38,8 +38,8 @@ theorem sandwich (s u m : ℕ) :
   · simp [exact_size]
   · obtain ⟨d, rfl⟩ : ∃ d, s=u+d+1 := ⟨s-u-1,by omega⟩
     have ne : u+d+1 ≠ u := by omega
-    simp only [ne, if_false, above, pow_succ (-1:ℤ) (2*m), pow_mul, neg_one_sq, one_pow]
-    constructor <;> first | positivity | simp
+    simp only [ne, ite_false, above, pow_succ (-1:ℤ) (2*m), pow_mul, neg_one_sq, one_pow]
+    constructor <;> simp <;> positivity
 
 end Occupation687
 #print axioms Occupation687.sandwich

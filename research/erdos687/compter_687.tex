@@ -1789,6 +1789,69 @@ $2$ and $1/2$, even though the root assumptions concern only
 weighted sums over colors. The growing-order arithmetic estimates
 in this criterion remain open.
 
+On the original band $3x/4<p\le x$ one can reduce eight orders
+to just four, $k-1,k,k+1,k+2$, with the same error tolerance.
+For the color upper bound multiply $\binom{s}{u}$ by
+$Q(s-u)$, where $Q(d)=(d-2)(d-3)/6$ when $s\ge u$,
+and set the product to zero when $s<u$.
+The product majorizes $\mathbf1_{\{s=u\}}$ because $Q(0)=1$
+and $Q(d)\ge0$ for every integer $d\ge0$.
+Its expansion is the average of the Bonferroni sums ending at
+$j=0,1,2$. Its model value relative to $\pi_\lambda(u)$ is
+\[
+ e^\lambda(1-2\lambda/3+\lambda^2/6).
+\]
+For the rooted lower bound use the ordinary odd sum through $j=3$;
+its relative model value is
+$e^\lambda(1-\lambda+\lambda^2/2-\lambda^3/6)$.
+The first ratio is increasing (its derivative has the sign of
+$(\lambda-1)^2+1$); the second is decreasing.
+Since $\lambda\le4/3$, the upper ratio is at most
+$11e^{4/3}/27$ and the lower ratio at least $13e^{4/3}/81$.
+The perturbations in either direction are at most $e^{8/3}/500$.
+Using $7/2<e^{4/3}<4$, these bounds are respectively below $2$
+and above $1/2$, including the perturbations. Thus the original
+two exact-occupancy inequalities follow from just the color moments
+of orders $k,k+1,k+2$ and the rooted moments of orders
+$k-1,k,k+1,k+2$.
+
+The fourth rooted order carries information that the first three
+cannot supply by themselves. Already for $\lambda=5/4$ let $\nu$
+give masses $457/480,18/480,5/480$ to $d=1,6,7$.
+It has $\mathbb E_\nu d=\lambda$ and
+$\mathbb E_\nu d(d-1)=\lambda^2$, yet no mass at zero.
+For $u\ge3$ define a random integer $s$ by placing mass
+$b_{\lambda,u}\nu(d)/\binom{u+d}{u}$ at $u+d$ and the
+remaining mass at zero (the prescribed masses sum to at most
+$b_{\lambda,u}<1$). The binomial product identity gives exactly
+$\mathbb E\binom{s}{u+j}=b_{\lambda,u+j}$ for $j=0,1,2$,
+although $\Pr(s=u)=0$. This obstructs an inference based solely
+on these three adjacent moments, even at zero relative error.
+It makes no claim about what other features of the primes could imply.
+
+There is a way to shorten the exact-occupancy test by changing the
+construction. Split the target interval into four equal subintervals,
+and split the color band into four disjoint intervals of equal length,
+assigning one to each target subinterval. Endpoint rounding changes
+lengths by $O(1)$; write $H_i$ for the actual lengths. The prime
+number theorem gives $|P_i|/H_i\sim |P|/H$ for the four color sets.
+Use the restricted occupancies and $\lambda_{p,i}=H_i/(pL)$.
+Then $\lambda_{p,i}\le 1/3+o(1)$. The color upper bound now follows
+from the zeroth Bonferroni truncation and just the order-$k$ upper
+moment, since $(1+1/500)e^{\lambda_{p,i}}<2$. The rooted lower
+bound follows from the first odd truncation: it suffices to
+bound the weighted order-$(k-1)$ moment from below and the weighted
+order-$k$ moment from above with the same tolerance as before.
+In fact the resulting coefficient of $b_{\lambda,k-1}$ is at least
+$1-1/500-(1+1/500)\lambda>1/2\ge e^{-\lambda}/2$.
+The raw degree on a good vertex of part $i$ is again at least
+$kL|P_i|/(4H_i)$, and the sum of four exceptional-set budgets
+$o(x/(LA))$ is still $o(x/(LA))$. Each class chosen to cover the
+restricted part also covers its labeled vertices in the full
+interval. Thus two adjacent orders suffice for this partitioned
+construction; both orders still grow with $x$. The lower comparison
+example at $\lambda=5/4$ concerns only the unsplit test.
+
 For completeness the analogous exact-interval statistics can be
 proved for \emph{every fixed} $k\ge1$, with exceptions of relative
 density $o(1)$. Take here $P=J\cap\mathbb P$ with $J=(3x/4,x]$,
