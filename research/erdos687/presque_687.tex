@@ -205,6 +205,86 @@ class for deletion. Mertens' product theorem gives a surviving
 fraction at most $(1+o(1))\log w/\log z=(1+o(1))\rho u$.
 Taking $\delta\downarrow0$ gives the stated limsup.
 
+\paragraph{Sharp threshold for the uniform two-band construction.}
+Keep $w,L,\rho,D$ as above. Sample independent uniform classes
+for every prime $w<p\le x/2$. For $w\le z\le x/2$, use these
+classes only through $z$, and the zero class at all other primes
+through $x/2$. Let $U_z$ count the retained points in $[1,H]$.
+On this common probability space,
+\[
+   \frac{\min_{w\le z\le x/2} U_z}
+   {\displaystyle\frac{H-x/2}{L}\,\rho\,\frac{D}{\log D}}
+              \ \longrightarrow\ 1\qquad\text{in probability}.
+\]
+The same equivalent holds for $\min_z\mathbb E U_z$. The random
+minimum even allows choosing $z$ after seeing all sampled residues.
+The subsequent colors in $(x/2,x]$ are still available.
+
+For concentration, if $N$ counts survivors from any deterministic
+set of positions after uniform choices at primes in $(w,Z]$, each
+distinct pair has joint probability at most its product of marginals
+times $\exp(O(L/(w\log w)))=1+o(1)$. Only primes dividing their
+nonzero difference can inflate this ratio. Thus
+$\operatorname{Var}N\le\mathbb E N+o(1)(\mathbb E N)^2$, uniformly
+in the choice of set and $Z\le x/2$. For the upper bound use
+$u=(1+\delta)D/\log D$ in the preceding argument. All candidate
+primes are at most $z$ or exceed $x/2$, so their count is at most
+$(H-x/2)/L+o(H/L)$ by the prime number theorem. The extra random
+rows reduce every marginal by exactly their Mertens product.
+
+For the converse fix $0<\delta<1$ and put
+$u=(1-\delta)D/\log D$, $z_*=\exp(L/u)$. For $z\le z_*$ all primes
+in $(x/2,H]$ surviving the random rows through $z_*$ are retained.
+Their count has mean $(1+o(1))(H-x/2)\rho u/L$ and concentrates.
+For $z\ge z_*$, consider only squarefree $w$-rough integers in
+$(H/2,H]$ all of whose factors are at most $z_*$. The following
+elementary lower bound for the size of this set is sufficient:
+\[
+                 \frac{H}{\log w}\exp(-(1+o(1))u\log u).
+\]
+Absolute constant factors are absorbed in the exponent.
+Its members that survive \emph{every} random row through $x/2$
+are retained at all cutoffs $z\ge z_*$. Their mean is at least
+$(H/L)\exp(-(1+o(1))u\log u)\gg (H/L)\rho D/\log D$, and they
+also concentrate. These two tests are simultaneous across all
+cutoffs. Apply both estimates with $\delta$ fixed, then let it
+decrease to zero.
+
+Here is a proof of the rough smooth-number lower bound at the required
+$u$. Write $Z=z_*$ and $\epsilon=1/\log u$. Start with a squarefree
+$w$-rough integer $m_0\le Z^{1/8}$. The sum of their reciprocals
+is $\gg\log Z/\log w$. Indeed give each prime $w<p\le Z^{1/32}$
+independent inclusion probability $1/(p+1)$. The normalizing
+product is $\prod(1+1/p)\asymp\log Z/\log w$, and the expected
+logarithm of the product of selected primes is at most
+$(\log Z)/32+O(1)$. Markov's inequality retains a fixed positive
+fraction below $Z^{1/8}$.
+
+Multiply $m_0$ by distinct primes in
+$(Z^{1-2\epsilon},Z^{1-\epsilon}]$, stopping at the first resulting
+product $P>H/Z^{7/4}$. For every nonterminal prefix the sum of
+reciprocals of eligible primes is at least $c\epsilon$.
+This follows from Mertens' reciprocal-prime estimate with error
+$O(1/\log Z)$; removing previously used primes costs
+$O(u/Z^{1-2\epsilon})$. Every path stops by
+$k_{\max}=\lceil u/(1-2\epsilon)\rceil+1$ selections.
+Selecting each eligible prime with probability proportional to
+its reciprocal shows that the total reciprocal weight of the
+stopped paths, for fixed $m_0$ and without its weight, is at
+least $(c\epsilon)^{k_{\max}}$.
+
+At stopping, $Z^{3/4}\le J=H/P<Z^{7/4}$. Complete the product
+with two distinct primes, choosing $J^{0.46}<p_1\le J^{0.48}$
+and $J/(2p_1)<p_2\le J/p_1$. The prime number theorem and the
+reciprocal sum over $p_1$ give $\gg J/\log Z$ choices uniformly.
+Both primes lie strictly between $Z^{1/8}$ and
+$Z^{0.95}$ eventually, hence are separate from the earlier
+factors. Unique factorization recovers $m_0$, the two final
+primes up to order, and the set of primes selected along the
+path. The multiplicity is at most $2k_{\max}!$. Thus the count
+is $\gg (H/\log w)(c\epsilon)^{k_{\max}}/(2k_{\max}!)$,
+which implies the claimed lower bound.
+
 \paragraph{Lean declarations.}
 The finite estimate is \texttt{Restes687.band\_estimate}.
 Theorems~\ref{th:near} and~\ref{cor:separate} are

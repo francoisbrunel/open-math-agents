@@ -524,6 +524,98 @@ survivors with this smaller tilt. The length $xB$ is still of order
 $x\log x/\log_3 x$; this argument changes the usable tilt range for
 the composite stage.
 
+\paragraph{Constant fractional degree suffices in this range of block sizes.}
+In the last reduction the two separate groups and their growing
+degree lower bound can be replaced by one group of primes with
+total degree at least $16$ at every vertex. All the other hypotheses
+of that reduction remain in force. Here is how to keep the quantitative
+smallness condition of Theorem 3 when the number of rounds grows.
+Let $a_0=0$, $h_j=8\,2^{-j}$, and iterate
+$a_j=a_{j-1}+h_j\exp(a_{j-1})$ until first reaching $2\log B$.
+At that last step decrease $h_j$ so that equality holds. Write $m$
+for the number of steps. In the untruncated sequence $a_1=4$,
+and $a_{j-1}\ge 2j$ for $j\ge2$, by induction. Consequently
+$h_j\exp(a_{j-1})\ge \exp(a_{j-1}/2)$ there.
+Eventually $a_j\ge a_{j-1}^{100}$. This gives
+\[
+ m\le O(1)+\frac{\log\log(2\log B)}{\log 100},\qquad
+      m10^m=o(t)
+\]
+for $B\asymp L/t$, $t\asymp\log_3x$.
+
+Assign each color independently to group $j$ with probability
+$2^{-j}$, leaving the leftover probability unused. For each vertex
+its expected degree in group $j$ is at least $16\,2^{-j}$.
+Each independent summand is bounded by $x^{-1+o(1)}$.
+The lower-tail Bernstein bound and a union bound over $O(x)m$ pairs
+give a partition with degree at least $8\,2^{-j}$ simultaneously.
+Indeed the failure probability per pair is at most
+$\exp(-x^{1-o(1)}2^{-m}/O(1))$. Thin marginals within the groups
+to the exact $h_j$ just defined. The recursion (4.7) then gives
+$P_j=\exp(-a_j)$. Set $D=3\log B$, $\kappa=B^{-3}$,
+$A=2m\max(r,2)+1$, $\delta=x^{-1/10}$. The logarithmic cost
+on the right of (4.1) is
+\[
+ 10^{m+2}\bigl(A\log(1/\kappa)+AD+\log C_0\bigr)
+       =O(m10^mL/t)=o(L).
+\]
+The bounds on single-color probabilities and pair codegrees from
+the two-round proof are unaffected by partition and thinning.
+The degree bound follows from $a_j-a_{j-1}\le2\log B$.
+Theorem 3 now leaves $O(|V|/B^2)=o(x/L)$ vertices.
+
+This permits the composite stage to use
+$t-\log t=\log_3x+C_*$ for a sufficiently large absolute constant
+$C_*$. Indeed the tilted manuscript's one-point calculation gives
+$Lq_v=(1+o(1))e^\gamma 100\,e^{-C_*}$ uniformly on $\mathcal C$.
+In (5.36), $M_0=\sum_{p\in P_C}1/B_p\gg1/L$ with an absolute
+implied constant once the block fraction and color density are fixed;
+this follows from (4.4). Choosing $C_*$ large gives degree at least
+$16$ for every good vertex. The same rooted error estimates through
+(5.36) still apply: the quantities $t$, $K$, $\tau K\log y$ have
+the same bounds as in (4.2)--(4.3), the inverse block probabilities
+are $x^{o(1)}$, the normalized gcd bounds are unchanged, and
+$q_{\max}/q_{\min}=1+o(1)$. Their total expected exceptional count
+is $O((L^{-90}+x^{-1/8})N_C)=o(x/L)$. Thus at
+$B=cL/t$ the squarefree rough composite stage has the critical
+tilt $t=\log_3x+\log_4x+O(1)$ up to an additive constant, when
+correlated choices of the final colors are permitted. The necessary
+direction already follows from the deterministic capacity bound:
+removing even all but $O(x/L)$ preliminary composite survivors
+requires that bound, since $B/\log B\to\infty$.
+
+\paragraph{The capacity obstruction also survives small initial cutoffs.}
+Allow an arbitrary initial choice of the rows through
+$W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.
+The same lower bound on $t$ holds for the completion of the entire
+interval, uniformly in the prescribed rows. In particular it covers
+the proposal to choose the initial zero cutoff $w<W$ and then tilt
+all the other rows, by conditioning on the choices up to $W$.
+For $W\le w\le L^2$ with initial zeros, the preceding rough-number
+argument already works: its collision error
+$O(L/(w\log w))$ is $o(1)$ throughout.
+
+For the uniform claim, a full period of the first $W$ rows leaves
+exactly the Euler-product fraction of its positions. Its length
+is $x^{1/10+o(1)}$, so the retained set in $(y/2,y]$ contains
+$\gg y/\log W$ candidates for every choice of these rows.
+Numbers with a prime factor above $x/2$ contribute at most
+$O(y\log(2B)/L)=o(y/\log W)$ by counting each as $kp$ with $k\le2B$.
+Keep the remaining set $T$. With $A_W=\prod_{W<s\le x/2}B_s$,
+every $n\in T$ has survival probability
+$q_n=A_W\prod_{s\mid n,\ W<s\le x/2}s^{-\tau}\ge q_0=A_Wy^{-\tau}$.
+Independently retain each survivor once more with probability $q_0/q_n$.
+All thinned marginals now equal $q_0$. For distinct $u,v$ their
+joint probability is bounded by $(1+o(1))q_0^2g^\tau$, where
+$g=\prod_{s\mid\gcd(u,v),\,s>W}s$. The nonzero-residue collision
+factor is $1+o(1)$ uniformly since $L/(W\log W)=o(1)$.
+Furthermore $\sum_{u,v\in T}(g^\tau-1)\ll y^2W^{-1+\tau}
+=o(|T|^2)$ by the preceding divisor sum. Thus with probability
+tending to one at least $\gg q_0 y/\log W\gg yte^{-t}/L$
+positions survive. The uniform bound on the actual remaining capacity
+still applies to all later classes. This proves the claim even though
+the earlier rows may have been selected dependently.
+
 \section*{A necessary distribution for nearly quadratic covers}
 Suppose there is a sequence $x\to\infty$ of covers of length $H$ with
 $\log H/\log x\to2$. Fix $1/2<\alpha<1$ and put $z=\lfloor x^\alpha\rfloor$.
