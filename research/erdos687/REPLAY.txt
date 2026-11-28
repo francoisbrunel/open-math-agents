@@ -886,3 +886,16 @@ Additional two-sided interval information and the counting threshold
   proves the finite generating-function inequality for a surviving
   class. Both have the same axiom audit. The asymptotic theorem for
   typical classes after the entire tilt is proved in compter_687.tex.
+
+  couverture_par_echelles_687.tex is included by compter_687.tex.
+  It records an analytic argument using a different preliminary
+  cutoff for each dyadic band. Its binary choice concerns surviving
+  integers n in (x,x log x] with a prime factor exceeding x/log x.
+  The remaining smooth integers and the full estimate for 687(i)
+  are open here. The analytic argument has not been checked in Lean.
+  With zero initial classes, the same note estimates the surviving
+  smooth population even after arbitrary choices in the mixed bands.
+  Compile MoyenneCollisions687 after PopulationApresCrible687.
+  Its sum_excess and kernel_expansion verify the finite convexity
+  and squarefree expansion steps. The native Lean 4.34.1 kernel
+  lists only propext, Classical.choice and Quot.sound for both.

@@ -1,0 +1,284 @@
+% Included by compter_687.tex; all logarithms are natural.
+\paragraph{Using a different exposed prefix for each band of colors.}
+Put $L=\log x$, $L_2=\log L$, $L_3=\log L_2$, $X=xL$.
+Consider the vertices $n\in(x,X]$ that have a prime factor $q>x/L$.
+Write $n=mq$; this factor is unique and $m\le L^2$. Prescribe any
+classes through $\exp(aL_3^2)$, where $a>2$ is fixed (round the
+cutoff down). From there to $x/L$ take the independent homogeneous
+tilt with $t\sim cL_3$, $c>0$, or choose independent uniform nonzero
+classes through $z=X^{1/v}$ and zero classes above $z$ up to $x/L$.
+For the latter choice assume $1\ll v\ll L_3$. Take the disjoint
+dyadic bands $J=(y/2,y]$, $y=x/\Lambda$, with
+\[
+                    L_3^2\le\log\Lambda\le L_2/L_3 .
+\]
+The primes in these bands are available as final colors. For the
+homogeneous law the argument below gives classes covering a proportion
+at least $1-\exp(-e^{-\gamma}/(ac))-o(1)$ of the surviving vertices.
+For the binary law with $v=o(L_3)$ it gives classes leaving $o(x/L)$
+such vertices. Both conclusions are with probability tending to one
+over preliminary choices. Smooth surviving integers, whose prime
+factors are all at most $z$ under the binary law, require separate
+classes. This is an analytic argument for the large-factor layer.
+
+For one band expose classes through $w=\Lambda^a$ and denote the
+surviving vertices by $T$, $N=|T|$. Uniformly in the history,
+$N\asymp xL_2/\log w$. In fact the one-variable upper sieve for
+the prime $q$ gives the upper bound by summing
+$XV_a(m)/(mL)$ through $m\le L^2$; the lower bound follows on
+$X/2<n\le X$ with $m\le L$ from the corresponding lower sieve
+and $H_a(L)\sim v_w\log L$. Here $v_w=\prod_{s\le w}(1-1/s)$.
+For the lower bound one may stop at $m\le L/2$ to avoid endpoints.
+The uniform comparison for $H_a$ applies since $\log w=o(L_2)$.
+For every vertex of $T$ its subsequent survival probability $s_n$
+is $(1+o(1))A_w$ uniformly, with
+\[
+ A_w\sim e^\gamma t\log w/L\quad\text{or}\quad
+ A_w\sim v\log w/L
+\]
+respectively. Only primes dividing $m$ can give a divisibility
+correction, since $q>x/L$. For the homogeneous law its logarithm
+has magnitude at most $(t/L)\log m+O(\log m/(w\log w))$; for
+the binary law only the latter error is needed. All zero rows above
+$z$ miss the vertices since $z>L^2$.
+
+Set $K=\lceil\Lambda L_2^2\rceil$. Split each residue fiber of
+$T$ for a prime $p\in J$ into disjoint nonempty blocks of at most
+$K$, filling each block except possibly the last. Each vertex
+belongs to a unique block of color $p$. The number of blocks is
+at most $p+\lceil N/K\rceil$. Give each block raw weight
+$b_p=(p+\lceil N/K\rceil)^{-1}\sim1/p$. Denote by $\pi_E$ the
+conditional probability, given the history through $w$, that the
+entire block $E$ survives. Give it weight $b_p/\pi_E$ if it survives
+and zero otherwise. The same construction can use different
+histories in different bands.
+
+Here are the correlation estimates for this change of weights.
+Write $\tau=t/L$ for the homogeneous law and $\tau=0$ for the
+binary law. For disjoint blocks $E,F$ let
+\[
+ D(i,j)=\sum_{\substack{s>w\\s\mid i-j}}\frac1s,\qquad
+ \xi=O(K^2/w+\tau K\log L+K\log L/(w\log w)).
+\]
+The variable $s$ denotes primes. Each probability $\pi_E$ is at
+least $A_w^{|E|}\exp(-O(|\xi|))=x^{-o(1)}$, taking $A_w$ here
+to be the exact product of one-point survival factors for a unit.
+The ratio $\pi_{E\cup F}/(\pi_E\pi_F)$ is at most
+$\exp(|\xi|+C\sum_{i\in E,j\in F} D(i,j))$ for an absolute $C$.
+Indeed each nonzero residue has mass at most $1/(s-1)$; the
+additional excluded zero mass at primes dividing a multiplier is
+$O(1/s+\tau\log s)$. Its sum over all such occurrences is bounded
+by the last two terms of $\xi$. For other rows the sum of the
+quadratic Taylor errors is $O(\sum_{s>w}K^2/s^2)$. A residue
+shared across the two blocks contributes at most $O(1/s)$ when
+nonzero and requires $s\mid i-j$. Repetitions inside a block
+increase its single survival probability. The same ratio bound
+holds conditional on survival of a common vertex, after removing it
+from both blocks. Conditioning removes its residue from each row
+and rescales the remaining law; the rescaling factor is bounded
+by two for sufficiently large $x$. At rows whose prime $s$ divides
+the root $n=mq$, one has $s\mid m$, hence
+$\tau\log s=o(1)$. For the other active rows the excluded mass
+is $O(1/s)$. Rows above $z$ in the binary law are deterministic.
+
+Pad to $K^2$ slots with zero terms in the cross-block sum. Convexity
+of the exponential bounds its exponential minus one by the average
+over the slots of $\exp(CK^2D(i,j))-1$. At $i\ne j$ this kernel
+expands as $\sum_{1<d\mid i-j}g(d)$ with squarefree $d$, all
+prime factors $>w$, and
+$g(d)=\prod_{s\mid d}(\exp(CK^2/s)-1)\le(C'K^2)^{\omega(d)}/d$.
+For fixed $0<\eta<1-2/a$ the Euler products give
+\[
+ \sum_{d>1}\frac{2^{\omega(d)}g(d)}{\varphi(d)}\ll K^2/w,\qquad
+ \sum_{d>L^H}g(d)/d\ll
+ L^{-H\eta}\exp(O_\eta(K^2 w^{-(1-\eta)})).
+\]
+Both $K^2/w$ and $K^2w^{-(1-\eta)}$ are smaller than every
+fixed negative power of $L_2$, uniformly in the bands.
+
+Two elementary upper sieve bounds suffice to average the kernel.
+For fixed $H$ and $1<d\le L^H$ in its support, the number of
+$j\in T$ in any class $i\bmod d$ is $\ll_H N/\varphi(d)$.
+Put $d_0=(d,i)$. Since $q>d$, the multiplier must be $d_0 k$;
+the prime runs in one reduced class modulo $d/d_0$ whenever
+the congruence is soluble with $(m,d)=d_0$.
+Small-prefix survival has density $V_a(d_0 k)=V_a(k)$ among
+unit primes. The upper-bound sieve for the prime variable in this
+progression therefore gives the stated bound after summing, since
+$d_0\varphi(d/d_0)\ge\varphi(d)$. More explicitly, use
+Bombieri--Vinogradov for the moduli $(d/d_0)e$ with $e$ squarefree
+and $w$-smooth up to $x^{1/4}$; at each allowed $m$ there is at
+most one reduced class per $e$. Rows automatic or impossible at
+that $m$ are removed beforehand. The one-dimensional fundamental
+lemma gives an upper constant uniformly, and any desired logarithmic
+saving in the additive remainder absorbs the $L^{O_H(1)}$ summations.
+One can use the maximal-in-the-endpoint version or start at
+$X/m$ for each $m$. For $d>L^H$ there are at most $2X/d$
+nonidentical integers in the congruence class measured from $i$.
+
+For the rooted bound fix $u\in T$. Its possible neighbors $j\ne u$
+in blocks through $u$ have $j=u+hp=mq$, $p\in J$ prime,
+$0<|h|\ll\Lambda L$, $m\le L^2$. For the same small $d$ their
+number in an arbitrary class $i\bmod d$ is
+\[
+       \ll_H (x/L)L_2^{C_H}\,2^{\omega(d)}/d .
+\]
+To see this, for fixed $m$ combine $j=0\bmod m$, $j=i\bmod d$
+into $j=c\bmod\ell$ for $\ell=[m,d]$, discarding incompatible
+classes. Put $e=(c-u,\ell)$. Since $p>\ell$, one needs
+$(h,\ell)=e$, giving $O(\Lambda L/e)$ nonzero possibilities.
+For each, $p$ runs in one reduced class modulo $\ell/e$.
+In its progression parameter, $p$ and $(u+hp)/m$ are two
+integer affine forms with nonzero determinant $u\ell/(em)$
+(up to sign). At primes outside the divisors of $\ell h u$
+the forms exclude two residues. Their slopes are nonzero and the
+forms, if prime, are both larger than every prime in the small
+sieve range (take for example $x^{1/10}$). The dimension-two
+upper sieve on the parameter interval of length $O(ye/\ell)$
+gives $O_H(yeL_2^{C_H}/(\ell L^2))$.
+One can enlarge to the full $p$ interval before applying the sieve;
+at exceptional primes omitting the conditions costs at most
+$\prod_{s\mid\ell h u}(1+O(1/s))\ll_H L_2^{C_H}$, treating
+2 separately. Sum over $h$ and use
+$\sum_{m\le L^2}1/[m,d]\le(1+2L_2)2^{\omega(d)}/d$.
+For $d>L^H$ the same trivial bound $2X/d$ applies.
+
+For clarity write $P$ for the primes in $J$, $M=|P|K\asymp
+xL_2^2/L$. Through a given root, different colors share only the
+root, since the product of their moduli exceeds $X$.
+There are at most $M$ distinct nonroot vertices in its selected
+blocks. The preceding estimates imply that for every fixed $A$
+the sum of the excess kernels over distinct such vertices is
+$O_A(M^2L_2^{-A})$: first fix a vertex, apply the rooted progression
+bound to the other for $d\le L^H$ and the trivial one beyond,
+and then choose $H\eta>4$. Factors $L_2^{C_H}$ are absorbed by
+$K^2/w$. For all distinct pairs in $T$ the corresponding sum
+is $O_A(N^2L_2^{-A})$ by the first progression bound. Its tail
+uses $X/N\ll L^2$.
+
+Let $S_p$ be total reweighted mass at color $p$. It has mean at
+most one. Its variance is $O_A(L_2^{-A})$: the diagonal costs
+$x^{-1+o(1)}$, and for disjoint blocks of one color the padded
+convexity bound uses each ordered pair at most once, with
+$b_p^2N^2/K^2=O(1)$. For a vertex conditional on its survival,
+its degree from the band has mean $\sum_{p\in P}b_p/s_n$,
+uniformly $(1+o(1))D_J$ for
+$D_J=\sum_{p\in P}1/(p A_w)$. Its variance is
+$O_A(D_J^2 L_2^{-A})$: apply the conditional ratio estimate to
+the blocks after removing the common root and use $M=|P|K$.
+Diagonal terms are relatively $x^{-1+o(1)}$. The one-point
+version of the first kernel bound also shows concentration of
+the final number about its conditional mean $\asymp NA_w$,
+by conditioning on the first band prefix. The constants in this
+comparison are uniform.
+
+Divide each color's surviving weights by $\max(1,S_p)$.
+The sum of lost rooted degrees in a band is at most
+$K\sum_{p\in P}(S_p-1)_+$, whose expectation divided by
+$NA_wD_J$ is $O_A(L_2^{-A})$, since
+$K|P|/(NA_wD_J)\ll L_2^3$. The conditional variance bound
+likewise controls total expected deficits below
+$(1-\epsilon)D_J$ among the surviving vertices, for any fixed
+$\epsilon>0$. These estimates hold at every prefix, so linearity
+of expectation sums them across bands, even though the prefixes
+differ. Here $NA_w\asymp xL_2t/L$ or $xL_2v/L$ uniformly.
+By Markov's inequality, outside $o(x/L)$ surviving vertices the
+degree is at least $(1-2\epsilon)\sum_JD_J$ with probability
+tending to one. The prime number theorem and summation over the
+dyadic bands give
+\[
+ \sum_J D_J\sim \frac{e^{-\gamma}L_3}{at}
+        \quad\hbox{or}\quad \frac{L_3}{av},
+\]
+since $\int_{L_3^2}^{L_2/L_3}du/u\sim L_3$.
+For the homogeneous law independently sample the normalized
+weights, with the spare probability assigned the empty label.
+The product bound for the missed probability and then
+$\epsilon\downarrow0$ give the stated proportion.
+For $v=o(L_3)$ the degree eventually exceeds $16$ on the good
+vertices. Apply the constant-degree covering argument above with
+$B=L$, maximum block size $L^{o(1)}$, at most $O(x)$ vertices
+and at most $x$ colors. The per-color inclusion bound is
+$x^{-1+o(1)}$, also a bound for the total codegree of two distinct
+vertices, by uniqueness of the color. In the cited covering
+theorem the logarithmic cost is now
+$O(10^{m+2}m L^{o(1)}\log L)=o(L)$, with $m$ the number of
+rounds there. The conclusion leaves $o(x/L)$ good vertices as
+well. Each chosen label is contained in one legal residue class.
+
+\paragraph{The smooth population after all the mixed colors.}
+Specialize to zero classes through $w_0=\exp(aL_3^2)$ and the binary
+law with $v\to\infty$, $v\le C L_3$. Write $\rho$ for Dickman's
+function. With probability tending to one, \emph{uniformly in all
+choices of classes in the displayed dyadic bands}, the number of
+$z$-smooth survivors in $(x,X]$ after these choices is
+\[
+                         (e^{-\gamma}+o(1))\,xv\rho(v).
+\]
+Indeed the number $N_s$ of $z$-smooth integers in that interval free
+of primes through $w_0$ is $(1+o(1))X\rho(v)v_{w_0}$ by the
+truncated small-prime inclusion-exclusion argument of the binary
+cutoff calculation above. For detail, truncate at adjacent parities
+of $j\asymp C_1\log\log w_0$, with $C_1$ sufficiently large.
+Products of at most $j$ factors have logarithm $O(j\log w_0)$.
+The uniform smooth-number estimate at $X/d$ thus has Dickman
+parameter $v+O(vj\log w_0/L)$ and an error $L^{-1+o(1)}$
+relative to $(X/d)\rho(v)$. The total absolute reciprocal
+weight is $O(\log w_0)$; the tails of the Bonferroni densities are
+$o(1/\log w_0)$. The initial $x$ integers are negligible since
+$1/\rho(v)=\exp(O(L_3\log L_3))$. This last bound also gives
+$X/N_s\ll w_0^{o(1)}$.
+
+Let $A=\prod_{w_0<s\le z}(1-1/(s-1))$. An eligible integer $n$
+survives with probability $A b(n)$, with
+$b(n)=\prod_{w_0<s\le z,\ s\mid n}(1+1/(s-2))$.
+The total of $b(n)^2-1$ even over \emph{all} $n\le X$ is
+$O(X/w_0)$: expand the product, bound the number of multiples of
+$d$ by $X/d$, and bound the Euler product by $\exp(O(1/w_0))$.
+Also $b(n)\ll L_2$ pointwise, by splitting the primes at $L^2$
+and using Mertens below that point and $\log n\ll L$ above it.
+For distinct eligible $i,j$, the joint survival ratio is at most
+$\exp(CD(i,j))$ with $w=w_0$; disjoint nonzero residues have
+nonpositive covariance and common nonzero residues require $s\mid i-j$.
+At fixed $i$ the sum of $\exp(CD(i,j))-1$ over $j\ne i$ in the
+interval is $O(X/w_0)$ by the squarefree expansion and the
+$2X/d$ bound for nonzero multiples. Thus the relative variance
+of the count is $O(1/(A N_s)+L_2^2 X/(w_0N_s))=o(1)$.
+Its mean is $(1+o(1))AN_s\sim e^{-\gamma}xv\rho(v)$.
+
+It remains to bound how many of these a choice made after full
+exposure can cover. In fact the following upper estimate holds for
+all targets together. Put $W=L^4$, and keep only the nonzero
+random rows $W<s\le z$. For any one of the reserved colors $p$
+(even for any $x/L<p\le x$), distinct integers of the same fiber
+have differences $hp$ with $0<|h|\le 2L^2<W$. All their residues
+at $W<s\le z$ are distinct. For a subset of size $k$, drop its
+zero residues when computing the probability of simultaneous
+survival at each row. The bound $1-j/(s-1)\le(1-1/(s-1))^j$
+for $j$ nonzero residues shows that this probability after the rows
+is at most $A_*^k$, where
+\[
+ A_*=\prod_{W<s\le z}(1-1/(s-1))\,\exp(O(L/(W\log W)))
+                     \ll v L_2/L .
+\]
+The exponential correction bounds, per vertex, the contribution of
+prime divisors exceeding $W$. For a fiber of size $h$ its
+remaining count $Z$ satisfies $\mathbb E 2^Z\le (1+A_*)^h$,
+by summing over subsets. Consequently $Z\le 3A_*h+5L$
+simultaneously for all these fibers with probability tending to
+one, by Markov and a union bound over at most $x^2$ pairs.
+The sum of these maxima for the mixed bands is
+\[
+ O\left(A_*X\frac{L_2}{L}
+             + x\exp(-L_3^2)\right)=o(xv\rho(v)).
+\]
+Here the reciprocal-prime bound even holds over $(x/L,x]$,
+and every mixed color is at most $x\exp(-L_3^2)$.
+This proves the asserted smooth count after the choices. In
+particular, if the outstanding vertices are covered separately
+with colors in $(x/2,x]$, the required average number of distinct
+smooth targets covered per such color is at least
+$(2e^{-\gamma}+o(1))\,vL\rho(v)$. It tends to infinity while
+$o(x/L)$ uncovered mixed vertices can be assigned individual
+unused colors. No availability of the required smooth classes
+has been established by this calculation.
