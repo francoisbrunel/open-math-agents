@@ -469,6 +469,61 @@ Chebyshev's inequality leaves more than any fixed multiple of $x/L$
 with probability tending to one. This proves the stated necessary
 condition since $Lq\asymp t(\log w)e^{-t}$.
 
+\paragraph{Two correlated rounds work below the independent threshold.}
+For the composite stage, one can exploit the same available blocks
+by a different rule. Here is a quantitative reduction using
+\href{https://arxiv.org/pdf/1412.5029}{Ford--Green--Konyagin--Maynard--Tao,
+\emph{Long gaps between primes}, Theorem 3}. Write $B\asymp L/t$
+and $t\asymp\log_3x$. Let $V\subset(x,xB]$ have size $O(x)$ and let
+two disjoint sets of primes in $(x/2,x]$ supply random sets contained
+in a single residue class of their prime. Suppose their sizes are
+at most $r\ll L/(t\log L)$, every one-vertex probability is at most
+$x^{-1+o(1)}$ uniformly, and the sum of those probabilities over
+each set of primes, for each vertex, is at least $\log\log B+2$.
+Then some choice of classes leaves $o(x/L)$ vertices of $V$.
+
+In the first group independently thin the vertices of each proposed
+edge to give every vertex total degree exactly $d_1=\log\log B$.
+This is possible by multiplying each of its marginal probabilities by
+the ratio of the target degree to its original degree. In the second
+group use target $d_2=2$. Every support edge still fits one class.
+The survival parameters in (4.7) are now identically
+\[
+    P_1=1/\log B,\qquad P_2=1/(B^2\log B).
+\]
+Use $m=2$, $A=4\max(r,2)+1$, $D=3\log B$,
+$\kappa=B^{-3}$, and $\delta=x^{-1/10}$ in that theorem.
+Conditions (4.8)--(4.9) follow directly. Condition (4.1) holds since
+$10^4 A(D+\log(1/\kappa))=O(L/t)=o(L)$.
+There are at most $x$ colors, which gives (4.3); two distinct
+vertices determine at most one color that can contain both, since
+the product of two distinct such primes exceeds $xB$. This gives
+(4.4). The singleton estimate (4.10) and linearity of expectation
+leave $O(|V|P_2)=o(x/L)$ vertices. All output edges can be expanded
+back to legal residue classes.
+
+In the tilted setting, fix $1<D_0<2$ and
+$t-\log t=D_0\log_3x$, $B=cL/t$ for fixed small $c>0$.
+Split the composite colors into two groups of comparable size.
+Up to (5.36) the rooted and unrooted estimates of the tilted
+manuscript use $t\asymp\log_3x$, $K\ll L/(t\log L)$ and
+$q_v\asymp (L(\log L)^{D_0-1})^{-1}$; the use of $D_0>2$ in
+(5.39) concerns the final independent selections. For each of our
+two groups the same bounds through (5.36) give expected exceptional
+count $O((L^{-90}+x^{-1/8})N_C)=o(x/L)$ and good-vertex degree
+$\gg 1/(Lq_v)\gg(\log L)^{D_0-1}\gg\log\log B$.
+Here $N_C=\sum_{v\in\mathcal C}q_v=O(x)$.
+Discard the exceptional vertices of both groups. With probability
+tending to one their total is $o(x/L)$; for the bound $|V|=O(x)$
+one may use the preliminary concentration already proved above.
+The proposed edges are the selected labels of (5.27), restricted
+to these good vertices. Bound (4.10) of the tilted manuscript gives
+the needed one-vertex sparsity since a vertex has one label for a
+fixed prime. The two-round construction handles their composite
+survivors with this smaller tilt. The length $xB$ is still of order
+$x\log x/\log_3 x$; this argument changes the usable tilt range for
+the composite stage.
+
 \section*{A necessary distribution for nearly quadratic covers}
 Suppose there is a sequence $x\to\infty$ of covers of length $H$ with
 $\log H/\log x\to2$. Fix $1/2<\alpha<1$ and put $z=\lfloor x^\alpha\rfloor$.
