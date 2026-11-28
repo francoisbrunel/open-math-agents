@@ -43,7 +43,19 @@ theorem kernel_expansion {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι �
   simp only [Finset.prod_empty] at split
   linarith
 
+/-- Reserving mass below one turns the expected overflow estimate into
+a variance bound with no square root loss. -/
+theorem excess_with_slack {s μ ε : ℝ} (ep : 0 ≤ ε) (reserve : μ ≤ 1-ε) :
+    4*ε*max (s-1) 0 ≤ (s-μ)^2 := by
+  rcases le_total s 1 with h | h
+  · rw [max_eq_right (by linarith : s-1 ≤ 0),mul_zero]
+    exact sq_nonneg _
+  · rw [max_eq_left (by linarith : 0 ≤ s-1)]
+    nlinarith only [sq_nonneg (s-μ-2*ε),
+      mul_nonneg ep (show 0 ≤ 1-ε-μ by linarith)]
+
 end MoyenneCollisions687
 
 #print axioms MoyenneCollisions687.sum_excess
 #print axioms MoyenneCollisions687.kernel_expansion
+#print axioms MoyenneCollisions687.excess_with_slack

@@ -911,3 +911,16 @@ Additional two-sided interval information and the counting threshold
   RangsClasses687.harmonic_cap checks the finite rank comparison
   in this conversion after MoyenneCollisions687, with only propext,
   Classical.choice and Quot.sound.
+  The dyadic-band note additionally proves the mixed-layer statement
+  on x (log x)^(1+c) for c=exp(-40V)/100 and each fixed V>1.
+  This covers the large-factor targets only. For the smooth expansion
+  test at v asymptotic to b log_3 x, it excludes witnesses contained
+  in a union of any fixed power of log_2 x short progressions.
+  Allowing slack in each color improves the sufficient range to
+  c < 2/(3 exp(2V)-1). At V=2 the resulting paper theorem covers
+  every n in (x,X] with a prime divisor above sqrt(X), where
+  X=x (log x)^(101/100). MoyenneCollisions687.excess_with_slack
+  checks the variance inequality with the same permitted axioms.
+  StockAsymptotique687, compiled after BorneProduitNatif687, proves
+  the transfer of any fixed fraction r^3 of the reference mass,
+  for 0<r<1. Its native stock theorem has the same axiom audit.

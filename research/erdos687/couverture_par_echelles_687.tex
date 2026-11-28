@@ -484,3 +484,132 @@ Therefore $F(T)\ge (1-o(1))|P|t/(2M)$, sufficient since
 $|P|/M\gg H_k A$. In this version every outstanding test set has
 size $\gg x/(vL_2^2)$. It remains to prove the asserted counts of
 members of these large subsets in the richest residue classes.
+
+A potential sparse-incidence example can be excluded in this last
+test. A progression of at most $x/2$ terms with step coprime to
+every color in $P$ has at most one member per fiber of each color.
+Even a union of $L_2^D$ such progressions, for any fixed $D$, has
+$o(x/(vL_2^2))$ smooth vertices in $(x,X]$ when $v\sim bL_3$.
+Here is a uniform count, which in fact also allows steps sharing
+factors with the colors. For step $d>L^{30}$ the interval contains
+at most $1+X/d$ terms. Otherwise intersect with $(x,X]$ and
+write the progression as a class modulo $d$ in an interval
+$(t_0,t_1]$ with $x\le t_0\le t_1\le X$ and
+$t_1-t_0\le xd$ (moving the lower endpoint by at most one).
+Put $g=(a,d)$ for that class. If $g$ is smooth, divide by $g$
+and count smooth numbers in a reduced class modulo $d/g$;
+otherwise the count is zero. The ineffective logarithmic-saving
+form of \href{https://arxiv.org/abs/1208.5992}{Harper's Theorem 1}
+at each endpoint, with moduli up to $L^{30}$, compares this count
+to the smooth numbers coprime to $d/g$ in the divided interval,
+divided by $\varphi(d/g)$, with error $O(X/L^{40})$.
+For the main term one may drop the coprimality condition after
+subtracting the two endpoint counts. Uniformly for $x/L^{30}\le
+t\le X$, Hildebrand's estimate gives
+$\Psi(t,z)=t\rho(v)(1+O(v L_2\log(v+1)/L))$.
+Using $(d/g)/\varphi(d/g)\ll\log\log(3d)$, the result for one
+progression is $O(x\rho(v)(1+vL_2\log(v+1))+X/L^{40})$.
+The assertion follows since $\rho(bL_3)$ is smaller than every
+fixed negative power of $L_2$. This eliminates short arithmetic
+progressions as large witnesses, but leaves general subsets to test.
+
+\paragraph{A longer interval for the large-factor layer alone.}
+For each fixed $V>1$ there is a fixed $c>0$ such that the same binary
+construction handles all but $o(x/L)$ of the surviving integers
+with a prime factor above $x/L$ even for $X=xL^{1+c}$,
+$z=X^{1/V}$. For example take $c=e^{-40V}/100$. Only the colors
+in dyadic bands with $L^c\le\Lambda\le L^{1/3}$ are needed for
+this conclusion. This statement concerns the large-factor layer
+alone. At fixed $V$ a positive fraction $\rho(V)$ of all integers
+up to $X$ are smooth before sifting.
+
+Here are the parameter changes in the proof. Set $F=L^c$,
+$w=(F\Lambda)^{20}$, $K=\lceil F\Lambda L_2^2\rceil$. The first
+rows through $L^{40c}$ may be arbitrary; take nonzero random rows
+above them through $z$ and zero rows from $z$ to $x/L$.
+For every exposed prefix, $N\asymp_{c,V} xF$. For the upper bound
+sum the one-variable prime upper sieve over $m\le FL^2$ and use
+the multiplier law with $w'=\max(w,FL^2)$: its prefactor
+$\prod_{w<s\le w'}(1-1/s)^{-1}$ is bounded since
+$L^{40c}\le w\le L^{20(c+1/3)}$. For the lower bound take
+$X/2<n\le X$, $m\le L$ and use the uniform positive lower
+probability for the multiplier to be at most $L$ derived in the
+endpoint estimate above. The ratio of single-root survival to
+$A_w\sim V\log w/L$ is $1+O(L_2/(w\log w))$.
+The block bound is $K=L^{1/3+c+o(1)}$ or smaller, so every
+inverse joint probability remains $x^{o(1)}$.
+
+In the rooted progression bound the range of $h$ is now
+$O(F\Lambda L)$, giving $O((xF/L)L_2^{C_H}2^{\omega(d)}/d)$.
+The number of available neighbor slots is
+$M\asymp xF L_2^2/L$. The unrooted small-modulus progression
+bound remains $O(N/\varphi(d))$ by the same upper sieve.
+For the two Euler-product estimates take $\eta=1/2$:
+$K^2/w\le L^{-36c+o(1)}$ and
+$K^2w^{-1/2}\le L^{-16c+o(1)}$. Choosing $H$ large and fixed,
+the relative covariance errors are $O(L^{-30c})$, including
+the single-divisor errors and the fixed powers of $L_2$.
+After normalization the expected degree loss relative to $NA_wD_J$
+is $O(L^{-14c})$, using $K/(N/y)=O_{c,V}(L_2^2)$.
+As $NA_w\asymp xF L_2/L$, the degree exceptions across the bands
+total $o(x/L)$ with probability tending to one. The limiting
+degree is now
+\[
+        \frac{1}{20V}\int_c^{1/3}\frac{du}{c+u}
+       =\frac{1}{20V}\log\frac{c+1/3}{2c}>1 ,
+\]
+where $u=\log\Lambda/L_2$. The schedule for degree above one applies
+since $m10^m K\log L=o(L)$. One may stop at $4\log L$ even with
+the trivial population bound $X=xL^{1+c}$. This proves the assertion.
+
+Optimizing the cutoff and retaining a small amount of unassigned
+raw color mass gives the larger range
+\[
+                    0<c<\frac{2}{3e^{2V}-1}.
+\]
+Fix small $\delta,\epsilon>0$, put $F=L^c$, and use
+$w=L^{(3+\delta)c}\Lambda^2$ with
+$K=\lceil F\Lambda L_2^2\rceil$. Take $\Lambda$ from a fixed
+dyadic value such as $4$ to $L^u$, for fixed $u<1-c$. Arbitrary
+initial choices are allowed through $L^{(3+\delta)c}$. As before
+each prefix has $N\asymp_{c,V,\delta}xF$; the multiplier argument
+only uses that $\log w/L_2$ lies in a fixed compact subinterval
+of $(0,\infty)$. Since $K^2/w=L^{-(1+\delta)c+o(1)}$,
+pick a fixed $\eta>0$ so small that $K^2w^{-(1-\eta)}=o(1)$
+uniformly, then a fixed $H$ so large that the Rankin tail is
+negligible. The two relative variance estimates are now
+$O(L^{-(1+\delta/2)c})$. This absorbs every fixed logarithmic
+factor in the rooted sieve and the Jensen sums.
+
+Use $(1-\epsilon)b_p$ for the raw block weights, so that
+$\mathbb E S_p\le1-\epsilon$. For any real $S$ with mean
+$\mu\le1-\epsilon$ one has $(S-1)_+\le (S-\mu)^2/(4\epsilon)$
+pointwise. Thus the expected loss to normalization is bounded by
+the variance divided by $4\epsilon$, and no square root is lost.
+Apply the same fixed-margin estimate to the rooted lower deficit
+below a fixed relative fraction of its mean. After summing bands,
+the expected exceptional proportion is
+$O_{\epsilon}(L^{-(1+\delta/3)c})$, giving $o(x/L)$ exceptions
+since the typical count is of order $xF L_2/L$.
+The total limiting mean degree is
+\[
+ \frac{1-\epsilon}{2V}
+      \log\frac{(3+\delta)c+2u}{(3+\delta)c}.
+\]
+It can exceed one exactly when its supremum as $\epsilon,\delta$
+decrease to zero and $u$ increases to $1-c$ exceeds one.
+That supremum is $(2V)^{-1}\log((2+c)/(3c))$, giving the
+claimed strict range by the improved covering schedule.
+The constant is a sufficient range for this choice of weights.
+
+In particular set $V=2$ and $c=1/100$; the strict inequality
+holds since $e^4<60$. At $X=x(\log x)^{101/100}$ one can cover
+\emph{every} $n\in(x,X]$ having a prime divisor larger than
+$\sqrt X$. Indeed a divisor in $(\sqrt X,x/L]$ hits a zero
+class, and the preceding argument handles all but $o(x/L)$ of
+the remaining mixed targets. Use distinct spare primes above
+$x/2$ for those exceptions (the bands started at $\Lambda=4$).
+The conclusion permits prescribed small-prime classes through
+$L^{(3+\delta)/100}$ for sufficiently small fixed $\delta>0$.
+Integers all of whose prime factors are at most $\sqrt X$ are
+outside this assertion.
