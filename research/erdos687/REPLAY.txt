@@ -1030,3 +1030,14 @@ Additional two-sided interval information and the counting threshold
   The final section of couverture_par_echelles_687.tex derives an
   exact cost constant on paper. The 2.1472 certificate is independent
   of that evaluation.
+
+  For the sharper evaluation of the unrestricted renewal cost, compile
+  FluxTotal687 after FluxIntegre687. Compile MomentCout687 and
+  CoutFenetreIntegrale687, then DecompositionCout687 and
+  MasseRenouvellement687. The latter proves C = 2 A M - 2 A - 1,
+  where A is twice exp(gamma) and M is the integral of Dickman's rho
+  on the positive half-line. Independently, MomentsDickman687 proves
+  the recurrence for all moments and MajorantDickman687 proves
+  M <= 35000000/19647771 by a nonnegative square. ConstanteEuler687
+  certifies exp(gamma) < 891/500. All these results were checked with
+  Lean 4.34.1 and propext, Classical.choice and Quot.sound.

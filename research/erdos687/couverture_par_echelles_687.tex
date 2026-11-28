@@ -2152,3 +2152,32 @@ for every $0<s<2I/C$ the unrestricted estimate
 \]
 The implied constants are allowed to depend on the fixed saving.
 No endpoint estimate at $s=2I/C$ follows by this passage.
+
+There is also a direct discretization that evaluates the Dickman mass
+without using its Laplace transform. For an integer $n\ge1$ set
+\[
+  \sum_{k\ge0}r_k z^k
+  =\exp\!\left(\sum_{j=1}^{n}z^j/j\right).
+\]
+The coefficients are nonnegative, and comparison through degree $n$
+with $(1-z)^{-1}$ gives $r_0=\dots=r_n=1$. Logarithmic
+differentiation gives $kr_k=\sum_{j=1}^n r_{k-j}$ for $k>n$.
+For every $k\ge0$ the two grids bracket this sequence pointwise:
+\[
+   \rho(k/n)\le r_k\le \rho((k+1)/(n+1)).
+\]
+Indeed assume the comparison below $k$, with $k>n$. Subdivide
+$[k/n-1,k/n]$ into $n$ pieces. Its left endpoint sum, multiplied
+by $n$, bounds $k\rho(k/n)$ from above by the unit-window identity
+and monotonicity of $\rho$. For the upper estimate subdivide
+$[u-1,u]$, $u=(k+1)/(n+1)$, into $n+1$ pieces. The right
+endpoint sum, multiplied by $n+1$, is at most $(k+1)\rho(u)$.
+Removing the final endpoint $\rho(u)$ bounds the other $n$
+terms by $k\rho(u)$. The recurrence gives both inductions.
+
+Summing in $k$ and comparing the two grid sums with the integral
+$M=\int_0^\infty\rho$ gives $nM\le e^{H_n}\le(n+1)M$.
+Here the generating function converges absolutely at $z=1$.
+Since $H_n-\log n\to\gamma$, this proves $M=e^\gamma$
+and the stated exact cost. Each finite $n$ also gives an explicit
+two-sided enclosure for $M$.
