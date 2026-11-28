@@ -1269,6 +1269,18 @@ strictement positive du crible à deux supports subsiste. Un
 recouvrement complet impose donc, pour chaque profil rationnel de
 la hauteur indiquée, un excès mesurable sur au moins une de ces
 cellules fixes, même après le retrait d'exceptions de petite masse.
+En particulier une dimension strictement plus grande que $1/2$
+est tolérée: il existe $\alpha>0$ fixe tel que l'hypothèse de
+produit sur la bande avec exposant $1/2+\alpha$ suffise.
+En effet, sur chaque cellule la somme des $1/(p-1)$ est au plus
+$(1/2+\alpha)\log(a_{j+1}/a_j)+o(1)$ par passage au logarithme.
+Une fois $J,\tau$ fixés, on choisit $\alpha$ tel que
+$\alpha\max_j\log(a_{j+1}/a_j)<\tau/2$.
+Plus généralement l'excès total des masses cellulaires
+au-dessus des demi-masses peut être absorbé par les exceptions
+si cet excès est $<\rho$: il suffit d'enlever dans chaque cellule
+le premier ensemble d'atomes dont la masse atteint l'excès
+positif. L'erreur totale d'arrondi est $O(JH^{-\delta})$.
 
 \paragraph{Deux profils rationnels avec un seul changement de régime.}
 Posons $\theta_* = \sqrt{e/2}/(1+\sqrt{e/2})$. Pour chaque
@@ -1428,6 +1440,32 @@ assez grand. En particulier une borne $Y(u)\ll_\epsilon u^{1+\epsilon}$
 pour tout $\epsilon>0$ donnerait l'exposant $2+\epsilon$ pour ce
 problème de distribution des premiers. C'est une condition sur
 toute formule proposée pour la partie (i) qui aurait cet ordre.
+
+On obtient aussi une contrainte sur le \emph{nombre} de premiers et
+sur les zéros réels exceptionnels. Si pour un $K\ge0$ fixé on avait
+$Y(u)\le C u(\log u)^K$, il existerait $c>0$ tel que,
+uniformément pour $q\le c\sqrt X/(\log X)^K$, chaque classe
+réduite $b\bmod q$ vérifierait
+\[
+ \pi(X;q,b)\gg_{C,K} X/(\varphi(q)(\log X)^{K+1}).
+\]
+En effet poser $H=\lfloor(X-b)/q\rfloor$ et prendre
+$u=\lfloor H/(D(\log X)^K)\rfloor$ pour $D>2C+2$ fixe.
+Alors $Y(u)<H$ et, pour $c$ assez petit, $u>2\sqrt X$.
+Le crible affine de Ford jusqu'à $u/2$ laisse seulement les indices
+$n\in[1,H]$ pour lesquels $qn+b$ est premier. Les lignes
+aux diviseurs de $q$ jusqu'à $u/2$ permettent, par la moyenne
+(ou par choix glouton), de multiplier la taille restante par
+au plus $2\varphi(q)/q$. Les premiers de $(u/2,u]$ permettent
+de traiter chacun un indice. Comme le recouvrement est impossible,
+il vient $2\pi(X;q,b)\varphi(q)/q\gg u/\log u$, d'où l'assertion.
+Pour un zéro $1-\lambda$ d'un caractère réel primitif de conducteur
+$q$, la proposition 1.3 de Ford (Gallagher) majore
+$\pi(X;q,1)\ll\lambda X/\varphi(q)$ dès $X\ge q^{B_0}$.
+Prendre $X=q^{B}$ avec $B>\max(B_0,2)$ fixé donne alors
+$\lambda\gg_{C,K}(\log q)^{-K-1}$. Ainsi, une suite de zéros
+avec $\lambda(\log q)^{K+1}\to0$ réfuterait à elle seule
+cet ordre supérieur. L'existence d'une telle suite demeure inconnue.
 
 \paragraph{Ce qui bloque une augmentation du petit seuil dans cette preuve.}
 Une façon d'essayer de gagner davantage est de prendre
