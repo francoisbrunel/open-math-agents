@@ -871,6 +871,42 @@ logarithmes se vérifient par les huit premiers termes de
 $2\sum_{j\ge0}z^{2j+1}/(2j+1)$, avec $z=(t-1)/(t+1)$ pour
 $\log t$, et une queue majorée géométriquement.
 
+\paragraph{Choix de la marge inférieure de longueur.}
+En gardant exactement la règle d'admission $\max(2x,x+2)$ de la
+source, on peut choisir $a_\star=a$ pour toute \emph{constante}
+$0<a\le1/100$. Voici les dépendances de ce changement dans la
+preuve sur papier. On garde $Y=\lfloor z^2/(\log z)^2\rfloor$.
+L'état est $r_d=\log_w(Y/d)+2-a$; les admissions aux nœuds pairs
+garantissent encore $r_d\ge2$ partout, donc $Y/d\ge w^a$.
+La borne du petit crible dans \texttt{tree-small-counts} est uniforme
+pour ce $a$ fixé, avec une constante qui peut dépendre de $a$.
+Le processus de référence et son terme de bord sont identiques en
+fonction de $(r,b)$; à la racine $r_0=2B-a+o(1)$,
+$r_0/B\to2$, et la dérivée $f'_{\rm ext}(2)=e^\gamma$ remplace
+la contribution $-e^\gamma/100$ par $-a e^\gamma$.
+
+Du côté arithmétique, dans \texttt{boxes-width-requirements}
+on choisit $\Delta<a/4$; les boîtes élargies ont alors une
+longueur au moins $w^{3a/4}$. Dans \texttt{inverse-fixed-constants}
+on prend l'entier de l'interpolation $h_1>24/a$, avant de choisir
+la finesse des boîtes. La perte $w^{-a h_1/2}$ est donc toujours
+absorbée par la même marge. La variance utilise
+$\delta_0=a/8$, ce qui conserve une puissance positive au-delà
+de $w^{a/2}$ dans les progressions raccourcies. Le paramètre
+$\alpha_{\max}=1/100$ des boîtes et du lemme inverse est indépendant
+de $a$ et conserve sa valeur. À un arrêt de dernier exposant $b$,
+le terme correctif de \texttt{stops-length-exponents} est
+$(a-2)/b$; sa valeur absolue est au plus $2/b$ et le choix de
+$b_0$ l'absorbe. Enfin le budget de la section d'assemblage fixe
+les seuils d'erreur après la constante du petit crible et après
+la marge de référence. Ces choix peuvent tous dépendre de $a$.
+Le transfert des pertes aux premiers entre $z$ et $x$ donne donc,
+pour chaque $\eta<2I/M_g$, la borne
+$Y(x)\ll_\eta x^2/(\log x)^{2+\eta}$: il suffit de fixer
+$0<a<2I/M_g-\eta$ avant toute limite. Par exemple $a=1/10000$
+et les encadrements précédents donnent $\eta=157/1000$.
+Cette variation de la marge n'a pas été rejouée dans Lean.
+
 \paragraph{Optimisation du seuil de l'arbre continu.}
 Le calcul des trois dernières coordonnées vaut aussi sur $[1,h]$
 avec $1\le h\le3$, pour la règle
@@ -909,9 +945,79 @@ est donc $K(h)=h+hI(h)/M_g-a_\star$. Les dérivées satisfont
 \]
 Le maximum sur $[1,3]$ est unique, vers $h=2.219$, avec
 $K(h)\simeq2.16535$ pour $a_\star=0.01$.
-Pour utiliser ce seuil dans une borne sur $Y$, il faudrait encore
-transférer à la nouvelle règle les erreurs arithmétiques après arrêt
-des sections 7 à 11 de la source.
+\paragraph{Transfert de la règle variable aux progressions.}
+Fixons $2\le h<3$, $0<a\le1/100$ et gardons la longueur initiale
+$\lfloor z^2/(\log z)^2\rfloor$. La borne de référence à transférer
+à cette longueur, dans la normalisation $B^2/e^\gamma$, est
+$h-2-a+hI(h)/M_g$. Les points suivants détaillent son emploi dans
+la preuve arithmétique de la source.
+
+Au-dessus de l'exposant $h$, la condition d'admission est exactement
+celle des chemins standards, $r-x\ge2x$. Une suite décroissante
+d'exposants reste entièrement au-dessus de $h$ si et seulement si
+son dernier exposant est $>h$. Dans la proposition d'occupation
+des chemins premiers, on peut donc utiliser le seuil publié
+$\ell=1$ et multiplier la récompense par $\mathbf1_{s<r/h}$
+à l'arrivée. La frontière est une droite de mesure stationnaire nulle;
+la majoration par les chemins standards entiers contrôle les queues
+et le préfixe vide est traité séparément. Pour le résidu de quadrature
+la comparaison se fait sur $[h,b]$ par la même identité différentiée
+du crible ordinaire; la sommation partielle sur les sous-intervalles
+est celle de \texttt{ref-differentiation}. Le produit au bord
+tend vers $1/h$. Une première omission dans le polynôme tronqué
+au bord, au rang $m$, exige $mh>r-2h$. Sa contribution en valeur
+absolue est donc majorée par la queue correspondante de
+$\sum_m(\log h+o(1))^m/m!$. Cela conserve la décroissance
+$O_h(\exp(-c_h r\log(r+2)))$ nécessaire aux estimations de queue.
+La convergence compacte se vérifie terme à terme comme au seuil $2$.
+Le facteur de départ reste $\phi_{\rm e}(2)/4=e^\gamma$;
+après la substitution $r=h(y+1)$, le terme d'occupation est
+$hI(h)/M_g$. Le terme ordinaire est $h-2-a$ car
+$r_0=2B+h-2-a+o(1)$ et $f'_{\rm ext}(2)=e^\gamma$.
+
+Dans l'arbre entier, chaque nœud pair admis vérifie
+$r\ge\max(2b,b+h)$; tous ses enfants ont donc un état au moins $h$.
+La longueur est par conséquent au moins $w^a$ à chaque nœud.
+Pour le premier franchissement du seuil $K_*$ des boîtes on a
+$x_i\le r_i=v_i+h-a<K_*+h$ et $v_{i-1}<2K_*+h$.
+Ces constantes sont fixées avant la finesse des boîtes. La nouvelle
+fonction d'admission reste $2$-lipschitzienne. Pour le retrait des
+préfixes proches du seuil, si $R$ est l'état précédent et $t$ le
+rapport à l'arrivée, la distance au seuil vaut
+$R(t-2)/(t+1)$ pour $x\ge h$ et $R(t-1)/(t+1)-h$ pour $1<x\le h$.
+Sur la seconde branche, être à distance $O(\Delta)$ impose
+$t=1+h/x+O(\Delta/x)$ dans un compact fixe; la dérivée en $t$
+est $2R/(t+1)^2$. Le coût de retrait reste donc $O_h(\Delta)$ par
+la même somme des largeurs $O_h(\Delta/R)$. Les élargissements
+utilisent toujours $\Delta<a/4$. Le lemme inverse et la variance
+portent sur les longueurs physiques $J$, et leurs marges sont celles
+du paragraphe précédent.
+
+Dans la comparaison à un arrêt, la correction de longueur est
+$(a-h)/b$. On choisit $b_0$ assez grand pour absorber $3/b_0$
+dans la fenêtre d'exposants de la source. Sur la fenêtre fixe,
+le sous-arbre de référence vaut $f(r/b)/b+O_h(b^{-2})$ dans le
+modèle continu: la démonstration de \texttt{ref-local-cont}
+additionne les anomalies de bord ci-dessus, avec la même borne
+par bandes en $r$. La convergence du polynôme premier sur la
+fenêtre $[b_0,b_1]$ suit des mêmes intégrales de longueur bornée.
+L'erreur après division par $V(b)$ est $O_h(1/b)+o(1)$; on choisit
+$b_0$ avant $b_1$ et avant le passage à la limite en $z$.
+Les chemins conduisant à la fenêtre d'arrêt ont tous leurs
+exposants supérieurs à $b_0-1>h$, donc suivent les mêmes transitions
+standards. Cela conserve la minoration arrêtée et l'estimation des
+exceptions. L'assemblage choisit ses budgets strictement à l'intérieur
+de la marge positive, comme dans le transfert à seuil $2$.
+
+Ainsi, pour ces paramètres fixés, chaque $\eta$ strictement
+inférieur à $h-2-a+hI(h)/M_g$ et positif donne sur papier
+$Y(x)\ll x^2/(\log x)^{2+\eta}$. Un exemple qui utilise seulement
+la positivité de $M_g$ est $h=21743/10000$, $a=1/10000$,
+$\eta=174/1000$. En effet, pour $u=h/2$, $\log u\le(u-u^{-1})/2$
+donne $\log h<776805/10^6$. Le polynôme en $\log h$ dans
+$I(h)$ décroît jusqu'à $3/2$ et reste strictement positif à cette
+borne rationnelle. La chaîne arithmétique pour $h\ne2$ n'a pas
+été vérifiée par le noyau Lean.
 
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
