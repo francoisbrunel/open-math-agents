@@ -1014,6 +1014,72 @@ $p_0-r_p\in[1,p_0-1]$. Les deux déclarations
 \texttt{PetitsDecalages687.witness} et \texttt{adjacent}
 ont été vérifiées par Lean 4.34.1.
 
+\paragraph{Dénominateurs polynomiaux et erreurs de produit limité.}
+Soient $H\ge16x$, $(q,b)=1$, $|b|\le CqH$, et $R=\operatorname{rad}(q)$.
+Parmi les premiers impairs $p\le x$ premiers à $q$ pour lesquels
+$qa_p+b\not\equiv0\bmod p$, fixons une partie de produit $D$.
+Posons $M=qRD$. Il existe $\kappa>0$ tel que, si
+$M\le(qH)^\kappa$, les classes alignées, les classes aux premiers
+divisant $2q$ et toutes les classes aux premiers divisant $D$
+laissent ensemble au moins
+\[
+ \gg_{\epsilon,C}
+ \frac{H\,M^{-\epsilon}}{\log(2qH)\log\log(3D)}
+\]
+positions, pour chaque $\epsilon>0$ fixé. En particulier, si le
+profil couvre $[1,H]$, le produit de \emph{toutes} ses erreurs
+impaires premières à $q$ vérifie $qRD>(qH)^\kappa$ pour $H$
+assez grand. Si des erreurs restent libres hors de $D$, la somme
+de leurs inverses est au moins le minorant affiché divisé par $2H$,
+car une classe modulo $p\le x$ a au plus $H/p+1\le2H/p$ positions.
+
+Choisissons $g=1$, sauf lorsque $q$ est impair et $qa_2+b$ impair,
+auquel cas prenons $g=2$. Sur un segment de longueur $\gg H$ situé
+à une extrémité de $[1,H]$, les valeurs $qn+b$ ont un signe fixe
+$\sigma$ et une valeur absolue comprise entre $qH/4$ et $(C+1)qH$.
+Cherchons $\sigma(qn+b)=g\ell$ avec $\ell$ premier; ces $\ell$
+balayent un intervalle de longueur $\asymp qH$ à l'échelle $qH$
+et dépassent $x$. La parité est correcte lorsque $2\nmid q$.
+Modulo $qR$, les classes de $\ell$ admises sont
+$\sigma g^{-1}(b+qu)$, où, pour tout $p\mid R$, $u$ évite la
+classe prescrite. Au besoin on prescrit aussi une classe arbitraire
+pour $p\mid q$ dépassant $x$. Ces $\varphi(R)$ classes sont
+inversibles et distinctes. Modulo chaque $p\mid D$ il faut écarter
+une classe inversible de plus, celle de $\sigma g^{-1}(qa_p+b)$.
+Par le théorème chinois, la proportion des classes réduites de $M$
+qui conviennent est exactement
+\[
+ \frac1q\prod_{p\mid D}\frac{p-2}{p-1}
+ \gg\frac1{q\log\log(3D)}.
+\]
+Dans la dernière inégalité, extraire $\prod_{p\mid D}(1-1/p)$
+laisse un produit minoré par $\prod_{p>2}(1-1/(p-1)^2)>0$.
+
+Appliquons le théorème 1.1 de
+\href{https://arxiv.org/pdf/2108.10878}{Thorner et Zaman}
+sur le segment choisi à chacune de ces classes. Pour $\kappa$
+assez petit son erreur relative est $<1/2$, uniformément, et sa
+condition (1.8) est satisfaite. Pour son facteur exceptionnel
+$\lambda$, (1.2) et (1.7) donnent $\lambda\gg_\epsilon M^{-\epsilon}$
+même si le caractère réel est positif sur la classe. En l'absence
+de zéro exceptionnel, $\lambda=1$; pour $M=1$ on utilise simplement
+le théorème des nombres premiers. Diviser la somme des logarithmes
+des premiers par $\log((C+1)qH)$ donne le minorant. Chaque premier
+compté détermine un entier $n$ du segment et respecte les classes
+alignées puisque ses seuls facteurs possibles dans $|\!qn+b\!|$
+sont $\ell$ et, lorsque $g=2$, le premier $2$ déjà traité.
+
+Il y a aussi une version effective et sans facteur $M^{-\epsilon}$
+si le conducteur exceptionnel pour $M$ ne divise pas $24q$.
+Dans ce cas il possède un facteur premier $p\ge5$ premier à $q$
+et divisant $D$: le conducteur d'un caractère quadratique primitif
+est sans carré aux premiers impairs et sa partie en $2$ divise $8$.
+À toutes les autres composantes fixées, au moins
+$(p-3)/(2(p-2))\ge1/3$ des classes autorisées au premier $p$
+donnent la valeur $-1$ du caractère, donc $\lambda\ge1$.
+Il suffit de compter ces classes. La même conclusion vaut
+directement en l'absence de caractère exceptionnel.
+
 \paragraph{Un test nécessaire via le plus petit premier en progression.}
 La réduction de \href{https://arxiv.org/abs/1907.11994}{Ford,
 \emph{Large prime gaps and progressions with few primes}, théorème 1.1}
