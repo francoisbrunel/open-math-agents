@@ -1759,6 +1759,36 @@ and the growing level and stated size of the exceptional set are
 essential. The fixed-level forward-window limits alone do not
 prove either inequality at the required parameters.
 
+For this test there is also a finite, uniformly conditioned
+moment criterion. Only the eight consecutive orders from $k-1$
+through $k+6$ are needed, independently of $k$. Here are explicit
+error margins. Write $b_{\lambda,i}=\lambda^i/i!$.
+For the color inequality take $s=z_{p,r}$, $u=k$, and average over
+$r$ with mass $1/p$. For the rooted inequality take
+$s=z_{p,\ell\bmod p}-1$, $u=k-1$ and sum over $p$ with positive
+weights $1/(p\pi_{\lambda_p}(k))$ for this root. In the first
+case $\lambda=\lambda_p$ is constant and in the second it varies
+with the summand. Denote the corresponding positive functional
+by $E$. Suppose that for $0\le j\le6$ in the first case, and
+$0\le j\le7$ in the second,
+\[
+ \left|E\binom{s}{u+j}-E b_{\lambda,u+j}\right|
+      \le E b_{\lambda,u+j}/500 .
+\]
+The finite Bonferroni sum for exact occupancy ends at even order
+$j=6$ for the upper bound and odd order $j=7$ for the lower bound.
+Its termwise absolute perturbation is at most
+$E[b_{\lambda,u}e^\lambda]/500$, by
+$\binom{u+j}{u}b_{\lambda,u+j}=b_{\lambda,u}\lambda^j/j!$.
+Relative to $E\pi_\lambda(u)$ this is at most $e^4/500$
+since $0<\lambda\le2$. Taylor's theorem bounds the two additional
+relative remainders by $e^2\,2^7/7!$ and $e^2\,2^8/8!$,
+respectively. The first combined error is below $0.30$, the
+second below $0.16$. These margins imply the required factors
+$2$ and $1/2$, even though the root assumptions concern only
+weighted sums over colors. The growing-order arithmetic estimates
+in this criterion remain open.
+
 For completeness the analogous exact-interval statistics can be
 proved for \emph{every fixed} $k\ge1$, with exceptions of relative
 density $o(1)$. Take here $P=J\cap\mathbb P$ with $J=(3x/4,x]$,
@@ -1828,6 +1858,80 @@ uniformly on finitely many bins proves the displayed weighted
 formula. This argument covers the true boundaries without a
 Hardy--Littlewood hypothesis, but its fixed-rank uniformity is
 insufficient for the growing-rank lower bound.
+
+There is an intrinsic limit to one direct way of making the last
+proof quantitative in $k$. For a function $f$ on a cyclic group
+of $M$ elements with normalized counting measure, and $s\ge2$,
+\[
+        \|f\|_{U^s}\ \ge\ M^{-1/2^s}
+                                    (\mathbb E|f|^2)^{1/2}.
+\]
+Indeed in the recursive identity for $\|f\|_{U^s}^{2^s}$ keep
+only the term of the zero increment, which is nonnegative.
+It equals $M^{-1}\||f|^2\|_{U^{s-1}}^{2^{s-1}}$; a Gowers norm
+of order at least one dominates the absolute mean.
+For distinct forms $n+h_i p$ on a two-dimensional prime field
+of characteristic exceeding the offsets, any two of their
+coefficient vectors span every other one. Thus in the usual
+Cauchy--Schwarz partition for any one form, each class of remaining
+forms has at most one member: $k$ forms already use a norm of
+order $k-1$. Equivalently their degree-$d$ homogeneous powers
+lie in a space of dimension $d+1$, so cannot all be independent
+for $d<k-1$. At the required $k\asymp(\log L)\log\log L$ and
+$M=x^{O(1)}$ one has $2^{k-1}\gg\log M$. The norm then even
+dominates $(1-o(1))$ times the root-mean-square of the error being
+tested. For example the difference of the prime indicator and
+its constant density on $[x,2x]$, zero-extended to a cyclic group
+of comparable size, has root-mean-square $\asymp L^{-1/2}$.
+A plain one-function Gowers-norm replacement in that normalization
+cannot give a bound $o(L^{-k})$ for the individual tuple correlation
+at this rank. This limits that proof strategy and leaves open
+estimates which average over the offset shapes or explicitly
+remove degenerate cubes.
+
+The insufficiency of fixed-rank tests also holds in an incidence
+structure with the same unique-intersection property as the prime
+fibers. For odd prime powers $q\to\infty$, choose any integers
+$d\to\infty$, $d\le q$, as slowly growing as desired. In
+$\mathbb F_q^2$ there are sets of $(1+o(1))q$ points such that
+every nonvertical direction has the Poisson$(1)$ limiting fraction
+of lines with exactly $u$ points, and every retained point has the
+Poisson$(1)$ limiting fraction of directions with exactly $u$
+\emph{other} points on its line, for every fixed $u$. Yet no line
+contains more than $2d$ retained points.
+
+Choose $d$ distinct $b$ and take the disjoint parabolas
+$y=t^2+b$. Every nonvertical line $y=at+c$ meets their union in
+$d+S(c+a^2/4)$ points with
+$S(z)=\sum_b\chi(z-b)$, where $\chi$ is the quadratic character
+extended by zero. Its mean is zero and
+$q^{-1}\sum_z S(z)^2=d-d^2/q\le d$. Indeed the correlation of
+distinct translates sums to $-1$: away from the zero denominator
+the ratio $(z-b)/(z-b')$ runs through the field except $1$ and
+has the same character as the product. On the diagonal the sum
+is $q-1$. Thus the fraction of exceptional $z$ where $|S(z)|>
+d^{3/4}$ is at most $d^{-1/2}$. For a point $(t,t^2+b_0)$ the
+parameter $c+a^2/4$ on its line equals $b_0+(a/2-t)^2$, which
+has multiplicities at most two over directions. Hence the same
+exception estimate, doubled, applies at every root.
+
+Keep each point independently with probability $1/d$. On each
+nonexceptional line the resulting binomial distribution tends to
+Poisson$(1)$ uniformly at fixed $u$; conditional on a retained
+root the number of other points has the same limit. Lines in
+one direction are disjoint, and lines through one root are
+disjoint after removing it. Hoeffding therefore bounds the probability
+of a deviation larger than $q^{-1/5}$ from each mean frequency
+by $2\exp(-2q^{3/5})$, also conditionally on retention in the
+rooted case. A union bound suffices over all $q$ directions,
+$qd$ possible roots, and $0\le u\le 2d$. The total size concentrates
+at $q$, and the universal line cap follows from the quadratic
+equation (vertical lines have at most $d$ points). This constructs
+the asserted sets. In particular when $2d<k(x)$, even uniform
+fixed-level tests from both sides and exact pairwise uniqueness can
+coexist with zero labels of size $k(x)$. The example is a finite
+geometry comparison and makes no assertion that the ordinary
+prime fibers have this cap.
 
 \paragraph{How many prime clusters per color are actually needed?}
 There is a substantially smaller sufficient supply in the factorial-moment

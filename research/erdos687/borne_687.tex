@@ -857,6 +857,33 @@ $u\rho(u)=\int_{\max(0,u-1)}^u\rho(v)\,dv$.
 Comme $tD(t)\to1$ lorsque $t\to\infty$ et que
 $\lim_{t\to\infty}(\int_0^t(1-e^{-v})\,dv/v-\log t)=\gamma$,
 on obtient $D(0)=e^\gamma$.
+
+On peut aussi encadrer directement cette masse sans transformée de
+Laplace. Posons $I_n=\int_0^\infty u^n\rho(u)\,du$. Pour $n\ge1$,
+la formule de renouvellement ci-dessus et Tonelli donnent
+\[
+ nI_n=\int_0^\infty ((v+1)^n-v^n)\rho(v)\,dv
+     =\sum_{j=0}^{n-1}\binom nj I_j .
+\]
+Pour un polynôme $P(u)=\sum_j c_j u^j$, posons
+$D_P=\sum_j c_j I_j/I_0$. Comme $\rho=1$ sur $[0,1]$ et
+$\rho(u)=1-\log u$ sur $[1,2]$, une intégration par parties donne
+\[
+ J_P=\int_0^2 P(u)\rho(u)\,du=
+ \sum_j c_j\left[\frac{2^{j+1}}{j+1}(1-\log 2)
+                   +\frac{2^{j+1}-1}{(j+1)^2}\right].
+\]
+Avec $Q=(u-3)(u-4)(u-5)$, les polynômes $P=Q^2$ et
+$R=(2-u)Q^2$ ont des signes opposés sur $[2,\infty)$.
+La récurrence donne $D_P=191237/180$ et $D_R=2093387/1260$,
+tous deux positifs. Par conséquent
+\[
+ 1.77931 < J_P/D_P\le I_0\le J_R/D_R <1.78125.
+\]
+Pour une vérification rationnelle des deux arrondis, on utilise
+$z=1/3$ dans la série du logarithme ci-dessous avec huit termes
+et le reste majoré par $2z^{17}/(17(1-z^2))$.
+
 En réunissant les trois intégrales,
 \[
  M_g=4e^{2\gamma}-4e^\gamma-1,\qquad

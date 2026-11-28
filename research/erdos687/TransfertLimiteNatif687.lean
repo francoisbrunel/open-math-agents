@@ -35,7 +35,7 @@ theorem sharp_band {d κ : ℝ} (hk : 1 < κ) (hd : 0 < d) (hhalf : d ≤ 1/2) :
   have den : 0 < κ+1 := by linarith
   have he : 0 < e := div_pos (by linarith) den
   have room : 0 < 1-e := sub_pos.mpr ((div_lt_one den).mpr (by linarith))
-  have identity : κ*(1-e)=1+e := by dsimp [e]; field_simp [den.ne']; ring
+  have identity : κ*(1-e)=1+e := by dsimp [e]; field_simp [den.ne'] <;> ring
   have logsmall := Real.isLittleO_log_id_atTop.bound he
   filter_upwards [hinf.eventually logsmall,hinf.eventually_ge_atTop 4, (Real.tendsto_log_atTop.comp hinf).eventually_ge_atTop
     (10/(e*d)), eventually_ge_atTop (1:ℕ)] with x hsmall hL hLL hx
@@ -54,7 +54,7 @@ theorem sharp_band {d κ : ℝ} (hk : 1 < κ) (hd : 0 < d) (hhalf : d ≤ 1/2) :
     have nneg : 0 ≤ Real.log (Real.log x) := Real.log_nonneg (by change 4 ≤ Real.log (x:ℝ) at hL; linarith)
     change ‖Real.log (Real.log (x:ℝ))‖ ≤ e*‖Real.log (x:ℝ)‖ at hsmall
     rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg nneg,abs_of_nonneg Lp.le] at hsmall
-    linarith only [mul_le_mul_of_nonneg_right hhalf nneg,hsmall]
+    linarith only [mul_le_mul_of_nonneg_right hhalf nneg,hsmall,nneg]
   apply (mul_le_mul_iff_right₀ room).mp
   calc
     _ = ((1-e)*Real.log (x:ℝ))*S := by ring
