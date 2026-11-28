@@ -1098,6 +1098,34 @@ En particulier la somme non pondérée des $1/(p-1)$ sur ces mêmes
 défauts dépasse $\epsilon(1/2-\eta)$, sans supposer bornée la
 somme sur les défauts antérieurs.
 
+On peut aussi localiser une partie de cette obstruction aux
+classes les mieux classées d'un crible qui évolue au cours du
+comptage. Pour un profil rationnel fixé, former le stock $W$ de
+témoins premiers après les petits défauts jusqu'à $H^\delta$,
+comme dans la démonstration ci-dessous. Parcourir les grands
+défauts dans n'importe quel ordre en retirant les positions
+touchées. Au premier $p$, le rang est le nombre de résidus ayant
+une charge au moins égale à celle de la classe choisie dans le
+stock \emph{actuel}. Dans la bande dyadique $Q<p\le2Q$,
+retenir seulement les défauts dont ce rang est inférieur à
+$(1+Q^2/H)(\log H)^{12}$. En notant $E$ tous les grands défauts
+et $E^*$ ceux qui ont été retenus, une couverture complète impose
+\[
+ \sum_{p\in E^*}\frac{\log H}{(p-1)\log(H/p)}
+ \ \ge\ (1/2-O(\xi))\prod_{p\in E}(1-1/p)-o(1).
+\]
+Le produit est borné inférieurement pour $\delta,\epsilon$ fixés.
+En effet le grand crible maximal de \texttt{compter\_687.tex}
+borne la somme des excès positifs des autres lignes par
+$O(H/(\log H)^4)$. Itérer l'identité de retrait d'une ligne
+donne une perte excédentaire d'au moins
+$|W|\prod_{p\in E}(1-1/p)$; les classes alignées n'ont aucune
+charge sur le stock et sont omises. Utiliser le minorant de $|W|$
+et le majorant de charge individuel ci-dessous. Même dans le
+pire cas $LV/(q\log H)\gg H/(\log H)^2$, ce qui absorbe
+l'erreur additive. Cette conclusion vaut séparément pour chaque
+profil admissible d'une même couverture.
+
 Reprenons le segment signé et le choix $g\in\{1,2\}$ ci-dessous.
 Dans la variable première $\ell=|qn+b|/g$, son intervalle a
 longueur $L\asymp_C qH$ et ses valeurs sont $\asymp_C qH$.

@@ -373,6 +373,92 @@ a diverging factor. Along that subsequence the probability of a
 completion tends to zero. Taking logarithms and using
 $\log B\asymp_\delta\log_2 x$ gives the claimed restriction on $t$.
 
+\paragraph{A restriction valid for prime-dependent tilts.}
+The requirement of uniformly small one-vertex marginals also
+constrains nonconstant tilts. Keep $w=(\log x)^a$ with $a>0$
+fixed and $L=\log x$. Allow arbitrary $0\le c_p\le1$:
+at $w<p\le x/2$ a nonzero residue survives with probability
+$B_p=(p-1)/(p-1+c_p)$ and zero survives with probability $c_p B_p$.
+The rows are independent and all smaller rows select zero.
+Write $A=\prod B_p$. Suppose every squarefree $n\in(x,2x]$
+supported on these primes has survival probability at most $C/L$
+for fixed $C>0$. Then
+\[
+       A\gg_{a,C} \frac{\log w}{L}\log\log w .
+\]
+Thus varying the tilt from prime to prime cannot remove the
+$\log_3x$ factor in the prime-survival probability while keeping
+this pointwise constraint on all rough composites. The assertion
+allows neither an unspecified exceptional set of vertices nor a
+conclusion about the ultimate covering optimum.
+
+Put $X=2x$, $T=\log(AL/C)$, and $b_p=-\log c_p$ (infinite if
+$c_p=0$). Since $A\ge\prod_{w<p\le x/2}(1-1/p)\gg\log w/L$,
+$T\to\infty$ and $T\le\log L+O(1)$. For $1/T\le h\le T/4$
+take $v=\lfloor T/h\rfloor$. Among $X^{1/v}<p\le X^{1/2}$,
+the primes with $b_p<h$ have reciprocal sum less than $3/4$.
+Indeed otherwise apply Hypothesis P, proved in Section 2 of
+\href{https://arxiv.org/pdf/1509.02371}{Matomäki and Shao,
+\emph{When the sieve works II}}, with $u=2$ and $\lambda=1/2$.
+It gives, for some $2\le k\le v$, at least
+$X/(v^{O(v)}\log X)$ ordered products in $[X/2,X]$.
+All factors exceed $w$. Products with repetitions or equal to
+$X/2$ account for at most
+$O(k! X^{1-1/v}+k!)$ tuples, by summing multiples of $p^2$.
+This is negligible uniformly for $v\le T^2\ll(\log L)^2$.
+Some product is thus an admissible squarefree vertex with
+$\sum_{p\mid n} b_p<kh\le T$, contrary to its marginal cap.
+
+By Mertens the primes in this range have total reciprocal mass
+$\log(v/2)+o(1)$ uniformly (their lower endpoint tends to infinity).
+We conclude that $\sum_{b_p\ge h}1/p\ge\log(T/h)-O(1)$ for all
+these $h$. Integrating against $e^{-h}\,dh$ gives
+\[
+ \sum_{w<p\le x/2}(1-c_p)/p\ge\log T-O(1).
+\]
+Here the omitted mass at $h<1/T$ costs $O((\log T)/T)$ in the
+logarithmic main term, and $\int_0^\infty e^{-h}|\log h|\,dh$
+is finite. Finally $\log B_p=-c_p/p+O(1/p^2)$ uniformly, so
+$A\gg (\log w/L)T$. Together with the previous lower bound
+on $T$ this gives the stated restriction.
+
+Two versions allow exceptions. Suppose $L^\delta\le B\le L$
+for fixed $\delta>0$ and impose the marginal condition on
+$(x,xB]$. The same bound for $A$ holds if one discards even
+$O(x/L)$ arbitrary vertices \emph{before} imposing the condition.
+Use $X=xB$, so that $[X/2,X]\subset(x,xB]$ and $\sqrt X<x/2$.
+If $AL>(\log w)^2$ the conclusion already holds. Otherwise
+$T=O(\log\log w)$, hence $v^{O(v)}=L^{o(1)}$ throughout the
+preceding integration. Even after division by $k!$ and exclusion
+of repeated factors, the prime-product theorem gives
+$\gg xB/L^{1+o(1)}$ distinct integers, more than the discarded set.
+
+For exceptions specified by their \emph{expected surviving mass}
+one still obtains a restriction within one iterated logarithm.
+Assume $L/U^D\ll B\le L$ for fixed $D$ and put $U=\log\log w$.
+Allow any deterministic exceptional set with
+$\sum_{n\ {\rm exceptional}}\Pr(n\text{ survives})=O(x/L)$,
+and impose the $C/L$ condition on all other admissible composites.
+Then
+\[
+   A\gg_{a,C,D} (\log w/L)\,U/\log U .
+\]
+Indeed choose $v=\lfloor U/(20\log U)\rfloor$ and $h=\log U$.
+If the cheap primes $b_p<h$ have reciprocal mass at least $3/4$
+on $(X^{1/v},X^{1/2}]$, Hypothesis P gives at least
+$X/(L\exp(4v\log(2v)))$ distinct squarefree products there in
+$[X/2,X]$, for large $x$. Here its explicit coefficient
+$v^{-o(v)}v^{-k}$ and $k!\le v^v$ justify the constant four.
+Each product has marginal at least $A\exp(-hv)>C/L$, since
+$AL\gg\log w=e^U$. All of them must be exceptional. Their
+expected surviving mass divided by $x/L$ is at least a constant
+times $AB\exp(-hv-4v\log(2v))$, which tends to infinity:
+$AB\gg e^U/U^D$ and the exponent loss is at most $U/3$ eventually.
+Hence the expensive primes carry harmonic mass $\ge\log v-O(1)$.
+As $1-c_p\ge1-1/U$ on these primes, the product formula for $A$
+gives $A\gg (\log w/L)v$ as claimed. This restriction makes no
+assumption about independence between different surviving vertices.
+
 \paragraph{Enlarging the initial zero interval.}
 The same obstruction on $t$ holds for every varying
 $L^2\le w\le x/2$ under the preceding assumptions on $t,B$.
@@ -1266,6 +1352,49 @@ Thus randomizing these late rows reduces the maximum attainable
 length to $O(x/(\log x)^2)$ at this critical cutoff, even with
 the entire prefix and the withheld rows optimized. The uniform
 additive-error argument is an analytic proof.
+
+\paragraph{An inverse condition for every unrestricted cover.}
+The same maximal large sieve gives a deterministic conclusion with
+no row chosen at random. Sieve an arbitrary set $S_0\subset[1,H]$
+by any chosen classes at primes $w<p\le v$, where $v\le H$.
+Before processing $p$ write $S$ for its current stock, $c_p(r)$
+for the number of its points hit by residue $r$, and give the row
+actually chosen its rank
+\[
+ R_p=\#\{r\bmod p:c_p(r)\ge c_p(a_p)\}.
+\]
+Ties are included in full. For a dyadic band $Q<p\le2Q$, call
+the selected row exceptional when
+$R_p<(1+Q^2/H)(\log H)^{12}$. Then, uniformly in the order of
+the primes, the starting set, and all selections,
+\[
+ \sum_{p\ {\rm nonexceptional}}
+     \big(c_p(a_p)-|S|/p\big)_+
+       \ll H/(\log H)^4 .
+\]
+Indeed write $V_p=p^{-1}\sum_r(c_p(r)-|S|/p)^2$.
+The selected positive excess $d_p$ satisfies
+$(R_p/p)d_p^2\le V_p$. The maximal large sieve just proved gives
+$\sum_{p\sim Q} V_p\ll M(1+H/Q^2)(\log(2H))^2$ with $M=|S_0|$.
+For nonexceptional rows use $\sum p/R_p\ll
+Q^2/((1+Q^2/H)(\log H)^{12})$, even without counting primes
+by the prime number theorem. Cauchy's inequality gives a per-band
+bound $O(\sqrt{MH}/(\log H)^5)$. There are $O(\log H)$ bands.
+
+If the terminal stock is empty, iterating the exact identity
+$|S_{\rm next}|=(1-1/p)|S|-(c_p(a_p)-|S|/p)$ therefore gives
+\[
+ \sum_{p\ {\rm exceptional}} d_p\ \ge+ |S_0|\prod_{w<p\le v}(1-1/p)-O(H/(\log H)^4).
+\]
+In particular start from the actual survivors through $w$ at
+$H=\lfloor w^2/(\log w)^2\rfloor$ and let $w<v\le H^{1-\epsilon}$.
+Their known lower bound forces the exceptional excess to be
+$\gg H\log\log w/(\log w)^2$. For $p$ near $\sqrt H$ the rank
+cutoff is only polylogarithmic in $H$; at $p\asymp H^{3/5}$ it
+is $O(H^{1/5}(\log H)^{12})$. To convert this necessary condition
+into a new estimate for arbitrary profiles, one must bound the
+total attainable excess of these exceptional rows along a single
+path. The rank estimate itself gives no such upper bound.
 
 \section*{Two limits of weighted interval estimates}
 Suppose small-prime classes have already been fixed. Put nonnegative
