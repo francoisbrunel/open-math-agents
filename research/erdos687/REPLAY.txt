@@ -1220,3 +1220,13 @@ Additional two-sided interval information and the counting threshold
   profile realizing compatible finite-stage covers; edits can occur
   only in the allocated bands. The existence of successful extensions
   from typical prefixes uses the source cited in the manuscript.
+
+  PrefixePrescrit687.prescribe bounds the exact loss from fixing any
+  finite set of prime residues, with the new interval still starting
+  at one. TranslationInterdite687.escape and along_progression treat
+  a forbidden residue for each additional coprime modulus. Build
+  CategorieProfils687 after PrefixePrescrit687. Its uniform theorem
+  transfers a nonmeagre family of profile bounds to a global one, and
+  its residual_close theorem gives simultaneous near-maximizers along
+  a chosen subsequence. The Lean product space uses raw natural-valued
+  profiles, with only prime coordinates modulo p entering coverage.

@@ -4044,7 +4044,54 @@ $z$ still permits coverage of $(1-o(1))Y(x)$. Indeed
 $Y(z)\ll z^2/(\log z)^2=o(x)$ by the known general upper estimate.
 This exclusion applies uniformly to arbitrary templates, including
 those chosen after seeing a maximizer.
+For a set $Q$ consisting instead of all primes in $(\sqrt x,x]$ the
+cost is $O(x/\log x)$ without using Jacobsthal's bound: on an interval
+of $L$ shift indices the forbidden classes cover at most
+$L\sum_{q\in Q}1/q+|Q|$, and the reciprocal sum tends to $\log 2<1$.
+More generally the same counting rule applies to any set of primes
+with reciprocal mass bounded away from one on the lower side.
 More generally the same relative conclusion holds through
 $z=\lfloor\sqrt x(\log x)^{3/2-\epsilon}\rfloor$ for any fixed
 $\epsilon>0$: the cost is $O(x(\log x)^{1-2\epsilon})$ and the
 known construction gives $Y(x)\gg x(\log x)^{1-o(1)}$.
+As a genuinely mixed example, fix arbitrary residues on any set $P$
+of prime product at most $(\log x)^2$ and prohibit any given residue
+at each remaining prime up to $\sqrt x$. The total loss is $O(x)$,
+again $o(Y(x))$. The two families of prescriptions may both depend
+on $x$.
+
+\paragraph{The loss for prescribing a superlogarithmic initial range.}
+In the typical-profile upper theorem at $H=\lceil x(\log x)^c\rceil$,
+$0<c<1$, the initial choices can be fully adaptive through
+$v=A^\kappa$ for any $\kappa<k$ with
+\[
+             k>1,\qquad d+2e^\gamma\log(k/c)<1 .
+\]
+For example $c=0.9$, $d=1/4$, $k=1.05$, $\kappa=1.04$ work.
+The exceptional probability is $O(\exp(-b A^k))$ for some $b>0$.
+Use $w=\lfloor A^{10+k}\rfloor$ and
+$J_0=\exp((3000+300k)B^2)$ in the proof, retaining $z=\lfloor
+H/(2J_0)\rfloor$. The long and medium tests above $w$ have error
+probability $O(\exp(-b A^{k+1}))$ by the same variance estimate.
+For $J<A^k$, deterministic upper sieving and partial summation cost
+at most $(2\log(k/c)+o(1))H/A$. On $A^k\le J\le A^{k+1/2}$,
+the factorial-moment mean is $O(J/A)=O(A^{k-1/2})$; the threshold
+$t=\lceil60A^k/B\rceil$ has failure $O(\exp(-10A^k))$.
+The total charge on these rows is $O((A^k/B)\pi(2H/A^k))=o(H/A)$.
+On $A^{k+1/2}<J\le w$ the threshold $K(J/A+A^k)$ gives the same
+failure for a sufficiently large fixed $K$, and the extra $A^k$ per
+row costs $O(H/A^{3/2})$. Finally the logarithms of the number of
+tests and of the number of small-prefix assignments are
+$O(A+A^\kappa\log A)=o(A^k)$. The absolute errors in the
+long small-prime Bonferroni argument are unchanged since the
+new $J_0$ dominates $(2w)^{200B+2}A^3$.
+
+This also gives a deterministic test for a set of middle rows $T$
+which, together with the two freely optimized ends, already suffices
+to cover the interval. For every split $T=E\sqcup U$ with
+$\sum_{p\in U}1/p\le d$ one must have $\sum_{p\in E}\log p
+\ge b A^k-O(1)$. Otherwise the event that the uniform reference
+agrees with the prescribed rows on $E$, of probability
+$\exp(-\sum_{p\in E}\log p)$, exceeds the exceptional probability.
+Within that event one could then install the chosen rows on $U$
+and obtain a cover within the prohibited budget.
