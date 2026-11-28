@@ -949,3 +949,9 @@ Additional two-sided interval information and the counting threshold
   pages of couverture_par_echelles_687.tex convert this estimate
   to an arbitrary-interval count and a lower bound on the number of
   large prime moduli needed by each complete cover.
+  Compile BudgetGrandesClasses687 after StockFinalQuantifie687. For
+  the same block, complete coverage requires at least
+  x*log(log x)/(1750000*log x) additional distinct primes above x.
+  The upper endpoint for those primes is unrestricted. The necessary
+  theorem passed native Lean 4.34.1 with only propext, Classical.choice
+  and Quot.sound.
