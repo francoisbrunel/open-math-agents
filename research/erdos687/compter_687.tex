@@ -2312,6 +2312,19 @@ $O(x/L)$ final prime rows requires average coverage
 $\gg t\log\log x$ per row, even if the initial rows were chosen
 to eliminate all the ordinary odd prime targets.
 
+More precisely the first-moment approximation, uniformly over the
+initial assignments, is
+\[
+ \mathbb EZ(a)=\frac{A_W X}{L}
+       \left(\mathbb E\,(1-U_a/B)_++o(1)\right),
+\]
+where $U_a$ is the coupled multiplier product. Subtract the two
+prime-sieve counts with endpoints $X/m$ and $x$ for each $m\le B$.
+Their absolute errors sum to $o(X/L)$ since
+$\sum_{m\le B}V(m)/m\le1$, and the logarithms in both main
+terms are $(1+o(1))L$. In particular the smoothing at the lower
+prime endpoint is explicitly retained in the functional.
+
 One can also characterize the initial assignments attaining this
 minimum to first order. Write $\mathcal Z=\{s\le W:a_s=0\}$. The
 necessary and sufficient condition is
@@ -2391,6 +2404,156 @@ by the uniform lower estimate on $\mu$. Azuma--Hoeffding gives a
 two-sided probability $2\exp(-c v^2 W\log W)$ at relative error
 $v$. There are only $\prod_{s\le W}s=\exp((1+o(1))W)$ initial
 assignments. A union bound at $v=(\log W)^{-1/4}$ proves the claim.
+
+For an assignment attaining the minimum, the surviving mass is spread
+across logarithmic sizes of the cofactor. More precisely, for fixed
+$0<u<1$ the fraction of the $Z(a)$ with $m\le B^u$ tends in
+probability to $u$. The coupling criterion gives
+$\Pr(U_{\mathcal Z}\le B^u)\sim e^{-\gamma}u/100$ by the same
+Markov comparison at $B^{u+v}$. The prime sieve and concentration
+apply with the restriction $m\le B^u$; for each fixed $\epsilon$
+one then has $B^u\le\epsilon B$ eventually. The unrestricted
+mass has limiting factor $e^{-\gamma}/100$. The simultaneous
+martingale bound also applies here since $u$ is fixed and positive.
+
+For instance, start with zero rows only up to a cutoff
+$w\to\infty$ with $\log w=o(\log B)$, then use the independent
+tilt all the way from $w$ to $x/2$. Condition on its choices up to
+$W=L^{100}$. They satisfy the minimizing criterion with probability
+tending to one: the initially forced zeros contribute
+$O(\log w/\log B)$, and for $B^\delta<s\le W$ the remaining
+zero probabilities are $1-s^{-\tau}B_s\ll \tau\log s+1/s$.
+Their expected reciprocal sum is $O(\tau\log W+B^{-\delta})=o(1)$.
+Thus this ordinary tilted construction achieves the minimum on the
+large-factor layer. Ordinary prime targets themselves now comprise
+an asymptotically vanishing expected fraction: their expected count is
+$(1+o(1))e^\gamma Xt\log w/L^2$, by the same Mertens calculation
+starting at $w$. The other small multiples account for the difference.
+
+\paragraph{Actual groups of logarithmically growing size before the tilt.}
+There is positive arithmetic information on this same mixed layer.
+Put $I=(X/2,X]$, $H=|I|=X/2$, $J=(3x/4,x]$, $M=L^{1/10}$.
+Take as targets $\mathcal D$ the integers $mq\in I$ with $m\le M$
+and $q$ prime. Each $q>x$ and each representation is unique.
+Let $z_{p,r}$ be their count in $r\bmod p$ and
+$u_p=(H/(pL))\sum_{m\le M}1/m\asymp\log L$.
+Then
+\[
+ \sum_{p\in J\cap\mathbb P}\sum_{r\bmod p}(z_{p,r}-u_p)^2
+            =o\!\left(\frac{x^2}{L}(\log L)^2\right).
+\]
+In particular, for all but $o(|\mathcal D|)$ targets, a proportion
+$1-o(1)$ of the prime colors put this target in a fiber of size
+$(1+o(1))u_p$. The result is for actual prime multiples before
+the small rows are chosen.
+
+Here is a two-moment proof. For $j=1,2$ the sum of the falling
+factorials $(z_{p,r})_j$ over colors and residues is asymptotic to
+$L^{-1}\int_J y u_y^j\,dy$. The same holds with $J$ restricted
+to any fixed positive-length subinterval of $J/x$ rescaled by $x$.
+Expand using \emph{ordered distinct} offsets $h_i$, multipliers
+$m_i\le M$, $1\le r\le p$, and $r+h_i p\in I$. Write
+$D=\operatorname{lcm}(m_i)$. Compatibility requires
+$h_i\equiv h_l\bmod (m_i,m_l)$ since $p$ is prime to $D$.
+When this holds choose $0\le b<D$ with $b\equiv h_i\bmod m_i$.
+On the lattice $r=Dv-bp$, the prime forms are
+\[
+          p,\qquad (D/m_i)v+((h_i-b)/m_i)p .
+\]
+Their linear parts are pairwise independent because the offsets
+are distinct. All coefficients are $L^{O(1)}$ and all values on
+the relevant convex body have logarithm $(1+o(1))L$.
+The relative estimate of
+\href{https://doi.org/10.4064/aa8600-10-2016}{Bienvenu, Theorem 1.3}
+therefore applies to each admissible body of volume at least
+$X^2/L^C$ with sufficiently large fixed $C$. The bodies lie in
+$[-2X,2X]^2$. As in the fixed-rank argument above, the remaining
+bodies contribute negligibly even trivially since the number of
+shapes is polynomial in $L$ and each discarded lattice count is
+$O(X^2/L^C+X)$. Prime powers of exponent at least two likewise
+cost only $O(X^{3/2}L^{O(1)})$ in total.
+
+For each fixed multiplier tuple use the small-prime set $S$
+consisting of all primes $\le(\log L)/100$ and all prime factors
+of $D$. Let $Q=\prod_{s\in S}s\le L^{1/4}$ for large $x$ and
+$V=\prod_{s\in S}(1-1/s)\gg1/\log L$. Outside $S$ the only
+possible exceptional primes divide a nonzero offset difference.
+Their reciprocal sum is $O(1/\log\log L)$ by size, and all other
+local factors are $1+O(1/s^2)$. No inadmissibility can arise
+outside $S$ since there are at most three nonzero linear forms
+there. Thus the full singular product differs by a relative
+$o(1)$ from the product on $S$, uniformly when the latter is
+nonzero; zero product gives no prime configurations here.
+The product on $S$ is exactly the congruence density that all
+$j+1$ forms are units at $Q$, divided by $V^{j+1}$.
+It follows that one can evaluate the moment using ordinary
+lattice counts with those unit masks and weight $(LV)^{-(j+1)}$.
+Replacing periodic densities by lattice counts on the convex bodies
+costs $O(XL^{O(1)})$ in total, by counting residue classes modulo
+$Q$ in the coordinates $(p,v)$. The relative prime-count errors
+sum against nonnegative main terms.
+
+Reassemble this finite model at fixed $m_1,\ldots,m_j$. For every
+integer $p\in J$ coprime to $Q$ and $1\le r\le p$, the number
+of allowed offsets for $m_i$ is
+\[
+          \frac{H}{p}\frac{V}{m_i}+O(Q).
+\]
+Indeed $r+hp$ runs through every residue modulo $m_iQ$ in a
+complete period, and exactly $\varphi(Q)$ residues give a quotient
+prime to $Q$. The additive error is relatively $o(1)$ uniformly
+since $m_i Q\le L^{7/20}$ and $H/p\asymp L$. Excluding repeated
+offsets costs a relative $o(1)$ as each individual count tends
+uniformly to infinity. After summing over $r$, the restriction
+$(p,Q)=1$ contributes exactly the density $V$ up to a negligible
+error by periodicity and partial summation in $p$. The remaining
+main term for this tuple is therefore
+$L^{-1}\int_J y(H/(yL))^j\,dy/\prod_i m_i$.
+Summing gives the asserted moments. Binning $p/x$ and then
+letting the mesh decrease gives the same first-moment formula
+weighted by $u_p$. The prime number theorem gives the term with
+$p u_p^2$. Substitution yields the displayed variance estimate.
+
+Finally $|\mathcal D|\sim H\sum_{m\le M}1/(mL)$ by the prime
+number theorem. The variance estimate and Cauchy--Schwarz show
+that pairs $(p,r)$ outside any fixed relative tolerance carry
+$o(|\mathcal D|\,|J\cap\mathbb P|)$ incidences even when weighted
+by $z_{p,r}$. Let the tolerance tend to zero sufficiently slowly
+and apply Markov over the targets. The resulting explicit size
+$\asymp\log\log x$ controls typical mixed fibers. It does not
+establish an excess by the diverging factor $t$ on the survivor
+layer or control its exceptional set to the final covering budget.
+
+The moment calculation extends to any fixed order $j$, and to any
+chosen family of multipliers below
+$M_*=L^{\,1-1/\sqrt{\log\log L}}$. In the main term replace the
+harmonic sum by that over the chosen family. Indeed $Q=L^{O_j(1)}$
+still suffices for the lattice counts, and the determinants outside
+$S$ only add a fixed number of offset differences. For the final
+offset count one uses inclusion-exclusion in the sequence of
+quotients along the single progression of offsets modulo $m_i$.
+Its step is $p$, coprime to $Q$, so the error is at most
+$2^{\omega(Q)}=\exp(O_j(\log L/\log\log L))$, whereas its
+main term is $\gg (L/M_*)/\log L$. The bound on $\omega(Q)$
+follows from the product of the first $\omega(Q)$ distinct
+primes being at least $\omega(Q)!$. Repeated offsets are again
+negligible, since every single count tends uniformly to infinity.
+This also gives mixed falling moments for disjoint multiplier
+families by prescribing a family separately in each slot.
+
+In particular the typical-fiber and typical-root conclusions hold
+for the \emph{entire} unsieved large-prime-factor layer in $I$,
+with $u_p=H\log B/(pL)$. Indeed the core $m\le M_*$ has this
+main term to relative $o(1)$, and the remaining multipliers add
+only $o(H\log B/L)$ targets by the prime number theorem and
+$\sum_{M_*<m\le B}1/m=o(\log B)$. In the uniform color-residue
+average their nonnegative counts therefore exceed $\epsilon u_p$
+on a proportion $o(1)$ for every fixed $\epsilon>0$. On these
+bad pairs the incidences of the core are $o$ of all incidences
+by its second-moment bound and Cauchy--Schwarz; the added
+incidences are $o$ of the total even without a restriction.
+This transfer of typicality does not require a second-moment
+bound for the discarded tail.
 
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
