@@ -1320,3 +1320,10 @@ Additional two-sided interval information and the counting threshold
   extensions of the 5261 seed, releasing its four singleton primes
   plus up to three two-private primes. The 177284 families tested
   across the two extensions give no longer cover by this repair.
+  With highspy, paquets_reparation_687.py --seconds 90 --output NEW.json
+  packs disjoint subsets of prime rows on the residual interval. On
+  [1,5262] with the first 113 rows fixed it generated 745 packets and
+  found savings 90 whereas 91 suffice; the time limit left feasibility
+  open. An output file is created only for an independently checked
+  actual extension. The short-interval common-anchor asymptotic in the
+  manuscript uses the cited Selberg--Delange theorem on paper.

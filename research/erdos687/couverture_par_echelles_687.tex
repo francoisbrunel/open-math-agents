@@ -5053,3 +5053,45 @@ exceeds the number of available primes then some chosen class must
 cover at least two residual points. Branch on every such class,
 remove its points and prime, and assign singletons when capacity
 suffices. The search is complete within this specified family.
+An unrestricted completion search on the same 113-prime prefix uses
+one binary variable for each subset of at least two residual points
+in a row, with disjoint point sets and at most one packet per prime.
+If the packet sizes are $b_j$, completing with distinct unused primes
+is possible when $\sum_j(b_j-1)\ge|S|-|P|$. Conversely any full
+completion assigns each residual point to one chosen prime and hence
+produces packets meeting this threshold. On $[1,5262]$ the model has
+745 packets; a 90-second run reached savings 90 of the required 91
+and ended at its time limit. This search supplied no impossibility
+certificate.
+
+For comparison one can compute the positive-rate discrepancy itself
+at the zero residue profile. Fix $0<t<1$, $1<u<2$, $H=\lfloor
+x^u\rfloor$ and $A(y)=\sum_{n\le y}t^{\omega(n)}$. Since an integer
+up to $H$ has at most one prime divisor $q>x$ and that prime occurs
+to the first power, there is an exact formula
+\[
+ G_{[1,H]}(t)=A(H)+(1-t)
+       \sum_{m\le H/x}t^{\omega(m)}\big(\pi(H/m)-\pi(x)\big).
+\]
+The Selberg--Delange mean-value theorem gives
+$A(y)\sim C(t)y(\log y)^{t-1}$, with
+$C(t)=\Gamma(t)^{-1}\prod_p(1-1/p)^{t-1}(1-(1-t)/p)$
+from the Euler factors. See R. de la Bret\`eche and G. Tenenbaum,
+\emph{Remarks on the Selberg--Delange method}, Acta Arith. 200 (2021),
+349--369, https://arxiv.org/abs/2010.12929. Thus
+\[
+ \frac{G_{[1,H]}(t)}{HV_t}\ \longrightarrow\
+ \frac{e^{\gamma(1-t)}}{\Gamma(t)}
+ \left(u^{t-1}+(1-t)\int_0^{u-1}\frac{v^{t-1}}{u-v}\,dv\right).
+\]
+Indeed the $\pi(x)A(H/x)$ subtraction is $O_t(H(\log x)^{t-2})$
+for fixed $u$. Use the prime number theorem uniformly at $H/m\ge x$;
+partial summation and the estimate for $A$ give the displayed
+integral. Terms with $m\le x^\eta$ contribute at most
+$O_{t,u}(\eta^t+(\log x)^{-t})$ after normalization by
+$H(\log x)^{t-1}$. Finally Mertens' theorem evaluates $V_t$.
+The limit tends to $e^\gamma/u$ as $t\downarrow0$, consistently with
+the actual prime count. At $u\ne e^\gamma$ and sufficiently small
+fixed positive $t$ this particular profile alone has a discrepancy
+of order $HV_t$, although its interval contains many holes. Upper
+arguments using thinning must allow the ensuing profile-dependent bias.
