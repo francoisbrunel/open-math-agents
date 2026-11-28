@@ -2424,3 +2424,77 @@ whose discrepancy sum relative to some local center tends to zero.
 At $\alpha=5/3$ the forced discrepancy mass is at least
 $(1-2\log(3/2))/4-o(1)$. The restriction to such prefixes
 is essential to this consequence.
+
+For comparison, the public 687(i) coordination note 142421 by
+\texttt{officialhelsing} already treats $\alpha=5/3$: it forces
+mass at least $1/50$ from changed rows \emph{above} a fixed
+power of $H$, irrespective of the smaller discrepancies.
+The elementary prime comparison here gives the displayed
+continuous threshold and a bound on the total discrepancy mass.
+Notes 144096, 144673 and 145308 by the same contributor also give
+exceptional-profile bounds and a linear-order result for other
+partially randomized regimes. The calculation above identifies
+the optimal fraction of the given stock covered by the late rows.
+These public reports and their stated verification status are on
+\url{https://lefttosolve.com/api/desk/board?problem=Erdos687.erdos_687.parts.i}.
+
+The Bombieri--Vinogradov theorem gives a stronger total discrepancy
+bound, and allows the aligned prefix to stop strictly below the square
+root. Put $C_\alpha=2\log(1/(\alpha-1))$. For every complete cover and
+every center $b$ in the interval,
+\[
+   \sum_{p\in D_b}\frac1{p-1}\ \ge\ 1-C_\alpha-o(1).
+\]
+Indeed, put $L=\log H$ and $Q=\sqrt H/L^B$, where $B$ is large enough
+for Bombieri--Vinogradov with error $O(H/L^3)$. For each retained side
+of length $h$ and each mismatched $p\le Q$, the distances that are
+prime lie in one reduced residue class. Their number is bounded above
+by $\operatorname{li}(h)/(p-1)$ plus an error whose sum over these
+primes is $O(H/L^3)$, uniformly in both $h$ and the chosen classes.
+This is the prime-counting form with maximum over endpoints, obtained
+by partial summation. For $Q<p\le z$ Brun--Titchmarsh gives total loss
+$o(H/L)$ since $\sum_{Q<p\le z}1/(p-1)=o(1)$ by Mertens.
+The sum of the logarithmic integrals of the retained side lengths
+is $(1+o(1))H/L$. Comparing the surviving prime distances with
+the late capacity gives the claim (a discrepancy sum exceeding one
+already suffices). For the distribution theorem see Granville,
+\emph{Primes in intervals of bounded length},
+\url{https://dms.umontreal.ca/~andrew/PDF/Bulletin14.pdf}.
+
+In particular, for fixed $0<\eta<1/2$ every complete cover satisfies
+\[
+  \sum_{\substack{p\in D_b\\p\le H^\eta}}\frac1{p-1}
+     \ge 1-C_\alpha-\log(1/(2\eta))-o(1).
+\]
+Here the entire band from $H^\eta$ to $z$ has reciprocal mass
+$\log(1/(2\eta))+o(1)$. For $1+e^{-1/2}<\alpha<2$ this excludes
+local alignment already through $H^\eta$ whenever
+$1/(2e(\alpha-1)^2)<\eta<1/2$, with all larger rows free.
+At $\alpha=5/3$ the cutoff exponent can thus be any fixed
+$\eta>9/(8e)$ below $1/2$, for example $5/12$.
+
+Overlaps from the very small changed rows can also be retained exactly.
+For fixed $c>0$ set $v=c\log\log H$, $W=\prod_{p\le v}p$, and
+$P_v=\prod_{p\in D_b,\ p\le v}(1-1/(p-1))$. Then uniformly in
+the center and rows of a complete cover,
+\[
+ P_v\left(1-\sum_{p\in D_b,\ p>v}\frac1{p-1}\right)
+ \le C_\alpha+o(1).
+\]
+For each side the allowed reduced classes for prime distances modulo
+$W$ number exactly $P_v\varphi(W)$ by the Chinese remainder theorem.
+Indeed a changed row excludes one unit and an unchanged row excludes
+none. Primes of distance at most $z$ can be discarded at cost $O(z)$.
+Siegel--Walfisz gives the stock in those classes with error $o(H/L)$,
+as $W\le L^{O_c(1)}$. For each changed $v<p\le Q/W$, combine each
+allowed unit with the excluded nonzero class modulo $p$. Their
+combined density among reduced classes is $P_v/(p-1)$. The total
+error on summing over $p$ is bounded by
+$O(WH/L^A)$ by Bombieri--Vinogradov for moduli $Wp$;
+choose $A$ large in terms of $c$, then choose $B$ in $Q$ accordingly.
+The range $Q/W<p\le z$ still has reciprocal mass $o(1)$ and is
+handled by Brun--Titchmarsh as above. If the sum in parentheses is
+nonpositive the result follows directly; otherwise all relative
+errors in the subtracted main term are uniform. This incorporates
+the overlap of the smallest rows even for residue choices depending
+on the center and the full interval.
