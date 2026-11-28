@@ -1293,3 +1293,30 @@ Additional two-sided interval information and the counting threshold
   peak bound. The manuscript supplies the boundary formula and the
   asymptotic degree argument. These full-period results do not
   establish the short-interval estimate needed for 687(i).
+
+  Amincissement687 verifies a geometric-grid deletion filter with a
+  one-sided tail in the manuscript and an absolute error in Lean.
+  ReconstructionBande687.uniform_grid proves bounded-error recovery
+  for every signed histogram using a single set of weights at any
+  prescribed list of distinct deletion rates in [0,1].
+  PariteAmincissement687 checks the equal-mass indistinguishable
+  pair used for the histogram lower bound. EcartAminci687 gives the
+  exact expansion over subsets of the prime labels. Build
+  CritereAminci687 after ReconstructionBande687 and InverseNatif687.
+  Its upper theorem applies the grid to the catalogue definition of
+  Y. The uniform arithmetic inequality in its hypothesis is open.
+  SuppressionAleatoire687 verifies the two expectations over actual
+  removal masks and the frequency inequality after exceptional masks
+  are discarded.
+
+  python -B amincissement_687.py replays the rational four-rate
+  calculation at x=1223, H=5261. It checks the coefficient recurrence
+  through every possible load, compares against the complete-period
+  density, and bounds a binomial tail for the number of deleted rows.
+  Build ReparationAmincie687 with InverseNatif687 available for the
+  complementary lower-bound repair criterion and its expectation
+  under an arbitrary finite distribution of masks.
+  python -B reparation_reserve_687.py checks both one-point
+  extensions of the 5261 seed, releasing its four singleton primes
+  plus up to three two-private primes. The 177284 families tested
+  across the two extensions give no longer cover by this repair.
