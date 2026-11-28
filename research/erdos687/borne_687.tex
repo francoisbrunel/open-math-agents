@@ -1125,6 +1125,227 @@ $\log J=\log(H/p)+O_A(\log\log H)$ uniformément. Tous les témoins
 doivent être touchés par un de ces $p$. La comparaison avec leur
 minorant et le choix final de $\xi$ donnent l'inégalité.
 
+\paragraph{Un gain de puissance pour les profils de dimension au plus un demi.}
+Fixons $A,C,K$. Il existe $\nu>0$ tel que, pour
+$x\le H^{1/2+\nu}$, une famille de classes admettant le profil
+rationnel suivant laisse $\gg H/(\log H)^{3/2}$ positions.
+Comme précédemment $q\le(\log H)^A$, $(q,b)=1$ et $|b|\le CqH$.
+Jusqu'à $z=H^{1/2-\nu}$ seulement, les premiers impairs $p\nmid q$
+dont la classe est mal alignée forment un ensemble $E$ satisfaisant
+la condition de dimension
+\[
+ \prod_{p\in E,\ u\le p<v}\left(1-\frac1{p-1}\right)^{-1}
+ \le \left(\frac{\log v}{\log u}\right)^{1/2}
+          \left(1+\frac K{\log u}\right)
+       \qquad(2\le u\le v\le z).
+\]
+Si $x<z$, on peut poser $E$ vide au-delà de $x$. On peut, par
+exemple, aligner toutes les classes sauf celles appartenant à
+une des deux classes impaires modulo $4$, et choisir arbitrairement
+les classes restantes, y compris toutes celles au-dessus de $z$.
+Le théorème des nombres premiers modulo $4$ donne l'inégalité de
+produit avec un $K$ absolu pour cet exemple.
+
+Posons $V(t)=\prod_{p\in E,\,p\le t}(1-1/(p-1))$.
+Reprenons les témoins $\sigma(qn+b)=g\ell$ du paragraphe précédent.
+Appliquons aux premiers $\ell$ le crible semi-linéaire inférieur de
+dimension $1/2$, de niveau $D=H^{1/2-\nu/2}$ et de seuil $z$.
+Bombieri--Vinogradov absorbe la somme des restes aux modules $qRd$
+car $qR$ est polylogarithmique, pour tout $\nu>0$ fixé.
+La condition de dimension utilisée est exactement (2.4) du
+\href{https://kurlberg.github.io/eprints/2dscar.pdf}{théorème 2.1 de
+Kurlberg, Lester et Rosenzweig}, qui rappelle le théorème 11.13 de
+Friedlander et Iwaniec et le seuil $\beta(1/2)=1$.
+La fonction inférieure dans $1<s\le2$ est
+\[
+ f_{1/2}(s)=\sqrt{\frac{e^\gamma}{\pi s}}
+             \int_1^s\frac{dt}{\sqrt{t(t-1)}}\gg\sqrt{s-1}.
+\]
+Voir la formule du crible semi-linéaire dans
+\href{https://ora.ox.ac.uk/objects/uuid%3A640f289e-28e7-4a71-bc2d-0624ac740e09/files/me78d7620cc6051f2197e270ec8752ad1}
+{Teräväinen, \emph{The Goldbach problem for primes that are sums of two squares plus one}}.
+Ici $s=\log D/\log z=1+\nu/(1-2\nu)$.
+En unités $LV(z)/(q\log H)$, le stock est donc au moins
+$c\sqrt{\nu}+o_\nu(1)$ avec $c>0$ indépendant de $\nu$.
+
+Pour majorer la charge d'une classe de $p>z$, ne conserver du stock
+que ses contraintes aux défauts $l\le H^{\delta_0}$, pour un petit
+$\delta_0>0$ \emph{indépendant} de $\nu$. Le calcul avec le carré de
+Selberg ci-dessus, avec paramètres fixes et $p\le H^{0.55}$,
+donne $\ll LV(H^{\delta_0})/(qp\log H)$. Une classe alignée a
+charge nulle. Les classes aux diviseurs de $q$ ont déjà été traitées.
+Le rapport $V(H^{\delta_0})/V(z)$ est borné par une constante
+indépendante de $\nu\le1/20$. La somme des $1/p$ sur
+$(H^{1/2-\nu},H^{1/2+\nu}]$ est $O(\nu)+o_\nu(1)$.
+Le coût total est donc $\le C_0\nu+o_\nu(1)$ dans les mêmes unités.
+Choisir $\nu$ assez petit pour que $C_0\nu<c\sqrt{\nu}/2$
+laisse une proportion positive à l'échelle du stock.
+Enfin $V(z)\gg_K(\log H)^{-1/2}$ par l'hypothèse de dimension.
+On obtient bien un exposant $1/(1/2+\nu)<2$ pour la longueur des
+couvertures dans cette famille. Pour les classes arbitraires, il
+resterait à obtenir une approximation rationnelle de cette qualité,
+ou à estimer directement les lignes qui la font échouer.
+
+On peut même laisser arbitraires \emph{tous les petits premiers}.
+Pour des $\nu,\delta,\rho>0$ fixés assez petits, dans cet ordre,
+il suffit que, sur $[w,z]$ avec $w=H^\delta$, les défauts soient
+réunis dans $E_0\cup B$, où $E_0$ vérifie la même condition de
+dimension sur cette seule bande et
+$\sum_{p\in B\setminus E_0}1/(p-1)\le\rho$.
+Le nombre de positions restantes est alors $\gg H/(\log H)^2$.
+Pour le voir, sur les premiers témoins utiliser deux cribles
+disjoints, celui de dimension un sur les défauts $p<w$ de niveau
+$H^{\nu/4}$, et le demi-crible sur les défauts de $E_0$ de niveau
+$H^{1/2-\nu/2}$. Leur niveau produit $H^{1/2-\nu/4}$ convient
+à Bombieri--Vinogradov. Les supports premiers étant disjoints,
+chaque produit de modules a une seule décomposition. On prolonge
+les densités du second crible par zéro hors de la bande, de sorte
+que la condition de dimension vaut à toutes les échelles.
+Pour les indicatrices $I_j$ et leurs poids $L_j\le I_j\le U_j$
+avec $U_j\ge0$, on a
+\[
+ I_1 I_2\ge U_1 L_2-(U_1-L_1)U_2.
+\]
+Après normalisation par le produit des densités locales, les termes
+principaux se factorisent. Les deux poids du premier crible ont
+pour moyennes $1+O(\xi)$, avec $\xi$ aussi petit que voulu en
+diminuant $\delta$. Le second donne une moyenne inférieure
+$\gg\sqrt\nu$ et une supérieure $O(1)$ uniformément pour
+$1<s\le 1.1$. Ainsi le stock est $\gg\sqrt\nu\,LV_*/(q\log H)$,
+où $V_*$ porte sur les deux supports réunis. Pour borner la charge
+des premiers tardifs et des exceptions de $B$, ne garder que les
+contraintes aux premiers $p\le H^{\delta_0}$ des deux supports,
+avec le $\delta_0$ fixe du calcul supérieur, et choisir $\delta<\delta_0$.
+Le rapport du produit tronqué à $V_*$ est borné indépendamment de
+$\nu,\delta$ par Mertens entre $H^{\delta_0}$ et $H^{1/2}$,
+même en retenant tous les premiers sur cet intervalle.
+Les premiers à recharger sont disjoints des supports conservés.
+Leur charge totale est $O(\nu+\rho)LV_*/(q\log H)$.
+Choisir $\nu$, puis $\xi,\delta$, puis $\rho$ assure une marge
+positive. Enfin $V_*\gg 1/\log H$ même avec tous les défauts
+précoces, ce qui donne le minorant annoncé.
+
+La condition sur la bande peut se tester avec un nombre \emph{fixe}
+de sommes harmoniques. Plus précisément, pour les mêmes choix de
+$\nu,\delta$ il existe un entier $J$ et $\tau>0$, indépendants de
+$H$, tels que la conclusion demeure si chaque cellule
+$[a_j,a_{j+1})$ de la subdivision uniforme de
+$[\delta,1/2-\nu]$ en $J$ parties vérifie
+\[
+  \sum_{\substack{p\text{ défaut},\ p\notin B\\
+              H^{a_j}\le p<H^{a_{j+1}}}}
+      \frac1{p-1}\le \frac12\log(a_{j+1}/a_j)+\tau.
+\]
+En effet, sur chaque cellule ajouter des contraintes fictives
+excluant chacune une classe inversible de $\ell$ à un premier encore
+libre de la cellule. On peut porter la somme jusqu'à la demi-masse
+de référence, avec erreur au plus $O(H^{-\delta})$, lorsqu'elle
+était inférieure à celle-ci. Les premiers de la cellule portent
+au total $\log(a_{j+1}/a_j)+o(1)$ et $q$ est polylogarithmique.
+Les premiers de $B$ peuvent servir au remplissage en leur imposant
+d'emblée leur vraie classe, auquel cas ils ne sont plus à recharger.
+Toutes les positions comptées après remplissage satisfont les
+contraintes originales hors de $B$. Comparer maintenant les poids
+de demi-crible de la bande avec ceux sur les premiers $3\bmod4$
+de cette même bande. Pour un rang $k$ fixé, chaque moyenne d'un
+poids est une intégrale de signe $(-1)^k$ de la mesure produit
+des sommes $1/(p-1)$, dans le domaine des $k$ exposants ordonnés
+qui satisfait les inégalités d'arrêt du $\beta$-crible. La diagonale
+des répétitions a masse $O_{\delta,k}(H^{-\delta})$. Il suffit de
+traiter $k\le 1/\delta+1$ par le support du niveau. Le bord de
+chaque domaine est contenu dans une réunion finie d'hyperplans.
+Pour des cellules de diamètre $h$, les rectangles traversant le
+bord ont, contre la mesure de référence continue
+$\prod_i dt_i/(2t_i)$, une masse $O_{\delta,k}(h)$.
+Sur les unions de rectangles, l'erreur provenant des masses par
+cellule est $O_{\delta,k}(J\tau)+o_{J,\delta}(1)$ par télescopage
+des produits; les masses totales sont bornées en fonction de $\delta$.
+La même comparaison vaut pour le produit local (son logarithme
+est l'opposé de la masse à $O_\delta(H^{-\delta})$ près).
+Ainsi, pour $J$ assez grand puis $\tau$ assez petit, les moyennes
+inférieure et supérieure normalisées au produit local sont aussi
+proches que voulu de celles du crible de référence. La marge
+strictement positive du crible à deux supports subsiste. Un
+recouvrement complet impose donc, pour chaque profil rationnel de
+la hauteur indiquée, un excès mesurable sur au moins une de ces
+cellules fixes, même après le retrait d'exceptions de petite masse.
+
+\paragraph{Deux profils rationnels avec un seul changement de régime.}
+Posons $\theta_* = \sqrt{e/2}/(1+\sqrt{e/2})$. Pour chaque
+$1/2<\theta<\theta_*$, il existe $\delta>0$ tel que la
+conclusion suivante vaille pour $x\le H^\theta$.
+Les lignes jusqu'à $H^\delta$ sont arbitraires. Entre $H^\delta$
+et un seuil $T$ elles sont alignées sur un premier profil rationnel,
+puis entre $T$ et $x$ sur un second. Pour chaque profil $(q,b)$
+on suppose $q\le(\log H)^A$, $(q,b)=1$, $|b|\le CqH$;
+la condition d'alignement ne porte que sur les premiers impairs
+ne divisant pas $q$. Alors $\gg H/(\log H)^2$ positions échappent
+à toutes les lignes, uniformément en $T$ et dans les deux profils.
+En particulier $\theta=43/80$ convient, donnant un seuil de
+longueur d'exposant $80/43$ dans cette famille.
+
+Choisissons $a<1/4$ assez proche de $1/4$ pour que
+\[
+ \log\frac{1/2}{a}+2\log\frac{\theta}{1-\theta}<1.
+\]
+Si $T\le H^a$, employer les témoins premiers du second profil.
+Les lignes mal alignées sont alors toutes sous $H^a$ (en prenant
+$\delta<a$). Le crible linéaire inférieur de niveau
+$H^{1/2-\eta}$ a $s=(1/2-\eta)/a>2$ pour $\eta>0$ assez petit.
+Il laisse $\gg LV/(q\log H)$ témoins par Bombieri--Vinogradov avec
+$V\gg1/\log H$. Toutes les lignes ultérieures sont inoffensives
+sur ces témoins, y compris celles divisant $q$ qui ont été traitées
+dans les classes initiales modulo $q\operatorname{rad} q$.
+
+Si $T>H^a$, employer les témoins du premier profil. Conserver dès
+le départ tous les petits défauts sous $H^\delta$ et leur produit
+local $V$. Le stock initial vaut au moins $(1-\xi)LV/(q\log H)$.
+Au-delà de $H^a$ on peut même majorer le coût de lignes
+complètement arbitraires. Pour $H^a<p\le H^{1/2-\eta}$, appliquer
+le crible fondamental supérieur aux petits défauts, dans la classe
+inversible de la variable première imposée par $p$. Le niveau
+$H^{\eta/2}$ donne une erreur relative de terme principal $O(\xi)$
+pour $\delta$ assez petit. Les restes de Bombieri--Vinogradov se
+somment sur $q\operatorname{rad}(q)pd$, chaque $pd$ ayant une seule
+décomposition en ce grand premier et le petit support. Après
+normalisation par $LV/(q\log H)$, cette première bande coûte
+au plus $(1+O(\xi))\log((1/2-\eta)/a)+o(1)$.
+Pour $H^{1/2-\eta}<p\le H^\theta$, la majoration uniforme par
+le carré de Selberg ci-dessus coûte au plus
+\[
+ (2+O(\xi))\int_{1/2-\eta}^{\theta}\frac{dt}{t(1-t)}+o(1).
+\]
+Si $x$ est plus petit, on majore par les mêmes sommes complètes.
+La somme des deux coûts tend vers le membre de gauche de
+l'inégalité stricte lorsque $\eta,\xi$ tendent vers zéro.
+Il reste donc une fraction fixe du stock. L'inégalité admet un
+$a<1/4$ exactement quand $\theta<\theta_*$. Le calcul ne suppose
+aucune relation entre les dénominateurs des deux profils.
+
+Cette preuve donne une condition quantitative sur \emph{toute}
+couverture, même dépourvue de changement de régime identifiable.
+Fixons $\theta,a$ satisfaisant les deux inégalités strictes ci-dessus
+et posons $m=1-\log((1/2)/a)-2\log(\theta/(1-\theta))>0$.
+Pour tout $m'<m$ et pour $\delta$ assez petit, chaque profil
+rationnel admissible doit alors avoir
+\[
+ \sum_{\substack{H^\delta<p\le H^a\\p\text{ défaut}}}
+      (p-1)^{-1}\ge m',\qquad
+ \sum_{\substack{H^a<p\le x\\p\text{ défaut}}}
+      (p-1)^{-1}\ge c(a,\theta)>0.
+\]
+En effet chaque défaut de la première bande se recharge au coût
+normalisé $(1+O(\xi))/(p-1)$ en moyenne par le même crible
+supérieur et Bombieri--Vinogradov. Pour la seconde inégalité,
+partir du stock du crible linéaire à $H^a$ de produit $V_a$,
+qui a une marge fixe positive. Le crible de Selberg sur chaque
+ligne conserve dans son majorant le produit $V_{\delta_0}$ des
+défauts sous $H^{\delta_0}$ pour un $\delta_0$ fixé. Le rapport
+$V_{\delta_0}/V_a\ll a/\delta_0$ étant borné, le coût de chaque
+défaut tardif est $O_{a,\theta}(1/(p-1))$ en unités
+$LV_a/(q\log H)$. Les deux inégalités s'appliquent simultanément,
+même en changeant de profil rationnel entre les deux bandes.
+
 \paragraph{Dénominateurs polynomiaux et erreurs de produit limité.}
 Soient $H\ge16x$, $(q,b)=1$, $|b|\le CqH$, et $R=\operatorname{rad}(q)$.
 Parmi les premiers impairs $p\le x$ premiers à $q$ pour lesquels
