@@ -942,3 +942,10 @@ Additional two-sided interval information and the counting threshold
   limit for the uncovered multiplicities under the nonzero random law
   and a stretched exponential obstruction even with arbitrary early
   and optimized final classes. The asymptotic arguments are on paper.
+  After ExposantLimite687 compile StockFinalQuantifie687. Its explicit
+  theorem retains at least (1/50000)*stockUnit (8/125) x survivors for
+  every assignment at all sufficiently large x. Native Lean 4.34.1
+  reports only propext, Classical.choice and Quot.sound. The last
+  pages of couverture_par_echelles_687.tex convert this estimate
+  to an arbitrary-interval count and a lower bound on the number of
+  large prime moduli needed by each complete cover.

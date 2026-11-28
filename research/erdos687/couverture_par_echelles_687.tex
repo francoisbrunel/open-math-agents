@@ -1102,3 +1102,32 @@ edited prefix and the chosen late edits. This estimate also
 allows the starting prefix to be sampled independently, by
 conditioning. It bounds distance to a cover even when all edits
 are selected after inspection of the full sample.
+
+\paragraph{How many larger primes a single complete cover needs.}
+For an arbitrary sufficiently large integer $H$, put $\ell=\log H$,
+$\ell_2=\log\ell$, $d=8/125$ and
+$y=\lfloor\sqrt H\,\ell^{1+d}/10\rfloor$. If a finite set $P$ of
+distinct primes, with one class per prime, covers an interval of
+length $H$, then
+\[
+        |P\cap(y,\infty)|\gg y\ell_2/\ell
+                        \gg \sqrt H\,\ell^d\ell_2.
+\]
+Indeed fill any missing rows below $y$ with arbitrary residues
+and translate the interval. Their guaranteed stock is
+$\gg H\ell_2/\ell^2$. Every member of that stock must lie in an
+assigned class from $P\cap(y,\infty)$. For $y<p\le H^{3/4}$ the
+upper sieve in the index interval bounds each charge by
+$O(H/(p\ell))$. For $p>H^{3/4}$ the bound $H/p+1$ is already
+$O(H/(y\ell))$, even if $p>H$. Summing the per-prime cap gives
+the assertion. Consequently the largest completely covered length
+with at most $k$ prime classes, with arbitrary prime moduli, is
+\[
+        \ll \frac{k^2}{(\log k)^{16/125}(\log\log k)^2}.
+\]
+To invert the inequality, lengths $H\le k$ already satisfy this
+bound for large $k$. For $H>k$ both logarithms in the lower bound
+can be replaced by those of $k$. The same argument applies to
+the arbitrary-interval Jacobsthal function by taking the prime
+divisors of its modulus and allowing for the conventional offset
+of one. For the original cutoff at $x$ one may take $k=\pi(x)$.
