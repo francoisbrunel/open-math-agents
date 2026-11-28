@@ -2374,3 +2374,53 @@ This follows by putting each prime on the cheaper side. It applies
 to arbitrary successful covers, including the exceptional choices
 in the probability calculation. For $T$ the entire middle band
 the necessary condition is compatible with a cover.
+
+\paragraph{A power bound for a locally aligned early sieve.}
+Fix $1<\alpha<2$, take $H=\lfloor x^\alpha\rfloor$ and
+$z=\lceil\sqrt H\rceil$. Write $S$ for the actual survivors
+after the primes through $z$. Every complete cover must satisfy
+\[
+    |S|\le \bigl(2\log(1/(\alpha-1))+o(1)\bigr)\frac H{\log H}.
+\]
+Indeed each fresh row lies on a progression of length
+$J=H/p+O(1)\gg x^{\alpha-1}$. On its index interval every
+prime through $z$ still excludes one residue because $p>z$.
+Use the uniform upper sieve with constant $2+o(1)$ on this
+interval, whose length is at most $z$. Summing the row costs as
+above gives $2\alpha\int_{\alpha/2}^1 dt/(t(\alpha-t))
+=2\log(1/(\alpha-1))$ when normalized by $H/\log H$.
+Equivalently the $o(1)$ follows by using $2+\epsilon$ for
+every fixed $\epsilon>0$ before passing to the limit.
+
+For every integer center $1\le b\le H$, let $D_b$ consist of
+primes $p\le z$ where the chosen row differs from $b\bmod p$.
+Uniformly in $b$, every complete cover satisfies
+\[
+   \sum_{p\in D_b}\frac1{p-1}
+      \ \ge\ \frac{1-2\log(1/(\alpha-1))}{4}-o(1).
+\]
+For a proof, test the positions $b+q$ and $b-q$ inside the
+interval with $q>z$ prime. Their total count is
+$(1+o(1))H/\log H$ by the prime number theorem. This is uniform
+even near an endpoint: discard sides shorter than $H/(\log x)^2$,
+on the remaining sides the logarithm of the length is
+$(1+o(1))\log H$. Aligned early primes hit none of these positions.
+For each mismatched prime its classes for $q$ on the two sides
+are invertible. By the Brun--Titchmarsh inequality on each retained
+side, the loss is at most $(4+o(1))H/((p-1)\log H)$ in total:
+the progression denominators satisfy
+$\log(\text{side length}/p)\ge(1/2-o(1))\log H$ uniformly.
+For the stated inequality it suffices to consider bounded
+discrepancy sum, so the summed relative errors are harmless.
+Compare the resulting stock with the necessary upper bound.
+For Brun--Titchmarsh see Montgomery and Vaughan,
+\emph{The large sieve} (1973), \url{https://doi.org/10.1112/S0025579300004708}.
+
+In particular, once $\alpha>1+e^{-1/2}=1.60653065\ldots$,
+a completely aligned prefix through $\lceil\sqrt H\rceil$
+cannot cover the interval, even if every larger prime is
+assigned optimally. The same holds for any sequence of prefixes
+whose discrepancy sum relative to some local center tends to zero.
+At $\alpha=5/3$ the forced discrepancy mass is at least
+$(1-2\log(3/2))/4-o(1)$. The restriction to such prefixes
+is essential to this consequence.

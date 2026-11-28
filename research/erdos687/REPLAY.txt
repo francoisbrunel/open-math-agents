@@ -1076,3 +1076,12 @@ Additional two-sided interval information and the counting threshold
   results passed the native Lean axiom audit. The typical optimal coverage
   theorem and its deterministic implication for sparse middle-prime
   subcovers are derived in couverture_par_echelles_687.tex.
+
+  Compile ProfilDistinct687 after TranslationBandes687. Its limits
+  theorem sandwiches the optimal admissible union between the common
+  translate and the sum of uniform fiber capacities. VarianceFibres687
+  proves the single-step exponential bound with variance cost equal
+  to the product of the mean and the fiber cap. These two lemmas pass
+  the standard native audit. The final power-scale section of the
+  paper derives a necessary density bound for all covers and rules out
+  local alignment through the square root for alpha > 1+exp(-1/2).
