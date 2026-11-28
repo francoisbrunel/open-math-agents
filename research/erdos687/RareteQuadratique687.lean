@@ -45,7 +45,27 @@ theorem excess (s j : ℕ) : s ≤ j + s.choose (j+1) := by
       omega
     · omega
 
+/-- A relative occupancy deviation controls the number of vertices
+in that fiber, as needed when a random root replaces a random residue. -/
+theorem bad_incidence {u e z : ℝ} (hu : 0 ≤ u) (he : 0 ≤ e)
+    (bad : e*u ≤ |z-u|) : e^2*u*z ≤ (1+e)*(z-u)^2 := by
+  have az := abs_nonneg (z-u)
+  have eu := mul_nonneg he hu
+  have first := mul_nonneg (sub_nonneg.mpr bad) (add_nonneg az eu)
+  have second := mul_le_mul_of_nonneg_right bad (mul_nonneg he az)
+  have third := mul_le_mul_of_nonneg_left (le_abs_self (z-u)) (mul_nonneg (sq_nonneg e) hu)
+  have fourth : e*|z-u|^2=e*(z-u)^2 := by rw [sq_abs]
+  nlinarith only [first,second,third,sq_abs (z-u),fourth]
+
+theorem weighted_bad_sum {V : Type*} (bad : Finset V) (z u : V → ℝ)
+    {e : ℝ} (he : 0 ≤ e) (hu : ∀ v ∈ bad, 0 ≤ u v)
+    (gap : ∀ v ∈ bad, e*(u v) ≤ |z v-u v|) :
+    ∑ v ∈ bad, e^2*(u v)*(z v) ≤ (1+e)*∑ v ∈ bad, (z v-u v)^2 := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun v h => bad_incidence (hu v h) he (gap v h)
+
 end RareteQuadratique687
 #print axioms RareteQuadratique687.test_set
 #print axioms RareteQuadratique687.from_cap
 #print axioms RareteQuadratique687.excess
+#print axioms RareteQuadratique687.weighted_bad_sum

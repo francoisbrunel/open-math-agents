@@ -37,8 +37,10 @@ private theorem integrated (n : ℕ) :
       simp only [rankSum, Nat.mul_succ, Finset.sum_range_succ]
       ring
     simp_rw [eq]
-    rw [intervalIntegral.integral_add ((cont _).intervalIntegrable _ _)
-      (((continuous_mass _).add (continuous_mass _)).intervalIntegrable _ _),
+    have integrable : IntervalIntegrable
+        (fun t : ℝ => unitMass (2*n+1) t + unitMass (2*n) t) volume 1 2 :=
+      ((continuous_mass _).add (continuous_mass _)).intervalIntegrable _ _
+    rw [intervalIntegral.integral_add ((cont (2*n)).intervalIntegrable 1 2) integrable,
       ← pair (2*n) (by norm_num : (1:ℝ) ≤ 2) (le_refl _), ih, Finset.sum_range_succ]
     ring
 
@@ -67,7 +69,7 @@ theorem odd_ranks : HasSum (fun j : ℕ => unitMass (2*j+1) 2) (2*(∫ t : ℝ i
       rw [uIoc_of_le one] at hx
       exact (all_ranks hx.1.le hx.2).tendsto_sum_nat))
   have times : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
-    tendsto_atTop_mono (fun n => by omega) tendsto_id
+    tendsto_atTop_mono (fun n => by change n ≤ 2*n; omega) tendsto_id
   have h := (limit.comp times).div_const 2
   apply (hasSum_iff_tendsto_nat_of_nonneg (fun j => nonnegative _ _) _).mpr
   simpa [Function.comp_def, integrated, B, intervalIntegral.integral_const_mul,

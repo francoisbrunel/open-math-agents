@@ -1,6 +1,6 @@
 import BorneCoutNatif687
 import TransfertLimiteNatif687
-import ProgressionFine687
+import ProgressionParametree687
 
 namespace BorneProgression687
 open Filter OAI.Erdos970 ErdosBoundaryIntegral Erdos970Dependency.InvariantCostBound
@@ -15,7 +15,7 @@ theorem upper_of_root {b d : ℝ} (bp : 0 < b) (src : b < rootCoefficient687)
   exact TransfertLimite687.transfer_with (by norm_num : (1:ℝ) < 10001/10000)
     (by norm_num) hd hh room
     (BorneProduit687.stock bp (BorneCoefficient687.source_of_lt bp src) hd hh)
-    (ProgressionFine687.uniform_progression_with (θ := 1/10000) (η := 1/10000)
+    (ProgressionParametree687.uniform_progression_with (θ := 1/10000) (η := 1/10000)
       (by norm_num) (by norm_num) (by norm_num) hd hh)
 
 theorem upper : (fun x : ℕ => (Erdos687.Y x:ℝ)) =O[atTop]

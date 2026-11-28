@@ -2555,6 +2555,50 @@ incidences are $o$ of the total even without a restriction.
 This transfer of typicality does not require a second-moment
 bound for the discarded tail.
 
+\paragraph{Degree available from revealing different prefixes for different colors.}
+A scale-dependent exposure changes the degree calculation for this
+mixed layer. Reserve all primes $p\in(x/L^\alpha,x]$, with fixed
+$0<\alpha<1$, for final choices; stop the tilt below that band.
+For each such $p$ expose the preliminary rows up to
+$W_p=(\log L)^b(x/p)^a$, with fixed $a,b>0$. This calculation
+assumes that the independent homogeneous tilt is used above the
+smallest of these cutoffs. For a target $n=mq$ as above, conditional
+on its survival of the exposed prefix, its probability of surviving
+the remaining tilted rows is uniformly
+\[
+ s_{p,n}=(1+o(1))e^\gamma\,t\log W_p/L.
+\]
+Indeed the omitted part of the exponential integral above
+$x/L^\alpha$ is $o(1)$ and the extra divisibility factor for $m$
+lies between $B^{-\tau}$ and one. Here $t\asymp\log_3 x$.
+Consequently
+\[
+  \sum_p \frac{1}{p\,s_{p,n}}
+     \sim\frac{e^{-\gamma}}{at}
+        \log\!\left(1+\frac{a\alpha\log L}{b\log\log L}\right)
+     \sim \frac{e^{-\gamma}\log_3 x}{at}.
+\]
+Partial summation with the prime number theorem gives the integral
+of $1/(b\log\log L+au)$ from $u=0$ to $\alpha\log L$,
+using $u=\log(x/p)$ and $\log p=(1+o(1))L$ uniformly.
+
+This quantity has an exact interpretation for the usual
+inverse-probability weighting of proposed labels. If the prefix
+labels of color $p$ containing $n$ have total raw weight at most
+$1/p$, condition on the prefix and on final survival of $n$.
+A label $E$ containing $n$ with positive subsequent survival
+probability $\pi_E$ contributes its raw weight divided by $s_{p,n}$
+in conditional expectation, since its survival implies that of $n$.
+Labels of zero survival probability give no usable contribution.
+The displayed sum thus bounds the expected total degree for that
+normalization, without any joint concentration assumption between
+the prefix histories. With $a\ge1$ and
+$t\ge(1-o(1))\log_3x$ it is at most $e^{-\gamma}+o(1)$.
+Across this wider color band a constant-factor excess over uniform
+residue weights would change the first-moment comparison; establishing
+such weights with the required joint survival and overlap estimates
+is a separate arithmetic problem.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.
