@@ -74,8 +74,7 @@ private theorem step (n : ℕ) {S b : ℝ} (hs : 0 ≤ S) (h1 : 1 ≤ b) (h2 : b
   simp_rw [sub_div, Finset.sum_div]
   have sums : IntervalIntegrable (fun x : ℝ => ∑ i ∈ Finset.range n,
       scalarTailMass i (S+x) x/x) volume 1 b := by
-    simpa only [Finset.sum_apply] using
-      (IntervalIntegrable.sum (Finset.range n) (fun k _ => (c k).intervalIntegrable (μ := volume)))
+    exact (continuousOn_finsetSum (Finset.range n) (fun k _ => c k)).intervalIntegrable
   rw [intervalIntegral.integral_sub f.intervalIntegrable sums,
     intervalIntegral.integral_finsetSum (fun k _ => (c k).intervalIntegrable)]
   ring

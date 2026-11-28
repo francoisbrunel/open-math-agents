@@ -1197,6 +1197,100 @@ $N L A/x=O(k)$ and $Nk^{-4}=o(x/(LA))$. Transferring these
 moment bounds from independently retained sifted integers to the
 actual primes is the unresolved step.
 
+\paragraph{Unconditional overlap control for ordinary primes at fixed rank.}
+There is an actual-prime result for both the supply and the distribution
+of roots if the label size $j$ is fixed. Let $\mathcal H$ be any fixed
+admissible set of $j$ distinct nonnegative offsets containing $0$,
+let $H=\max\mathcal H$, $L=\log x$, and take $L^{1/2}\le B\le L^2$,
+$X=xB$, $I=(x,X-Hx]$, $J=(3x/4,x]$. For each prime $p\in J$ use
+the labels $\{n+hp:h\in\mathcal H\}$ consisting wholly of primes,
+with $n\in I$. Each label occupies one residue modulo its color.
+There are weights of sum at most one at each color, of total weight
+$x^{-1+o(1)}$ or less per residue, giving degree at least
+\[
+ (1-o(1))\frac{j\,|J|}{|I|}
+\]
+to every target prime except $O_{\mathcal H}(N L^{-1/4}+x/L)$ of
+them. Here $N=\pi(X)-\pi(x)$ and $|I|,|J|$ denote real lengths.
+The degree is on the scale $j|P_Q|/N$, where $P_Q=J\cap\mathbb P$.
+All constants and thresholds in this assertion may depend on the
+fixed template.
+
+Write $\mathfrak S$ for the singular series of the two-variable forms
+$p,n+h p$ ($h\in\mathcal H$). It is positive by admissibility and
+finite by pairwise linear independence. At a prime $s$, conditional on
+$p\ne0\bmod s$, the count of admissible $n$ depends only on the
+set $\mathcal H\bmod s$ and not on $p$, by scaling $n$ by $p$.
+If two templates use the same $p$ and independent variables $n,n'$,
+their normalized local factor is exactly the square of the first one.
+Indeed the normalized single factor for the shared prime averages
+to one, while the other local factors have a constant conditional
+mean. The same assertion holds for any two templates sharing a
+fixed marked root variable $\ell$, with otherwise independent prime
+colors $p,q$. For a mark $h$ use the forms
+$\ell,p,\ell+(h'-h)p$ for $h'\ne h$. Scaling $p$ by $\ell$ gives
+constant conditional mean when $\ell\ne0\bmod s$. The invertible
+change $\ell=n+hp$ identifies its local factor with the original
+one, for every mark. Thus the mixed marked-template second moment
+also has singular series $\mathfrak S^2$, including for different marks.
+
+Apply \href{https://arxiv.org/pdf/2312.10772}{Leng, \emph{Efficient
+equidistribution of nilsequences}}, the quantitative theorem on
+linear equations in primes, to these first- and second-moment
+systems in two or three variables. The coefficient vectors are
+pairwise linearly independent after the single shared form is listed
+only once. The boxes for the common-color calculation have
+$p\in J$, $n,n'\in I$; for the shared-root calculation use
+$\ell\in I'=(x+Hx,X-Hx]$, $p,q\in J$. All designated anchors of
+these interior roots are in $I$. Every prime form is between
+$3x/4$ and $X$. The stated absolute error $O_{\mathcal H,T}(X^dL^{-T})$
+in dimension $d\le3$ permits arbitrary fixed $T$, so it absorbs
+the different box side lengths and all logarithmic weights.
+Prime powers of exponent at least two in one form cost at most
+$O_{\mathcal H}(X^{d-1/2}L^{2j+4})$ in weighted sums, by fixing
+the other coordinates. On the actual primes, replacing each
+logarithm by $L$ has relative error $O_{\mathcal H}(\log L/L)$.
+
+In detail, let $M_p$ count the labels of color $p$, and $Z_\ell$
+count the labels through an interior prime across all colors and all
+marks. Put $M=\mathfrak S|I|/L^j$ and $Z=j\mathfrak S|J|/L^j$.
+The moments just evaluated give
+\[
+ \frac{\sum_{p\in J\cap\mathbb P}(M_p/M-1)^2}{|J\cap\mathbb P|}
+ +\frac{\sum_{\ell\in I'\cap\mathbb P}(Z_\ell/Z-1)^2}{|I'\cap\mathbb P|}
+ \ll_{\mathcal H}\frac{\log L}{L}.
+\]
+For instance the rooted second moment has $j^2$ terms, each with
+volume $|I'||J|^2$ and $2j+1$ prime forms. The common-color
+second moment has volume $|J||I|^2$ and also $2j+1$ prime forms.
+The single prime normalizations follow from the prime number theorem.
+Put $\eta=L^{-1/10}$. Discard colors with $M_p>(1+\eta)M$;
+their proportion is $O_{\mathcal H}(L^{-4/5}\log L)$.
+Their fraction of all labels is of the same order by
+$\mathbb E[|U-1|\mathbf1_{U>1+\eta}]
+\le\eta^{-1}\mathbb E[(U-1)^2]$ applied to $U=M_p/M$.
+They remove at most $O_{\mathcal H}(j|J\cap\mathbb P|M L^{-4/5}
+\log L)$ marked incidences. Hence the proportion of interior roots
+losing more than $\eta Z$ incidences is
+$O_{\mathcal H}(L^{-7/10}\log L)$, using
+$|J\cap\mathbb P|jM\asymp |I'\cap\mathbb P|Z$.
+The same second-moment bound controls roots initially below
+$(1-\eta)Z$. The boundary contains $O_{\mathcal H}(x/L)$ primes
+by the prime number theorem at its endpoints with classical error
+(or the short-interval upper sieve on segments of length $O_H(x)$).
+Give each remaining label weight $1/((1+\eta)M)$.
+Each residue has at most $O(B)$ anchors; this proves the cap
+and the claimed lower bound $(1-O(\eta))Z/M$.
+
+The argument applies by diagonalization to some unbounded label
+size growing sufficiently slowly with $x$: choose one fixed admissible
+template at every integer rank and increase the thresholds until all
+preceding estimates hold with vanishing relative errors and the
+exceptional count is $o(x/(LA))$. For $B\asymp L$, no rate close to
+the required $j\asymp(\log L)\log\log L$ follows. This accounts for
+overlap for genuine primes at small ranks without extrapolating the
+fixed-complexity prime theorem to the required growing ranks.
+
 \paragraph{How many prime clusters per color are actually needed?}
 There is a substantially smaller sufficient supply in the factorial-moment
 criterion. Keep its cross-color inequality and its value of $k$. Write
