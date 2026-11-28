@@ -930,6 +930,7 @@ Additional two-sided interval information and the counting threshold
   upper theorem gives Y(x) = O(x^2/(log x)^2.128). Both native
   Lean 4.34.1 audit outputs list only propext, Classical.choice
   and Quot.sound.
+
   VoisinagesFacteurs687 imports MomentsFacteurs687. Its count theorem
   bounds the actual cardinality of a union of integer translates by
   a prime Euler product and counts overlaps just once. Native Lean
@@ -1063,3 +1064,15 @@ Additional two-sided interval information and the counting threshold
   at least the certified fraction of any prescribed set of positions.
   Native audits of disjoint_at and packing list propext, Classical.choice
   and Quot.sound.
+
+  Compile SerieDickman687 after FacteursDickman687. Compile CoutFerme687
+  after SerieDickman687, MasseGrilles687, MasseRenouvellement687 and
+  SurplusLibre687. CoutFerme687.dickman proves the mass equals exp(gamma)
+  and CoutFerme687.upper proves the unrestricted bound for every fixed
+  0 < s <= 1 strictly below the explicit ratio displayed in the paper.
+  Compile DoubleTranslation687 after TranslationBandes687 and InverseNatif687
+  for the two-band overlap and reserve-prime completion theorem. Compile
+  TemoinsTriples687 for the pair/triple obstruction. Each of these named
+  results passed the native Lean axiom audit. The typical optimal coverage
+  theorem and its deterministic implication for sparse middle-prime
+  subcovers are derived in couverture_par_echelles_687.tex.

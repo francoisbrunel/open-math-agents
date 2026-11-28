@@ -2238,3 +2238,139 @@ The two assignments serve different extremal purposes. Any
 automatic overlap discount aimed at the worst coverage must
 use information on the sizes of the selected rows beyond these
 unconditional stock and interval hypotheses.
+
+For testing the required discount at high charge, let $M$ be the
+sum of all row sizes on $S$, $U$ the union size, $E$ the number
+of unordered pairs of rows counted at a common survivor, and
+$T$ the analogous count of triples at the same survivor. Then
+for every integer $r\ge1$,
+\[
+   r(r+1)(M-U)\ \ge\ 2(2r-1)E-6T .
+\]
+At a point of multiplicity $m\ge1$ the difference between the
+two sides is exactly $(m-1)(m-r)(m-r-1)\ge0$, and at $m=0$
+both sides vanish. Consequently $U<|S|$ follows if the difference
+between total charge and this certified discount is smaller than
+$|S|$. Choosing $r$ to bracket $2+3T/E$ between $r$ and $r+1$
+(when $E>0$) gives the best of these bounds: subtraction of the
+discounts at $r+1$ and $r$ changes sign at that mean. Equality
+holds when all multiplicities at least two belong to $\{r,r+1\}$.
+In the preceding two-translate construction $T=0$ and the
+discount with $r=2$ is exact. This criterion isolates a missing
+uniform arithmetic estimate on configurations whose total
+charge reaches $|S|$; the finite inequality alone supplies none.
+
+\paragraph{Exact optimal late coverage for typical early residues.}
+With $x,z,H,\theta$ as above, sample the rows up to $z$ independently
+and uniformly, and then freely optimize \emph{all} later rows together.
+If $S$ is the early survivor set, the maximum number of its elements
+covered by the late rows is
+\[
+              \bigl(\log(1/\theta)+o(1)\bigr)|S|.
+\]
+The following proof also permits arbitrary simultaneous optimization
+of the smallest primes. Put $L=\log x$, fix $0<\delta<2\theta-1$,
+let $w=x^{\delta/(1000\log L)}$, and $v=w/L^6$. Except with probability
+$O(\exp(-c w/L^4))$ over the middle primes $v<s\le z$, the assertion
+holds simultaneously for \emph{every} choice at $s\le v$. All implied
+constants here may depend on $\theta,\delta$.
+
+Test the full interval and every progression in it modulo each prime
+$z<p\le x$. There are $O(x^2)$ tests and the number $J$ of positions
+in each is $\ge x^\delta$ eventually. For fixed choices through $w$
+the count remaining in a test is
+$J\prod_{s\le w}(1-1/s)+O(J/L^4)$, uniformly. To see this, use
+the adjacent odd and even Bonferroni truncations of orders within two
+of $100\log L$. Each intersection for $j$ small primes differs from
+$J/\prod s$ by at most one by CRT on the progression indices.
+The total rounding error is $O((2w)^{100\log L+2})=o(J/L^4)$.
+Writing $\lambda=\sum_{s\le w}1/s\le 2\log L$ for large $x$,
+the consecutive deterministic product truncations differ by at most
+$\lambda^k/k!\le(e\lambda/k)^k=o(L^{-4})$ at these orders.
+
+Now expose the independent uniform rows for $w<s\le z$.
+The conditional expected final count equals the number currently
+alive times the product of the unexposed survival factors $1-1/s$.
+At an exposure write $D$ for the number deleted and $N$ for the
+number previously alive. Conditional on the past,
+$0\le D\le J/s+1$, $\mathbb E D=N/s$, and the martingale increment
+is $N/s-D$ times a deterministic factor in $[0,1]$.
+Hence its absolute value is at most $J/w+1$, and the sum of its
+conditional variances is at most
+\[
+    \sum_{w<s\le z}(J/s+1)J/s\ll J^2/w+JL .
+\]
+Freedman's two-sided tail bound, applied at $J/L^2$, gives
+$O(\exp(-c w/L^4))$ per test. See D.~Freedman,
+\emph{On Tail Probabilities for Martingales} (1975),
+\url{https://doi.org/10.1214/aop/1176996452}.
+Conditional on arbitrary fixed choices on $(v,w]$, the same bound
+applies whatever is chosen through $v$. Union bound over the
+$O(x^2)$ tests and at most $\exp(O(v\log v))$ small-prefix choices;
+both logarithmic costs are $o(w/L^4)$.
+
+Thus all individual fiber counts are
+$J\prod_{s\le z}(1-1/s)+O(J/L^2)$, including the full stock.
+The main density is $\asymp 1/L$ by Mertens. Summing the largest
+possible fiber at each fresh prime gives the upper fraction
+$\log(1/\theta)+o(1)$, since $J=H/p+O(1)$ on those fibers and
+$\pi(x)=o(H)$. The common-translate disjoint packing gives the
+matching lower fraction on the same event. This is a statement
+about the typical middle-prime choices; proving a worst-case
+upper bound for $Y$ still requires treating the exceptional ones.
+
+The same exact typical fraction persists substantially closer to
+linear length. For instance take a fixed $1/2<\theta<1$, $z=x^\theta$
+and $H=\lceil x\exp(1000\log L\,\log\log L)\rceil$. Then $2H<z^2$
+eventually. Use $w=L^8$ and $v=L^2$. The smallest tested length
+is now at least $\frac12\exp(1000\log L\,\log\log L)$.
+Use the two adjacent Bonferroni orders near $50\log\log L$.
+Now $\lambda=\sum_{s\le w}1/s\le 2\log\log L$ and the rounding
+error $O((2w)^{50\log\log L+2})$ is $o(J/(\log L)^3)$.
+The product-truncation error is also $o((\log L)^{-3})$.
+This gives relative error $o(1)$ at the small sieve since
+$\prod_{s\le w}(1-1/s)\asymp1/\log L$. The subsequent independent
+thinning preserves this relative error in the mean. The same
+variance computation at deviation $J/L^2$ gives exceptional
+probability $O(\exp(-cL^4))$ after optimizing both ends.
+More generally only the lower bound on $H/x$ and the product
+condition $2H<z^2$ have been used in this last argument.
+
+For both versions, the uncovered count is asymptotic to
+$(1-\log(1/\theta))H\prod_{s\le z}(1-1/s)$ after optimal fresh
+choices. One may also alter $o(v/L)$ intermediate residues after
+seeing the sample: replacing one old row can newly cover at most
+$H/v+1$ positions. This estimate applies to the minimum final
+uncovered count even if the small and fresh rows are reoptimized,
+because it holds for each fixed assignment of those rows.
+
+There is a deterministic consequence for \emph{every} putative
+complete cover in either regime. Allow all small and fresh primes,
+and let $T\subset(v,z]\cap\mathbb P$ be any set of middle primes
+whose rows suffice together with those two ends. For every partition
+$T=A\sqcup B$, one has at least one of
+\[
+    \sum_{p\in A}\log p\gg w/L^4,\qquad
+    \sum_{p\in B}\frac1p\gg\frac{\log v}{L}.
+\]
+Indeed a random middle assignment agrees with the prescribed
+classes on $A$ with probability $\exp(-\sum_A\log p)$. If this
+exceeds the exceptional probability, some agreeing assignment
+leaves $\gg H/L$ positions for the given end rows. Every one of
+these must belong to a prescribed row in $B$. Within such a row
+the number avoiding the fixed primes through $v$ is
+$O(H/(p\log v))$, uniformly in its residue: apply the same
+small-sieve truncation on its index interval of length $H/p+O(1)$.
+Here $H/z$ is polynomial in $x$; in the power-length regime its
+exponent exceeds $\delta$, and in the near-linear regime $v=L^2$.
+Summing these capacities proves the second alternative.
+In particular, up to constants depending on the fixed exponents,
+\[
+  \sum_{p\in T}
+  \min\!\left\{\frac{L^4\log p}{w},\frac{L}{p\log v}\right\}
+  \gg 1.
+\]
+This follows by putting each prime on the cheaper side. It applies
+to arbitrary successful covers, including the exceptional choices
+in the probability calculation. For $T$ the entire middle band
+the necessary condition is compatible with a cover.
