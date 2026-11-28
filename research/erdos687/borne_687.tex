@@ -1071,6 +1071,108 @@ immédiatement précédente et faire tendre cette extrémité vers $T$.
 La valeur $2.183$ ci-dessus est ici celle du calcul de référence;
 la comparaison arithmétique complète à ces deux seuils reste à vérifier.
 
+\paragraph{Deux extrémités, sans restriction sur les changements de profil.}
+Soit $N$ pair. À chaque premier $s\le x$, choisissons librement
+la classe de $0$ ou celle de $N$. Il existe $\delta>0$ absolu tel que,
+pour tout $N$ pair assez grand et $x\le N^{10/19+\delta}$, ces
+classes laissent $\gg C(N)N/(\log N)^2$ entiers de $(0,N)$.
+Ici $C(N)=C_2\prod_{s\mid N,\ s>2}(s-1)/(s-2)$, le produit
+portant sur les premiers et $C_2=\prod_{s>2}(1-1/(s-1)^2)>0$.
+
+Le mécanisme fini est le suivant. Si $N=\ell+m$ avec $\ell>x$
+premier et si $m$ possède au plus un diviseur premier distinct
+$\le x$, alors $\ell$ et $m$ ne peuvent pas être tous deux couverts.
+En effet couvrir $\ell$ exige une classe de droite à un premier
+divisant $m$, alors que couvrir $m$ exige une classe de gauche à un
+tel premier. Si c'est le même premier, les deux classes sont
+distinctes car il ne divise pas $\ell$. Un entier non couvert peut
+être associé à au plus deux témoins $\ell$, lui-même et son reflet.
+
+Le théorème 1.1 de \href{https://arxiv.org/html/2606.05224v2}
+{Li et Liu, \emph{Theorem $(1+1.9)$ on the Goldbach Conjecture}},
+donne $\gg C(N)N/(\log N)^2$ valeurs distinctes de $\ell$ avec
+$N=\ell+rq$, $r=1$ ou premier, $q$ premier et $r^{10}\le q^9$.
+En écartant $\ell\le N^{1-\delta}$ ou $N-\ell\le N^{1-\delta}$,
+on perd au plus $2N^{1-\delta}+2$ témoins. Si $q\le x$, le cas
+$r=1$ disparaît pour $\delta$ petit, et le premier $r$ appartient à
+\[
+ N^{9/19-2\delta}<r\le N^{9/19+9\delta/10}.
+\]
+À $r$ fixé, $q$ et $N-rq$ sont premiers. Le crible supérieur en
+dimension deux, appliqué aux entiers $q\le Z=N/r$, en compte
+$O(C(N)Z/\log^2 N)$, uniformément pour $\delta\le1/100$.
+En effet, si $r\mid N$ aucun témoin retenu n'existe. Sinon le nombre
+de racines interdites est deux sauf aux premiers divisant $rN$,
+où il vaut un. Le facteur supplémentaire au premier $r$ est borné
+par deux. On peut cribler jusqu'à $Z^{1/100}$ par le majorant de
+Selberg avec diviseurs jusqu'à $Z^{1/3}$. Dans le produit de
+normalisation l'espérance de $\log d$ est alors au plus
+$(2+o(1))\log(Z^{1/100})$, donc une proportion fixe de la masse
+est conservée en $d\le Z^{1/3}$. Le reste
+$O(Z^{2/3}(\log Z)^{O(1)})$ est négligeable. Les deux formes
+premières des témoins retenus dépassent le seuil de crible pour
+$N$ assez grand: $\ell>N^{1-\delta}$ et $q\ge r$.
+Mertens borne la somme des $1/r$ dans la fenêtre ci-dessus par
+$O(\delta)+o(1)$ avec constante absolue. En fixant $\delta$
+assez petit après la constante du crible, les témoins avec $q\le x$
+coûtent moins de la moitié du minorant de Li et Liu. Les autres
+donnent le résultat par réflexion. Le simple cas de tout exposant
+$\theta<10/19$ se déduit déjà de $q^{19}\ge(N-\ell)^{10}$,
+sans crible supérieur complémentaire.
+
+Il existe aussi un cas centré sur deux entiers distants de $2$.
+Si l'intervalle contient $[b-X,b+2+X]$, les deux positions
+$b-\ell$ et $b+2+\ell$ échangent les distances $\ell$ et $\ell+2$
+aux centres $b,b+2$. Le théorème 1.2 du même article fournit
+$\gg X/(\log X)^2$ premiers $\ell\le X$ pour lesquels
+$\ell+2=rq$ avec $r=1$ ou premier et $r\le q^{3/4}$.
+La même exclusion, cette fois dans
+$X^{3/7-2\delta}<r\ll X^{3/7+3\delta/4}$ avec formes premières
+$q,rq-2$, donne une puissance $4/7+\delta$ pour le seuil $x$.
+Les constantes $\delta$ des deux assertions peuvent être différentes.
+Dans les deux cas, on peut encore changer arbitrairement les lignes
+d'un ensemble $E$ satisfaisant $\sum_{s\in E}1/s=o(1/\log N)$
+(respectivement $o(1/\log X)$): chaque ligne affecte au plus
+$O(N/(s\log N))$ témoins par le crible supérieur à une dimension
+sur les deux progressions de la variable première $\ell$. Une classe
+nulle de cette variable ne coûte aucun des grands premiers retenus.
+Ces deux résultats utilisent la symétrie des positions dans l'intervalle.
+
+Pour les extrémités $0,N$ on peut même tolérer
+$\sum_{s\in E}1/s\le c_0$ pour une constante absolue $c_0>0$.
+Il faut pour cela garder la rugosité des témoins dans la preuve de Li et Liu.
+Dans leur (4.6) le poids est nul lorsque le plus petit facteur premier
+de $N-\ell$ est inférieur à $N^\alpha$. Les cas de leur preuve
+montrent point par point qu'il est majoré par l'indicatrice des
+témoins comptés dont tous les facteurs de $N-\ell$ sont au moins
+$N^\alpha$. Leurs (4.9) et (4.12) partent de cette même inégalité
+aux seuils $\kappa$ et $\sigma$. Dans (4.19)--(4.21) ils en
+additionnent les minorants à plusieurs seuils, tous supérieurs
+à $1/21$. On peut donc remplacer chaque occurrence du compteur à
+gauche de ces inégalités par le compteur restreint à
+$P^-(N-\ell)\ge N^{1/21}$. Les expressions de droite et leurs
+estimations ultérieures sont identiques. La suppression des deux
+bords et des $q\le x$ ci-dessus s'applique à ces témoins restreints.
+
+Pour une classe modifiée à $s\in E$, les deux congruences possibles
+de $\ell$ sont $\ell\equiv a_s$ et $\ell\equiv N-a_s\bmod s$.
+On peut laisser parmi les lignes ordinaires toute classe qui est
+déjà celle de $0$ ou de $N$. À chacune des autres congruences,
+appliquons le crible supérieur aux deux formes $\ell,N-\ell$
+sur la progression. Sa longueur $Z\asymp N/s$ vérifie
+$Z\gg N^{0.45}$ pour $\delta\le1/100$. Les deux formes des
+témoins retenus évitent les premiers $\le Z^{1/100}$. Les nombres
+de racines sont les mêmes que dans le crible de dimension deux
+ci-dessus, sauf au premier $s$ qui est omis. Pour $s>2$,
+omettre ce premier multiplie la constante par au plus
+$(1-2/s)^{-1}\le3$. On prend $c_0<1/2$ pour exclure $s=2$.
+Le nombre de témoins perdus est donc
+$O(C(N)N\sum_{s\in E}1/s\,/\,\log^2 N)$, uniformément dans les
+classes modifiées. Choisir $c_0$ après ces constantes conserve
+une proportion fixe des témoins. En particulier une couverture complète,
+dans cette plage, exige une masse réciproque au moins $c_0$ de
+lignes dont la classe diffère de celles des deux extrémités.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et

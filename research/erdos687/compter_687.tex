@@ -507,6 +507,52 @@ the original law now gives $A_0/\bar A=\mathbb E_\nu(A_0/A_Q)
 \ll1/v$. The proof tests the same set of candidate integers for every
 realization of $Q$, which is essential when the zero choices are correlated.
 
+\paragraph{A stronger obstruction for a deterministic or concentrated zero set.}
+Keep the same marginal and exception assumptions, take $w=L^a$ for a
+fixed $a>0$, and suppose $L^\delta\le B\le L$ for fixed $\delta>0$.
+If a particular set of zero rows $Q$ has probability
+$\alpha>C/(L A_Q)$, then
+\[
+             A_Q\gg_{a,\delta} A_0\,\frac{\log B}{\log\log B}.
+\]
+In particular this applies to a deterministic zero set for large $x$.
+If a positive proportion of the law is carried by
+$o(\log w)$ possible sets, the same lower bound holds for $\bar A$
+up to a constant depending also on that proportion.
+
+Indeed, fix such an atom and put
+$v=\lfloor c\log B/\log\log B\rfloor$ with $0<c<\min(a,1)/10$.
+If the reciprocal mass of primes outside $Q$ in
+$(X^{1/v},\sqrt X]$ is less than $3/4$, Mertens already gives
+$A_Q/A_0\gg v$. In the other case let $\mathcal P$ consist of all
+primes in $(w,\sqrt X]\setminus Q$. Theorem 1.1 of
+\href{https://arxiv.org/abs/1509.02371}{Matom\"aki and Shao},
+with $u=2$ and $\epsilon=1/2$, gives
+\[
+  \Psi(X;\mathcal P)\gg X e^{-2v\log v}
+                  \prod_{p\le X,\,p\notin\mathcal P}(1-1/p).
+\]
+Multiplying the Euler product by $A_Q$ gives $\gg 1/L$:
+below $w$ and above $\sqrt X$ use Mertens, and in between
+$(1-1/(p-1))/(1-1/p)=1-1/(p-1)^2$ has a product bounded away from
+zero. The additional factors of $A_Q$ for $\sqrt X<p\le x/2$
+also have a product bounded below absolutely. We may assume
+$A_Q\le A_0v$, as the opposite inequality suffices. Discarding
+$n\le x$ and nonsquarefree $n$ costs at most
+$A_Q(x+O(X/w))=o(X B^{-2c}/L)$ after weighting. Here
+$A_Q L\ll v\log w$, $B\ge L^\delta$, and $B^{2c}\le L^{2c}$.
+Every remaining integer is a composite in $(x,X]$ with no prime
+factor in $Q$, hence has unconditional survival at least
+$\alpha A_Q>C/L$. They must all belong to the deterministic exception
+set. Their unconditional expected surviving mass is
+$\gg\alpha X B^{-2c}/L$. Since $C>0$ is fixed and
+$\alpha>C/(L A_Q)\gg 1/(v\log w)$, this exceeds the allowed
+$O(x/L)$ as $x$ grows. This rules out the second case when
+$A_Q\le A_0 v$. Finally, among $o(\log w)$ atoms the total
+probability of those failing $\alpha>C/(L A_Q)$ is $o(1)$,
+since $A_Q\ge A_0\gg\log w/L$. Averaging over the others proves
+the assertion for a concentrated law.
+
 \paragraph{Enlarging the initial zero interval.}
 The same obstruction on $t$ holds for every varying
 $L^2\le w\le x/2$ under the preceding assumptions on $t,B$.
