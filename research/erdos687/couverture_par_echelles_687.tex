@@ -2498,3 +2498,97 @@ nonpositive the result follows directly; otherwise all relative
 errors in the subtracted main term are uniform. This incorporates
 the overlap of the smallest rows even for residue choices depending
 on the center and the full interval.
+
+\paragraph{Removing all the very small rows from the discrepancy bound.}
+Fix $1<\alpha<2$ and $0<\eta\le 1/2$. For every $\xi>0$ there is
+$0<\delta<\eta$ such that for all sufficiently large $x$, every
+complete cover and every local center $b$ must satisfy
+\[
+ \sum_{\substack{p\in D_b\\ H^\delta<p\le H^\eta}}\frac1{p-1}
+ \ge 1-C_\alpha-\log(1/(2\eta))-\xi .
+\]
+In particular at $\alpha=5/3$, $\eta=5/12$ the limiting right side
+before slack is $1-2\log(3/2)-\log(6/5)>0.00674$.
+All rows through $H^\delta$ are free. The extra ingredient over
+testing prime distances is summing over their possible small factors.
+
+Take $0<e<1/100$ and then $\delta$ sufficiently small in terms of
+$e,\eta$. Let $D=D_b\cap[2,H^\delta]$. Test distances $mq$ with
+$q>z$ prime, $m\le H^e$ supported on $D$. Distinct pairs give
+distinct distances since $q>\sqrt H$. On either side of length
+$h\ge H/(\log H)^2$ the prime $q$ ranges up to $h/m$. A prime in
+$D$ dividing $m$ never hits the chosen position, while $r\in D$
+not dividing $m$ forbids one reduced class of $q$. Early aligned
+primes all miss: none divide $m$ or $q$. Put
+\[
+  V_m=\prod_{r\in D,\ r\nmid m}(1-1/(r-1)).
+\]
+Terms with $V_m=0$ contribute nothing. For integers supported on $D$,
+$V_m/m$ is a probability mass: its Euler factor at $r$ assigns
+weight $1-1/(r-1)$ to valuation zero and $r^{-j}$ to valuation
+$j\ge1$. The expected logarithm is
+$\sum_{r\in D}r\log r/(r-1)^2\ll\delta\log H+1$
+by the prime harmonic sum with logarithmic weight. Markov's inequality
+therefore gives $\sum_{m\le H^e}V_m/m\ge 1-O(\delta/e)-o(1)$,
+uniformly even when every small row is changed.
+
+Apply the lower fundamental lemma of dimension one to the small
+forbidden reduced classes on primes $q$, with level $H^e$. The
+dimension condition follows from $g(r)\le1/(r-1)$ for the odd primes;
+in the nonzero terms the prime 2 has no forbidden reduced class.
+For $e/\delta$ sufficiently large the relative error is at most $e$.
+Bombieri--Vinogradov bounds the summed remainder at fixed $m$ by
+$O((h/m)/(\log H)^4)$, uniformly in $b$ and the residue choices.
+Discarding $q\le z$ costs at most $O(H^ez)$ over all $m$.
+Since $\operatorname{li}(h/m)$ is between
+$(1-o(1))h/(m\log H)$ and $(1+O(e)+o(1))h/(m\log H)$,
+the two retained sides yield at least
+$(1-O(e+\delta/e)-o(1))H/\log H$ positions after these small rows.
+
+For a changed $H^\delta<p\le H^{1/2-2e}$ we have $p\nmid m$.
+Its charge on these witnesses imposes one additional reduced class
+of $q$ modulo $p$. The upper fundamental lemma at the same level
+has main term at most $(1+e)V_m\operatorname{li}(h/m)/(p-1)$.
+Sum its errors over $p$ before summing over $m$: a modulus $pd$
+occurs once, since $d$ is supported on primes at most $H^\delta$.
+It is at most $H^{1/2-e}$, below
+$\sqrt{h/m}/(\log H)^B$ for every fixed $B$ eventually. Thus the
+total absolute remainder is $o(H/\log H)$ by Bombieri--Vinogradov.
+The sum of both sides' charges in this band is at most
+$(1+O(e))H/\log H$ times its discrepancy mass, plus $o(H/\log H)$.
+
+For $H^{1/2-2e}<p\le z$ a uniform constant in place of $1+O(e)$
+suffices. On the $q$ progression of step $p$ sieve by primes through
+$H^u$, for a sufficiently small absolute $u>0$ and $\delta<u$.
+Exclude the zero class at every sieving prime and one additional
+nonzero class at $r\in D$ not dividing $m$. These are distinct,
+and the product of the retained densities is
+$V_m\prod_{r\le H^u}(1-1/r)\ll V_m/\log H$ (products indexed by primes).
+The upper sieve in dimension at most two with level $H^{1/8}$
+therefore bounds this charge by
+$O(hV_m/(mp\log H))+O(H^{1/8}(\log H)^{O(1)})$;
+each squarefree modulus $d$ has at most $2^{\omega(d)}$ residue
+classes and each class has rounding error at most one. All these
+rounding errors summed over $p,m$ are $o(H/\log H)$. The sum of
+$V_m/m$ is at most one, and this band has reciprocal prime mass
+$O(e)+o(1)$, so it removes only $O(e)H/\log H+o(H/\log H)$.
+The sieve constants here are independent of $e$ and $\delta$.
+For the upper and lower fundamental lemmas see Diamond--Halberstam,
+\emph{A Higher-Dimensional Sieve Method}, Chapter 4,
+\url{https://www.cambridge.org/core/books/abs/higherdimensional-sieve-method/fundamental-lemma/ADA0817360576D0B04B600E5A64DBE33}.
+
+Any remaining witnesses must fit the late capacity
+$(C_\alpha+o(1))H/\log H$. If the middle discrepancy mass already
+exceeds one there is nothing to prove for $\eta=1/2$; otherwise
+the relative errors cost $O(e)$. Take $e$ and then $\delta/e$
+sufficiently small. This proves the assertion for $\eta=1/2$.
+Discarding the band above $H^\eta$ costs at most
+$\log(1/(2\eta))+o(1)$ by Mertens, yielding the stated version.
+The same subtraction before assuming coverage gives, for arbitrary
+assignments, at least
+\[
+ \max\!\left(0,1-C_\alpha-\log(1/(2\eta))-\xi
+       -\sum_{\substack{p\in D_b\\ H^\delta<p\le H^\eta}}
+          \frac1{p-1}\right)\frac H{\log H}
+\]
+uncovered positions, with the same order of parameter choices.
