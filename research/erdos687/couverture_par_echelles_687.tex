@@ -696,3 +696,333 @@ is the same one with $V=1$. The preceding covering schedule and
 the distinct unused large primes finish all targets. This proves
 a lower-side covering statement for almost primes of every fixed
 order. It does not give a covering of the full interval.
+
+\paragraph{Two growing tails of the number of prime factors.}
+Write $h(t)=t(1-\log t)$, $T=2/(3e^2-1)$. Fix $c\ge0$,
+$0<\alpha<1<\beta$ with
+\[
+             c+\max(0,h(\alpha),h(\beta))<T .
+\]
+There is one legal choice of classes covering every $n\in(x,xL^{1+c}]$
+for which $\Omega(n)\le\alpha L_2$ or $\Omega(n)\ge\beta L_2$,
+for all sufficiently large $x$. For instance $c=1/100$,
+$\alpha=0.016$ and $\beta=2.65$ satisfy the strict inequality.
+The uncovered multiplicities are confined to the central range.
+
+Choose a fixed integer $R>\beta+1$ so large that $h(R)<-4$,
+and set the initial rows at primes at most $R$ to zero.
+Among integers left by these rows there are $o(x/L)$ with
+$\Omega(n)>R L_2$, even before further sifting. Indeed for
+fixed $t>0$ with $t$ less than every allowed prime the finite
+Euler product gives
+\[
+       \sum_{\substack{m\le X\\P^-(m)>R}}\frac{t^{\Omega(m)}}m
+       \ \le\ \prod_{R<p\le X}(1-t/p)^{-1}\ \ll_{R,t} L^t.
+\]
+Here $m=1$ is included. Use $t=R$ and bound the count by
+$X R^{-R L_2}L^R$ up to a fixed constant. For $n$ with
+$\Omega(n)\le R L_2$, its largest prime $q$ is above
+$x^{1/(R L_2)}$. At every encounter with a multiplier $m=n/q$
+write $m=g b$ for a divisor $g$ of the auxiliary squarefree
+modulus $d\le L^H$. All primes of $d$ exceed $w$, which will
+be at least a fixed positive power of $L$. Consequently
+$\Omega(g)=O_H(1)$, with a constant depending on that power.
+The condition on $b$ is either $\Omega(b)\le\alpha L_2$ or
+$\Omega(b)\ge\beta L_2-O_H(1)$. Using $t=\alpha$ or $t=\beta$
+in the displayed product bounds the sum of its reciprocal
+weights by $O(L^{h(\alpha)}+L^{h(\beta)})$, uniformly in $g$.
+
+Choose constants $d_0,D$ with
+$c+\max(0,h(\alpha),h(\beta))<d_0<D<T$.
+The unrooted progression count is $O_H(xL^{d_0}/\varphi(d))$
+and the rooted one is
+$O_H((x/L)L^{d_0}2^{\omega(d)}/d)$. To check uniformity as the
+order grows, the one-prime upper sieve loses at most a factor
+$O_R(L_2)$ because $X/m\ge x^{1/(R L_2)}$. In the two-form
+sieve the parameter interval length is at least $x^{1/(2R L_2)}$
+uniformly, since $\ell\le X L^H/x^{1/(R L_2)}$ and $y\ge x/L$.
+Sieve to $x^{1/(100R L_2)}$ using a fixed sieve parameter, for
+example level equal to the tenth power of this cutoff. The main
+term loses $O_R(L_2^2)$ and the level remainder, even with a fixed
+power of its logarithm, is negligible relative to the interval
+length divided by $L^2$. Exceptional-prime factors still cost a
+fixed power of $L_2$. The strict slack in $d_0$ pays for all
+these factors. Summing over $g\mid d$ in the rooted estimate uses
+the same identity for $1/[m,d]$; the factor $2^{\omega(d)}$ is
+retained inside the kernel Euler product.
+
+Use the envelope $N_*=xL^{d_0}$ up to a constant and
+$K=\lceil\Lambda L^{D}\rceil$, $w=\Lambda^2 L^{(3+\delta)D}$,
+with fixed small $\delta>0$. Each single-root correction to
+$A_w$ is $1+O_R(L_2/w)$ because $\Omega(n)\le R L_2$.
+Blocks have positive survival probability and the previous
+variance estimates cost $O(L^{-(1+\delta/2)D})$. In comparing
+normalization loss to an absolute vertex budget, sum directly:
+$K|P|=O(xL^D/L)$ per band, so its expected lost degree over
+$O(L_2)$ bands is $o(x/L)$. The expected sum of rooted deficits
+is also $o(x/L)$ since $N_*A_w\ll xL^{d_0} L_2/L$ and
+$\sum_J D_J=O(1)$. The strict inequality $D<T$ gives limiting
+degree greater than one for suitable slack and upper endpoint,
+by the same degree integral. The covering schedule and the distinct
+unused primes handle all degree exceptions together with the
+initial $\Omega(n)>R L_2$ exceptions. This proves the two-tail
+claim for the entire stated interval.
+
+\paragraph{Where this preliminary law leaves the bulk of the interval.}
+There is a quantitative obstruction to extending this last construction
+by final color choices alone. For any fixed $\nu>0$ prescribe the
+rows through $w=L^\nu$ before the later random choices. Use uniform
+nonzero rows thereafter through $x/L$ and allow \emph{every} choice
+at the remaining primes in $(x/L,x]$. For $X=xL^{1+c}$,
+$0\le c<1$, with probability tending to one the final uncovered
+count in $(x,X]$ is $(e^{-\gamma}+o(1))X/L$, uniformly in the
+final choices. Moreover the normalized multiplicities
+$(\Omega(n)-L_2)/\sqrt{L_2}$ on these uncovered integers converge
+in distribution to the standard normal, in probability. These
+assertions are uniform in the prescribed initial classes. They
+concern this specific random law.
+
+To see the count, let $T$ be the initial survivors. Uniformly
+$|T|\sim X\prod_{p\le w}(1-1/p)$ by the elementary interval sieve.
+Put $A=\prod_{w<s\le x/L}(1-1/(s-1))\sim\log w/L$. Each $n\in T$
+has later survival $A b(n)$ with
+$b(n)=\prod_{w<s\le x/L,\ s\mid n}(1+1/(s-2))$.
+Here $b(n)\ll_\nu1$ by splitting at $L^2$ and applying Mertens
+below that point. The elementary product expansion gives
+$\sum_{n\le X}(b(n)^2-1)\ll X/w$. For any fixed subset $U$ of
+$T$, the mean later count is $A|U|+o(A|T|)$ and its variance is
+$O_\nu(A|T|+A^2 |T|X/w)$. Indeed distinct $i,j$ have joint-to-product
+ratio at most $\exp(CD(i,j))$, and the sum of this excess over
+$j\ne i$ is $O(X/w)$ by the squarefree expansion. Thus counts
+of finitely many prescribed subsets transfer to the random final
+population with absolute error $o(A|T|)$ in probability.
+
+For the effect of arbitrary remaining colors, use only the random
+rows $W<s\le x/L$ with $W=L^5$. If the initial cutoff already
+exceeds $L^5$, take $W=L^{5+\nu}$. All offsets in a single
+color fiber have length at most $2L^{2+c}<W$. Its subset survival
+bound is $A_*^j$ for size $j$, with $A_*\ll_\nu L_2/L$,
+by the distinct-residue proof above. Fix $0<d<1-c$. For colors
+above $x/L^d$ the mean upper bound $hA_*$ is
+$O(L^{c+d}L_2)$, so the factorial moment at
+$j=\lceil 4L/((1-c-d)L_2)\rceil$ gives a tail $x^{-4+o(1)}$.
+A union bound gives capacity $O(x/L_2)$ for these colors. For
+colors in $(x/L,x/L^d]$ the earlier $3A_*h+5L$ bound gives
+capacity $O(XL_2^2/L^2+x/L^d)$. Both are $o(X/L)$.
+
+For the distribution on $T$ truncate to $\omega_Z(n)$ counting
+distinct prime divisors in $(w,Z]$, $Z=X^{1/L_2^{1/4}}$.
+For each fixed $k$, divisibility by a product $d$ of at most
+$k$ distinct such primes has frequency
+$d^{-1}(1+O_{k,J}(L_2^{-J}))$ on $T$, for every fixed $J$.
+Indeed $d=X^{o(1)}$, $(d,\prod_{s\le w}s)=1$, and on multiples
+of $d$ every initial row still excludes one class of the index.
+Inclusion-exclusion to consecutive orders around $C_{J,\nu}L_3$
+has rounding error $w^{O_{J,\nu}(L_3)}=X^{o(1)}$ and relative
+density error $O(L_2^{-J})$ by the factorial tail. The same
+estimate at $d=1$ normalizes the frequencies. Thus every fixed
+centered, normalized moment of $\omega_Z$ agrees up to $o(1)$
+with that of a sum of independent Bernoulli variables of means
+$1/p$ in this range: expanding powers costs at most $O_k(L_2^k)$
+in the accumulated error. The independent sum has mean
+$L_2+O(L_3)$, variance asymptotic to $L_2$, and its normalized
+moments tend to the Gaussian moments by the usual pairing expansion.
+The normal law is moment determinate.
+
+At most $O(L_2^{1/4})$ factors exceed $Z$, even with multiplicity.
+Among primes at most $w$, divisibility by $p^j\le x^{1/3}$
+has frequency $O_\nu(p^{-j})$ on $T$: remove the row at $p$ and
+apply the same upper interval sieve in the remaining rows.
+Larger powers of these primes contribute $o(1)$ in mean, by
+counting multiples with the trivial $X/p^j$ bound for $n\le X$.
+The mean contribution from the small primes is $O_\nu(L_3)$.
+Repeated factors of primes above $w$ beyond their first occurrence
+have mean $O(\log w/w)$ by the trivial count divided by $|T|$.
+Markov now gives $(\Omega-\omega_Z)/\sqrt{L_2}\to0$ in probability
+on $T$. Apply the subset transfer at each fixed normal threshold
+and use the uniform capacity bound for final colors. In particular,
+any extension to a full cover at this scale must also change the
+preliminary construction or select atypical outcomes of it.
+
+\paragraph{An obstruction even after the early classes are optimized.}
+There exist absolute constants $\epsilon>0$ and $a,b>0$ with the
+following property. Fix $0\le c<1$, $X=xL^{1+c}$, $y=x^\epsilon$.
+Choose the classes at all primes through $y$ arbitrarily before the
+random choices in $(y,x/L]$. At each prime in that latter interval
+choose an independent uniform nonzero class, and optimize every
+class in $(x/L,x]$ after seeing all previous choices.
+For sufficiently large $x$ the probability of leaving less than
+$aX/L$ vertices of $(x,X]$ is at most
+\[
+                       \exp(-b y/L^2).
+\]
+The bound is uniform in the initial assignment. With this same
+high probability, even changing $o(y)$ middle rows adaptively,
+allowing zero classes among the changes, leaves $\gg X/L$ vertices.
+
+The elementary lower linear sieve on the interval gives at least
+$c_0 X/\log y$ early survivors, with absolute $c_0>0$ for all
+sufficiently small fixed $\epsilon$. Indeed at level $x^{1/2}$
+the remainders for individual squarefree moduli are bounded by a
+constant, by the Chinese remainder theorem, and the sieve parameter
+$1/(2\epsilon)$ can be taken larger than any fixed absolute
+threshold. Each of these survivors avoids the middle rows with
+probability at least $A_y=\prod_{y<s\le x/L}(1-1/(s-1))\sim\epsilon$.
+The expected surviving population is therefore at least
+$(c_0-o(1))X/L$.
+
+At a final prime $p$ put $h=X/p$. The number in any fiber surviving
+the early rows is at most $C h/\log h$: on the index interval
+the early primes through $h^{1/4}$ exclude one class each, and
+$h\ll L^3$. Here and below constants in this fiber estimate are
+absolute. All offsets are distinct at the middle primes; each
+integer has $O(1/\epsilon)$ prime divisors above $y$. The bound
+on joint survival of $j$ early survivors in a fiber is at most
+$(A_y(1+O_\epsilon(1/y)))^j$. The subset bound for $\mathbb E 2^Z$
+then makes the final maximum at each color at most
+$C' A_y h/\log h+8L$ outside an event of probability $O(x^{-3})$
+for all final fibers combined. Use the deterministic early cap for
+$p>x/L_2$; summing it costs
+$O((X/L)\log(2L_2)/L_2)$. The additive $8L$ over the remaining
+colors costs $O(x/L_2)$. The main terms over all final colors
+cost at most $C'' A_y X/L$ since $\log h\ge L_2$ and
+$\sum_{x/L<p\le x}1/p\ll L_2/L$. The contribution in expectation
+of the failure event is at most $O(Xx^{-3})$ when counting the
+covered union. Choose $\epsilon$ sufficiently small that
+$2 C''\epsilon<c_0/2$. The expectation of the minimum uncovered
+count, over all final choices, is then at least $c_0X/(3L)$.
+
+Replacing one middle row at $s$ changes this minimum by at most
+$2(X/s+1)$: for every fixed final assignment only the two changed
+residue fibers can affect the count, and minimization preserves
+the same Lipschitz bound. The sum of squared coordinate bounds
+is $O(X^2/y)$ by summing $s^{-2}$ even over all integers $s>y$.
+The bounded differences inequality gives the displayed probability
+after decreasing $a$.
+
+For the adaptive repairs, in any middle fiber of length at most
+$H+1$ with $H=X/s$, the early upper sieve can use primes up to
+$\min(y,H^{1/4})$, all strictly below $s$. Its count is at most
+$O(H/\log\min(y,H^{1/4}))$. This is increasing as a majorant
+for $H\gg1$ and at $H=X/y$ it is $O_\epsilon(X/(yL))$.
+Thus each changed row can remove at most this many additional
+vertices, irrespective of the other changes or of the final
+assignment. This proves the repair claim.
+
+The explicit range
+\[
+             \frac14\le\epsilon<\frac{1+c}{3+2c}
+\]
+is available. In this range the conditional expected minimum
+uncovered count divided by $X/L$ has lower limit at least
+\[
+ 2\epsilon\left(\log(1/\epsilon-1)-
+                         \log\frac{2+c}{1+c}\right)>0 .
+\]
+Indeed use the lower linear sieve at level $X/L^{10}$ and cutoff
+$y$, with parameter tending to $u=1/\epsilon\in(2,4]$.
+Its lower function is $2e^\gamma\log(u-1)/u$ there.
+Rounding remainders are absorbed by the logarithmic saving in
+the level. Multiplication by the Mertens product and by $A_y$
+therefore gives the first term of the stated lower limit. On
+an index fiber use the upper linear sieve at level
+$h/(\log h)^{10}$ and sieve cutoff its square root. At parameter
+two its upper function is $e^\gamma$, giving
+$H_p=(2+o(1))h/\log h$ as a uniform cap; the smallest $h$ tends
+to infinity. Both sieve applications allow an arbitrary class
+assignment, by translating with the Chinese remainder theorem.
+
+For a fixed $\lambda>0$ the subset bound gives
+$\mathbb E e^{\lambda Z_{p,r}}\le
+\exp((e^\lambda-1)(1+o(1))A_yH_p)$. Taking the log of the
+sum over residues gives
+\[
+ \mathbb E\max_r Z_{p,r}
+ \le \lambda^{-1}\log p+
+      \frac{e^\lambda-1}{\lambda}(1+o(1))A_y H_p .
+\]
+Use the deterministic cap above $x/L_2$ as before, and on the
+other colors sum this bound. By the prime number theorem
+$\sum_{x/L<p\le x}1/(p\log(X/p))\sim
+L^{-1}\log((2+c)/(1+c))$, by substituting $u=\log(x/p)/L_2$.
+Let $\lambda\downarrow0$ after taking the upper limit to give
+the second term of the claimed constant. The same bounded
+differences estimate proves the stretched exponential bound for
+any strictly smaller positive residual constant.
+
+The proof also applies to independent uniform choices among
+\emph{all} residues at the middle primes. Single survival then
+has exact factor $1-1/s$ and the within-fiber subset estimate
+needs no prime-divisor correction. Thus if $P_t=\prod_{p\le t}p$,
+in each prescribed class of shifts modulo $P_y$ the proportion
+of shifts modulo $P_x$ for which $(t+x,t+X]$ has fewer than
+$aX/L$ integers coprime to $P_x$ is at most $\exp(-b y/L^2)$.
+Here $t$ denotes the shift in the interval, and the result even
+allows optimization of the shift's residues above $x/L$.
+This follows from the Chinese remainder theorem and concerns a
+fraction of shifts; a single exceptional shift can still determine
+the maximum gap.
+
+Two refinements concern the location of the free rows and the
+probability exponent. If the middle choices end at $x/L^d$, for
+any fixed $d>0$, the capacity logarithm in the last comparison
+is $\log((1+c+d)/(1+c))$. This yields the range
+$1/4\le\epsilon<(1+c)/(2+2c+d)$. If the cutoff is
+$x/L_2$, every $0<\epsilon<1/2$ is possible: the lower linear
+sieve is positive above parameter two and the total deterministic
+early cap of the final colors is $o(X/L)$. This still permits
+optimization at a proportion tending to one of all primes through
+$x$.
+
+In these results the failure bound can be sharpened to
+$\exp(-b_\epsilon yL)$ for any fixed strictly positive margin in
+the expectation estimate. In the bounded differences calculation
+use only vertices surviving the prescribed early choices. On
+$y<s\le x^{(1+\epsilon)/2}$ each changed fiber then contains
+$O_\epsilon(X/(sL))$ such vertices by the same upper sieve,
+and $\sum_{s>y}s^{-2}\ll1/(y\log y)$ over primes. Above
+$x^{(1+\epsilon)/2}$ the trivial bound gives a squared sum
+$O(X^2/x^{(1+\epsilon)/2})$. Thus the full squared sum is
+$O_\epsilon(X^2/(yL^3))$, proving the refinement.
+
+\paragraph{Prescribing primes even above the square-root cutoff.}
+The quantitative survivor estimate on the upper-bound side also
+has a consequence for exceptional gaps. With $d=8/125$ put
+$H=X-x$, $y=\lfloor \sqrt H(\log H)^{1+d}/10\rfloor$.
+Every prescription through $y$ leaves
+$\gg H\log\log H/(\log H)^2$ vertices in $(x,X]$. Indeed put
+$z=y/(\log y)^d$ and $N=\lfloor z^2/(\log z)^2\rfloor$.
+Then $N/H\to 4\cdot 2^{2d}/100$ lies strictly between zero and
+one. In a translated subinterval of length $N$ the successive
+stock and deletion estimates at exponent $2+2d$ leave at least
+\[
+          \frac1{50000}\frac{N\log\log y}{(\log y)^2}.
+\]
+For the arithmetic margin take reference coefficient $2561/20000$,
+retention ratio $r=99999/100000$, and
+$\kappa=1+10^{-5}$, $K=(2+10^{-5})(1+10^{-5})/(1-10^{-5})$.
+The surviving coefficient is at least
+$r^3(2561/20000)-\kappa dK>1/50000$.
+
+Choose independent uniform full or nonzero residues at the
+remaining primes $y<s\le x$. Conditional on the arbitrary prefix,
+the expected number left is $\gg H\log\log H/(\log H)^2$ since
+each vertex survives with probability bounded below absolutely.
+For $s\le H^{3/4}$ the early sieve bounds the influence of one
+row by $O(H/(s\log H))$, since the index interval has polynomial
+length and $y$ includes primes through its fourth root.
+For $s>H^{3/4}$ use $O(H/s)$ as $x<H$. The sum of squares is
+$O(H^2/(y(\log H)^3))$. Thus the conditional probability of
+losing all but a sufficiently small fixed fraction of this guaranteed
+count is at most
+\[
+ \exp\!\left(-b\sqrt H(\log H)^{8/125}(\log\log H)^2\right)
+\]
+for some absolute $b>0$ and all sufficiently large $x$.
+The full-residue statement measures actual shifts in each class
+of the small primorial. The middle choices need not include every
+prime up to $x$: even $o(xL_2^2/L^2)$ adversarial last primes
+from $(x/2,x]$ can be reserved, since the early cap for each is
+$O((X/x)/L_2)$ and their total cost is little-oh of the guaranteed
+count. Constants in this probability estimate do not determine
+the extremal value $Y(x)$.

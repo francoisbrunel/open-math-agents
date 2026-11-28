@@ -934,3 +934,11 @@ Additional two-sided interval information and the counting threshold
   paper proof covering all n of any prescribed fixed order
   Omega(n) <= r in (x,x (log x)^(1+c)], for c<2/(3 exp(2)-1).
   The remaining unrestricted lower bound and 687(i) are open here.
+  MomentsFacteurs687.integer_bound, after Multiplicateurs687, checks
+  the Rankin bound for an actual finite set of integers supported on
+  given primes. The native kernel reports only propext, Classical.choice
+  and Quot.sound. The dyadic-band paper uses it to cover both growing
+  tails of Omega(n) with a single assignment. It also gives a normal
+  limit for the uncovered multiplicities under the nonzero random law
+  and a stretched exponential obstruction even with arbitrary early
+  and optimized final classes. The asymptotic arguments are on paper.
