@@ -725,6 +725,155 @@ probability of those failing $\alpha>C/(L A_Q)$ is $o(1)$,
 since $A_Q\ge A_0\gg\log w/L$. Averaging over the others proves
 the assertion for a concentrated law.
 
+\paragraph{A sharp obstruction from total final-row capacity alone.}
+This weaker test does not require any per-composite survival bound or
+exception budget. Fix $0<\delta\le1$, $K>1$, $L^\delta\le B\le L$,
+$X=xB$, $w=L^{100}$ and $U=\log\log B$. Fix zeros through $w$,
+then choose an arbitrary (possibly random and internally correlated)
+zero set $Q$ among $w<p\le x/2$. Given $Q$, the other rows in that
+range choose independent uniform nonzero residues. Put
+\[
+ A_0=\prod_{w<p\le x/2}(1-1/(p-1)),\qquad
+ A_Q=\prod_{w<p\le x/2,\,p\notin Q}(1-1/(p-1)).
+\]
+For every fixed $0<\eta<1$, uniformly over zero sets with
+$A_Q/A_0\le(1-\eta)U/\log U$, the conditional probability of a
+completion by the remaining rows through $Kx$ tends to zero.
+In particular a successful law of probability at least $\alpha>0$
+has $\mathbb E A_Q\ge(\alpha-o(1))(1-\eta)A_0 U/\log U$.
+
+To prove this, the cost restriction says
+$\sum_{p\in Q}1/p=\log(A_Q/A_0)+o(1)$ uniformly. Take
+$v=(1-\eta/2)eU/\log U$, $u=1$, and let $\mathcal P$ consist of
+the primes in $(w,x/2]$ outside $Q$. Then Mertens gives
+\[
+ \sum_{p\in\mathcal P,\,X^{1/v}<p\le X}1/p
+ \ge\log v-\log(A_Q/A_0)-o(1)>1+\epsilon_\eta
+\]
+for some fixed $\epsilon_\eta>0$ and large $x$. This uses
+$X^{1/v}>w$ and $\sum_{x/2<p\le X}1/p=o(1)$.
+Use the fixed-$u$ estimate in Theorem 1.1 of
+\href{https://arxiv.org/pdf/1509.02371}{Matom\"aki and Shao}.
+Its factor is $\exp(-(e^{-1}+o(1))v\log v)$ when $u=1$.
+Multiplication of its Euler product by $A_Q$ gives
+$(1+o(1))\prod_{p\le X}(1-1/p)$, since the quotient is
+$\prod_{p\in\mathcal P}(1-1/(p-1)^2)$. Therefore
+\[
+ A_Q\Psi(X;\mathcal P)\gg_\eta
+           \frac{X}{L}\exp(-(1-\eta/3)U).
+\]
+The contribution of $n\le x$ to the left is at most
+$x A_Q\ll x U\log w/L$, negligible on this scale. Every remaining
+$n$ is a composite with all prime factors in $\mathcal P$. Its
+conditional survival is between $A_Q$ and
+$A_Q(1+O(L/(w\log w)))$: the extra factors come only from primes
+dividing $n$. The joint-to-product ratio for two distinct such
+integers is at most $1+O(L/(w\log w))$ uniformly. Unequal residues
+have no positive inflation, and a common nonzero residue can only
+occur at a prime dividing their difference. Thus Chebyshev's
+inequality makes the surviving count at least half its diverging
+mean with probability $1-o(1)$ uniformly. This lower bound exceeds
+the deterministic maximum $O_K(X/(L\log B))$ removable by the
+remaining rows by a factor tending to infinity. Averaging over
+$Q$ gives the assertion for an arbitrary mixed law.
+
+The constant one is sharp for this comparison of the total count
+against $X/(L\log B)$. For fixed $\eta>0$ put
+$v=(1+\eta)U/\log U$, $z=X^{1/v}$, and give zero precisely to
+$(z,x/2]$ in the selectable range. Then $A_Q/A_0\sim v$.
+All composite candidates are now $w$-rough and $z$-smooth:
+a rough composite $\le X$ has largest prime below $x/2$ since
+$w>2B$. The number of such integers up to $X$ is
+$(1+o(1))X\rho(v)\prod_{p\le w}(1-1/p)$, with $\rho$ the
+Dickman function. For detail, truncate inclusion-exclusion on
+$p\le w$ at successive even and odd orders near
+$j=C\log\log w$. For squarefree products $d$ occurring here,
+$\log d\le(j+1)\log w=L^{o(1)}$. The uniform estimate of
+\href{https://doi.org/10.1016/0022-314X(86)90013-2}{Hildebrand}
+for $\Psi(X/d,z)$ gives $(X/d)\rho(v)(1+O(L^{-1+o(1)}))$.
+The shift in the Dickman argument is $O(L^{-1+o(1)})$, using
+$|(\log\rho)'(t)|=O(\log(t+1))$ for large $t$. The sum of
+the absolute reciprocal weights is $O(\log w)$, and the two
+Bonferroni densities differ by at most
+$(\sum_{p\le w}1/p)^j/j!=o(1/\log w)$ for sufficiently large $C$.
+This proves the asserted restricted count.
+
+Each candidate survives with probability $(1+o(1))A_Q$ and
+$\rho(v)=\exp(-(1+o(1))v\log v)$. Its composite contribution to
+the expected count is therefore
+$O(Xv\rho(v)/L)=o(X/(L\log B))$. Ordinary prime candidates add
+$O(XA_Q/L)=o(X/(L\log B))$ as well. Markov's inequality implies
+that the total count is below any fixed positive multiple of the
+same capacity scale with probability tending to one. This proves
+sharpness of the aggregate obstruction. Obtaining actual residue
+classes that cover these survivors still requires information on
+the distribution of the surviving smooth composites among the colors.
+
+This yields an alternative target that involves smooth numbers instead
+of unusually large clusters of ordinary primes. Fix
+$v=(1+\eta)\log_3 x/\log_4 x$ and $B=cL/v$ for small fixed $c>0$.
+With the last cutoff law, $A_Q\asymp v\log w/L$. The ordinary-prime
+stage of the tilted manuscript still covers all but $O(x/L)$ of its
+surviving primes with probability tending to one over the preliminary
+law (allowing suitable choices of its final colors).
+Indeed its Lemma 6.1 applies with nonzero-residue probability $1/(s-1)$
+for $w<s\le z$ and $0$ above $z$: the sum of pairwise collision
+errors for at most $2r$ target primes is still $O(L^{-18})$, and
+$A_Q^{-r}=x^{o(1)}$ for its $r=\lfloor L^{1/10}\rfloor$.
+The Maynard weights through (6.77) do not use this law;
+$xr^2=o(X)$ and $x\le X\le xL^2$ as before. Their full unthinned
+degree is $\asymp(\log r)/B\asymp v\log w/(c L)$ up to absolute
+constants. Taking $c$ sufficiently small allows the same partition
+in (6.78) with a positive fraction of the final prime colors
+left over. Equations (6.87) onwards use the preliminary law only
+through the small-set survival estimates and singleton probability.
+The mean number of prime survivors is $\asymp XA_Q/L\asymp
+x\log w/L$, so the exceptional roots and the final residual budget
+of that argument have the same orders as before.
+
+For the leftover colors $P_C$, let $\mathcal T$ be the $w$-rough,
+$z$-smooth composites in $(x,X]$, $N_s=|\mathcal T|$ and take
+\[
+ k_s=\left\lceil 300 A_Q N_s/|P_C|\right\rceil
+       \asymp L\rho(v)=L/(\log L)^{1+\eta+o(1)}.
+\]
+The implicit constant may depend on the fixed density of the leftover
+colors. Use the two factorial-moment conditions for prime labels below,
+with $\mathcal T$ as the vertex set, $k_s$ as size and $A_Q$ as
+the survival scale. Explicitly, let $M_p$ count all $k_s$-subsets
+of these fibers and let $b_{p,n}$ be the proportion containing $n$.
+Sufficient conditions are $M_p\ge x^{1-o(1)}$ and
+\[
+ \sum_{p\ne q}\sum_{n\in\mathcal T} b_{p,n}b_{q,n}
+ \le N_s D_s^2+o(D_s^2 x/(L A_Q)),\qquad
+ D_s=k_s |P_C|/N_s .
+\]
+Here $(2B+2)^{k_s}=x^{o(1)}$, so every single-residue mass is
+$x^{-1+o(1)}$. The small-set reweighting proof applies to $\mathcal T$:
+each singleton survival is $(1+O(L/(w\log w)))A_Q$. Within a single
+fiber all residues are distinct at every $s>w$ where a nonzero
+choice is made, since every difference is $hp$ with $0<|h|\le 2B<w$.
+A zero residue costs no survival factor at such a coordinate.
+The log error for disjoint labels is
+$O(k_s^2 L/(w\log w))$, by summing over prime divisors of differences;
+the same bound holds after conditioning on survival of a common
+root, as its forbidden nonzero residue is then removed from the
+sampling space whenever applicable. Thus inverse block probabilities
+are $x^{o(1)}$, the second moments give degree at least $16$ on
+all but $o(x/L)$ surviving vertices, and the codegree of two
+vertices is $x^{-1+o(1)}$ as before. For the constant-degree covering
+rounds, $k_s m10^m\log B=o(L)$ even at the earlier stopping rule
+$2\log B$: $m10^m=O(\sqrt{\log(2\log B)}\,\log\log(2\log B))$.
+The number of surviving vertices is $O(x)$ with probability
+tending to one, by the first-moment bound. This proves the
+conditional implication
+\[
+       Y(x)\gg_\eta x\log x\,\log_4 x/\log_3 x .
+\]
+The additional factor $\log_4x$ here depends on proving the two
+displayed smooth-number statistics for a suitable set of leftover
+colors. The count estimate alone above provides neither statistic.
+
 \paragraph{Enlarging the initial zero interval.}
 The same obstruction on $t$ holds for every varying
 $L^2\le w\le x/2$ under the preceding assumptions on $t,B$.
@@ -1290,6 +1439,85 @@ exceptional count is $o(x/(LA))$. For $B\asymp L$, no rate close to
 the required $j\asymp(\log L)\log\log L$ follows. This accounts for
 overlap for genuine primes at small ranks without extrapolating the
 fixed-complexity prime theorem to the required growing ranks.
+
+\paragraph{Poisson limits for ordinary prime fibers viewed from either side.}
+Fix $\lambda>0$, put $m=\lfloor\lambda L\rfloor$ and use prime colors
+$p\in J=(3x/4,x]$. At rank $u\ge0$ fixed the following two proportions
+converge in probability to $e^{-\lambda}\lambda^u/u!$:
+\begin{enumerate}
+\item for a uniformly chosen prime color $p$, the fraction of $1\le r\le p$
+for which exactly $u$ of $r+p,\ldots,r+mp$ are prime;
+\item for a uniformly chosen prime root $\ell\in(x,xL]$, the fraction
+of prime colors $p$ for which exactly $u$ of $\ell+p,\ldots,\ell+mp$
+are prime.
+\end{enumerate}
+These statements concern the unconditioned arithmetic primes and prime
+colors. The second counts neighbors in the forward window of each root.
+
+For a fixed integer $j\ge1$ expand the empirical binomial moment
+as a sum over $j$-subsets $H\subset[1,m]$. Write $\mathfrak S(H)$
+for the one-dimensional prime-tuple singular series. For the first
+experiment the forms are $p,r+h p$ ($h\in H$); its local product is
+$\mathfrak S(H)$ because conditioning on $p$ a unit permits replacing
+$r$ by $r/p$. For the second they are $\ell,p,\ell+h p$ with product
+$\mathfrak S(\{0\}\cup H)$ by the same calculation using the color as
+unit. The two-copy systems with a common color or common root have
+the product of the corresponding two singular series by the
+conditional-unit calculation above. All listed linear parts are
+pairwise nonproportional within each moment system. When a tuple is
+inadmissible a prime dividing every value product has size at most
+$2j+1$ (a union of fewer than $s$ hyperplanes cannot cover
+$\mathbb F_s^d$). Since all the prime values in our systems exceed
+$3x/4$, these inadmissible patterns have zero prime count.
+
+For every admissible system use
+\href{https://doi.org/10.4064/aa8600-10-2016}{Bienvenu,
+\emph{A higher-dimensional Siegel--Walfisz theorem}, Theorem 1.3}.
+This gives a \emph{relative} $o_j(1)$ error uniformly in the offsets.
+Indeed they are $O_\lambda(\log x)$, the enclosing scale is $O_\lambda(xL)$,
+the simplexes $0<r,r'\le p$, $p\in J$ and the boxes for $\ell,p,q$
+have volume at least the enclosing scale to the dimension divided
+by a fixed power of its logarithm, and all prime forms are positive.
+An unused independent residue variable in a simplex is allowed.
+Deleting proper prime powers costs $O_{j,\lambda}( (xL)^{d-1/2}
+L^{2j+5})$ per system, which is negligible even after summing
+$O(m^{2j})$ systems. Ordinary prime counts then divide the weighted
+main term by $L$ for each form with relative error $O_j(\log L/L)$.
+The mean value of $\mathfrak S(H)$ over these subsets tends to one,
+as does that of $\mathfrak S(\{0\}\cup H)$. For the latter apply
+\href{https://arxiv.org/abs/1004.1084}{Pintz, Theorem 1} successively
+starting with the singleton $\{1\}$ inside $[1,m+1]$, then shift by
+$-1$. Previously used offsets contribute only $O_j(1/m)$ at each
+extension and an inadmissible partial set has only inadmissible
+extensions.
+
+To see the normalization explicitly, let $T_p$ be the sum of
+$\binom{z_{p,r}}j$ over the $p$ residues in the first experiment,
+where $z_{p,r}$ is its displayed prime count. Write $b_j=\lambda^j/j!$.
+The expansions of $\sum_pT_p^2$, $\sum_p pT_p$ and $\sum_p p^2$
+all use the volume $\int_J t^2\,dt$. Their respective leading
+terms are this volume times $b_j^2/L,b_j/L,1/L$. For the middle
+term insert one unrestricted second residue $1\le r'\le p$.
+Consequently $\sum_p(T_p-pb_j)^2=o(x^3/L)$, giving mean-square
+convergence of $T_p/p$ over the prime colors. For the second experiment
+let $W_\ell=\sum_{p\in J\cap\mathbb P}\binom{z_{\ell,p}}j$.
+Here the two-copy volume factors as $\lvert(x,xL]\rvert\,|J|^2$,
+and likewise for the first moment. It follows that
+$W_\ell/|J\cap\mathbb P|\to b_j$ in mean square over prime roots.
+The two-copy calculations allow equality of the colors or of the
+residues as integer values; their defining linear forms remain
+distinct as forms in independent variables.
+
+Finally the finite even and odd inclusion-exclusion truncations
+for the indicator of exactly $u$ points squeeze each frequency.
+Their terms at order $i\ge u$ are
+$(-1)^{i-u}\binom{i}{u}$ times its $i$-th binomial moment.
+At fixed truncation these converge in probability by the estimates
+above, and the two limiting truncations tend to
+$\sum_{i\ge u}(-1)^{i-u}\binom{i}{u}\lambda^i/i!
+=e^{-\lambda}\lambda^u/u!$. This proves both assertions without a
+uniformity claim for the large deviations $u\asymp(\log L)\log\log L$
+needed in the covering construction.
 
 \paragraph{How many prime clusters per color are actually needed?}
 There is a substantially smaller sufficient supply in the factorial-moment
