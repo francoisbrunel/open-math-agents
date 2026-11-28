@@ -1115,3 +1115,13 @@ Additional two-sided interval information and the counting threshold
   for every maximizing assignment are written in the last sections of
   couverture_par_echelles_687.tex. Those applications are not part
   of this kernel check.
+
+  After CapacitePuissance687, compile StockObligatoirePuissance687 for
+  the necessary upper bound on the number surviving the early rows of
+  an unrestricted full cover at H=k^20, x=k^12. StockPremierPuissance687
+  verifies the initial supply of prime witnesses without a cover assumption.
+  LignesPuissances687 imports BorneNative687 and audits index_bound,
+  prime_power and log_budget for arbitrary prime-power progressions.
+  CentreExterieur687 independently audits interval_slack and margin.
+  The distant-center application of the Guth--Maynard short-interval
+  theorem and the later-row sieve is proved in the accompanying paper.

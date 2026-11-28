@@ -2957,3 +2957,52 @@ their weighted sum would be $O(H^{-e}(\log H)^2)=o(1)$, impossible.
 Thus every such center differs from the assignments at more than
 $H^{\theta+e}$ primes exceeding $H^{\theta+2e}$. These are
 necessary conditions on completely unrestricted covers.
+
+\paragraph{A distant common residue detected by primes and semiprimes.}
+Let $H=\lfloor x^{5/3}\rfloor$, $z=\lceil\sqrt H\rceil$, and take any
+integer $H\le T\le H^{27/20}$. If the rows through $z$ are all
+$-T\bmod p$, then, uniformly in $T$ and in every later choice
+through $x$, more than $H/(100\log H)$ positions in $[1,H]$
+remain uncovered for all sufficiently large $x$.
+Reflection gives the same assertion at the opposite end.
+Here the common residue is only required through $\sqrt H$.
+
+Write $v=\log T/\log H$. The prime number theorem in short
+intervals of Guth and Maynard supplies $(1/v+o(1))H/\log H$
+primes in $(T,T+H]$, uniformly for $1\le v\le27/20$.
+All of them survive the early rows. For $v\le6/5$ their coefficient
+is already at least $5/6$. For $6/5\le v\le27/20$, also count
+products $pq$ in the same interval with $z<p\le H^{27/50}$ and
+$q$ prime. Since $T>p^2$, the smaller prime factor $p$ identifies
+each product uniquely. Put $t=\log p/\log H$.
+The interval for $q$ starts at $T/p$ and has length $H/p$,
+with $1-t-(17/30)(v-t)\ge1/1000$. The same short-interval
+theorem applies with fixed exponent slack, uniformly in $T,p$.
+Both prime factors exceed $z$. Summing the resulting counts
+and using Mertens' formula for the reciprocal primes gives at least
+\[
+ \left(\frac{20}{27}+\frac{20}{17}\log\frac{27}{25}-o(1)\right)
+ \frac H{\log H}
+\]
+survivors, including the primes. Indeed $\log(T/p)\le
+(17/20)\log H$ and $\sum_{z<p\le H^{27/50}}1/p=\log(27/25)+o(1)$.
+For a starting point $X$ and lengths between $X^{0.99}$ and $X$,
+partition the interval into equal pieces of lengths comparable to
+$X^{0.98}$. Corollary 1.3 applies on each piece, and the main
+terms have uniformly equivalent logarithmic denominators.
+The distribution estimate used here is Corollary 1.3 of Guth and
+Maynard, \emph{New large value estimates for Dirichlet polynomials},
+\url{https://arxiv.org/abs/2405.20552}.
+
+Every later row covers at most its incidence on the early survivors.
+Their total incidence has coefficient at most $2\log(3/2)+o(1)$
+by the power-length estimate above. In both ranges of $v$ the
+difference exceeds $1/100$ with strict slack. The inequalities on
+these constants are stated separately in \texttt{CentreExterieur687}.
+Moreover, changing an early set of rows of reciprocal mass $o(1)$
+preserves this conclusion: the symmetric difference in the survivor
+sets is $o(H/\log H)$ by the single-row stability estimate above.
+Thus for a full cover, the simultaneous congruences for the early
+rows cannot have even such an approximate representative in this
+polynomial range. Arbitrary residues can have their first common
+representative far beyond it.
