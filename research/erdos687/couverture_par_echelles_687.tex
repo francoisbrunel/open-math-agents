@@ -5458,3 +5458,312 @@ on each side of $c e^\gamma$ proves the limit. This evaluates
 the restricted construction at the classical Rankin scale. A
 single reserve prime in the unrestricted problem can cover many
 remaining points, so the upper bound on $S_c$ does not bound $Y$.
+
+\paragraph{A supply of distinct pair labels for every early assignment.}
+Write $L=\log x$, $H=xR$ with $R\to\infty$, $R\le L^A$ for fixed
+$A>0$, and $T=\lfloor\sqrt R\rfloor$. Work on $[1,H]$, choosing
+arbitrary residues $a_r$ up to $w$, then zero through $x$. A translation
+gives the identical statement on $[b+1,b+H]$ with anchor $b$.
+There exist constants $\epsilon_0,\lambda>0$ such that for
+$3\le w\le x^{\epsilon_0}$ there is a family of disjoint pairs of
+survivors $(m q,m(q+6p))$ with distinct labels $x/2<p\le x$ of size
+\[
+ \gg_A \frac{x}{L}
+ \min\left(1,\ R\min\left(1,\frac{\log(2T)}{\log(2w)}\right)\right).       \tag{PM}
+\]
+Here $m\le T$ is supported on the exceptional early primes,
+and $q,q+6p>x$ are primes. For each label one can prohibit in advance
+\emph{any} list of at most $\lambda x/(L^2\log^2(2w))$ residues for the
+pair. The lists and all the early choices may depend on one another.
+The constants implicit below are uniform in these choices.
+
+For the arithmetic input we use Theorem 3.1 of H. Maier and
+C. Pomerance, \emph{Unusually large gaps between consecutive primes},
+\url{https://math.dartmouth.edu/~carlp/PDF/paper75.pdf}.
+Their argument already obtains savings by matching prime pairs with
+a specified early sieve. We use the maximum over residue classes in
+their distribution theorem and normalize each multiplier layer to
+handle arbitrary early choices and forbidden lists.
+Fix $m\le T$ with $V_m(w)>0$ in the multiplier support, and
+put $Q=H/m$. Count primes $q,q+n$ in $[Q/3,2Q/3]$ with $n=6p$.
+Uniformly $Q/x\to\infty$ and $Q\le xL^A$. In the notation of their
+theorem take $N=\lceil Q\rceil$ and these two endpoints. For modulus
+$d$ let $R(n,d)$ denote their maximum absolute error. For every $K$,
+and an absolute fixed $0<\theta<1$ allowed by that theorem,
+\[
+ \sum_{2\mid n,\ n\le N}\sum_{d\le N^\theta}2^{\omega(d)}R(n,d)
+ \ll_K N^2/(\log N)^K .
+\]
+To insert the weight, use Cauchy--Schwarz with one unweighted
+factor. Trivially $R(n,d)\ll N(\log N)^{O(1)}/d$ in this range:
+the count is at most $N/d+1$, and the explicit main term obeys the
+same bound with log factors by Mertens. Thus the factor with weight
+$4^{\omega(d)}$ costs at most $N^2(\log N)^{O(1)}$ by the Euler
+product for $\sum_{d\le N}4^{\omega(d)}/d$.
+
+Outside $o(x/L)$ labels $p$ we may therefore take the weighted
+remainder sum at $n=6p$ to be $O(Q/L^{10})$ simultaneously for
+every $m\le T$. Indeed for one $m$ the exceptional count is
+$O_K(Q L^{10-K})$, and there are at most $L^{A/2}$ multipliers.
+The choice of good labels is independent of the prescribed residues.
+For each such $p$, the prime-pair main term is $\asymp Q/L^2$.
+At a prime $r$ a residue for $q$ is admissible when it avoids $0,-n$.
+Each admissible residue has relative density
+$1/(r-|\{0,-n\}\bmod r|)$ by the main term in their equation (3.1)
+and the formula for $R(n,l,M)$ immediately following it. The densities
+multiply at squarefree moduli. If $r\mid m$, or if $r$ is anchored,
+the two candidates already avoid its row. At any remaining $r\le w$
+exclude the admissible classes among $a_r/m$ and $a_r/m-n$.
+There are at most two, so the remainder for a squarefree modulus
+costs at most $2^{\omega(d)}R(n,d)$. At $2$ the parity-valid layer
+needs no exclusion, at $3$ the two classes coincide, and for $r\ge5$
+the deleted density is at most $2/(r-2)$. The dimension-two sieve
+product condition holds uniformly by Mertens. The fundamental lemma
+at level $N^\theta$ gives a positive fixed fraction of the local
+product if $\epsilon_0$ is sufficiently small. One may use lower
+beta-sieve weights of absolute value at most one. The local product
+is $\gg V_m(w)^2$: at active $r\ge5$ the ratio of $1-2/(r-2)$ to
+$(1-1/(r-1))^2$ is at least $1-16/r^2$. The product of these
+lower factors even over all integers from $5$ to $N$ is at least
+$1/70$, by telescoping $(n-4)(n+4)/n^2$. At $3$ the one allowed
+unit has density $1/2$. Consequently the number of
+pairs at each good $(p,m)$ is $\gg Q V_m(w)^2/L^2$. The additive
+error is absorbed since $V_m(w)\gg1/\log(2w)$ on valid layers.
+A forbidden residue for $m q\bmod p$ costs at most $Q/p+1\ll Q/x$
+candidate values of $q$. The permitted list deletes at most half
+the lower bound when $\lambda$ is sufficiently small.
+
+There is a complementary pointwise upper estimate. For one
+surviving endpoint $m q_0$ the possible neighbors are prime values
+$q_0\pm6p$ with $p$ prime in $(x/2,x]$, and their multiples by
+$m$ must also survive the early choices. Layers are unique since
+$m<x<q_0$. Sieve the variable $p$. At $5\le r\le x^\alpha$ the
+two prime conditions delete two distinct residues, as $q_0>x$
+is prime. For $r\le w$ active and $r\nmid m$, the neighbor deletes
+a third residue: it differs from the primality exclusion for the
+neighbor because $a_r\ne0$, and from zero because the original
+endpoint survived. Take a fixed sufficiently small $\alpha>0$ and
+$\epsilon_0<\alpha$. The arithmetic large sieve with level
+$\sqrt{x}/\log x$ now gives degree
+\[
+                       \ll x V_m(w)/L^2 .
+\]
+Indeed the Euler denominator through $x^\alpha$ retains a fixed
+fraction after truncation: its random squarefree divisor has mean
+logarithm $\le3\sum_{r\le x^\alpha}\log r/r<(\log x)/4$ for small
+$\alpha$. The full reciprocal product has a baseline
+$\prod_{5\le r\le x^\alpha}(1-2/r)\asymp L^{-2}$, and the
+additional local ratios $(r-3)/(r-2)$ are at most
+$(r-2)/(r-1)$. The finite factors at $2,3$ change only the constant.
+
+Give each edge in layer $m$ weight $1/V_m(w)$, and divide by the
+total weight at its own label, retaining only good labels.
+Before division each good label has weight
+$\gg H L^{-2} \sum_{m\le T}V_m(w)/m$, where all sums over $m$
+are on the multiplier support. The pointwise bound gives at most
+$O(x/L^2)$ weight per endpoint. The sum in the label lower bound
+is $\Pr(M\le T)$; stochastic domination by the fully exceptional
+law and the exact harmonic identity above yield
+$\Pr(M\le T)\gg\min(1,\log(2T)/\log(2w))$ for $T\to\infty$.
+For $T>w$ use the bound at $w$, treating bounded $w$ directly.
+Thus after normalization each label has weight one, and each
+endpoint has weight at most $B\ll x/(H\Pr(M\le T))$. Take a
+maximal disjoint family with distinct labels. Each selected edge
+meets at most $1+2B$ total edge weight, including conflicts at
+its label. The selected edges meet all edges, whose total weight
+is the number of good labels $\asymp x/L$. This proves (PM).
+
+In the preceding Rankin construction one obtains $\gg_c x/L$ disjoint
+pairs even if a set of previously tried residues is forbidden for
+each paired prime. With nonzero classes at every early prime the
+total stock after the rows through $z$ is still
+$(D e^{-\gamma}/c+o(1))x/L$ uniformly. The selected pairs survive
+even through $x$ with all later rows zero, hence also through $z$.
+Use one prime per pair, and assign the remaining stock individually.
+The lower bound for the pair count is uniform for $D$ in
+$[ce^\gamma,2ce^\gamma]$ since the lower bound on
+$H\Pr(M\le T)/x$ stays positive. Therefore for some $\delta_c>0$
+the same bands achieve $(ce^\gamma+\delta_c)xL L_3/L_2^2$ with
+pairs and singletons. This is a strict gain over the sharp singleton
+threshold for these bands; the known unrestricted lower bounds
+already exceed this order.
+
+There is a quantitative limit to extending the argument by bounded
+packet sizes. With the same $w,z$, if at most $t=t(x)\ge1$ residual
+positions may be assigned to each reserve prime and
+$\log t=o(L_2)$, the greatest length is at most
+$(ce^\gamma+o(1))t xL L_3/L_2^2$. Test a length
+$H=\lfloor Dt xL L_3/L_2^2\rfloor$ with $D>ce^\gamma$.
+We still have $\log(H/z)\sim L_2$ and $\log H\sim L$, so (LR)
+leaves more than $t(\pi(x)-\pi(z))$ positions regardless of the
+early choices. At lengths bounded below by a fixed positive multiple
+of the Ford--Green--Konyagin--Maynard--Tao scale $xL L_3/L_2$,
+such a prescribed middle therefore needs a reserve prime assigned
+$\gg_c L_2$ positions (the constant also depends on the length
+multiple). This identifies a diverging multiplicity requirement
+even before attempting the unrestricted upper bound.
+
+There is a consequence for any original cover of such an interval,
+with unrestricted middle and late residues. Keep its early rows
+and forbid its original chosen residue at each potential label.
+Each selected pair then consists of two positions whose possible
+original owners form disjoint sets. No early prime covers either
+endpoint. If a later prime covers both, it divides the difference
+$6mp$ and must equal $p$, since all factors of $m$ are at most $w$.
+Its prescribed class was forbidden. This holds for disjoint pairs
+with distinct labels simultaneously, and applies after translating
+any subinterval of a maximizing cover to the origin.
+If $M$ pairs have been retained and $E$ denotes the changed primes
+of the original cover, this also gives
+\[
+ 2M\ \le\ \sum_{\substack{d\in E\\d>w}}
+ \min\left(M,\frac{(2+o(1))H}{(d-1)\log(H/d)}\right).
+\]
+Indeed an original class covers at most one endpoint of each pair;
+its total occupancy in the anchored comparison survivor set is
+bounded by the earlier one-progression large sieve. Removing any
+one chosen row still leaves at least one endpoint of each pair
+requiring an owner. This is a necessary test on a full cover and
+gives no matching upper and lower asymptotic for $Y$.
+
+For an exact finite comparison, keep $x=47$, $w=5$, $z=17$ as in
+the previous distinct-prime check. Freeing the terminal primes to
+cover multiple remaining points raises the attainable maximum from
+$61$ to $75$. At $75$ the classes in increasing prime order are
+$(1,0,0,0,0,0,0,8,4,16,2,32,38,15,15)$.
+For rejection at $76$, enumerate the $30$ early profiles.
+At each terminal prime either allow one more unassigned point, or
+branch on all residue classes containing at least two remaining
+points and remove that class. Any actual assignment has a branch:
+if its class contains at most one point, ignoring it increases
+the final uncovered count by at most one. No branch covers the
+residual set within its allowance at $76$. This upper bound uses
+the stipulated zero classes at $7,11,13,17$.
+
+\paragraph{How many different multiplier layers must one prime serve?}
+Let $H=xR$, $z=x/Z$, with $R,Z\to\infty$ and
+$R,Z\le(\log x)^A$ for a fixed $A$. Suppose $RZ\le w=x^{o(1)}$.
+Prescribe an arbitrary \emph{nonzero} residue at every $p\le w$
+and zero on $w<p\le z$. The primes $z<p\le x$ may be assigned
+any residues. Put $\Lambda=\log Z$ and $M_0=R\Lambda^2$.
+Among the survivors of the prescribed rows consider just the points
+$m q$ in $[1,H]$ with $m>M_0$ and $q>z$ prime. Their number is
+\[
+ (e^{-\gamma}+o(1))\frac{H\log Z}{\log x\log w}.                     \tag{HL}
+\]
+Here $m\le RZ<z$ eventually and $H<z^2$, so the multiplier is
+unique. All factors of such an $m$ are automatically at most $w$.
+The particular choices of the nonzero residues do not affect the
+asymptotic.
+
+In fact, apply the two one-dimensional sieve bounds on primes
+$z<q\le H/m$ proved for (LR). Their main term has multiplier
+factor $V_m(w)$, with zero on the invalid parity, and the
+logarithm on the entire integration range is $(1+o(1))\log x$.
+For the upper bound sum up to $RZ$. For the lower sum only up to
+$RZ/\Lambda$, where omitting the initial interval through $z$
+costs at most the fraction $1/\Lambda$ of the length.
+For either endpoint $B\in\{RZ,RZ/\Lambda\}$ the multiplier mass is
+\[
+ \sum_{M_0<m\le B} V_m(w)/m
+        =(1+o(1))P_w\log Z.
+\]
+This uses the difference of the two harmonic-law estimates
+$P_w(\log t+O(1))$ at the endpoints, all $\le w$; the shorter
+logarithmic span is $\Lambda-3\log\Lambda$. The absolute sieve
+remainders are $O_K(H/(\log x)^K)$ and the main term of (HL)
+dominates $H/(\log x)^2$ eventually. This proves (HL) by Mertens.
+
+In a full cover designate any owner prime for each of the points
+counted in (HL). Write $d_p$ for the number of \emph{different}
+high multipliers among the points owned by $p$. For fixed $p,m$,
+the cofactors $q$ are all in one residue modulo $p$ and
+$q\le H/M_0=x/\Lambda^2$. Thus their number is at most
+$1+x/(\Lambda^2 p)$, regardless of the number of points a single
+packet may contain. Consequently
+\[
+ \#\{\text{high-layer points}\}\le
+ \sum_{z<p\le x}d_p(1+x/(\Lambda^2 p)),\qquad
+ \max_{z<p\le x}d_p\ge (e^{-\gamma}-o(1))\,\frac{R\log Z}{\log w}.
+\]
+Indeed $\pi(x)-\pi(z)\sim x/\log x$ and
+$\sum_{z<p\le x}1/p\sim\Lambda/\log x$ by the prime number theorem
+with log-power error and partial summation. The kernel lemma
+\texttt{CouchesParPremier687.capacity} permits different sets of
+layers at every row.
+
+With $Z=L_2$ and $\log w=cL L_3/L_2$, a strategy covering positions
+from at most one multiplier layer per reserve prime has length at
+most $(ce^\gamma+o(1))x L/L_2$ for the fully nonzero prefix,
+even when one prime may cover arbitrarily many positions in its
+layer. For a height larger than this tested scale restrict the cover
+to the shorter interval; the one-layer restriction is inherited.
+At height $D xL L_3/L_2$ some prime must serve at least
+$(D e^{-\gamma}/c-o(1))L_3$ different high multipliers. Thus for this
+prefix, merely lengthening the packets of the form used in (PM) cannot
+reach the modern lower-bound scale. Profiles that anchor some of the
+early primes can have a different multiplier distribution.
+
+For arbitrary early choices, the corresponding necessary test is
+\[
+ \Pr_{E_w}(R\Lambda^2<M\le RZ/\Lambda)
+                 \le (1+o(1))\,t/R
+\]
+if every reserve prime owns at most $t\ge1$ different high layers.
+Use just the lower prime-layer sieve on that band with its actual
+multiplier law, then the same capacity bound. Its additive error
+after normalization is $O_K(L^{-K})=o(1/R)$ by the polynomial-log
+hypothesis. This condition quantifies which early profiles evade
+the fully nonzero obstruction.
+
+For example, put zero at every prime through $RZ$, nonzero residues
+on $(RZ,w]$, and zero on $(w,z]$. Then the only surviving prime
+layer is $m=1$: every $m>1$ through $RZ$ has a prime factor in the
+initial zero segment. The stock on that layer is
+$(1+o(1))H\log(RZ)/(L\log w)$ by the prime sieve and Mertens, since
+$V_1(w)=\prod_{RZ<r\le w}(1-1/(r-1))\sim\log(RZ)/\log w$.
+In the displayed Rankin bands the smooth remainder is $o(H/L^2)$
+by the uniform bound proved above. Thus concentrating the whole
+prime stock on one multiplier increases the leading stock by the
+factor $e^\gamma$ relative to a fully nonzero early prefix.
+
+\paragraph{Recovering the high layers at negligible reserve cost.}
+For the fully nonzero early prefix, the required use of many layers
+can actually be realized for all $m>M_0$ at once. Assign residue zero
+to the reserve primes in $(z,x/\Lambda^2]$. Every high point $mq$
+has its own prime factor $q$ in that band. This uses only
+$O(x/(L\Lambda^2))$ primes. Together they cover all the (HL) points,
+so the mean number of these points covered per band prime is at least
+$(e^{-\gamma}-o(1))R\Lambda^3/\log w$. The
+remaining task is to cover the other positions with the remaining
+primes; this argument does not count a point twice within this band.
+
+More precisely, activate the new zero rows on $(z,z']$ for
+$(1+\delta)z\le z'\le x$ with fixed $\delta>0$. Under the same
+hypotheses the \emph{exact number of newly covered positions}
+is asymptotic to
+\[
+       e^{-\gamma}\,\frac{H}{L\log w}\,\log(z'/z).
+\]
+This gives a relative estimate even for a band of fixed ratio,
+where subtracting the two leading stock estimates need not suffice.
+Any newly covered point has a unique prime factor $q\in(z,z']$
+and a multiplier $m\le H/z$; a fully smooth point is unaffected.
+For each $m$ count $z<q\le\min(z',H/m)$ by the same two prime
+sieves as above. Their total additive error is $O_K(H/L^K)$, and
+the multiplicative factors approach one uniformly. Since
+$\log q\sim L$, the main term after interchanging the integral
+and finite sum is
+\[
+          L^{-1}\int_z^{z'}\sum_{m\le H/s}V_m(w)\,ds.
+\]
+For $T\le w$ the geometric/Bernoulli coupling gives the exact
+unweighted identity
+$\sum_{m\le T}V_m(w)=P_w\mathbb E[K_w\lfloor T/K_w\rfloor]$:
+condition on $K_w$, and multiply each mass at $K_wn$ by $K_wn$.
+All $n$ in the sum are automatically $w$-smooth. Uniformly as
+$T\to\infty$ the expectation is $(1+o(1))T$. Indeed the relative
+rounding loss at $K_w\le\sqrt T$ is at most $T^{-1/2}$, and the
+remaining probability is $O(1/\log T)$ by the bounded log moment.
+Here $R\le H/s\le RZ\le w$. Integrating $P_w H/s$ proves the
+formula; the assumed band ratio makes the additive error negligible.

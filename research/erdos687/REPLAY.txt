@@ -1346,7 +1346,7 @@ Local anchors and prime layers
   distinct-prime reserve. ReserveDistincte47.lean gives the finite
   threshold calculation with all 30 early residue assignments at 62.
 
-  The four final paragraphs beginning with "Prime multiples near a local
+  The four paragraphs beginning with "Prime multiples near a local
   anchor" in couverture_par_echelles_687.tex contain the analytic proofs.
   For R=H/x tending to infinity with log R=o(log x), the sharp leading
   constant for the minimum hole count with a free prefix through R^beta
@@ -1361,3 +1361,49 @@ Local anchors and prime layers
   The limiting arguments and analytic sieve inputs are proved or cited
   in the manuscript, outside the Lean formalizations. The order of Y
   for arbitrary profiles remains open in this work.
+
+Multiple hits in the same reserve prime
+
+  AppariementPondere687.lean extracts disjoint pairs with distinct
+  prime labels from normalized label weights and bounded endpoint loads.
+  ProprietairesPaire687.lean proves that a later prime covering both
+  endpoints of the constructed pair must be its label. Forbidding the
+  original residue at this label forces different original owners.
+  DensitePaire687.lean gives the local degree exclusions and a uniform
+  positive lower bound for the two-endpoint density product.
+  CouchesParPremier687.lean bounds the points covered if each reserve
+  prime serves its own specified set of multiplier layers. The paragraph
+  "How many different multiplier layers must one prime serve?" counts
+  large multipliers on paper and forces a reserve prime at the modern
+  lower-bound scale to serve order log_3(x) or more distinct layers
+  for this fully exceptional early prefix. Assigning zero to a short
+  band of the reserve primes actually covers all these high layers
+  by their prime factors. The manuscript gives a relative asymptotic
+  for the exact number newly covered even for a band of fixed ratio.
+
+  The manuscript paragraph "A supply of distinct pair labels for every
+  early assignment" uses Maier and Pomerance's Theorem 3.1 on paper.
+  It supplies a positive proportion of the terminal primes for disjoint
+  pairs at the Rankin scale, for every assignment of the early rows
+  and even with lists of forbidden residues for each pair label.
+  Pair savings strictly improve the preceding distinct-prime construction.
+  The unrestricted order of Y is still undetermined.
+
+  python -B paires_multipliees_687.py checks the pair construction
+  on all 30 early profiles at x=31, w=5 and H=5000. All five prime
+  labels above x/2 can be used simultaneously after banning at each
+  label its most frequent candidate residue. Nine additional prefix
+  and band choices check the newly covered sets against factorization.
+  At x=47, w=5, z=17, ReservePartagee47.lean checks a cover at 75 and
+  excludes 76 for all 30 early profiles and every terminal assignment.
+  Compare the distinct-prime threshold 61 in ReserveDistincte47.lean.
+
+  python -B echanges_neutres_687.py --output NEW.json traverses the
+  full one-hole component starting from either one-point extension of
+  the 5261 certificate. There are 852 and 120 different row assignments,
+  respectively, and neither component reaches zero holes. Row ownership
+  and singleton counts are updated after every move, so initially frozen
+  rows can move if their private set shrinks. A second run with
+  --ceiling 2 --limit 70000 tested 70000 states from each end without
+  finding a cover or exhausting either search. Its moves must fill at
+  least one current hole. Neither search excludes a general extension.
