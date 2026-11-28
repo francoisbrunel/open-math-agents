@@ -1009,3 +1009,12 @@ Additional two-sided interval information and the counting threshold
   OriginePrefixe687.phases with only propext, Classical.choice and
   Quot.sound. The last equivalence recovers the exact unrestricted
   finite coverage question when all early primorial phases are allowed.
+  Compile SeuilPrefixe687 after CapaciteBandes687, and PrefixeSingleton687
+  after BandesPremieres687 and OriginePrefixe687. Native Lean 4.34.1
+  audits SeuilPrefixe687.singleton_iff and PrefixeSingleton687.criterion
+  with propext, Classical.choice and Quot.sound. The latter decision
+  also matched exhaustive assignment enumeration in 2589 small cases.
+  For x=1000 and z=500 there are 73 fresh primes, the 74th prime
+  above 1000 is 1531, and the anchored maximum is exactly 530.
+  Phase concentration, the fixed-count Gamma limit, and the endpoint
+  separation obstruction are proved on paper in the same source.

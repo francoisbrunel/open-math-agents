@@ -1819,6 +1819,15 @@ For example, when the first quarter of the cutoff is prescribed
 zero, the maximum such interval has length $(1+o(1))x$.
 The unrestricted $Y(x)$ optimizes those early residues too.
 
+In the singleton range one also gets an exact integer formula.
+Let $k$ be the number of fresh primes, let $q$ be the $(k+1)$st
+prime exceeding $x$, and suppose $2\le z\le x$, $q\le z^2$ and
+$q-x\le2p$ at every fresh prime. Then the anchored maximum at
+$T=x$ is exactly $q-x-1$. At length $q-x-1$ there are $k$ prime
+targets and at length $q-x$ there are $k+1$. All composites
+through $q$ have a factor at most $z$. Each fresh row hits at
+most one of the prime targets. The argument covers $k=0$ too.
+
 For general fixed $\alpha>0$ the same upper test has a finite
 description at each fixed $c$. Let $d_t$ be the least diameter of
 an admissible $t$-tuple, with $d_1=0$. In a fresh row, progression
@@ -1984,7 +1993,7 @@ rounding. In particular the centered length is
 $O_{\mathbb P}(\sqrt{xL})$. At equality the lower comparison still
 uses singletons; for $c$ just above $2\alpha_0$ use the capacity
 $k+(c/2-\alpha_0+o(1))x/L$ from the two-target bound. The mean
-$U=(e^{-\gamma}c+o(1))x/L$ exceeds it by a fixed multiple of
+$\mathbb E U=(e^{-\gamma}c+o(1))x/L$ exceeds it by a fixed multiple of
 $x/L$, since $e^{-\gamma}>1/2$. Here and above statements about
 the mean are followed by concentration using the variance bound.
 
@@ -2011,6 +2020,63 @@ many uniform trials still fail with probability tending to one
 even if one first prescribes arbitrary rows whose moduli have
 product $x^{O(1)}$: conditioning on their values costs at most
 this polynomial factor. Fresh rows continue to be fully adaptive.
+
+There is a sparse terminal limit too. Let the early cutoff $z$ tend
+to infinity with exactly a fixed $k\ge0$ later primes available
+through $x$. With $\rho=\prod_{p\le z}(1-1/p)$ and uniform
+early phase, the maximum anchored length multiplied by $\rho$
+converges in law to a Gamma random variable of shape $k+1$ and
+unit rate. For $J=\lfloor\lambda/\rho\rfloor$, $\lambda>0$ fixed,
+one has $J<2z$ eventually, so completion is exactly $U_J\le k$
+(also immediate for $k=0$). The $r$th falling factorial moment of
+$U_J$ sums the joint survivor probabilities over ordered distinct
+$r$-tuples. Each probability is $\rho^r$ times the truncated
+singular series. Its missing Euler factors at primes above
+$z>J$ have product $1+O_r(1/z)$ uniformly, since all tuple
+positions are distinct modulo such primes. Gallagher's mean
+singular-series theorem gives factorial moment limit $\lambda^r$
+and hence the Poisson$(\lambda)$ limit for $U_J$. The limiting
+length tail is $e^{-\lambda}\sum_{j=0}^k\lambda^j/j!$.
+See the proof of the mean singular-series theorem in
+\url{https://arxiv.org/abs/1004.1084}. For $k\to\infty$ instead,
+whenever $k/\rho$ is below $2z$ by a fixed relative margin,
+the variance estimate gives length $(1+o_{\mathbb P}(1))k/\rho$.
+
+Pair lengths impose a further restriction on typical origins.
+Write $d=e^{-\gamma}$. Test a fixed length $cx$ with
+$2\alpha<c<6\alpha$ and $c<2$. By the wheel bound, a completion
+would require matching at least $(dc-1+\alpha+o_{\mathbb P}(1))x/L$
+pairs. Any matching on $m x/L$ pairs satisfies
+\[
+       m\le \frac{d(c-2\alpha)}{1+d}+o_{\mathbb P}(1).
+\]
+Indeed the count of survivors within $s x$ of either endpoint
+is $(ds+o_{\mathbb P}(1))x/L$ uniformly for $0\le s\le c$:
+use the variance bound on a fixed grid and then refine it by
+monotonicity. Thus the sum of the distances of the $mx/L$
+left endpoints from the left end of the interval is at least
+$(m^2/(2d)-o_{\mathbb P}(1))x^2/L$, by integration of the
+count deficit; the same holds on the right. Each pair consumes
+a distinct label $p>\alpha x$ and has separation at least $2p$.
+The smallest $mx/L$ labels above $\alpha x$ have sum
+$(\alpha m+m^2/2+o(1))x^2/L$ by the prime number theorem,
+uniformly in the bounded range of $m$. Adding endpoint distances
+and separations gives at most $cm x^2/L$, proving the claim
+(use subsequences when $m$ tends to zero). In particular if
+$dc>1-\alpha+d(c-2\alpha)/(1+d)$, completion has probability
+tending to zero. This loss reflects competition for distinct
+survivors near the interval ends even among compatible prime labels.
+In finite form let $s_1<\cdots<s_M$ be the survivors and
+$p_1<\cdots<p_k$ the fresh primes. If $r$ disjoint pairs with
+distinct labels exist and all survivors share parity, then for
+every $1\le b\le r$ (with odd fresh primes)
+\[
+       2\sum_{j=r-b+1}^{r}p_j
+              \le \sum_{i=1}^{b}(s_{M+1-i}-s_i).
+\]
+Apply the separation bound to the $b$ largest matched labels.
+Their lower bound uses the $r$ smallest available labels; the
+extreme survivors maximize the total possible separation.
 
 \paragraph{Finite check at $x=1223$.}
 Starting from the recorded cover of $5247$ positions, the exact
