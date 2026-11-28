@@ -5095,3 +5095,366 @@ the actual prime count. At $u\ne e^\gamma$ and sufficiently small
 fixed positive $t$ this particular profile alone has a discrepancy
 of order $HV_t$, although its interval contains many holes. Upper
 arguments using thinning must allow the ensuing profile-dependent bias.
+
+\paragraph{Prime multiples near a local anchor.}
+Let $I$ be an interval of $H$ consecutive integers, $A$ an integer,
+$E=\{p\le x:a_p\not\equiv A\bmod p\}$, and $U$ the number of uncovered
+integers in $I$. Write $R=H/x$. Suppose $R\to\infty$, $H\le Cx^2$,
+and $\max_{n\in I}|n-A|\le H(\log H)^B$ for fixed $C,B\ge0$.
+For each $\eta>0$ there exists $b>0$ such that eventually, uniformly
+in these intervals, anchors and profiles,
+\[
+ \frac{U\log H}{H}
+ +2\sum_{\substack{R^b<p\le x\\p\in E}}
+       \frac{\log H}{(p-1)\log(H/p)}\ \ge\ 1-\eta.                 \tag{LA}
+\]
+In particular a complete cover has a necessary weighted discrepancy
+from every such anchor, even after ignoring all primes up to $R^b$.
+Here and below an interval length in a real-variable prime count may
+differ from its integer cardinality by $O(1)$.
+
+To prove this, take $0<b\ll\alpha\ll1$, $w=R^b$, $T=R^\alpha$.
+Use displacements $\pm m\ell$, $m\le T$, $\ell>x$ prime, where $m$
+is supported on $E_w=E\cap[2,w]$. Different signed prime layers
+are disjoint since $m<x$. At an exceptional prime dividing $m$ the
+point automatically avoids the chosen class. At an exceptional prime
+$r\le w$ not dividing $m$ it must avoid one nonzero class of $\ell$.
+Every anchored prime $p\le x$ automatically misses these points.
+Write
+\[
+ V_m(y)=\prod_{\substack{r\in E,\,r\le y\\ r\nmid m}}
+                   (1-1/(r-1)).
+\]
+The weights $V_m(y)/m$ over all positive integers supported on
+$E_y$ sum to one. In the independent exponent model the mass at zero
+for prime $r$ is $(r-2)/(r-1)$ and the mass at each $j\ge1$ is $r^{-j}$.
+In particular the factors at $2$ force an even $m$ when necessary.
+The expected value of $\log m$ is
+$\sum_{r\in E_y} r\log r/(r-1)^2\le\log y+O(1)$ by Mertens' theorem.
+Thus the retained mass at $y=w$, $m\le T$ is at least $1-b/\alpha-o(1)$.
+We shall also use the uniform tail bound
+\[
+ {\mathbb P}_y(m\ge D)\ll \exp(-\log D/(2\log y))\qquad(y\ge8).
+\]
+Indeed, with $s=1/(2\log y)$ and $v=r^s$, the local moment is
+$1+r(v-1)/((r-v)(r-1))$. Its excess over $1$ is
+$O(\log r/(r\log y))$ uniformly, including $r=2$. Multiplication,
+Mertens' theorem and Markov's inequality prove the bound.
+
+On each side of $A$ remove distances $\le Tx$, and discard any
+remaining side of length $<\delta H$. The retained lengths $L$
+sum to at least $(1-2\delta-o(1))H$. At fixed $m$ and sign
+the interval for $\ell$ has length $L/m$ and upper endpoint at most
+$H(\log H)^B/m$. Each squarefree product $d$ of exceptional odd
+primes not dividing $m$ specifies one reduced residue class by CRT.
+The prime-counting main term has local density $1/\phi(d)$.
+Maximal-endpoint Bombieri--Vinogradov to level $(H/m)^{1/3}$
+gives sum of absolute remainders $O_K(H/(m\log^K H))$ for any
+fixed $K$ (increase the log saving by $B$ at the upper endpoint).
+This also applies to intervals by differencing endpoints.
+For the linear sieve functions used here see
+\emph{Weighted sieves with switching},
+\url{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/weighted-sieves-with-switching/986429394BA969687D48224E177E2F1C}.
+For the arithmetic large-sieve inequality used below see
+Croot and Elsholtz, \emph{On variants of the larger sieve},
+\url{https://ecroot.math.gatech.edu/gallagher.pdf}.
+The dimension-one linear sieve applies uniformly to every subset:
+the Mertens product inequality for the odd primes with densities
+$1/(r-1)$ majorizes that for any subset. For $V_m(w)>0$ the lower
+sieve counts at least
+$(1-O(\delta)-o(1))L V_m(w)/(m\log H)$ apart from the
+above additive error. Indeed the logarithm of the upper endpoint
+is at most $(1+o(1))\log H$, and the lower sieve function approaches
+one as $\log((H/m)^{1/3})/\log w$ increases. Choose $b$ small enough
+for the indicated $\delta$. Summing over $m$ and signs gives a
+witness set of size at least
+$(1-O(\delta)-b/\alpha-o(1))H/\log H$.
+
+Only a changed row $p>w$ can hit a witness. For fixed $p,m$ and
+sign the prime $\ell$ must belong to one nonzero class modulo $p$.
+Its progression indices form an interval of length $J=L/(mp)+O(1)$,
+with $J\gg_\delta R^{1-\alpha}$. Take $D=\lfloor\sqrt J/\log J\rfloor$.
+For large $x$ we have $w<D<x$ if $\alpha+2b<1$.
+The arithmetic large sieve on the indices excludes one class for
+primality at every prime $r\le D$ other than $p$, and one additional
+distinct class for each $r\in F=\{r\in E_w:r>2,\ r\nmid m\}$.
+The large-sieve upper bound is $(J+D^2)/G(D)$, with the
+squarefree denominator using local weights $\nu(r)/(r-\nu(r))$.
+It satisfies
+\[
+ G(D)\ge(1-1/p)\prod_{r\in F}(1+1/(r-2))
+ \left(\log D-\sum_{r\in F}\frac{\log r}{r-1}\right).
+\]
+Indeed the single-class denominator through $Z$ is at least
+$\sum_{n\le Z}1/n\ge\log Z$, by grouping by radical and completing
+the exponent sums. For $0<Z<1$ the logarithmic bound still holds.
+Removing primes in a finite set $S$ from this denominator costs at
+most the factor $\prod_{r\in S}(1-1/r)$ in the lower bound, by
+factoring off their full Euler factors. Now expand each double-row
+weight as $1/(r-1)+(2/(r-2)-1/(r-1))$. For each selected product
+$e$ of extra terms use the baseline at $D/e$ omitting $p$ and all
+factors of $e$. The effective extra weight after omission is
+$1/(r-2)$, and its normalized selection probability is $1/(r-1)$.
+Averaging $\log(D/e)$ proves the displayed inequality, also if $p>D$.
+
+Mertens' theorem gives $\sum_{r\in F}\log r/(r-1)\le\log w+O(1)$.
+Thus, on a parity-valid layer, a row consumes at most
+\[
+ \frac{(2+o(1))L V_m(w)}
+ {m(p-1)(1-\alpha-2b-o(1))\log(H/p)}.
+\]
+Here $\log(H/p)\ge\log R$ and $\log J\ge
+\log(H/p)-\log T+O_\delta(1)$. Summing lengths and multiplier
+masses, then applying the union bound, proves (LA) after choosing
+$\delta,\alpha,b/\alpha$ sufficiently small in terms of $\eta$.
+
+For $0<\kappa<1/2$, define
+$y=\exp(\log H\log x/(\log x+e^\kappa\log R))$.
+Partial summation by the prime number theorem gives
+\[
+ \sum_{y<p\le x}\frac{\log H}{(p-1)\log(H/p)}=\kappa+o(1).
+\]
+In fact the integral is
+$\log((\log x/\log y)(\log(H/y)/\log R))$ and $y\ge x^{c_\kappa}$
+for a fixed $c_\kappa>0$. The log-power error in the prime number
+theorem, after partial summation, is uniform since $\log R\to\infty$
+and the weight is decreasing on this interval for large $x$.
+A profile agreeing with $A$ throughout $w<p\le y$ leaves at least
+$(1-2\kappa-\eta-o(1))H/\log H$ holes, regardless of the two
+outer sets of rows. If $R=x^{o(1)}$, the endpoint is
+$y=x/R^{e^\kappa-1+o(1)}$.
+
+\paragraph{Counting all holes with arbitrary small rows.}
+Assume $R\to\infty$, $H=o(x^2)$, $\max_{n\in I}|n-A|\le C H$,
+all $w<p\le x$ agree with $A$, and $\log(2w)=o(\log R)$.
+Uniformly over the early residues, $U=(1+o(1))H/\log H$.
+The lower bound follows from (LA) for each fixed $\eta>0$.
+For the upper bound ignore $n=A$. Since $|n-A|<x^2$, each surviving
+displacement is either supported on $E_w$ or has a unique
+factorization $m\ell$ with $\ell>x$ prime and $m$ supported on $E_w$.
+This follows by divisibility at every anchored prime.
+
+For the latter case take $T$ with $\log(2w)=o(\log T)$ and
+$\log T=o(\log R)$. Discard distances $<H/\log^2 H$ at total cost
+$O(H/\log^2 H)$. For $m\le T$ the remaining primes have logarithm
+$(1+o(1))\log H$. Use the upper linear sieve on both rays with the
+same squarefree densities and level $(H/m)^{1/3}$ as before.
+Now $m\le CR$ implies $H/m\gg x$, and the sieve parameter tends
+uniformly to infinity. The prime-counting main integral over both
+rays is at most $(1+o(1))H/(m\log H)$ for $m\le T$ and at most
+$H/(m\log x)+O(1)$ for $m>T$. Endpoint rounding is absorbed in
+the Bombieri--Vinogradov remainder at each $m$. Multiplication by
+$V_m(w)$ and summation give at most $(1+o(1))H/\log H$, since the
+tail has mass $o(1)$ and $\log H/\log x$ is bounded.
+
+It remains essential to remove the all-smooth case uniformly even
+when $\log H/\log w$ grows very slowly. Ignore displacements
+$v=|n-A|\le H^{1/2}$ and list the prime factors of each surviving
+$v$ in increasing order, with repetition. Let $d$ be the first
+prefix product reaching $H^{1/4}$, and $r$ its last prime. Then
+$H^{1/4}\le d\le H^{1/4}w$ and $h=v/d$ has no prime factor $<r$.
+Group $r$ into $\sqrt y<r\le y$ with $y=w,w^{1/2},w^{1/4},\dots$
+down to a fixed constant. At fixed $d$ and sign, sieve $h\le CH/d$
+at primes $q\le\sqrt y$. Roughness excludes zero, and
+$q\in E$, $q\nmid d$ excludes an additional nonzero residue.
+For $y\ge8$ discard odd $d$ if $2\in E$: an actual surviving $v$
+is even and $h$ has no factor $2$. The number on either sign is
+\[
+ \ll \frac{H}{d\log y}\, V_d(y).
+\]
+For details, use large-sieve level $D=\lfloor\sqrt{H/d}/\log H\rfloor$.
+In its Euler-product denominator up to $\sqrt y$ the independent
+selection probabilities are $\nu(q)/q$, so the mean log divisor is
+$O(\log y)=o(\log D)$. Truncation at $D$ retains $1-o(1)$ of the
+full product. The reciprocal product is
+$\prod_{q\le\sqrt y}(1-1/q)V_d(\sqrt y)$, including the parity
+restriction just given. Mertens' theorem bounds this by
+$O(V_d(y)/\log y)$ uniformly, since the omitted odd-prime product
+over $(\sqrt y,y]$ is bounded below. Summing over $d$ supported
+on $E_y$ and $d\ge H^{1/4}$ gives
+$O(H\exp(-\log H/(8\log y))/\log y)$ by the multiplier tail bound.
+Relative to $H/\log H$ the resulting series is $o(1)$, as the
+arguments $\log H/\log y$ double from a value tending to infinity.
+For bounded $r$ only $O((\log H)^{O(1)})$ prefixes $d$ occur and
+each gives $O(H^{3/4})$ choices. This proves the upper bound.
+
+These asymptotic arguments use the analytic sieve theorems on paper.
+The accompanying Lean files check the disjointness, charging,
+factor classification, local probability identities and denominator
+comparison. No estimate here identifies the order of the maximum
+over all residue profiles.
+
+\paragraph{The transition at a power of the excess length.}
+Assume now $R=H/x\to\infty$, $\log R=o(\log x)$ and
+$\max_{n\in I}|n-A|\le CH$ for a fixed $C$. For any fixed $\beta>0$
+let $w=R^\beta$. Among all choices of the classes for $p\le w$,
+with the classes for $w<p\le x$ equal to $A\bmod p$, the minimum
+number of holes satisfies
+\[
+ \min U=(F_D(1/\beta)+o(1))\,H/\log H,\qquad
+ F_D(t)=e^{-\gamma}\int_0^t\rho(v)\,dv ,
+\]
+where $\rho$ is Dickman's function. In particular the constant is
+$e^{-\gamma}/\beta$ for $\beta\ge1$. Choosing a non-anchor class
+at every early prime attains the asymptotic minimum for any choices
+of these non-anchor residues. This assertion concerns an unrestricted
+early prefix followed by the prescribed common anchor.
+
+Here are the details of the transition. In fact, for $w=x^{o(1)}$
+in the same range of $R$, let $M$ have the multiplier law on $E_w$.
+Write $g(t)=H^{-1}\operatorname{meas}\{s\in I_{\mathbb R}:|s-A|>tx\}$
+for an interval of real length $H$ corresponding to $I$.
+Then uniformly in all early choices,
+\[
+ \frac{U\log H}{H}=\mathbb E[g(M)]+o(1).
+\]
+Indeed, the all-smooth bound above used only $\log(2w)=o(\log H)$.
+For a prime layer the two retained rays are cut exactly at distance
+$mx$, so their total length is $H g(m)$. Only $m\le (C+1)R$ can
+contribute. Throughout the prime-count integral $x<\ell\le (C+1)H$,
+and hence $\log\ell=(1+o(1))\log H$. Both linear sieve bounds at
+level $(H/m)^{1/3}$ approach the same density, uniformly since
+$\log(2w)=o(\log x)$. Their absolute Bombieri--Vinogradov remainders
+summed over $m$ are $o(H/\log H)$ even for very short terminal slices.
+Summing the two bounds with $\sum_m V_m(w)/m=1$ proves the formula.
+
+The function $g$ is nonincreasing. Adding an exceptional prime
+multiplies $M$ by an independent integer $\ge1$, so the smallest
+expectation occurs at $E_w=\{p\le w\}$. For that law the exponent
+at $p$ has exactly the distribution of $G_p+B_p$, independently,
+where $\mathbb P(G_p=j)=(1-1/p)p^{-j}$ and $B_p$ is Bernoulli
+of mean $1/(p-1)^2$. This follows by convolving the two masses,
+including at $p=2$. The mean added log multiplier is bounded by
+$\sum_{p\ge2}\log p/(p-1)^2<\infty$. Pinsky's weak convergence
+theorem for the independent geometric prime model therefore gives
+$\log M/\log w\Rightarrow D$ with continuous distribution function
+$F_D$ (R. G. Pinsky, \emph{A Natural Probabilistic Model on the
+Integers and Its Relation to Dickman-Type Distributions and
+Buchstab's Function}, \texttt{arXiv:1606.02965}). For fixed $e>0$,
+$m\le R^{1-e}$ implies $g(m)\ge1-2R^{-e}$, while $m\ge R^{1+e}$
+implies $g(m)=0$ eventually. Squeeze between the distribution
+functions at $(1-e)/\beta$ and $(1+e)/\beta$, then let $e\downarrow0$.
+The uniform additive errors allow taking the minimum over profiles.
+
+There is also an implication for fully arbitrary rows. For profiles
+$a,b$ differing on the primes $P$, a hole in $a$ lost in $b$ belongs
+to one of the new classes at some $p\in P$. Inside that progression
+the old profile still excludes one class at every prime other than $p$.
+Use the arithmetic large sieve with $J=H/p+O(1)$,
+$D=\lfloor\sqrt J/\log J\rfloor<x$ and the baseline denominator
+$\ge(1-1/p)\log D$ proved above. Uniformly for $p\le x$ this costs
+at most $(2+o(1))H/((p-1)\log(H/p))$. The same bound applies in
+reverse, hence after normalization the absolute difference in hole
+counts is at most $(2+o(1))\sum_{p\in P}\log H/((p-1)\log(H/p))$.
+In particular, in the subpower regime, any complete cover and any
+nearby $A$ must satisfy, for \emph{every} fixed $\beta>0$,
+\[
+ \liminf \sum_{\substack{R^\beta<p\le x\\a_p\not\equiv A\bmod p}}
+           \frac{\log H}{(p-1)\log(H/p)}
+ \ \ge\ \frac12 F_D(1/\beta).
+\]
+This follows by restoring each changed row beyond $w$ to $A$.
+The sum may be far larger than required even in an incomplete cover.
+For instance take $I=[1,H]$ and use only residues $0$ and $2$, so
+$1$ always survives. On $x^{1/32}<p\le x^{1/2}$ use the two
+residues alternately in increasing prime order. For $A=0,2$ either
+half has weight at least $\tfrac12\log 16-o(1)$ by Mertens and
+the monotonicity of the weights. For any other integer $|A|\ll H$,
+agreement in that band requires $p\mid A(A-2)$, which has only
+$O(1)$ such prime factors, uniformly. Each contributes $o(1)$.
+The whole band lies above $R^\beta$ eventually. This gives an
+explicit obstruction to reversing the necessary condition, even
+when it holds with slack simultaneously for every nearby anchor.
+
+\paragraph{A relative bound when the early prefix is much longer.}
+Keep $\log R=o(\log x)$ and the same local anchor. Allow
+$R\le w=x^{o(1)}$ without bounding $\log w/\log R$.
+For arbitrary early choices followed by the common anchor,
+\[
+ U\ \ge\ (e^{-\gamma}-o(1))\,
+         \frac{H\log R}{\log H\log w}.                              \tag{LR}
+\]
+The constant is attained by changing every early row if, for some
+fixed $\delta>0$, $u=\log H/\log w$ satisfies
+$u\log u\ge(1+\delta)\log\log H$. This includes
+$\log w=c\log x\,\log_3 x/\log_2 x$ with any fixed $0<c<1$
+when $R\le w$. Restoring changed late rows and using the one-row
+bound above gives every complete cover the necessary condition
+\[
+ \sum_{\substack{w<p\le x\\a_p\not\equiv A\bmod p}}
+ \frac{\log H}{(p-1)\log(H/p)}
+ \ \ge\ (e^{-\gamma}/2-o(1))\frac{\log R}{\log w},
+\]
+without the extra condition on $u\log u$.
+
+To keep an error relative to the vanishing density, retain the upper
+and lower linear sieve estimates for the \emph{prime layers alone}.
+They give $(1+o(1))\mathbb E[g(M)] H/\log H$ with additive error
+$O_K(H/\log^K H)$ for any fixed $K$. This is uniform because all
+prime-count integrals are in $x<\ell\ll H$, and both sieve functions
+tend uniformly to one. The expectation is minimized by changing all
+early primes. For this choice let $K_w=\prod_{p\le w}p^{B_p}$,
+independent of the ordinary geometric model, and
+$P_w=\prod_{p\le w}(1-1/p)$. For $1\le t\le w$ we have the exact
+identity
+\[
+ {\mathbb P}(M\le t)=P_w\,\mathbb E\left[
+              \sum_{1\le n\le t/K_w}1/n\right]
+       =P_w(\log t+O(1)).
+\]
+Indeed every positive integer through $t$ is $w$-smooth, and
+$\mathbb E\log K_w=O(1)$. For $w<t\le(C+1)w$ the same estimate
+holds by bounding the additional harmonic sum by $O_C(1)$.
+Integrating the distribution function at $t=|s-A|/x$ over $I$
+(strict and weak inequalities differ on a null set) gives
+$\mathbb E[g(M)]=P_w(\log R+O_C(1))$. Here
+$H^{-1}\int_I\log^+(|s-A|/x)\,ds=\log R+O_C(1)$, by scaling
+to a unit interval and local integrability of the logarithm at zero.
+Mertens' product theorem now proves (LR) and the matching prime-layer
+upper bound in the fully changed prefix.
+
+For the claimed sharpness the smooth remainder must be small on this
+finer scale. In the prefix-product argument above use threshold
+$H^{1-e}$ with a fixed small $e>0$. Smaller displacements cost
+$O(H^{1-e})$ and for $d\le H^{1-e}w$ the sieve level still has
+logarithm $\gg_e\log H$. Blocks with $y\le\exp(\sqrt{\log H})$
+are negligible by the previous exponential moment estimate. In the
+other blocks put $v=\log H/\log y$ and $s=\log v/\log y\le1/4$
+eventually. The exact local moment formula and convexity give
+\[
+ \log\mathbb E[M_y^s]\ll\sum_{p\le y}(p^s-1)/p
+ \le\frac{v-1}{\log y}\sum_{p\le y}\log p/p\ll v .
+\]
+Here $M_y$ denotes the multiplier for $E_y$. The mass of
+$d\ge H^{1-e}$ is therefore $\le\exp(-(1-e)v\log v+O(v))$.
+After multiplying by $v$ this bounds the block relative to
+$H/\log H$ up to a constant. Choose $e$ sufficiently small relative
+to $\delta$. Since $v\ge u\to\infty$, every such block is
+$O((\log H)^{-1-c_\delta})$ relative to $H/\log H$ for some
+$c_\delta>0$. Even summing $O(\log\log H)$ blocks gives
+$o(H/\log^2 H)$ in absolute count. This is negligible in (LR).
+
+In particular there is a sharp limit for a specific construction of
+actual covers. Write $L=\log x$, $L_2=\log L$, $L_3=\log L_2$,
+take $z=x/L_2$ and $\log w=cL L_3/L_2$ for fixed $0<c<1$.
+Choose arbitrary rows through $w$, use residue $0$ at $w<p\le z$,
+and require that each hole left in $[1,H]$ be assigned a distinct
+prime in $(z,x]$. Let $S_c(x)$ be the largest $H$ admitting this
+construction, with the distinct-prime requirement part of its definition.
+Then
+\[
+ S_c(x)\sim c e^\gamma\,\frac{x L L_3}{L_2^2}.
+\]
+Indeed put $H=\lfloor D x L L_3/L_2^2\rfloor$ with $D>0$ fixed,
+and apply (LR) and its sharpness with cutoff $z$ in place of $x$.
+Here $\log(H/z)\sim L_2$, $\log H\sim L$, and $u\log u\sim L_2/c$.
+The minimum stock left before assigning the reserve is consequently
+$(D e^{-\gamma}/c+o(1))x/L$. The number of reserve primes is
+$(1+o(1))x/L$ by the prime number theorem. An injection exists
+exactly when the stock does not exceed the reserve size; each
+assigned prime then takes its point's residue. Feasibility is
+monotone in $H$ with these fixed bands and anchor. Taking $D$
+on each side of $c e^\gamma$ proves the limit. This evaluates
+the restricted construction at the classical Rankin scale. A
+single reserve prime in the unrestricted problem can cover many
+remaining points, so the upper bound on $S_c$ does not bound $Y$.

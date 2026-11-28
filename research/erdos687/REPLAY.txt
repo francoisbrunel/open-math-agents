@@ -1327,3 +1327,37 @@ Additional two-sided interval information and the counting threshold
   open. An output file is created only for an independently checked
   actual extension. The short-interval common-anchor asymptotic in the
   manuscript uses the cited Selberg--Delange theorem on paper.
+
+Local anchors and prime layers
+
+  Build AncresLocales687.lean before DecompositionAncre687.lean, then
+  MultiplicateursAncre687.lean before CouplageAncre687.lean.
+  DenominateurAncre687.lean has no local dependency.
+  PerturbationsLocales687.lean imports AncresLocales687 and InverseNatif687.
+  Each file ends with axiom audits. The files cover disjoint layers,
+  charging at exceptional rows, the displacement factorization, the
+  multiplier law, its geometric/Bernoulli coupling, denominator comparison
+  and the loss of holes under changes to an actual maximizing profile.
+
+  Run python -B ancres_locales_687.py alongside extensions_semences_687.py.
+  It replays 120 full finite classifications, 12 exact sieve comparisons,
+  the multiplier truncation and 47 rational checks of the harmonic law.
+  It also checks the largest length 61 for x=47, z=17, w=5 with the
+  distinct-prime reserve. ReserveDistincte47.lean gives the finite
+  threshold calculation with all 30 early residue assignments at 62.
+
+  The four final paragraphs beginning with "Prime multiples near a local
+  anchor" in couverture_par_echelles_687.tex contain the analytic proofs.
+  For R=H/x tending to infinity with log R=o(log x), the sharp leading
+  constant for the minimum hole count with a free prefix through R^beta
+  and an anchored remainder is the Dickman probability F_D(1/beta).
+  A relative lower bound remains valid if R <= w = x^o(1) even when
+  log w/log R diverges. Restoring changed late rows converts these
+  estimates into necessary inequalities for completely arbitrary covers.
+  With z=x/log_2(x), log w=c log(x) log_3(x)/log_2(x), and 0<c<1,
+  this gives the sharp attainable length for the specified construction
+  using a distinct prime above z for every remaining hole. Its leading
+  constant on the classical Rankin scale is c exp(gamma).
+  The limiting arguments and analytic sieve inputs are proved or cited
+  in the manuscript, outside the Lean formalizations. The order of Y
+  for arbitrary profiles remains open in this work.
