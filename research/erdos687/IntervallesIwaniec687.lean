@@ -212,7 +212,11 @@ theorem rows_at_inclusive (w N : ℕ) (a : ℕ → ℕ) :
   have cut : primesLT ((w+1:ℕ):ℝ)=w.primesLE := by
     ext p
     rw [mem_primesLT,Nat.mem_primesLE,Nat.cast_lt]
-    omega
+    constructor
+    · rintro ⟨prime, lt⟩
+      exact ⟨Nat.lt_succ_iff.mp lt, prime⟩
+    · rintro ⟨le, prime⟩
+      exact ⟨prime, Nat.lt_succ_iff.mpr le⟩
   rw [cut]
   apply Finset.card_bij (fun n _ => n+1)
   · intro n hn

@@ -24,15 +24,15 @@ theorem feasible {ι : Type*} [Fintype ι] (degrees : Set (ι → ℝ))
       conv compact (convex_Ici target) isClosed_Ici dis
     let e (i : ι) := (Pi.single i (1:ℝ) : ι → ℝ)
     let w (i : ι) := f (e i)
-    have lt0 := large target (mem_Ici_self : target ∈ Ici target)
+    have lt0 := large target (le_rfl : target ≤ target)
     have nonneg (i : ι) : 0 ≤ w i := by
       by_contra! bad
       let t := (f target-v)/(-w i)
       have tp : 0 ≤ t := div_nonneg (sub_nonneg.mpr lt0.le) (by linarith)
       have mem : target+t • e i ∈ Ici target := by
         intro j
-        change target j ≤ target j + t * Pi.single i (1:ℝ) j
-        by_cases h : i=j <;> simp [Pi.single_apply,h,tp]
+        change target j ≤ target j + t * e i j
+        by_cases h : i=j <;> simp [e,Pi.single_apply,h,tp]
       have cmp := large _ mem
       rw [map_add,map_smul,smul_eq_mul] at cmp
       have eqn : t*(-w i) = f target-v := div_mul_cancel₀ _ (by linarith)
@@ -59,6 +59,7 @@ theorem pair_sum {P V : Type*} (colors : Finset P) (vertices : Finset V)
   apply sum_congr rfl
   intro p hp
   rw [Finset.sum_comm]
+  simp only [mul_comm]
 
 theorem deficient {V : Type*} (vertices : Finset V) (d : V → ℝ) {avg : ℝ}
     (pos : 0 ≤ avg) (mean : ∑ v ∈ vertices, d v = vertices.card * avg) :
