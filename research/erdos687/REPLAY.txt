@@ -1230,3 +1230,17 @@ Additional two-sided interval information and the counting threshold
   its residual_close theorem gives simultaneous near-maximizers along
   a chosen subsequence. The Lean product space uses raw natural-valued
   profiles, with only prime coordinates modulo p entering coverage.
+
+  EntiersRugueux687 imports PrefixePrescrit687. Its equivalence rows_iff
+  reduces the zero prefix to a covering of integers without small prime
+  divisors, and from_cover gives the additive primorial loss starting
+  from any actual covered interval. The whole_blocks theorem keeps
+  one common large-prime assignment across every rough column in
+  each consecutive block of the small-prime product.
+
+  PrefixeMaximum687 imports the verified native InverseNatif687 and
+  the three earlier modules CategorieProfils687, PrefixePrescrit687
+  (transitively) and TranslationInterdite687. Its prescribed_maximum,
+  mixed_maximum and eventual_bound refer directly to Erdos687.Y in
+  the pinned catalogue conventions. The mixed bound preserves exact
+  rows on P and excludes any single class at each coprime q in Q.

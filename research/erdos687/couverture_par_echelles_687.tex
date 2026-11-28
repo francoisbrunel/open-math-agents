@@ -3995,6 +3995,28 @@ asymptotic to $Y(x)$. One may, in particular, fix all primes through
 the last prime whose primorial is at most $x$. Their cutoff is
 $(1+o(1))\log x$ by the prime number theorem. This reduction alone
 does not bound the remaining primes.
+Equivalently, with that cutoff $w$, let $R(x)$ be the maximum $H$
+for which all $w$-rough integers in $[1,H]$ (including 1) can be
+covered using only one residue for each prime $w<p\le x$.
+Assigning zero to every prime up to $w$ gives
+$Y(x)-x+1\le R(x)\le Y(x)$ for $x\ge2$, hence $R(x)/Y(x)\to1$.
+Here the small-prime survivor set is deterministic and independent of
+the maximizing assignment. For example at $x=1223$ the first four
+primes have product 210; the archived lower certificate of 5261
+therefore guarantees length at least 5052 for every prescription at
+2, 3, 5 and 7.
+Writing $M=\prod_{p\le w}p$, a whole-block version has an absolute
+error smaller than $2M$. Let $K(x)$ be the largest $k$ for which there
+are residues $a_p$ at the primes $w<p\le x$ such that, for every
+$1\le r\le M$ coprime to $M$ and every $0\le j<k$, some $p$ satisfies
+\[
+                 j\equiv M^{-1}(a_p-r)\pmod p .
+\]
+The inverse is taken separately modulo each $p$. By writing $n=jM+r$,
+$K(x)=\lfloor R(x)/M\rfloor$ exactly. Hence
+$M K(x)\le Y(x)\le M K(x)+2M-2$. All columns indexed by $r$ must
+use the same $a_p$. Bounding them after independently choosing a new
+profile for each column would erase this constraint.
 
 There is an equivalent route to a general upper estimate that
 distinguishes the two notions of size for profile families. Give the
@@ -4016,6 +4038,11 @@ metrizable Baire space. Thus probability one for the upper estimate
 proved above can coexist with a meagre set of profiles enjoying it.
 In fact this coexistence is forced by the known lower bound for $Y$
 when $F(x)=x(\log x)^{0.9}$.
+In the Lean version the coordinates are raw natural numbers. Passing
+to canonical residues gives the same cylinder argument: a finite
+specification of raw values fixes only their prime residues for the
+covering test, and every lift of those residues can be adjusted on
+the specified coordinates to the requested raw values.
 
 For any fixed unbounded sequence of integer cutoffs $x_j\to\infty$,
 and any $g(x_j)\to\infty$, a comeagre set of profiles satisfies
