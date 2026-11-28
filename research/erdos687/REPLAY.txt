@@ -1267,3 +1267,29 @@ Additional two-sided interval information and the counting threshold
   in the manuscript and have a different verification scope.
   MoyenneSpectrale687 proves the exact frequency averaging identity,
   its error summation and the Cauchy--Schwarz smoothing bound.
+
+  python -B conditionnement_5292.py replays 189 conditional row
+  exclusions from Conditionnement5292.json and the four-point cut
+  from CoupeRelevee5292.json. It needs no solver for replay. Both
+  earlier fractional solutions survive the individual exclusions.
+  The lifted cut excludes the exact clique/odd-cycle witness. Run
+  verifier_cycles_5292.py to check that witness independently.
+  With highspy installed, --search regenerates the row exclusions
+  and --find-lift searches for a sparse lifted cut.
+
+  Build CoupeRelevee5292 with Partition5247 and MultiplicitesTriees687
+  available. The must_escape theorem checks the 175 versus 174
+  weighted certificate and states the actual fixed-prefix arithmetic
+  implication. CoupesConditionnelles687 and CoupesAvecMarge687
+  verify signed cuts, lifting and the slack correction in general.
+  SeuilFractionnaire687 checks the uniform harmonic test and its
+  converse for arbitrary rational marginals on a full CRT period.
+
+  python -B moments_carre_687.py computes exact rational energies for
+  truncated square multipliers. A separate direct enumeration checks
+  every cutoff for five primes. CarresProduit687 verifies the product
+  Gram identity and the coefficient-norm inequality. TransfertCarre687
+  checks the reduction to CRT discrepancies and the common-anchor
+  peak bound. The manuscript supplies the boundary formula and the
+  asymptotic degree argument. These full-period results do not
+  establish the short-interval estimate needed for 687(i).

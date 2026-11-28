@@ -4721,3 +4721,164 @@ full rows and the matching lower estimate. Cells are distinct since
 $mh\ge W$, and the same anchor works for all windows and early
 profiles on the good periods. In an actual cover the stock left by
 the intervening primes must fit within this capacity on all these boxes.
+
+\paragraph{Conditioning a row, and lifting the resulting inequality.}
+For a finite cover let $X_{pr}$ indicate the selected residue at $p$.
+Suppose a marked set $T$ has total row capacity $|T|$. Every marked
+point then has load one, and every prime attains its maximum on $T$.
+Fix a possible row $f$. The other selected rows must miss $f\cap T$.
+Choose a reference family $A$ of admissible rows and signed vertex
+weights $w$, nonnegative outside $T$. Write $u_{pr}=\sum_{n\in R_{pr}}w_n$.
+Among rows compatible with $f$, let $c_p$ be the maximum of $u_{pr}$
+over $A$ at $p$ (assume these sets are nonempty). Put
+$e_{pr}=(u_{pr}-c_p)_+$ for compatible rows and zero elsewhere. Then
+\[
+   \left(\sum_n w_n-\sum_p c_p\right) X_f
+          \ \le\ \sum_{p,r}e_{pr}X_{pr}.
+\]
+When $f$ is selected, weight the covering inequalities and use load
+one at the negative weights. Otherwise the right side is nonnegative.
+
+For the fixed 113-prime prefix at 5292, conditioning successively
+on candidate rows, solving the fractional feasibility problem and
+replaying each separating weight with integer arithmetic excludes
+189 of the 693 candidates. Both earlier fractional witnesses survive
+all 189 individual row exclusions. But the witness satisfying all
+cliques and odd cycles violates the displayed lifted inequality with
+$f=(821,104)$ and $w=\mathbf1_{\{1002,2512,3652\}}-\mathbf1_{\{1218\}}$.
+Here $c_{773}=1$ and all other $c_p=0$; fifteen rows have penalty one
+and every other penalty is zero. The witness gives $f$ positive mass
+$7387069061562/176694789694849$ and assigns zero to all fifteen.
+There is a direct full-cover certificate: start with the 175 marked
+points, remove $1218,1746,3388$ and double $1002,2512,3652$. If $f$
+is chosen and the fifteen escapes are forbidden, the maximum weighted
+loads are three at $631,773$, zero at $821$, and two at the 84 other
+primes. Demand 175 exceeds capacity 174. The kernel checks the full
+conditional arithmetic statement in \texttt{CoupeRelevee5292.must\_escape}.
+
+For nonsaturated sets let $b_p$ be the capacities on $T$ and
+$s=\sum_p b_p-|T|$. Fix a subset $B\subseteq T\cap f$. It suffices
+to find $M,C$ making $v=w+M\mathbf1_T-C\mathbf1_B$ nonnegative and
+satisfying, for all rows with the pivot fixed,
+\[
+ u_{pr}\le c_p+e_{pr}
+    +M(b_p-|T\cap R_{pr}|)+C\mathbf1_{p\ne p_0}|B\cap R_{pr}|.
+\]
+Summing the coverage inequality weighted by $v$ cancels the anchor
+term $C|B|$ and adds $Ms$ to the lifted bound when the pivot is fixed.
+The kernel checks this transformation in \texttt{CoupesAvecMarge687}.
+
+\paragraph{How many primes can a fractional conditioning test see?}
+For the unrestricted covering instance let $P$ be all primes up to
+$x$. If the assigned primes form $K$ and
+$\sum_{p\notin K}1/p\ge1$ (sums here run in $P$), independent uniform
+choices on the remaining primes cover each point in fractional
+expectation, on every interval. More generally, multiply the coverage
+inequality at a point by any nonnegative function of at most $k$
+prime coordinates. Conditional expectation shows that the product
+law passes this test provided deleting the $k$ smallest primes leaves
+harmonic mass at least one. This includes adaptive branching of depth
+$k$ followed by an ordinary fractional-cover test: every leaf passes.
+On a full primorial period the threshold is sharp. Given arbitrary
+residual row marginals, choose at each remaining prime a class of
+mass at most $1/p$; choose a missed class at each fixed prime. CRT
+realizes the combined residues within the period, exposing fractional
+load below one whenever the remaining harmonic mass is below one.
+\texttt{SeuilFractionnaire687} verifies the uniform point bound and
+the full-period obstruction with arbitrary rational marginals.
+
+Let $k_*(x)$ be the least count of initial primes whose deletion leaves
+mass less than one. The prime number theorem with classical remainder
+and partial summation give, for fixed $c>0$,
+\[
+   \sum_{c x^{1/e}<p\le x}1/p
+        = 1-e\log(c)/\log x+O_c(1/\log^2 x).
+\]
+Bracketing $c=1$ gives $k_*(x)\sim e x^{1/e}/\log x$.
+This is a limitation of the indicated class of proof certificates.
+
+\paragraph{Degree of a square multiplier on the full CRT period.}
+For one point let $X_p$ indicate a hit. Under uniform independent
+residues these are independent Bernoulli variables with
+$t_p=1/p$. The same joint law holds over a full period of points
+for \emph{every} fixed assignment. Set $Z=\sum X_p$ and
+$\mu=\sum t_p$. A full cover requires $(Z-1)Q^2\ge0$ pointwise for
+every real polynomial $Q$. Unlike a nonnegative function depending
+on few primes, a square of a low-degree polynomial can depend on all
+of them.
+
+The first degree of a nonzero polynomial in the hit indicators with
+$\mathbb E[(Z-1)Q^2]<0$ is $(1+o(1))\mu$ as $\mu\to\infty$.
+For the upper bound set $Y_p=(t_p-X_p)/(1-t_p)$, $v_p=t_p/(1-t_p)$,
+$Y_S=\prod_{p\in S}Y_p$, $v_S=\prod_{p\in S}v_p$.
+These products are pairwise orthogonal and have squared norms $v_S$.
+For any downward-closed family $\mathcal D$ take $Q=\sum_{S\in\mathcal D}Y_S$.
+On $X_p=1$, terms indexed by $S$ and $S\cup\{p\}$ cancel whenever
+both occur. Orthogonality on the remaining coordinates gives exactly
+\[
+ N=\mathbb E Q^2=\sum_{S\in\mathcal D}v_S,\qquad
+ B=\mathbb E ZQ^2=\sum_{S\in\mathcal D}v_S
+       \sum_{\substack{p\notin S\\S\cup\{p\}\notin\mathcal D}}t_p .
+\]
+When $\mathcal D=\{S:|S|\le d\}$, multiply by $\prod(1-t_p)$.
+The first quantity becomes $\Pr(Z\le d)$ and the second is at most
+$\mu\Pr(Z=d)$. Set $u=\lceil2\mu^{2/3}\rceil$. In
+$[\lceil\mu\rceil+u,\lceil\mu\rceil+2u]$ some integer $d$ has
+$\Pr(Z=d)\le\mu/u^3$ by Chebyshev and averaging, whereas
+$\Pr(Z\le d)\ge1-\mu/u^2$. Thus $B<N$ for large $\mu$.
+Integer-rational replay at the first 200 primes gives $B/N=0.8670351$
+to seven decimals already at $d=2$; at $d=0,1$ the same truncation
+has $B\ge N$.
+
+For the lower bound expand a normalized arbitrary multilinear $Q$
+in the orthonormal basis $\prod_{p\in S}(X_p-t_p)/\sqrt{t_p(1-t_p)}$
+as coefficients $c_S$, with $c_S=0$ for $|S|>d$. Restricting to a
+hit at $p$ and taking the squared norm shows $\mathbb E ZQ^2=\|a+b\|_2^2$,
+where, for all pairs $(p,S)$ with $p\notin S$,
+$a_{pS}=\sqrt{t_p}c_S$ and $b_{pS}=\sqrt{1-t_p}c_{S\cup\{p\}}$.
+Hence $\|a\|\le\sqrt\mu$, $\|b\|\le\sqrt d$, and
+$\|a\|^2-\|b\|^2=\sum_S(\mu-|S|)c_S^2\ge\mu-d$.
+For $d\le\mu$ the reverse triangle inequality yields
+$\mathbb E ZQ^2\ge(\sqrt\mu-\sqrt d)^2\mathbb E Q^2$.
+In particular, for $\mu\ge1$ no square of degree
+$d\le(\sqrt\mu-1)^2$ witnesses a negative mean. Combined with the
+upper bound this gives the asserted scale (here $\mu\sim\log\log x$).
+
+On a shorter interval write the multilinear expansion
+$(Z-1)Q^2=\sum_T g_T\prod_{p\in T}X_p$ using $X_p^2=X_p$. Write
+$m_T=\prod_{p\in T}p$ and $N_T(H)$ for the number of simultaneous
+hits. For every actual cover,
+\[
+ H(N-B)\ \le\ \sum_T g_T\bigl(N_T(H)-H/m_T\bigr).
+\]
+Each $N_T(H)$ counts one CRT residue on the interval. A bound on this
+weighted sum below $H(N-B)$, uniform in all assignments, rules out
+coverage. The full-period negative mean alone gives no such bound
+on the short intervals required for the growth law of $Y$.
+
+In fact the unmodified degree truncation cannot have negative interval
+mean uniformly over all profiles on the desired scales. Let $k=|P|$,
+choose all rows to hit a single interior point, and take $0\le d<k$.
+There $Z=k$ and $Q=\sum_{j\le d}(-1)^j\binom{k}{j}
+=(-1)^d\binom{k-1}{d}$. At an uncovered point $Q=N$, and at any
+covered point the localizer is nonnegative. Therefore
+\[
+ \sum_{n\le H}(Z_n-1)Q_n^2\ \ge\
+ (k-1)\binom{k-1}{d}^2-(H-1)N^2 .
+\]
+Since $N\le\prod_{p\le x}(1-1/p)^{-1}\ll\log x$, this can be
+positive even for $H=x^2$, already at $d=1$ and also at the
+degrees $d\sim\log\log x$ above. The obstruction concerns a uniform
+estimate across \emph{all} profiles; a common-anchor profile itself
+leaves many uncovered points. A bounded alternative is
+$(Z-1)s^Z$, $0<s\le1/2$. At $Z=0$ it is $-1$, and for integer
+$Z\ge1$ it lies in $[0,s^2]$ since consecutive positive terms have
+ratio at most $2s$. Its complete-period mean is
+\[
+ \prod_{p\le x}(1-(1-s)/p)
+       \left(\sum_{p\le x}\frac{s}{p-1+s}-1\right).
+\]
+Choosing $s=1/(2(1+\mu))$ makes the bracket strictly negative since
+$1/(p-1+s)\le2/p$. This removes the isolated large peak. Controlling
+the bounded mean on intervals uniformly would require a lower-sieve
+estimate at the interval lengths in the original problem.
