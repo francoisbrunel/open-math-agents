@@ -1197,6 +1197,95 @@ $N L A/x=O(k)$ and $Nk^{-4}=o(x/(LA))$. Transferring these
 moment bounds from independently retained sifted integers to the
 actual primes is the unresolved step.
 
+\paragraph{How many prime clusters per color are actually needed?}
+There is a substantially smaller sufficient supply in the factorial-moment
+criterion. Keep its cross-color inequality and its value of $k$. Write
+$L_2=\log L$ and fix $\epsilon>0$. It suffices to have $M_p>0$ and
+\[
+ R:=\max_{p,r}\binom{z_{p,r}}k/M_p
+                  \le \exp(-(1+\epsilon)kL_2).
+\]
+For example $M_p\ge\exp((2+\epsilon)kL_2)$ suffices for large $x$
+if the $\epsilon$ in the cap is decreased slightly, since
+$\log(2B+2)=(1+o(1))L_2$. These supplies are $x^{o(1)}$.
+
+Here is the needed variant of Theorem 3 of Ford, Green, Konyagin,
+Maynard and Tao. In a round with indices $I$ write
+$a_{iv}=\mathbb P(v\in e_i)$. Condition (4.3) can be replaced by
+$\sum_{i\in I} a_{iv}^2\le\delta^2$ for every $v$, retaining all
+other hypotheses. In the proof of (5.11), the only single-edge
+estimate used is $\max_{i,v}a_{iv}\le\delta$. In passing from
+(5.12) to the exponential product on pp.~22--23, the conditional
+probability $h_i$ of hitting the test set $e$ for a usable index
+satisfies $h_i\ll\kappa^{-r}\sum_{v\in e}a_{iv}$ (put $h_i=0$
+at other indices). Cauchy--Schwarz gives
+\[
+ \sum_i h_i^2 \ll \kappa^{-2r}|e|\sum_{v\in e}\sum_i a_{iv}^2
+             \le (\kappa^{-r}A_*\delta)^2
+\]
+for $|e|\le A_*$. This gives the same accumulated Taylor error,
+and $h_i=o(1)$ uniformly by (4.1). These are the two uses of
+(4.3) in Section 5. All factors in the induction and its
+conclusion are therefore retained with this replacement.
+
+For application to the prime labels, the inverse joint survival
+probability of any one label is $J=\exp((1+o(1))kL_2)$ as an
+upper bound. Indeed all its member residues are distinct at every
+tilted prime, and its survival is $(1+O(k^2/w))A^k$. Conditional
+on one common surviving root the inverse probability is also at
+most $J$. Same-residue label pairs in the second moments cost
+at most $J$ times the product of their raw weights: joint
+survival is bounded by the smaller of the individual survival
+probabilities, including under conditioning. Thus their total
+in the unrooted variance is at most $JR$ per color. In the
+relative rooted variance their cost is $O(JR/d_\ell)$.
+The off-residue estimates are unchanged. Since
+$JR\le\exp(-\epsilon kL_2/2)$ and $d_\ell\ge 100A$ on the retained
+roots, all discarded incidences and exceptional root counts
+still have expectation $o(x/L)$. In obtaining the raw degree
+estimate from the cross-color inequality, the diagonal is bounded
+by $R k|P_Q|=o(D_0^2 x/(LA))$. After capping the one-color
+probabilities are at most $JR$.
+
+Thin marginals at each good vertex to total degree exactly $16$.
+The number of surviving target primes is at most $O(xk/L)$ with
+probability tending to one. Indeed each has probability $A$ and
+two distinct roots have joint probability at most $(1+O(L^{-90}))A^2$
+by the collision estimate, so Chebyshev's inequality gives
+concentration at $NA\asymp xk/L$. In the previous constant-degree
+round construction stop at $2\log k$, take $D=3\log k$,
+$\kappa=k^{-3}$, $r=k$, $A_*=2mk+1$ and
+$\delta=\exp(-\epsilon kL_2/8)$. The number of rounds satisfies
+$m\le O(1)+\log\log(2\log k)/\log 100$; hence
+$m10^m\log k=o(L_2)$. This verifies (4.1).
+Partitioning the colors gives every required group its target
+degree simultaneously: the lower-tail Bernstein exponent is
+$\gg 2^{-m}/(JR)\gg L$, sufficient for the union bound over
+all vertices and rounds. Thinning inside each group gives the
+prescribed $h_j$. Its marginal square sums are at most
+$16JR\le\delta^2$. Each pair has codegree at most $JR$ by the
+unique-common-vertex property. The variant of Theorem 3 leaves
+$O(x/(Lk))=o(x/L)$ surviving target primes.
+
+There is also a necessary supply estimate for this preliminary law.
+Write $K_*=NA/|P_Q|\asymp tL_2^{a+1}$. If with probability
+bounded below some final choices at $P_Q$ cover all but $O(x/L)$
+of its prime survivors, then for $j=\lfloor K_*/3\rfloor$,
+\[
+ \frac{1}{|P_Q|}\sum_{p\in P_Q}\sum_r\binom{z_{p,r}}j
+                           \gg K_* A^{-j}.
+\]
+Indeed the number of surviving primes concentrates at $NA$ as
+above. In a fiber with $s$ surviving points one has
+$s\le j-1+\binom{s}{j}$. Hence on successful outcomes the sum
+of the surviving $j$-subset counts over all colors and residues
+is $\gg NA$ with probability bounded below. Taking expectations
+and using the uniform survival probability $(1+o(1))A^j$ of
+each such subset proves the estimate. The necessary bound averages
+over colors, whereas the sufficient condition also controls the
+distribution in residues and the overlap between colors. Neither
+prime-distribution condition has been established at the target $k$.
+
 \paragraph{A conditional transfer requiring only one-variable prime tuples.}
 For fixed $a\ge0$, assume the following quantitative
 Hardy--Littlewood hypothesis for the forms below, up to the chosen
