@@ -1098,3 +1098,12 @@ Additional two-sided interval information and the counting threshold
   The full asymptotic Buchstab formula for rational profiles, the
   middle-prime discrepancy constraint, and its higher-order version
   are proved on paper in couverture_par_echelles_687.tex.
+
+  Compile Enumeration1223 then Partition5247. The labels theorem checks
+  both prime lists and the common CRT residue. The exact_partition theorem
+  verifies that exactly 176 of the positions 1 through 5247 survive the
+  rows through 617 and each is hit by exactly one row through 1223 above
+  that cutoff. Compile TemoinsLineaires687 after ProfilsSignes687 for the
+  finite short-interval late_budget. SeuilPuissance687 checks the integral,
+  the threshold, the explicit prefix margin and the case alpha=5/3,
+  eta=5/12. All named results passed the native Lean 4.34.1 axiom audit.

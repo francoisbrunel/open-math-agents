@@ -2769,3 +2769,145 @@ The polynomial is at most one for $M\ge0$ by the Taylor remainder
 for $\exp(-M)$, so in making all errors uniform it suffices to
 consider remaining discrepancy mass at most one. Choose $e$ and
 then $\delta/e$ small in terms of the stated parameters.
+
+\paragraph{A linear length obstruction with a free positive-power prefix.}
+Fix $0<\theta<1/4$, $\rho>0$ and $A<\infty$. Let
+$1\le k\le(\log x)^A$, $(b,k)=1$, $1\le b/k\le H$. If $k$ is
+even, put $g=1$. If $k$ is odd, put $g=1$ when $ka_2\equiv b
+\pmod2$ and $g=2$ otherwise. Suppose that
+\[
+             H\ge (2g+\rho)x/k .
+\]
+Call an odd prime $p\nmid k$ changed when $ka_p\not\equiv b\pmod p$,
+and let $V$ be the product of $1-1/(p-1)$ over changed odd
+primes $p\le x^\theta$, $p\nmid k$. Every complete cover must satisfy
+\[
+  \sum_{\substack{x^\theta<p\le x\\p\nmid k,\ ka_p\not\equiv b\ (p)}}
+          \left(1+\frac{x}{kp}\right)
+       \gg_{\theta,\rho,A} \frac{xV}{k\log x}
+       \gg_{\theta,\rho,A} \frac{x}{k(\log x)^2}.
+\]
+In particular a fully aligned band $(x^\theta,x]$ away from $k$
+forces $H\le(2g+o(1))x/k$. For an integer center the constants are
+two or four according to parity, with arbitrary classes through
+$x^\theta$. All lengths here concern the prescribed local profile.
+
+Take the longer side of $b/k$, of length at least $(H-1)/2$.
+There exists $c>0$ depending only on $\rho$ for which this side
+contains every integer of the form $n=(b\pm gq)/k$ with prime
+$x<q<(1+c)x$ and the appropriate sign and integrality. By taking
+$c\le1$ one can assume this interval of integers has length at most
+$2x/k+O(1)$. At primes dividing $k$, impose avoidance directly;
+as in the rational stock calculation this gives
+$\varphi(\operatorname{rad} k)$ reduced classes of $q$ modulo
+$K=k\operatorname{rad}k$, of total prime density $1/k$. Here
+$(g,k)=1$ and $b$ is a unit at all divisors of $k$. When $k$ is
+odd the choice of $g$ ensures the selected integers avoid the parity
+row automatically. All aligned odd rows away from $k$ miss these
+positions because none divide $gq$. A changed odd row forbids
+one reduced class of $q$.
+
+Apply the lower linear sieve to the changed odd primes up to
+$x^\theta$ on this prime interval. Choose $2\theta<d<1/2$ and
+level $x^d$; the linear sieve has a strictly positive lower
+function since $d/\theta>2$. The dimension-one product condition
+is uniform in the subset, by comparison to the full product over
+odd primes. Each squarefree divisor in the sieve fixes one reduced
+class modulo that divisor. After the classes modulo $K$ are added,
+Bombieri--Vinogradov gives a remainder
+$O(\varphi(\operatorname{rad} k)x/(\log x)^B)$ for every fixed $B$,
+since $Kx^d<x^{1/2}/(\log x)^{B'}$ eventually for every fixed $B'$.
+Taking $B$ large in terms of $A$ absorbs this in $xV/(k\log x)$.
+Mertens and the convergent quadratic correction give
+$V\gg1/\log x$. Thus $\gg xV/(k\log x)$ positions survive the
+small rows and every aligned row. Each remaining changed prime
+can hit only $O(1+x/(kp))$ of these positions by their interval
+length, proving the claim.
+
+\paragraph{A gain beyond the quarter power for an integer center.}
+There exists an absolute $\epsilon_0>0$ such that, for every fixed
+$c>0$ and all large $X$, arbitrary single reduced classes at the
+odd primes $p\le X^{1/4+\epsilon_0}$ still leave
+$\gg_c X/(\log X)^2$ primes $q\in(X,(1+c)X)$. Consequently the
+preceding $k=1$ linear obstruction, with its $x/(\log x)^2$
+right side, holds with a free prefix through $x^{1/4+\epsilon_0}$.
+One may add a forbidden reduced class at an originally aligned
+odd prime when applying the prime statement. This version gives
+the worst-case lower bound uniformly; no strengthened $V$ factor
+is asserted beyond the quarter power.
+
+Write $a=1/2$, let $f,F$ denote the normalized lower and upper
+linear-sieve functions, and count first with the weight $\Lambda$
+on the prime-variable interval. Choose fixed $\delta,\varpi>0$
+with $600\varpi+180\delta<7$, $\delta<1/4$, taking sufficient
+strict slack, and choose $a<a'<1/2+2\varpi$. At $w=X^\delta$
+the lower linear sieve has level $X^{a'}$. Indeed its squarefree
+moduli are $w$-smooth; the chosen nonzero classes combine by CRT
+to a single primitive class on their full prime product, allowed
+to depend on $X$. This is exactly the smooth-modulus case of
+D.H.J. Polymath, \emph{New equidistribution estimates of Zhang type},
+Claim 2.3 and Theorem 2.4,
+\url{https://arxiv.org/abs/1402.0811}.
+For the fixed interval one may difference two initial segments and
+decompose each into dyadic intervals. For dyadic scales at least
+$X/(\log X)^B$ the strict parameter slack absorbs the logarithms;
+for the remaining initial segment the total crude discrepancy up to
+$D=X^{a'}$ is $O((X/(\log X)^B)(\log X)^2+D\log X)$ from integer
+progression counts. The power $B$ can be taken arbitrarily large.
+In replacing the coprime mean by the ordinary Chebyshev mass
+divided by $\varphi(d)$, prime powers at primes dividing $d$
+contribute only powers of $\log X$ after summation.
+
+Use Buchstab's identity to subtract, for each $w\le p\le X^t$,
+the mass in its forbidden class previously avoiding the forbidden
+classes at the smaller primes. For these subtractions use only
+Bombieri--Vinogradov and the upper linear sieve, with level
+$D_0/p$ where $D_0=X^a/(\log X)^B$ for a suitable $B$.
+On summing the remainders a modulus $pd$ occurs once, with $p$
+its largest prime factor. All local densities are $1/(p-1)$
+at odd primes, so their product through $y$ is
+$(C+o(1))/\log y$ for a fixed $C>0$. Partial summation of the
+upper main terms, normalized by $cCX/\log X$, gives the following
+lower coefficient up to $o(1)$:
+\[
+   L(t)=\frac{f(a'/\delta)}{\delta}
+      -\int_\delta^t F(a/r-1)\frac{dr}{r^2}.
+\]
+All parameters stay in compact ranges. At upper-sieve parameters
+near or below one, truncate the prime cutoff to $(D_0/p)^{1/2}$
+and use the upper sieve at parameter two. Since $F(s)=2e^\gamma/s$
+for $0<s\le3$, this gives exactly the same normalized integrand.
+For this truncation see
+\emph{Weighted sieves with switching}, Section 2,
+\url{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/weighted-sieves-with-switching/986429394BA969687D48224E177E2F1C}.
+
+At $t=1/4$, substitute $s=a/r$. The differential relation
+$(s f(s))'=F(s-1)$ for $s>2$ and $f(2)=0$ cancel the integral
+against $f(a/\delta)/\delta$. Thus
+\[
+           L(1/4)=(f(a'/\delta)-f(a/\delta))/\delta>0 .
+\]
+The strict inequality uses strict increase of $f$ on $(2,\infty)$.
+Continuity gives a fixed $t=1/4+\epsilon_0$ with $L(t)>0$,
+independently of $c$. After sieving, removing proper prime powers
+costs $O_c(\sqrt X(\log X)^2)$ in total, and division by
+$\log((1+c)X)$ gives the claimed count of primes. The improved
+distribution is used only for the initial smooth-modulus sieve;
+the large prime $p$ in each subtracted term always uses the
+ordinary half-level estimate.
+
+Writing $G=L(1/4)$, the continuation can also be quantified. On
+$1/4\le t<1/2$, $F(a/r-1)=2e^\gamma r/(a-r)$ on the added
+integration segment. Partial fractions give
+\[
+ L(t)=G-4e^\gamma\log\frac{t}{1/2-t},
+ \qquad
+ L(t)>0\quad\Longleftrightarrow\quad
+ t<\frac{1}{2(1+\exp(-G/(4e^\gamma)))}.
+\]
+For example one can take $\delta=1/50$ and $a'=101/200$,
+using $\varpi=1/250$ and a slightly larger smoothness parameter
+than $1/50$ in the dyadic reduction. These choices leave strict
+slack in both constraints. Then
+$G=50(f(101/4)-f(25))$; no numerical rounding of this small
+positive difference is required.
