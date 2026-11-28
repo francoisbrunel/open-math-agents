@@ -747,6 +747,120 @@ donne sur papier $Y(x)\ll x^2/(\log x)^{2+2/25}$. Cette amélioration
 porte sur une puissance du logarithme. L'écart entre les puissances de
 $x$ dans les deux bornes générales subsiste.
 
+\paragraph{Profils rationnels à dénominateur variable.}
+Posons $H=z^2$. Un profil de petites classes est ici associé à la
+forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et
+$(q,b)=1$, si
+\[
+       qa_p+b\equiv0\pmod p\qquad(p\le z,\ p\nmid q).
+\]
+Les classes aux premiers divisant $q$ sont libres.
+Pour $q\le(\log H)^A$ le stock de ce profil vérifie uniformément
+$|S|\ge(1-o(1))H/\log(qH)$, pour $A,C$ fixés.
+Plus généralement, pour tous $\varepsilon,A,C>0$ fixés et
+$1\le Q\le H^{1-\varepsilon}/2$, cette même conclusion vaut pour
+tout $q\in[Q,2Q]$ sauf $O_{\varepsilon,A,C}(Q/(\log H)^A)$
+exceptions. Le numérateur et toutes les classes peuvent être choisis
+après le dénominateur.
+
+Comptons les $n\in[1,H]$ tels que $qn+b$ soit premier $>z$ et
+$n\not\equiv a_p\pmod p$ aux premiers $p\mid q$, en donnant à chaque
+premier son poids logarithmique. Ces $n$ sont tous épargnés.
+Pour $q$ polylogarithmique, l'inclusion-exclusion exacte utilise les
+modules $qd$, $d\mid\operatorname{rad}(q)$, donc $qd\le q^2$.
+Le théorème de Siegel--Walfisz appliqué aux deux bornes de
+l'intervalle donne un terme principal
+$qH\varphi(q)^{-1}\prod_{p\mid q}(1-1/p)=H$, avec erreur $o(H)$.
+En effet, la condition $n\equiv a_d\bmod d$ donne une classe réduite
+$qa_d+b\bmod qd$ et $\varphi(qd)=d\varphi(q)$. Les valeurs premières
+$\le z$ pèsent au plus $O(z\log H)$. Diviser par
+$\log((C+1)qH)$ donne le résultat.
+
+Pour le résultat en moyenne, posons $L=\log H$, $w=L^3$ et utilisons
+la minoration de Bonferroni d'ordre impair
+$k=2\lceil\log L\rceil+1$ aux seuls $p\mid q$ avec $p\le w$.
+Les autres $p\mid q$ retirent un poids au plus
+$O(L\sum_{p\mid q,\,p>w}(H/p+1))=o(H)$, uniformément.
+Le coefficient de la somme principale tronquée diffère du produit
+exact sur les petits $p\mid q$ d'au plus
+$(\sum_{p\mid q,\,p\le w}1/p)^{k+1}/(k+1)!$ avant multiplication
+par $q/\varphi(q)$. Cette somme d'inverses est $O(\log\log w)$
+et $q/\varphi(q)\ll\log\log(3q)$, donc le terme principal est
+au moins $(1-o(1))H$.
+
+Pour vérifier l'uniformité des erreurs, prenons $X=2(C+1)QH$ et
+$E(e)=\max_{v\le X}\max_{(c,e)=1}|\vartheta(v;e,c)-v/\varphi(e)|$.
+Tous les modules $e=qd$ utilisés vérifient
+$e\le 2Qw^k\ll_\varepsilon X^{1/2-\varepsilon/10}$
+(pour $0<\varepsilon<1$). Un même $e$ intervient au plus $\tau(e)$
+fois. Le \href{https://doi.org/10.1112/S0025579300005313}{théorème
+de Bombieri--Vinogradov} donne, pour tout $M$ fixé,
+$\sum_e\tau(e)E(e)\ll_M X/(\log X)^M$ dans cette plage. La version
+pondérée découle de Cauchy--Schwarz, de la version usuelle avec
+une puissance plus grande, et de
+$\sum_{e\le X^{1/2}}\tau(e)^2 E(e)\ll X(\log X)^5$, par le majorant
+trivial $E(e)\ll X\log X/e$. Il s'ensuit que l'erreur cumulée
+aux deux bornes est $o(H)$ pour tous les $q$ de l'énoncé sauf
+le nombre indiqué. La borne est uniforme en $b$ et dans les
+classes prescrites.
+
+En particulier, dans la réduction $z=k^m$, $x=k^{m+1}$, une
+couverture à profil rationnel de ce type est impossible pour
+$m\ge96$ et les dénominateurs non exceptionnels:
+$1/(4-2\varepsilon)>1/4\ge24/m$. Pour tous les dénominateurs
+polylogarithmiques, il suffit que $m>48$. Si certaines classes
+du profil changent, de masse harmonique $M'$, le même argument
+fonctionne lorsque $24/m+68M'<1/(4-2\varepsilon)$ avec une marge
+fixe, par la borne de perturbation démontrée plus haut.
+
+Ces arguments valent aussi pour un numérateur signé $|b|\le CqH$.
+On compte les valeurs premières de $|qn+b|$ sur chacune des deux
+portions où le signe est constant. La classe réduite au second signe
+est l'opposée de la précédente, et la somme des longueurs des deux
+intervalles de valeurs est $qH+O(q)$. L'erreur $O(q)$ est $o(H)$
+dans la plage en moyenne ci-dessus. Le cas $qn+b=0$ contribue
+au plus une position.
+
+Pour les dénominateurs $q\le\exp(c_0\sqrt{\log H})$, avec $c_0>0$
+absolu suffisamment petit, la structure des exceptions peut être
+précisée. À chaque $H$, il existe au plus un conducteur réel primitif
+exceptionnel $r>1$ à considérer. Le minorant du stock vaut pour
+\emph{tout} $q$ de cette plage tel que $r\nmid 8q$, et pour tous
+les $q$ si le conducteur n'existe pas. En effet, l'inclusion-exclusion
+exacte n'emploie que $e=qd$ avec $d\mid\operatorname{rad}(q)$.
+Un caractère primitif réel a un conducteur fondamental, dont la partie
+impaire est sans facteur carré et la partie $2$-adique divise $8$.
+Si son conducteur divise $qd$ il divise donc $8q$.
+Le théorème de Landau--Page appliqué avec une borne
+$\exp(c_1\sqrt{\log H})$ sur le conducteur et la formule explicite
+du théorème des nombres premiers en progressions donnent, en
+l'absence du terme exceptionnel,
+$\vartheta(v;e,c)=v/\varphi(e)+O(Xe^{-c_2\sqrt{\log X}})$
+uniformément pour $v\le X=(C+2)qH$. Pour $v\le\sqrt X$ la borne
+triviale suffit; au-delà on emploie la même région sans zéro pour
+tous les $e\le q^2$. Choisir $c_0$ petit devant $c_1,c_2$
+absorbe $q$ et les $2^{\omega(q)}$ erreurs dans $o(H)$.
+Pour la région sans zéro, voir
+\href{https://doi.org/10.1090/gsm/053}{Iwaniec--Kowalski,
+\emph{Analytic Number Theory}, chapitres 5 et 18}.
+
+\paragraph{Un test nécessaire via le plus petit premier en progression.}
+La réduction de \href{https://arxiv.org/abs/1907.11994}{Ford,
+\emph{Large prime gaps and progressions with few primes}, théorème 1.1}
+implique en particulier ceci. Si $Y(u)\ll u^\alpha(\log u)^\beta$
+avec $1\le\alpha<2$, alors pour chaque $\epsilon>0$ et toute
+classe réduite $0<b<q$ le plus petit premier de cette classe est
+$O_\epsilon(q^{2/(2-\alpha)+\epsilon})$. En effet, en l'absence
+de premier jusqu'à $X$, toutes les valeurs $qn+b$ pour
+$1\le n\le (X-b)/q$ sont composées et possèdent un facteur premier
+$p\le\sqrt X$, avec $p\nmid q$. Les classes $qn\equiv-b\bmod p$
+couvrent donc ces indices. Prendre $X=q^{2/(2-\alpha)+\epsilon}$
+contredit le majorant à $u=\lfloor\sqrt X\rfloor$ pour tout $q$
+assez grand. En particulier une borne $Y(u)\ll_\epsilon u^{1+\epsilon}$
+pour tout $\epsilon>0$ donnerait l'exposant $2+\epsilon$ pour ce
+problème de distribution des premiers. C'est une condition sur
+toute formule proposée pour la partie (i) qui aurait cet ordre.
+
 \paragraph{Ce qui bloque une augmentation du petit seuil dans cette preuve.}
 Une façon d'essayer de gagner davantage est de prendre
 $w=(\log z)^{1+\varepsilon}$, $\varepsilon>0$ fixé, et d'adapter la
