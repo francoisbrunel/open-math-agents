@@ -1384,7 +1384,7 @@ bound $O(\sqrt{MH}/(\log H)^5)$. There are $O(\log H)$ bands.
 If the terminal stock is empty, iterating the exact identity
 $|S_{\rm next}|=(1-1/p)|S|-(c_p(a_p)-|S|/p)$ therefore gives
 \[
- \sum_{p\ {\rm exceptional}} d_p\ \ge+ |S_0|\prod_{w<p\le v}(1-1/p)-O(H/(\log H)^4).
+ \sum_{p\ {\rm exceptional}} d_p\ \ge |S_0|\prod_{w<p\le v}(1-1/p)-O(H/(\log H)^4).
 \]
 In particular start from the actual survivors through $w$ at
 $H=\lfloor w^2/(\log w)^2\rfloor$ and let $w<v\le H^{1-\epsilon}$.
@@ -1395,6 +1395,56 @@ is $O(H^{1/5}(\log H)^{12})$. To convert this necessary condition
 into a new estimate for arbitrary profiles, one must bound the
 total attainable excess of these exceptional rows along a single
 path. The rank estimate itself gives no such upper bound.
+
+\paragraph{Simultaneous concentration on a single surviving set.}
+For a complete cover the exceptional ranks can be forced to occur
+on one fixed set of positions. Moreover, every subfamily of the
+remaining assigned rows must cover a definite fraction of that set.
+Let $H=\lfloor w^2/(\log w)^2\rfloor$, $w<v\le H$, and let $S_0$
+be the actual survivors in $[1,H]$ after the primes through $w$.
+Suppose the assigned classes at the remaining primes cover $S_0$.
+Fix $c>0$, let $\lambda=c\log\log H$, and choose any
+$b>2+c\log 2$. There exist $S\subset S_0$,
+$|S|\gg H/(\log H)^b$, and a nonempty set $U$ of remaining
+primes whose assigned classes cover $S$. With ranks now calculated
+on this \emph{same} set $S$ at every prime, one has
+\[
+ R_p(S)<(1+Q^2/H)(\log H)^{2b+8}
+ \quad(p\in U,\ Q<p\le2Q),
+\]
+and for every nonempty $T\subseteq U$ one has
+\[
+ \frac{|S\cap\bigcup_{p\in T}(a_p+p\mathbb Z)|}{|S|}
+    > 1-\prod_{p\in T}(1-\lambda/p).
+\]
+In particular every selected class at $p\in U$ holds more than
+$\lambda |S|/p$ points of this one set. The subfamily condition
+counts distinct points, including when its assigned classes overlap.
+
+Start with $S_0$ and all remaining primes. If any nonempty subfamily
+$T$ leaves at least $|S|\prod_{p\in T}(1-\lambda/p)$ points,
+sieve by this entire subfamily and remove it from the list.
+Otherwise, if a row has rank at least the displayed cutoff, sieve
+by it and remove it. Stop when neither operation applies.
+For the latter single-row operations the positive deviations from
+$|S|/p$ have total $E\ll H/(\log H)^{b+2}$: the preceding
+dyadic proof with rank exponent $2b+8$ gives this bound after summing
+over bands. The intermediate deletions of entire subfamilies pose
+no problem: order their primes arbitrarily to obtain one nested
+path and apply the bound to its designated single-row operations.
+Each single operation leaves at least $(1-\lambda/p)|S|-d_p$
+points for $H$ sufficiently large. Induction therefore leaves
+at least $|S_0|\prod_{w<p\le v}(1-\lambda/p)-E$ at every stage.
+By Mertens the logarithm of this product is at least
+$-(c\log 2+o(1))\log\log H$; the quadratic Taylor remainders
+are $O(\lambda^2/w)$. The uniform lower bound for $|S_0|$
+gives the claimed size. Every surviving point must be hit by an
+unprocessed row, so termination gives a nonempty list, the rank
+conclusion and the strict subfamily inequality. One can discard
+any redundant rows at the end to make this last cover irredundant,
+since both inequalities hold for every subfamily of the terminal list.
+The existence of such a set for unrestricted assignments is the
+remaining possibility in this argument.
 
 \section*{Two limits of weighted interval estimates}
 Suppose small-prime classes have already been fixed. Put nonnegative
