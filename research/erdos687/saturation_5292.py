@@ -2,10 +2,27 @@
 
 import argparse
 import json
+from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
 from extensions_semences_687 import first_primes, uncovered
+
+
+def check_mixture(seed, certificate):
+    primes = first_primes(200)
+    survivors = uncovered(1, 5293, primes[:113], seed[:113])
+    denominator = certificate["denominator"]
+    assert certificate["height"] == 5292 and type(denominator) is int and denominator > 0
+    weights = defaultdict(int)
+    late = set(primes[113:])
+    for p, residue, mass in certificate["classes"]:
+        assert all(type(i) is int for i in (p, residue, mass))
+        assert p in late and 0 <= residue < p and mass > 0
+        weights[p, residue] += mass
+    assert all(sum(m for (q, r), m in weights.items() if p == q) == denominator for p in late)
+    assert all(sum(weights.get((p, n % p), 0) for p in late) >= denominator for n in survivors)
+    print(f"Exact fractional cover of {len(survivors)} survivors with denominator {denominator}.")
 
 
 def saturated_clauses(seed):
@@ -59,11 +76,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=Path, default=Path("Couverture1223_5247.json"))
     parser.add_argument("--dimacs", type=Path)
+    parser.add_argument("--fractional", type=Path, help="check the integer numerators of a fractional cover")
     parser.add_argument("--solver", help="optional python-sat solver name")
     args = parser.parse_args()
     seed = json.loads(args.seed.read_text(encoding="utf-8"))["200"]["residues"]
     variables, clauses = saturated_clauses(seed)
     print(f"{variables} variables, {len(clauses)} clauses", flush=True)
+    if args.fractional:
+        check_mixture(seed, json.loads(args.fractional.read_text(encoding="ascii")))
     if args.dimacs:
         with args.dimacs.open("w", encoding="ascii") as out:
             out.write(f"p cnf {variables} {len(clauses)}\n")

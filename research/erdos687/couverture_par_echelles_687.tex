@@ -3354,8 +3354,86 @@ instance is reconstructed from the seed by \texttt{saturation\_5292.py}.
 This computer obstruction gives an upper bound of 5291 with the fixed
 prefix. Optimizing the initial 113 residues is outside its scope.
 
+The integral obstruction at 5292 cannot be recovered by any nonnegative
+weights on the 181 survivors and a separate maximum for each late row.
+Indeed \texttt{CouvertureFractionnaire5292.json} specifies positive
+integers $c_{p,r}$ on 235 classes, with common denominator
+$d=83\,462\,742\,868$; unspecified numerators are zero. Independent
+integer addition checks $\sum_r c_{p,r}=d$ at each of the 87 primes and
+$\sum_p c_{p,n\bmod p}\ge d$ at each of the 181 points.
+Consequently for any weights $w_n\ge0$ on the survivors $S$,
+\[
+ d\sum_{n\in S} w_n
+ \le \sum_{p,r}c_{p,r}\sum_{\substack{n\in S\\n\equiv r\bmod p}}w_n
+ \le d\sum_p\max_r\sum_{\substack{n\in S\\n\equiv r\bmod p}}w_n .
+\]
+Thus an exact fractional cover coexists with integral infeasibility
+for this same arithmetic instance. This distinguishes a limitation
+of the entire class of weighted tests from failure to find suitable
+weights in a numerical optimization.
+
 A shorter counting obstruction works at 5316. Of the 182 survivors
 delete $118,346,672,780,1650,3208,4396,4402,4432$. In the remaining
 173 points each of the 87 fresh primes covers at most two, and
 1103 and 1163 each cover at most one. Thus at most 172 of the
 173 points can be covered. This argument uses no SAT inference.
+
+\paragraph{Counting admissible patterns reaches the critical pattern size.}
+In the power-scale argument above put $A=\log H$, $B=\log_2 H$,
+$C=\log_3 H$. For any fixed $0\le b<1$ set
+\[
+ j=\left\lfloor {A\over5(B-bC)}\right\rfloor,\qquad
+ L=\left\lceil C_0 j A^2/B\right\rceil.
+\]
+At $x=H^{3/5}$, any full cover forces a single admissible $j$-element
+pattern in $[0,L)$ with at least
+\[
+ H^{3/5}\exp\bigl((2(1-b)/5-o(1))AC/B\bigr)
+\]
+vertex-disjoint copies in the actual late rows. For each fixed
+$0<\eta<2(1-b)/5$, at least $H^{1/10}$ distinct primes each supply
+at least $\exp(\eta AC/B)$ of these copies, for all sufficiently
+large $H$ on this scale.
+
+Indeed $M\gg HB/A^2$ unconditionally for the initial survivors.
+The number of cells is at most $|P|+(H/L)\sum_{p\in P}1/p$ with
+bounded reciprocal sum. Taking $C_0$ sufficiently large makes $j$
+times this count at most $M/2$, since $j|P|=o(M)$. Thus at least
+$M/(2L)=H\exp(-O(B))$ distinct cells supply a choice of $j$ offsets.
+Each choice misses a residue at every prime $q\le j$: the dilation
+is invertible there, and the actual early excluded residue is absent.
+There are at most $\prod_{q\le j}q=\exp(O(j))$ vectors of omitted
+residues, by Chebyshev's bound. For one vector, divide $[0,L)$
+into intervals of length $j$, extending the final interval if
+necessary. In each, at most $255(1+j/\log j)$ offsets survive
+by \texttt{CribleTransfert687.index\_upper} at $J=z=j$, with the
+omitted residues translated by the start of the interval.
+Hence at most $K=O(L/\log j)$ offsets survive in the entire cell.
+The total number of patterns is at most
+$\exp(O(j))\binom{\lfloor K\rfloor}{j}$, interpreting $K$ as an
+upper bound independent of the residue vector. Its logarithm is
+at most $j(2B-2C+O(1))$, since $\log(L/j)=2B-C+O(1)$ and
+$\log\log j=C+o(1)$. Dividing the number of cells by the
+number of patterns proves the displayed lower bound. The cells
+have disjoint owned vertices. All rows with fewer than
+$\exp(\eta AC/B)$ copies together supply at most
+$H^{3/5}\exp(\eta AC/B)$ copies, and each other row supplies at
+most $1+\sqrt H$ copies. This proves the claim about distinct
+dilating primes. The conclusion is a necessary condition for a
+full cover at this scale; its incompatibility with the early
+residues remains open.
+
+More generally fix $1/2<\alpha<1$, let $x\le H^\alpha$ and assume that
+the interval is fully covered. The same argument with
+$j=\lfloor(1-\alpha)A/(2(B-bC))\rfloor$ applies uniformly in $x$.
+It gives one pattern with at least
+$H^\alpha\exp(((1-\alpha)(1-b)-o(1))AC/B)$ disjoint copies.
+For each $0<\eta<(1-\alpha)(1-b)$, at least $H^{\alpha-1/2}$
+distinct primes each supply at least $\exp(\eta AC/B)$ copies of
+this pattern. Indeed the estimates for $M$, the omitted residue
+vectors, $K$, and the number of cells are unchanged. The small
+cells contribute at most $M/2$ since $jH^\alpha=o(M)$, and the
+upper bound on the logarithm of the number of patterns becomes
+$(1-\alpha)A-((1-\alpha)(1-b)-o(1))AC/B$. This is a restriction
+at every fixed power strictly between the square root and the
+length of the interval.

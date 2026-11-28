@@ -1162,3 +1162,15 @@ Additional two-sided interval information and the counting threshold
   5292 obstruction using python -B saturation_5292.py --dimacs cover.cnf.
   Both --solver cadical195 and --solver glucose4 give UNSAT with
   python-sat installed. This fixed-prefix obstruction is solver-checked.
+  The ordinary Lean 4.34.1 kernel verified Couverture1223_5261 after
+  TemoinIntervalle687, and Borne1223_5261 after DiviseurTemoin687 and
+  InverseNatif687. Its lower_bound theorem is 5261 <= Erdos687.Y 1223,
+  with axioms propext, Classical.choice and Quot.sound.
+  Run python -B saturation_5292.py --fractional CouvertureFractionnaire5292.json
+  to check the fractional cover using only integer arithmetic. Its
+  existence rules out every nonnegative single-row weighted upper-bound
+  obstruction on that same fixed-prefix instance at height 5292.
+  MotifsCribles687 imports MotifCommun687. Both pattern_count and
+  repeated are kernel-checked. The manuscript combines them with the
+  interval sieve to get a common growing pattern on many distinct
+  primes for every fixed power cutoff between H^(1/2) and H.
