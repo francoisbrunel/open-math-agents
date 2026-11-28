@@ -2220,6 +2220,178 @@ altering the destinations of the nonzero rows: a bounded list of
 large-row centers still has the prime-survival order of the
 uniformly randomized construction.
 
+\paragraph{Sharp minimum for numbers having a prime factor larger than the cutoff.}
+Put $L=\log x$, $B=L$, $X=xB$, $W=L^{100}$. Prescribe \emph{any}
+classes $a_s$ for primes $s\le W$. For $W<s\le x/2$ use the
+independent tilted rows of (3.9) with $\tau=t/L$, where $t\to\infty$
+and $t\log W=o(L)$. Let $Z$ count the survivors $x<n\le X$ with a
+prime factor $q>x$. Then
+\[
+       \min_{(a_s)_{s\le W}}\mathbb E Z
+                \sim \frac{Xt\log B}{L^2}.
+\]
+The minimum to first order is attained by taking every $a_s$
+nonzero. The relative concentration $Z/\mathbb EZ\to1$ in
+probability is uniform in the prescribed rows.
+
+Write $n=mq$; this representation is unique since $X<x^2$.
+For any $W$-smooth $m$, let $V(m)$ be the fraction of unit classes
+for $q$ modulo the small primorial that survive all prescribed rows.
+There is an exact probability distribution with mass $V(m)/m$.
+Its prime exponents are independent. For a zero row the exponent
+is identically zero. At each nonzero row $s$ its law is
+\[
+ \Pr(E_s=0)=\frac{s-2}{s-1},\qquad
+ \Pr(E_s=j)=s^{-j}\quad(j\ge1).
+\]
+Indeed, when $s\nmid m$ one out of $s-1$ unit classes is forbidden
+by a nonzero row; when $s\mid m$ every unit class survives. The
+geometric tail sums to $1/(s-1)$, including for $s=2$.
+For $M\le W$ all integers $m\le M$ are $W$-smooth. Consequently
+$\sum_{m\le M}V(m)/m$ is smallest when every row is nonzero:
+replacing any exponent by zero decreases the coupled random product.
+
+For this minimizing assignment put
+$C_2=\prod_{s>2}(1-1/(s-1)^2)$, with products over primes.
+The local formulas give
+\[
+ V(m)=\mathbf1_{2\mid m}
+ \prod_{2<s\le W}\frac{s-2}{s-1}
+ \prod_{\substack{s\mid m\\s>2}}\frac{s-1}{s-2}.
+\]
+The first product is asymptotic to $2e^{-\gamma}C_2/\log W$
+by Mertens. Write the last product as $g(m)=\sum_{d\mid m}h(d)$,
+where $h$ is supported on odd squarefree integers and equals
+$\prod_{s\mid d}1/(s-2)$ there. Since
+$\sum_d h(d)/d=\prod_{s>2}(1+1/(s(s-2)))=C_2^{-1}$,
+divisor summation and dominated convergence give
+$\sum_{r\le M/2}g(r)/r\sim C_2^{-1}\log M$. Here $g(2r)=g(r)$.
+Thus for $M\to\infty$, $M\le W$,
+\[
+   \min_{(a_s)}\sum_{m\le M}V(m)/m
+       \sim e^{-\gamma}\frac{\log M}{\log W}.
+\]
+
+Fix $0<\epsilon<1$ and $m\le\epsilon B$. The primes
+$q\in(\epsilon X/m,X/m]$ are $>x$. Their count after the
+prescribed rows is $(1+o_\epsilon(1))(1-\epsilon)XV(m)/(mL)$
+uniformly in $m$ and the rows. To see this, put $T=X/m$.
+When $V(m)>0$ there is at most one forbidden reduced class
+per odd prime, with local density at most $1/(s-1)$.
+The prime 2 imposes no further restriction in this case.
+Use the fundamental lemma with level $T^{1/3}$; the sifting
+parameter $\log T/(3\log W)$ tends to infinity. Each squarefree
+modulus selects a single reduced class by CRT, so Bombieri--Vinogradov
+bounds the sum of the remainder terms by $O_D(T/(\log T)^D)$
+for each fixed $D$. This is negligible uniformly since every
+positive $V(m)\gg1/\log W$. For $V(m)=0$ the count vanishes.
+For the upper estimate for all $m\le B$, enlarge the prime range
+to $q\le X/m$ and use the same sieve; primes $\le W$ may be
+discarded before sieving, at negligible total cost. All these
+logarithms of $T$ are $(1+o(1))L$. Applying the minimum formula
+at $\epsilon B$ for the lower bound and at $B$ with all rows
+nonzero for the upper bound, then letting $\epsilon\downarrow0$,
+gives the sharp pre-tilt minimum $e^{-\gamma}X\log B/(L\log W)$
+to first order.
+
+No prime in the tilted range divides $mq$, since $m\le B<W$ and
+$q>x$. Each retained integer therefore survives with probability
+$A_W=\prod_{W<s\le x/2}(1+s^{-\tau}/(s-1))^{-1}$.
+Partial summation in Mertens' reciprocal-prime formula gives
+$-\log A_W=E_1(\tau\log W)-E_1(\tau\log(x/2))+o(1)$,
+uniformly here (the total variation of the exponential weight
+on the interval is at most one). Thus
+$A_W\sim e^\gamma t\log W/L$, by the
+\href{https://dlmf.nist.gov/6.6.E2}{expansion of $E_1$ at zero}.
+The constants cancel. For two distinct retained integers there
+is no common tilted prime divisor; the earlier collision estimate
+bounds joint survival by $A_W^2(1+O(L/(W\log W)))$. Chebyshev's
+inequality gives the claimed concentration.
+In particular covering all but $O(x/L)$ of these survivors with
+$O(x/L)$ final prime rows requires average coverage
+$\gg t\log\log x$ per row, even if the initial rows were chosen
+to eliminate all the ordinary odd prime targets.
+
+One can also characterize the initial assignments attaining this
+minimum to first order. Write $\mathcal Z=\{s\le W:a_s=0\}$. The
+necessary and sufficient condition is
+\[
+     \sum_{s\in\mathcal Z}\frac1s
+             \min\{1,\log s/\log B\}=o(1).
+\]
+To see sufficiency, couple the product $U$ for all nonzero rows
+with the product $U_{\mathcal Z}$ obtained by deleting the exponents
+in $\mathcal Z$. The mean of $\log(U/U_{\mathcal Z})$ is
+$\sum_{s\in\mathcal Z}s\log s/(s-1)^2=o(\log B)$, since
+$\log W/\log B=100$. For fixed $0<v<1$, Markov bounds
+$\Pr(U_{\mathcal Z}\le B)$ by $\Pr(U\le B^{1+v})+o(1)$.
+Use the preceding explicit all-nonzero distribution and let
+$v\downarrow0$. The prime-count upper bound then gives sufficiency.
+
+For necessity take $0<\delta<1$, $M=\epsilon B$ with fixed
+$0<\epsilon<1$. For $s\in\mathcal Z$, $B^\delta<s\le W$,
+consider the event that the exponent of $s$ is one and that the
+product of all the other prime powers lies in
+$(M^{1-\delta/2},M^{1-\delta/4}]$. Then $U>M$ and
+$U_{\mathcal Z}\le M$. The probability of the event is at least
+$c_\delta/s$ uniformly for large $x$: the other-product law
+differs from that of $U$ in total variation by at most $1/(s-1)$
+under this coupling, and the explicit formula above gives the
+interval a limiting mass $e^{-\gamma}\delta/400$. The constant
+$c_\delta>0$ can be chosen independently of the fixed $\epsilon$.
+At a given outcome these events have bounded multiplicity
+$O(1/\delta)$ since each indicated prime divides $U\le WM$.
+Hence $\Pr(U_{\mathcal Z}\le M)-\Pr(U\le M)$ bounds below a
+positive constant times $\sum_{s\in\mathcal Z,\ s>B^\delta}1/s$.
+If this last sum is bounded below on a subsequence, use the
+lower prime estimate at $\epsilon B$ and choose $\epsilon$
+sufficiently small to contradict attainment of the minimum.
+Thus each such tail is $o(1)$. The portion below $B^\delta$
+in the displayed criterion is $O(\delta)+o(1)$ by Mertens;
+letting $\delta$ tend to zero proves necessity.
+
+In fact the small rows can be selected \emph{after seeing every
+tilted row}. With probability tending to one, simultaneously for
+all initial assignments,
+\[
+       |Z(a)-\mathbb EZ(a)|\le(\log W)^{-1/4}\mathbb EZ(a).
+\]
+Here $\mathbb EZ(a)$ is computed with each candidate $a$ held fixed.
+Thus even the realized minimum over all these assignments is
+$(1+o(1))Xt\log B/L^2$ with probability tending to one.
+
+Here are details of the uniformity. Fix an assignment temporarily,
+and denote its pre-tilt set by $T_a$ and $\mu=A_W|T_a|$.
+The preceding lower bound gives $|T_a|\gg X/L$ uniformly.
+For $W<s\le W^2$ each class modulo $s$ contains $O(X/(sL))$
+members of $T_a$. The zero class is empty. In a nonzero class,
+fixing $m\le B$ prescribes one reduced residue for $q$ modulo $s$.
+Repeat the upper sieve of the preceding proof for $q\le X/m$,
+now on this progression. In its remainder sum the moduli $sd$ are
+distinct, with $d\le (X/m)^{1/4}$, and are below $(X/m)^{1/3}$
+for large $x$. Bombieri--Vinogradov still costs
+$O_D((X/m)L^{-D})$, uniformly in $s$, $m$ and all residues.
+Taking $D>210$ absorbs $s\le L^{200}$ and the local factors.
+Summing the main terms uses $\sum_{m\le B}V(m)/m\le1$ exactly.
+
+Reveal the tilted rows in increasing prime order. The successive
+conditional expectations of $Z(a)$ are the current survivor counts
+times the common product of the future $B_r$'s. This equality
+uses that no integer of $T_a$ has a tilted prime divisor.
+At $s\le W^2$ the future product is $O(A_W)$ by Mertens since
+$B_r\ge 1-1/r$ and $\log(W^2)/\log W=2$. Changing this row
+therefore changes the conditional expectation by $O(\mu/s)$.
+For $s>W^2$ the trivial interval bound gives $O(X/s)$ instead.
+The sum of the squared martingale increment bounds is
+\[
+ O\left(\frac{\mu^2}{W\log W}+\frac{X^2}{W^2\log W}\right)
+       =O\left(\frac{\mu^2}{W\log W}\right)
+\]
+by the uniform lower estimate on $\mu$. Azuma--Hoeffding gives a
+two-sided probability $2\exp(-c v^2 W\log W)$ at relative error
+$v$. There are only $\prod_{s\le W}s=\exp((1+o(1))W)$ initial
+assignments. A union bound at $v=(\log W)^{-1/4}$ proves the claim.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.
