@@ -973,3 +973,22 @@ Additional two-sided interval information and the counting threshold
   declarations with only propext, Classical.choice and Quot.sound.
   The concentration and prime-distribution deductions using these
   inputs are recorded on paper in couverture_par_echelles_687.tex.
+  Compile Excedent687.lean and PetitesFibres687.lean independently
+  after InverseNatif687. Native Lean 4.34.1 audits Excedent687.compact
+  and PetitesFibres687.wheel, .singleton_bound and .pair_bound with
+  only propext, Classical.choice and Quot.sound.
+  From Python, for the finite weighted-packet example run
+    from cout_paquets_687 import packet_cost, residue_packets
+    A = range(1, 37)
+    P = (5, 7, 11, 13, 17, 19, 23, 29, 31)
+    print(packet_cost(A, (2, 3), residue_packets(A, P), lambda p, s: p**2))
+  The exact cost is less than 9.74. The moment and matching arguments
+  are in couverture_par_echelles_687.tex. Reproduce the local search
+  with python echanges_courts_687.py Couverture1223_5247.json --changes 4.
+  All three translations exhaust four changes. The comparison concerns
+  only Hamming distance to the specified translated assignments.
+  PaquetsFinaux687.completes_of_packets verifies completion after packet
+  selection. CoutPaquets687.weighted verifies the finite sum inequality
+  used for unequal positive clock rates. Native Lean 4.34.1 audits both
+  with only propext, Classical.choice and Quot.sound. The distribution
+  of the winning clock and the small-codegree application are on paper.

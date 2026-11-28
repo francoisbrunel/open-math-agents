@@ -1511,3 +1511,212 @@ classes: the final fiber estimate just proved is
 $O((X/x)V(w)L/L_2^2)$ for each. For example the middle choices
 can be deterministically zero or one above $x^{7/10}$ after an
 arbitrary prefix through $x^{2/25}$ and zero classes in between.
+
+\subsection*{Completion with an excess of surviving positions}
+Write $S$ for the surviving positions, $P$ for the available primes,
+$k=|P|$, and suppose $|S|=k+r$, with $r\ge0$. A completion is
+a choice of one residue per available prime that covers $S$.
+There is a completion if and only if there are $Q\subset P$ and
+$T\subset S$ with $|Q|\le r$, $|T|=|Q|+r$ and a completion of $T$
+using $Q$. Indeed, given a completion, assign each position to one
+prime covering it. Retain one representative for each used prime.
+There are at least $r$ other positions. Choose exactly $r$ of them
+and adjoin the representatives of their owners. Conversely, after
+covering $T$, the remaining primes can be assigned bijectively to
+the remaining positions. The certificate therefore has at most $2r$
+positions. The statement holds for arbitrary moduli.
+
+Here is a deterministic decision procedure of time
+$(r+1)^{O(r)}\operatorname{poly}(|S|,|P|,\log(2+\max S),
+\log(2+\max P))$ for nonempty input sets. The case $r=0$ is immediate.
+Index the $M=|S|$ positions from zero, put $c=4r^2$, and use the
+identity coloring if $M\le c$. Otherwise take a prime $M\le q<2M$.
+For each $0<a<q$ use the coloring $i\mapsto ((ai\bmod q)\bmod c)$.
+For two different indices a collision requires their difference
+after multiplication modulo $q$ to be a nonzero signed multiple
+of $c$ modulo $q$ with absolute value below $q$ before reduction.
+There are at most $2\lfloor(q-1)/c\rfloor$ such choices, so fewer
+than one colliding pair is expected on any fixed set of at most
+$2r$ positions. Some coloring is injective there.
+Enumerate subsets of at most $2r$ colors. For each, process the
+primes in order by subset dynamic programming. A prime can be
+skipped, or can use any subset of $h\ge2$ as-yet unused colors
+present in one residue class, gaining $h-1$. Keep the maximum gain
+for each mask. Distinct colors guarantee distinct actual positions.
+A gain at least $r$ permits completion by singletons (discard
+positions or whole packets to reduce the gain to exactly $r$).
+Conversely the owner construction above yields packets of size
+at least two and total gain $r$, detected in an injective coloring.
+
+\paragraph{Short intervals.}
+Let $S\subset[0,J)$ survive rows through $z\ge3$. Write
+$p_*=\min P>z$ for a nonempty set of fresh primes. If $J\le2p_*$,
+each fresh residue contains at most one survivor: survivors share
+parity and two distinct ones in one residue differ by at least $2p$.
+Thus completion is equivalent to $|S|\le k$. If $k+1\le z$ and
+the least diameter $D$ of an admissible $(k+1)$-tuple satisfies
+$D<2p_*$, the longest interval completable for every initial row
+assignment has length exactly $D$. No such tuple fits in $[0,D)$,
+and a translated minimizing tuple fits in $[0,D+1)$. It can survive
+all the early rows by the definition of admissibility. At that
+length no fresh residue contains two of its vertices. The equivalence
+between failure of the cardinality condition and the existence of
+an admissible tuple uses $k+1\le z$ as in
+\texttt{Extension687.capacity\_iff\_tuple}. Failure for one prefix
+places no upper bound on $Y$.
+
+If $J\le6p_*$, each fresh residue contains at most two survivors.
+Indeed one residue modulo $p$ meets each residue modulo 6 at most
+once on $[0,6p)$, and the initial rows at 2 and 3 leave only two
+residues modulo 6. Completion with excess $r$ is then equivalent to
+finding $r$ vertex-disjoint pairs of survivors having distinct prime
+labels, each label dividing the difference in its pair. To see
+necessity, assign one owner per survivor: each doubleton gains one
+and each unused prime costs one. Sufficiency follows by assigning
+the remaining positions individually. Edges have length $2p$ or
+$4p$, which identifies the prime uniquely. Each prime's edges are
+vertex-disjoint. If $J\le4p_*$ all edges have length $2p$, and
+the two survivor classes modulo 4 give a bipartition.
+
+More generally choose a squarefree wheel $w$ made of early primes.
+If $J\le wp_*$, each fresh residue contains at most $\varphi(w)$
+survivors by the same injection. A length-sensitive upper bound is
+the maximum count of totatives of $w$ in a circular interval of
+$\lceil J/p\rceil$ consecutive indices (counting with multiplicity
+for lengths exceeding $w$). In a fresh row $t+ip$, each early prime
+excludes one residue of $i$ and the Chinese remainder theorem makes
+their joint survivor pattern a translate of the totatives. For just
+these wheel primes this bound is attained in a longest row by
+choosing the exclusions to realize a maximizing translate.
+
+\paragraph{A sufficient criterion beyond short intervals.}
+Form one labeled edge for every pair of distinct survivors and every
+available prime dividing their difference. Let $C>0$ be the total
+count, $C_p$ the count at prime $p$, and $d_u$ the count at position
+$u$, all with multiplicities. A completion exists whenever
+\[
+ C^2>(r-1)\left(\sum_p C_p^2+\sum_u d_u^2-2C\right),\qquad r\ge1.
+\]
+Give the edges independent uniform priorities and retain those with
+smallest priority among all edges meeting either endpoint or having
+the same label. An edge $(u,v,p)$ has closed conflict neighborhood
+of size at most $C_p+d_u+d_v-2$. Summing reciprocal sizes and using
+Cauchy--Schwarz proves that some compatible family has size at
+least $C^2/(\sum C_p^2+\sum d_u^2-2C)$. Each selected pair saves
+one prime. For example, along a sequence with $k\to\infty$,
+$|S|/k\to1+\delta$, and second moments
+$\sum C_p^2\sim C^2/k$ and $\sum d_u^2\sim4C^2/|S|$, this suffices
+for every fixed $0<\delta<\sqrt5-2$ since
+$\delta<(1+\delta)/(5+\delta)$. Proving such moment estimates
+for an appropriate growing family of initial sieves would be an
+additional number-theoretic step. Conversely if completion fails,
+a maximal compatible family uses at most $r-1$ primes. Delete its
+endpoints and labels. No remaining prime divides the product of
+pairwise differences of the remaining positions, by maximality.
+
+A stronger conditional criterion reaches the counting limit for
+packets of any fixed size $t\ge2$. Suppose $J\le p_*^2$. In each
+fiber of each prime choose disjoint packets of $t$ positions; one
+may select fewer packets than fit. Write $C$ for the total number
+of packets, $C_p$ for the count at a prime and $d_u$ for the count
+at a position. Suppose along a sequence of instances that
+\[
+  M/k\longrightarrow\alpha\in(1,t),\quad C/M\longrightarrow\infty,
+  \qquad \sum_p C_p^2\sim C^2/k,\quad
+         \sum_u d_u^2\sim t^2 C^2/M .
+\]
+Then a completion exists for all sufficiently large instances.
+Use the $(t+1)$-uniform hypergraph with a vertex for each prime and
+each position and an edge for each packet together with its prime.
+Its maximum codegree is one: two positions cannot be congruent
+at two fresh primes because their positive difference is below
+$p_*^2$, and packets at any one prime are disjoint. For fixed
+$\eta>0$ remove edges touching a vertex with degree above
+$(1+\eta)$ times the mean in its own part. The moment assumptions
+bound each sum of squared deviations by little-oh of the squared
+mean times the part size; summing degrees over exceptional vertices
+by Cauchy--Schwarz shows that only $o(C)$ edges are removed.
+The remaining maximum degree is at most $(1+\eta)tC/M$ for all
+large instances. Kahn's bounded-rank small-codegree edge coloring
+theorem gives a partition into at most $(1+o(1))(1+\eta)tC/M$
+matchings (the maximum degree diverges by the surviving edge count).
+The largest matching has size at least $(1-o(1))M/((1+\eta)t)$.
+Since $(t-1)\alpha/t>\alpha-1$, choose $\eta$ small enough that
+its total savings are at least $M-k$. Assign leftover positions
+to distinct unused primes. This extends to long intervals in
+which individual fibers may contain many survivors. The hypotheses
+require actual packet abundance and degree estimates.
+See J.~Kahn, \emph{Asymptotically good list-colorings},
+\url{https://doi.org/10.1006/jcta.1996.0001}.
+
+There is also a finite arithmetic test requiring no asymptotic
+independence assumption. Fix a set $A$ of candidate positions
+after any deterministic initial sieve. At a disjoint set $B$ of
+early primes independently choose one uniform excluded residue.
+For a finite set $U\subset A$ put
+$W(U)=\prod_{q\in B}(1-|\{u\bmod q:u\in U\}|/q)$. Fix a family
+$F$ of labeled packets, each made of $t\ge2$ distinct positions
+congruent at its label in $P$; write $U_e$ for the position set of
+packet $e$. Two packets conflict when they have a common label or
+share a position; declare each packet in conflict with itself. Put
+\[
+ H=\sum_{e\in F}W(U_e),\qquad
+ V=\sum_{(e,f)\ {\rm conflicting}}W(U_e\cup U_f),
+ \qquad M_0=\sum_{u\in A}W(\{u\}).
+\]
+The second sum is over ordered pairs. When $H>0$, a sufficient
+condition for completion by some choices of the random and final
+rows is
+\[
+                  M_0-(t-1)H^2/V<k+1 .
+\]
+Indeed $W(U)$ is exactly the probability every member survives.
+After the sieve retain surviving packets and give them random
+priorities. Conditional on the sieve, the expected number of
+retained local minima of priority is the sum of inverse closed
+conflict degrees, at least $C^2/D$, where $C$ is the surviving
+packet count and $D$ the ordered conflict count. Set this ratio
+to zero when no packet survives. Cauchy--Schwarz over the sieve
+gives $\mathbb E(C^2/D)\ge H^2/V$. Thus for some joint outcome
+the integral number of survivors minus $(t-1)$ times the number
+of disjoint differently labeled packets is at most $k$. Covering
+each selected packet and assigning the remainder singly finishes
+the interval. All products use at most $2t$ positions; correlations
+between translated packets are included exactly.
+
+One can give each packet an independent exponential clock of fixed
+rate $\lambda_e>0$. Conditional on the sieve retaining $e$, its
+chance of beating all its surviving neighbors is $\lambda_e$
+divided by their total rate, including its own. Jensen's inequality
+for the reciprocal, applied conditional on this event, shows that
+the expected number of selected packets is at least
+\[
+ \sum_{e:W(U_e)>0}
+ \frac{\lambda_e W(U_e)^2}
+ {\sum_{f\ {\rm conflicting\ with}\ e}\lambda_f W(U_e\cup U_f)}.
+\]
+This sum replaces $H^2/V$ in the test. At unit rates the
+replacement is at least $H^2/V$ by Cauchy--Schwarz. For example,
+on $[1,36]$ take random rows 2 and 3, the nine remaining primes
+through 31, and all congruent pairs. There are exactly 12 survivors
+for every early choice. The unweighted aggregate gives
+$M_0-H^2/V=3463/339>10$. Rates $\lambda_e=p^2$ at label $p$
+give an expected cost below $9.74$, so at least one outcome needs
+at most nine rows. This is a check on the criterion at small
+parameters. The arithmetic in \texttt{cout\_paquets\_687.py}
+uses exact fractions and counts ordered conflicts once, including
+when packets share both a label and a position.
+
+\paragraph{Finite check at $x=1223$.}
+Starting from the recorded cover of $5247$ positions, the exact
+bounded-change search in \texttt{echanges\_courts\_687.py} tests
+the three translations placing it inside $[1,5249]$. No extension
+exists within four changed residues of any of these three choices.
+At each step one may branch on the new owner of an uncovered point.
+Alternatively, if $h$ holes exceed the $b$ available moves, a new
+row must contain at least $\lceil h/b\rceil$ current holes. Branch
+on all such rows by taking prime divisors of pair differences. In
+either branch the residue is forced. When a row is changed, its originally private
+positions must all be covered by other changed rows; bounding their
+total capacity gives a necessary pruning test. This finite result
+leaves the global existence of a cover of length $5249$ undecided.
