@@ -43,6 +43,16 @@ theorem final_margin : 2*Real.log (3/2) + 1/50 < (3/5)*(1+Real.log (3/2)) := by
     norm_num [Finset.sum_range_succ, Nat.factorial]
   linarith
 
+theorem semiprime_slack {v t : ℝ} (hv : v ≤ 9/5) (ht : t ≤ 13/15) :
+    (2/15)*(v-t) + 2/225 ≤ 1-t := by linarith
+
+theorem semiprime_margin :
+    2*Real.log (100/97) + 1/50 < (4/(9/5)^2)*(13/15-4/5) := by
+  have h := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 100/97)
+  linarith
+
 end QuotientsExterieurs687
 #print axioms QuotientsExterieurs687.sample_budget
 #print axioms QuotientsExterieurs687.final_margin
+#print axioms QuotientsExterieurs687.semiprime_slack
+#print axioms QuotientsExterieurs687.semiprime_margin

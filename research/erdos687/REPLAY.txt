@@ -1133,3 +1133,10 @@ Additional two-sided interval information and the counting threshold
   exceptional-denominator double count and the margin at v=5/3.
   The resulting distant-center sieve estimate in the paper also uses
   the almost-all short-interval theorem of Guth and Maynard.
+
+  PerturbationPuissance687 imports StockPremierPuissance687,
+  CapacitePuissance687 and LignesPuissances687. Its audited loss theorem
+  bounds the final uncovered count plus a weighted cost of changing the
+  early zero residues for every assignment at H=k^20, x=k^12. The
+  semiprime_slack and semiprime_margin theorems in QuotientsExterieurs687
+  check the constants for the H^(9/5) distant-origin example on paper.

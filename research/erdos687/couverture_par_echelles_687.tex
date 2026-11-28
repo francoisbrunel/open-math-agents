@@ -3073,6 +3073,51 @@ induction from (51) to (52) in Theorem 4.1 of V. Starichkova's
 thesis, \url{https://doi.org/10.26190/unsworks/25425}.
 The averaged proof uses only the two stated prime estimates.
 
+\paragraph{Reaching beyond the uniform prime interval range.}
+For each fixed $1<V<28/15$ there exists $1<\alpha<2$ such that
+at $H=\lfloor x^\alpha\rfloor$ the same aligned early rows leave
+$\gg_V H/\log H$ positions uncovered uniformly for $H\le T\le H^V$.
+For $v=\log T/\log H\le7/4$, the prime term suffices, since
+$4/7>17/30$. For $V>7/4$ and $7/4\le v\le V$, use semiprimes
+alone. Write $\beta=2/15$ and choose fixed $t_1$ with
+\[
+       V-1<t_1<\min\bigl(7/8,(1-\beta V)/(1-\beta)\bigr).
+\]
+This interval is nonempty since $V<2-\beta$ and
+$V-1<13/15<7/8$. Use the smaller prime factors between
+$H^{V-1}$ and $H^{t_1}$. They exceed $z$, lie below
+$\sqrt T$, and satisfy $p\ge T/H$. The quotient lengths have
+fixed positive slack above $(T/p)^\beta$, so the exceptional
+denominator argument gives a lower stock coefficient of at least
+$4(t_1-V+1)/V^2-o(1)$, using $t(v-t)\le V^2/4$.
+Now choose $\alpha<2$ sufficiently close to two that
+$2\log(1/(\alpha-1))$ is smaller than both positive stock
+coefficients. This also tolerates early changes of reciprocal
+mass $o(1)$. No uniform prime count at the original starting
+point is used in the second range.
+
+For example $V=9/5$, $t_1=13/15$ and $\alpha=197/100$ leave
+more than $H/(50\log H)$ positions. Here the quotient exponent
+slack is at least $2/225$, and
+\[
+  \frac4{(9/5)^2}\left(\frac{13}{15}-\frac45\right)
+     >2\log(100/97)+1/50 .
+\]
+At the far end $H=T^{5/9}$ is shorter than $T^{17/30}$.
+
+The existence of an approximate center of polynomial size cannot
+be deduced from the residue data alone. For fixed $C\ge1$ and
+$0<d<e<1/2$, choose a prime $2H^C<q<5H^C$ by Bertrand's
+postulate, and put $a_p=q+1\bmod p$. For every $|b|\le H^C$,
+all matching primes in $(H^d,H^e]$ divide the nonzero integer
+$q+1-b$ of absolute value at most $7H^C$. Their product implies
+that there are at most $(C+o(1))/d$ of them. Thus the changed
+reciprocal mass in that band tends to $\log(e/d)$ uniformly in
+$b$. Yet position $1$ is missed at every cutoff $x\le H$,
+since a row hitting it would divide $q$. Any deduction from full
+coverage to the existence of a useful center would have to use
+more than the fact that there is one residue per prime.
+
 \paragraph{What would give an unrestricted power saving.}
 At $H=k^{20}$, $x=k^{12}$ and $z=k^{10}$, the kernel-checked
 late incidence bound is $0.047 H/\log k=0.94H/\log H$. If
@@ -3089,3 +3134,65 @@ one could prove that its actual later rows necessarily miss one.
 The strict uniform lower bound is an outstanding hypothesis;
 even the displayed conclusion would still leave a gap with
 known constructions.
+
+The restriction to twentieth powers does not remove the
+exceptional-zero obstruction to this strategy. Under Granville's
+hypothesis of infinitely many Siegel zeros, his Corollary 1 at
+$v=2$ supplies shifted intervals of length $y=z^2$ with
+$o(y/\log y)$ survivors through $z$. Take
+$k=\lceil z^{1/10}\rceil$. Increasing the cutoff to $k^{10}$
+can only remove points, while extending the interval to length
+$k^{20}$ adds $O(k^{19})=o(y/\log y)$ points. Translating the
+classes back to $[1,k^{20}]$ consequently proves, under that
+hypothesis,
+\[
+  \liminf_{k\to\infty}\min_a
+  \frac{|S(k^{10},k^{20};a)|\,\log(k^{20})}{k^{20}}=0 .
+\]
+This concerns only the early stock. It supplies no late rows
+covering all of it. A strategy using the geometry of the actual
+remaining points need not prove a uniform positive stock law.
+See A. Granville, \emph{Sieving intervals and Siegel zeros},
+Corollary 1, \url{https://doi.org/10.4064/aa201002-25-6}.
+
+There is nevertheless a lower stock bound that \emph{every}
+proof excluding a full cover at these parameters must yield.
+If the actual stock is at most $\pi(k^{12})-\pi(k^{10})$,
+give each remaining position a distinct fresh prime and choose
+its residue at that position. This completes the cover
+(\texttt{Bords687.finish\_singletons}).
+Thus a proof excluding coverage must show that every early stock
+exceeds $(1+o(1))k^{12}/(12\log k)$ in the precise sense that
+it exceeds the integer prime-count difference above. The range
+between this necessary count and the sufficient incidence bound
+is where overlaps and the arithmetic structure of the survivors
+could matter.
+
+At this particular scale the singleton threshold is already crossed:
+the earlier uniform estimate at
+$y=\lfloor\sqrt H(\log H)^{1+8/125}/10\rfloor$ supplies
+$\gg H\log\log H/(\log H)^2$ survivors even through $y$.
+Every profile through $\sqrt H$ can be extended to $y$, so the
+same lower estimate applies to the early stock. Its ratio to
+$\pi(H^{3/5})$ grows at least as fast as a constant times
+$H^{2/5}\log\log H/\log H$. Thus a completion would have to
+cover many distinct early survivors per fresh prime on average.
+The remaining gap between this stock estimate and the sufficient
+$0.94H/\log H$ bound is still unbounded.
+
+There is also a quantitative perturbation test at these same integer
+powers. Let $U$ count the positions left after \emph{all} rows, and
+let $D=\sum_{p\le k^{10},\,a_p\ne0\bmod p}1/p$. Then for every
+assignment and all sufficiently large $k$,
+\[
+               U+\frac{68}{10}\frac{H}{\log k}D
+                 >\frac{H}{1000\log k}.
+\]
+Indeed the primes in $(k^{10},H]$ supply more than
+$0.048H/\log k$ survivors for the zero early rows. Each changed
+early prime $p$ can remove at most $68H/(10p\log k)$ of these
+by the prime-power progression bound for the original sieve.
+Charge the remaining ones to the actual late rows or to the
+final uncovered set. In particular $D\le1/13600$ forces
+$U>H/(100\log H)$. The argument controls changes measured at
+the original zero assignment even if every later row is reoptimized.
