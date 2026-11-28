@@ -966,3 +966,10 @@ Additional two-sided interval information and the counting threshold
   ExposantLimite687. Its upper theorem establishes
   Y(x) = O(x^2/(log x)^2.137). Native Lean 4.34.1 reports only
   propext, Classical.choice and Quot.sound.
+  MartingaleClasses687.step and .increment check the one-step conditional
+  expectation and the fiber bound for the adaptive sieve. Independently
+  compile PremiersVoisins687 for its protected_prime theorem about smooth
+  predecessors and shift menus. Native Lean 4.34.1 audits all three
+  declarations with only propext, Classical.choice and Quot.sound.
+  The concentration and prime-distribution deductions using these
+  inputs are recorded on paper in couverture_par_echelles_687.tex.

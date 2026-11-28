@@ -1353,6 +1353,24 @@ this positive chance to miss each favored residue leaves uncovered
 integers with probability tending to one, even with adaptive switching
 between the translates and complete freedom at the last primes.
 
+There is a quantitative converse even without a uniform product
+condition. For any feedback law and any $0<q_0<1$, mark a currently
+live vertex just before the first row at which its predictable
+survival product would fall below $q_0$. Count only vertices still
+alive when marked; write $B$ for the total marked and $R$ for the
+actual number uncovered at the end of the middle rows. Then
+$R+B\ge q_0|S|/2$ outside the same exponential exceptional event.
+Indeed freeze each newly marked weight at its value just before
+that row. Include the frozen weights in the martingale from then
+on but update only unmarked live vertices. The predictable change
+from freezing is zero, and every subsequent one-step increment
+has the previous fiber bound. At termination its value is at most
+$(R+B)/q_0$. Thus any algorithm achieving complete coverage with
+appreciable probability must concentrate the cumulative chance
+of a hit on many distinct live positions, even if only a few
+individual rows are chosen with high confidence; any optimized
+final-row capacity is subtracted from this bound.
+
 At the larger cutoff $y=\lfloor\sqrt H(\log H)^{1+8/125}/10\rfloor$
 the same martingale handles an arbitrary prefix followed by the
 feedback law at \emph{all} remaining primes. Here $y^2>2X$ for
