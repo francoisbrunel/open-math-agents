@@ -985,6 +985,48 @@ $x^{(1+\epsilon)/2}$ the trivial bound gives a squared sum
 $O(X^2/x^{(1+\epsilon)/2})$. Thus the full squared sum is
 $O_\epsilon(X^2/(yL^3))$, proving the refinement.
 
+In fact the early classes can be chosen \emph{after} the middle
+classes, just like the final ones. Sample only the middle classes,
+on a common product space for every possible early choice. For
+each fixed prefix the bad event has probability at most
+$\exp(-b_\epsilon yL)$. There are exactly
+$\prod_{p\le y}p=\exp((1+o(1))y)$ prefixes by the prime number
+theorem. A union bound gives probability at most
+$\exp(-b_\epsilon yL/2)$ of failure for even one prefix. The
+deterministic repair estimate holds simultaneously as well.
+For example, take the final cutoff $x/L_2$ and any fixed
+$0<\epsilon<1/2$. Sampling just the primes in $(x^\epsilon,x/L_2]$
+then suffices, with the stated probability, to force
+$\gg_\epsilon X/L$ uncovered vertices under every completion
+and every subsequent change of $o(x^\epsilon)$ sampled rows.
+These sampled primes form a vanishing proportion of all primes
+through $x$. For the full-residue law let $Q$ be their product.
+The Chinese remainder theorem identifies each sample with a shift
+class modulo $Q$ (up to sign). Outside the exceptional fraction
+of classes, \emph{every} lift of the shift to the full primorial
+leaves the asserted count. This follows by simultaneous control
+of the complementary coordinates, without enumerating the lifts.
+
+One deterministic consequence applies to any proposed construction
+that leaves lists of choices at the sampled primes. Write
+$\mathcal P=\{s:x^\epsilon<s\le x/L_2,\ s\ {\rm prime}\}$.
+If nonempty lists $D_s\subseteq\mathbb Z/s\mathbb Z$ have the
+property that every choice from their product can be completed
+to a cover (the early and final assignments may depend on the
+choice), then
+\[
+             \sum_{s\in\mathcal P}\log(s/|D_s|)
+                       \ \ge\ b_\epsilon x^\epsilon L/2 .
+\]
+Indeed their product has this log inverse probability under the
+uniform full-residue law, and is contained in the exceptional
+set. In particular every subcollection of assigned rows which
+already covers the interval has to use at least a constant
+multiple of $x^\epsilon$ primes in this specified middle range:
+take singleton lists on its middle rows and full lists elsewhere,
+then use $\log s\le L$. This is a restriction on each individual
+cover, including one selected without any randomness.
+
 \paragraph{Prescribing primes even above the square-root cutoff.}
 The quantitative survivor estimate on the upper-bound side also
 has a consequence for exceptional gaps. With $d=8/125$ put
@@ -1026,3 +1068,37 @@ from $(x/2,x]$ can be reserved, since the early cap for each is
 $O((X/x)/L_2)$ and their total cost is little-oh of the guaranteed
 count. Constants in this probability estimate do not determine
 the extremal value $Y(x)$.
+
+There is also simultaneous control above the square root. Allow
+the prefix choices up to
+$v=\lfloor\sqrt H(\log H)^{8/125}\log\log H\rfloor$ to depend
+arbitrarily on the sampled rows beyond $y$, fixing the rows in
+$(v,y]$ in advance. The number of candidate prefixes has logarithm
+$(1+o(1))v$, which is little-oh of the exponent in the last
+probability estimate. A union bound on a common probability space
+therefore proves the same residual estimate for every such prefix,
+with a smaller positive constant in the exponential. It also
+applies if the intervening rows are sampled independently before
+the rows beyond $y$, by conditioning on their values.
+
+In particular a typical sample is quantitatively far, in number
+of changed prime classes, from any complete cover. Start from
+any fixed prefix through $y$ and sample the remaining rows as
+above. Put $\ell=\log H$, $\ell_2=\log\ell$ and
+$k=\lfloor\kappa_0 y\ell_2^2/\ell^2\rfloor$ for a sufficiently
+small fixed $\kappa_0>0$. With probability
+$1-\exp(-\Omega(y\ell_2^2/\ell))$, every assignment differing
+in at most $k$ primes, \emph{anywhere} up to $x$, still leaves
+$\gg H\ell_2/\ell^2$ vertices. Indeed there are at most
+$(k+1)y^{2k}$ prefix choices differing in at most $k$ places.
+Their logarithmic count is less than half the available probability
+exponent for small enough $\kappa_0$. For each of these prefixes,
+one further edit above $y$ can delete only $O(H/(y\ell))$
+previous survivors. Up to $H^{3/4}$ this follows from the early
+upper sieve in the new residue; beyond it the trivial
+$O(H^{1/4}+1)$ suffices. The combined cost is
+$O(H\ell_2^2/\ell^3)=o(H\ell_2/\ell^2)$ uniformly over the
+edited prefix and the chosen late edits. This estimate also
+allows the starting prefix to be sampled independently, by
+conditioning. It bounds distance to a cover even when all edits
+are selected after inspection of the full sample.
