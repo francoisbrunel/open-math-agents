@@ -2555,6 +2555,389 @@ incidences are $o$ of the total even without a restriction.
 This transfer of typicality does not require a second-moment
 bound for the discarded tail.
 
+\paragraph{Typical groups after an arbitrary growing prefix.}
+The same arithmetic conclusion holds \emph{after} arbitrary forbidden
+classes through $w\le C\log L$, with $C$ fixed and $w\to\infty$.
+Write $P_w=\prod_{s\le w}s$, $v_w=\varphi(P_w)/P_w$, and retain only
+targets of $I$ that avoid those classes. The typical surviving fiber
+size, both at a random residue and at a random surviving target, is now
+\[
+         (1+o(1))\,\frac{H}{pL}\,v_w\log B .
+\]
+All errors are uniform over the choices of the prefix. The color
+interval can also be any dyadic band $(y/2,y]$ with
+$x/L^\alpha\le y\le x$ for fixed $\alpha>0$. In particular the size
+still tends to infinity even for colors of order $x$.
+
+First there is a uniform multiplier estimate valid more generally
+whenever $\log w=o(\log T)$:
+\[
+ H_a(T):=\sum_{m\le T}V_a(m)/m=(1+o(1))v_w\log T .
+\]
+Here $V_a(m)$ is the fraction of units $q\bmod P_w$ for which
+$mq$ survives. Write $R_w(t)=\sum_{n\le t,(n,P_w)=1}1/n$, set to
+zero for $t<1$. Splitting off the $w$-smooth part of $m$ gives
+$H_a(T)=\mathbb E R_w(T/U_a)$ by the exact exponent law above;
+this identity works also for $T>w$. For comparison, let $U_0'$
+be the product of prime powers with independent geometric exponent
+probabilities $(1-1/s)s^{-j}$, $j\ge0$. Factoring every integer
+into its smooth and rough parts gives exactly
+$\mathbb E R_w(T/U_0')=v_w\sum_{n\le T}1/n$. Consequently
+$R_w(T)\ge v_w\sum_{n\le T}1/n$. Also
+\[
+ R_w(T)\Pr(U_0'\le T^\epsilon)
+ \le v_w\sum_{n\le T^{1+\epsilon}}1/n .
+\]
+Both $\mathbb E\log U_0'$ and $\mathbb E\log U_a$ are
+$O(\log(2w))$, by the local exponent means and Mertens.
+With $\epsilon=\sqrt{\log(2w)/\log T}$, Markov therefore gives
+$R_w(T)=(1+O(\epsilon))v_w\log T$. Sandwich $H_a(T)$ between
+$R_w(T)$ and $R_w(T^{1-\epsilon})\Pr(U_a\le T^\epsilon)$.
+This proves the uniform estimate with the same relative error.
+
+For the prime moments, in each previous multiplier system first
+partition the lattice coordinates $(p,v)$ modulo $P_w$. Discard
+classes violating a prescribed forbidden congruence. The remaining
+affine-linear prime forms still have polylogarithmic coefficients
+since $P_w=L^{O_C(1)}$. In the small local masks include all primes
+through $w$ as well as those already in $S$. The count of allowed
+offsets for $m_i$ at each fixed unit $p$ and $r$ is now
+\[
+     \frac{H}{p}\frac{V\,V_a(m_i)}{m_i}
+                    +O(3^{\omega(Q)}).
+\]
+In the progression of offsets making $m_i\mid r+hp$, the quotient
+advances by $p$. At each prime it has at most two forbidden classes
+(being zero and violating the prescribed row after multiplication).
+An impossible row gives zero identically. Otherwise CRT gives the
+displayed main term, and inclusion-exclusion gives the error bound.
+Each positive $V_a(m_i)\gg1/\log(2w)$. The relative error tends
+uniformly to zero for $m_i\le M_*$ as before. The indicator that
+$p$ is a unit at $Q$ is still exactly the local prime mask for the
+color. All extra lattice indices and numbers of residue classes are
+polynomial in $L$; on the moving dyadic color interval the offsets
+are $O(L^{1+\alpha})$ and the convex bodies still have the required
+polylogarithmic volume allowance. Thus the preceding first and
+second moments hold with harmonic mass $H_a(M_*)$. One can first
+restrict to bins of $p/y$ to obtain the weighted first moment,
+uniformly also for moving $y$.
+
+Finally the multiplier tail $M_*<m\le B$ contributes
+$O((X/L)(H_a(B)-H_a(M_*)))=o((X/L)v_w\log B)$ surviving
+targets. For this upper bound count primes $\le X/m$ in the
+allowed unit classes modulo $P_w$ by Siegel--Walfisz; its uniform
+error remains negligible even after summing $L^{O_C(1)}$ classes
+and multipliers. The first and second moments for the core give its
+size-weighted typicality, and the nonnegative tail is absorbed as
+in the unsieved case. These estimates concern the prefix; the tilted
+rows between this cutoff and the final colors are still to be handled.
+
+The same typicality conclusion in fact holds up to
+$w=(\log L)^A$ for \emph{every fixed} $A\ge1$. Apply the preceding
+periodic argument only up to $w_0=\log L$, then use Bonferroni for
+the remaining forbidden rows. Here are the details avoiding an
+error term depending on the large primorial $P_w$. For each fixed
+multiplier tuple first discard any slot $i$ with a zero row at a
+prime factor of $m_i$. For $w_0<s\le w$ a genuine remaining
+forbidden event at slot $i$ requires one specific unit value of
+$q_i\bmod s$, so its model weight is $1/(s-1)$. Rows either
+automatically missed or already accounted for are omitted.
+For an intersection of any fixed $h$ distinct slot-row events,
+add their primes to $S$ and impose the specified unit residues in
+the lattice count for each slot. Their modulus product is at most
+$w^h=L^{o(1)}$. The prime-form argument applies after partitioning
+the lattice by this extra modulus as well. Upon reassembly the
+single-slot offset main term gains exactly a factor $1/(s-1)$
+for each imposed event, even when two distinct slots use the same
+row prime: the offset variables are counted separately at each
+fixed $p,r$. Relative offset counting remains uniform, since
+$(\log L)^{Ah}$ is smaller than the margin in $L/M_*$.
+The moments of the sums of $h$-fold intersections are consequently
+given by the corresponding elementary symmetric polynomials in
+these model weights, with uniform relative $o_{A,h,j}(1)$ errors
+on their positive terms. One sums nonnegative terms at each order.
+
+For $j$ slots their total weight is at most
+$j\sum_{w_0<s\le w}1/(s-1)=j\log A+o(1)$. The symmetric
+polynomial of order $h$ is at most $(j\log A+o(1))^h/h!$.
+The independent product of the complements is bounded below by
+a positive constant depending only on $A,j$. Finite even and odd
+truncations thus squeeze the moment relative to its full masked
+main term, by first taking $x\to\infty$ and then $h\to\infty$.
+That main term uses precisely $H_a(M_*)$. For the discarded
+multiplier tail the one-variable upper sieve with
+Bombieri--Vinogradov at level $(X/m)^{1/3}$ still gives
+$O((X/(mL))V_a(m))$ uniformly, as in the minimization proof;
+no individual progression estimate modulo $P_w$ is needed.
+
+\paragraph{A prime triple suffices for the two moments at polylogarithmic cutoffs.}
+For only the first two moments the prefix can be extended further
+to every $w\le L^A$, for fixed $A>0$, including $W=L^{100}$.
+Use the general intensity
+\[
+              u_p=\frac{H}{pL}\sum_{m\le B}V_a(m)/m .
+\]
+In a moving dyadic band $p\asymp y$, the typical-fiber and
+typical-root conclusions hold whenever this intensity tends to
+infinity. At $w=L^{100}$ this includes every band with
+$x/L^\alpha\le y=o(x)$, since the harmonic sum is bounded below
+by an absolute positive constant. This result still precedes the
+late random tilt.
+
+We give the quantitative prime input explicitly. In a bounded box
+of size $N$, for a primitive equation $\sum_{i=1}^3 c_i n_i=0$
+with $0<|c_i|\le(\log N)^C$, the von Mangoldt weighted count with
+each $n_i$ in an interval and a prescribed reduced class of modulus
+$d_i\le(\log N)^C$ equals the real density times the product of
+the local densities, with additive error $O_{C,J}(N^2/\log^J N)$
+for each fixed $J$. Intervals lie in $[1,N]$. Here is the
+circle-method verification of uniformity. Set $\mathcal L=\log N$.
+Use major arcs of radius $\mathcal L^K/N$ around reduced fractions
+of denominator at most $\mathcal L^K$, with $K$ sufficiently large
+in terms of $C,J$. Expand each progression indicator by additive
+characters. On a minor arc, each shifted argument
+$c_i\theta+h/d_i$ has a Dirichlet approximant with denominator
+between $\mathcal L^k$ and $N/\mathcal L^k$ and error at most the
+inverse denominator squared: otherwise $\theta$ is on a major arc
+provided $K>k+2C+2$. Vaughan's exponential sum bound gives
+$O(N\mathcal L^{4-k/2}+N^{4/5}\mathcal L^4)$ for each sum.
+For short endpoints below the chosen denominator the trivial
+bound $O((N/\mathcal L^k)\mathcal L)$ also suffices.
+Parseval and Cauchy--Schwarz on the other two sums finish the
+minor arcs. See
+\href{https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf}{Montgomery--Vaughan, section 17.2}.
+
+On each major arc use Siegel--Walfisz modulo
+$[q,d_i]$ and partial summation. With errors $O(N/\mathcal L^D)$
+for arbitrary fixed $D$, the three factors are the interval
+integrals against $e(c_i\beta t)$ times the normalized sums of
+$e(c_i a v/q)$ over units $v\bmod[q,d_i]$ in the prescribed
+class. The normalization is $1/\varphi([q,d_i])$.
+For clarity put $D_0=\prod_i|c_i|d_i$. After extracting the fixed
+densities $1/\varphi(d_i)$, the normalized exponential averages
+have modulus at most one. For a prime $s\nmid D_0$ their product
+vanishes at prime powers $s^j$, $j>1$, and the sum of absolute
+values over unit numerators at $s$ is $1/(s-1)^2$.
+At $s\mid D_0$ the prime-power conductor of a nonzero average
+is at most $s^{v_s(c_i)+\max(1,v_s(d_i))}$, by summing a complete
+geometric progression of lifts. The exceptional part of any
+contributing denominator thus divides $D_0\operatorname{rad}D_0$.
+Multiplicativity now bounds the full absolute denominator sum,
+even with the extra factor $q^{1/2}$, by $\mathcal L^{O(C)}$.
+This permits extension of the denominator sum and of the real
+integral to infinity with the required error, using the bound
+$\min(N,1/|\beta|)^3$ for the latter integrand. Finite character
+orthogonality identifies the local factors with the densities
+on the integral solution lattice, and Fourier inversion gives
+the real density with the same lattice normalization.
+Convex polygonal restrictions here follow by subdividing the
+independent coordinates into boxes of mesh $N/\mathcal L^E$:
+boundary strips contribute $O(N^2/\mathcal L^{E-O(C,1)}+
+N\mathcal L^{O(C,E)})$ by counting integer pairs, including
+the logarithmic weights. Choose $E$ first and increase $J$ for
+the boxes. Proper prime powers cost $O(N^{3/2}\mathcal L^{O(1)})$.
+
+In each two-offset system the primitive equation is
+$m_1q_1-m_2q_2=(h_1-h_2)p$, divided by the common coefficient
+gcd. For compatible offsets the earlier $(p,v)$ parametrization
+is a lattice basis since $(D/m_1,D/m_2)=1$. Thus the local factors
+are precisely averages on the same two coordinates. For one slot
+the parameters $p,q_1$ are independent prime variables with the
+same polygonal restrictions; Siegel--Walfisz suffices.
+Fix the prefix through $w_0=\min(w,\log L)$ exactly as above.
+Discard globally impossible multipliers. In each admissible shape
+sieve the remaining rows $w_0<s\le w$ at level $L^K$, now with
+any desired fixed $K$. At $s$ the model density $g_s$ of a
+violation is the probability of the union of the slot violations
+on the local configurations in which the prime forms are units.
+For an effective slot this probability individually is exactly
+$1/(s-1)$: simultaneous unit scaling preserves the local
+configurations and acts transitively on the possible unit values
+of $q_i$. The other slots contribute zero. Therefore
+$g_s\le2/(s-1)$ even at exceptional primes, giving uniform
+sieve dimension at most two. Distinct primes give independent
+local factors by CRT. For each squarefree sieve modulus $d\le L^K$
+impose the violations by summing over residue triples modulo $d$
+and the exact prefix modulus. The number of terms, including the
+number of shapes, is polynomial in $L$ with a fixed exponent
+depending on $K$. The arbitrary logarithmic saving just proved
+absorbs their total additive errors. The upper and lower fundamental
+sieve therefore replace the remaining rows by $\prod_s(1-g_s)$
+with relative error tending uniformly to zero as $K/A\to\infty$,
+after the limit in $x$. For the one-slot formula this is the
+one-dimensional version of the same argument.
+
+It remains to evaluate these positive local products without a
+loss from signed sieve coefficients. Outside the primes dividing
+$m_1m_2(h_1-h_2)$, the two different slot values are independent
+linear forms on the plane before conditioning, and simultaneous
+specified values have conditional probability $O(1/s^2)$ since
+the unit set has density at least $1-3/s$. On the exceptional
+primes above $w_0$ the error in replacing joint survival by the
+product of per-slot survivals is at most $O(1/s)$, uniformly by
+the scaling just proved. The sum of these exceptional reciprocals
+is $O(1/\log\log L)$ when $w>\log L$, since the exceptional
+integer is $L^{O(1)}$. The whole multiplier of the baseline main
+term is thus $(1+o(1))$ times the product of the extra per-slot
+survival factors, which depend only on the multipliers and the
+prescribed rows. Reassemble the positive baseline moment as above,
+with these extra scalar weights. This gives the asserted first
+and second factorial moments of the core with mass $H_a(M_*)$.
+The division of logarithmic prime weights by powers of $L$ is
+made only after sieving the nonnegative counts.
+
+For completeness the boundary $M_*<m\le B$ carries relative
+$o(1)$ harmonic mass uniformly even when $\log w$ is comparable
+to $\log B$. Put $w'=\max(w,B)$ and
+$Z=\prod_{w<s\le w'}(1-1/s)^{-1}$. Add independent ordinary
+geometric exponents on the unconstrained primes $(w,w']$ to the
+previous multiplier law, obtaining a product $U$. Then
+$H_a(T)=Z\Pr(U\le T)$ for $T\le B$. Uniformly $\Pr(U\le B)\gg_A1$:
+force exponents at $s>B^\eta$ to be zero (positive probability
+bounded below for fixed $\eta$ by Mertens), and use Markov on
+the rest, of expected logarithm $O(\eta\log B)$, with $\eta$
+a sufficiently small fixed constant. For $0<\delta<1/2$,
+\[
+ \Pr(B^{1-\delta}<U\le B)\ll \eta+\delta/\eta+o_\eta(1)
+       \qquad(0<\eta<1/2).
+\]
+Indeed if there is no factor above $B^\eta$, use the same Markov
+bound. Higher exponents at such primes have total probability
+$O(B^{-\eta})$. For exponent one at $s>B^\eta$, its probability
+is $\le1/s$, and the law of the remaining product on any set is
+bounded by twice the full product probability on that set, by
+conditioning on exponent zero. After summing over $s$, it suffices
+to bound $\sum 1/s$ over $B^\eta<s\le B$ in any interval
+$(B^{1-\delta}/u,B/u]$. Mertens gives $O(\delta/\eta)+o_\eta(1)$
+uniformly. First taking $\delta$ small, then using
+$\log M_*/\log B\to1$, proves the required tail assertion. The
+one-variable upper sieve bounds the number of actual omitted
+targets as before. The core variance is $o(u_p^2)$ on average
+when $u_p\to\infty$ (the diagonal contributes $O(u_p)$), giving
+the claimed transfer to roots after adding back the tail.
+
+This locates a necessary upper tail for actual residue populations
+in the wider-band construction. Set $w=W=L^{100}$ and tilt only
+up to $x/L^\alpha$, reserving all prime colors
+$\mathcal P=(x/L^\alpha,x]\cap\mathbb P$ for the final choices.
+Let $T_a$ be the pre-tilt mixed targets in $I$ after the initial
+rows. Uniformly $|T_a|\sim (H/L)H_a(B)$, by the one-variable
+count on $m\le M_*$ and the thin-endpoint estimate just proved.
+With probability tending to one, simultaneously for every
+initial assignment, their post-tilt count is
+$(1+o(1))A_W |T_a|$, with $A_W\sim e^\gamma t\log W/L$.
+The earlier martingale proof works on $I$ and with this shorter
+tilt: the prefix set still has size $\gg H/L$ and the removed
+upper part of the exponential integral is $o(1)$.
+For any successful selection of classes $r_p$, even allowing
+$O(x/L)$ uncovered integers, one must therefore have
+\[
+ \frac{1}{\sum_{p\in\mathcal P}1/p}
+    \sum_{p\in\mathcal P}\frac1p\,\frac{z_{p,r_p}}{u_p}
+      \ \ge\ (1-o(1))\,\frac{100 e^\gamma}{\alpha}\,t.
+\]
+Here $z$ is the \emph{pre-tilt} population in $T_a$. Indeed the
+sum of the chosen pre-tilt populations bounds their entire
+post-tilt union, $u_p=(H/L)H_a(B)/p$, and
+$\sum_{p\in\mathcal P}1/p\sim\alpha\log L/L$ by the prime
+number theorem. For comparison, under the same reciprocal-prime
+weighting, a uniform residue has $z_{p,r}/u_p\to1$ in probability
+over the band. Remove colors $p>x/\exp(\sqrt{\log L})$, of
+vanishing reciprocal weight; on all remaining dyadic bands the
+intensity diverges and the preceding uniform estimates apply.
+This shows precisely which tail a selection of final rows has
+to exploit, including when all early choices can be adapted to
+the realized tilt. It does not exclude large enough exceptional
+classes.
+
+\paragraph{Matching coverage using typical fibers after the entire tilt.}
+In the preceding setting take $0<\alpha<1$ and fix the initial
+assignment in advance, with all estimates uniform in that assignment.
+Put $P=(x/L^\alpha,x]\cap\mathbb P$, $N_a=|T_a|$, and
+$U=\sum_{p\in P}u_p\sim N_a\sum_{p\in P}1/p$.
+There is a tolerance $\epsilon_x\downarrow0$ such that, with
+probability tending to one over the tilt, the largest number
+of its surviving mixed targets in $I$ coverable by at most one
+row per $p\in P$, using only residues with
+$|z_{p,r}/u_p-1|\le\epsilon_x$, is
+\[
+             (1+o(1))U
+         \sim \frac{\alpha N_a\log L}{L}.
+\]
+This is an unconditional partial covering at the full post-tilt
+stage. For example the fraction of these survivors reached is
+$(1+o(1))\alpha/(100e^\gamma t)$; the total needed for a complete
+cover remains larger by a diverging factor.
+
+Indeed first ignore $p>x/\exp(\sqrt{\log L})$, whose reciprocal
+weight is negligible. The uniform moment and incidence estimates
+on all remaining dyadic intervals give, by a slowly decreasing
+tolerance, raw labels $E_{p,r}$ consisting of the entire typical
+fibers and satisfying
+$\sum_{p,r}|E_{p,r}|/p=(1+o(1))U$.
+Use initial label weight $1/p$. Write $\pi_E$ for the probability
+that all of $E$ survives, and define
+$w_E=\mathbf1_{\{E\ {\rm survives}\}}/(p\pi_E)$.
+Each label has size $O(L^\alpha)$ since $H_a(B)\le1$ at $W=L^{100}$.
+No member has a prime divisor in the tilted band, and two members
+of one label have difference $hp$ with $0<|h|\ll L^{1+\alpha}<W$.
+Hence their residues at every tilted prime are distinct and nonzero.
+The independent local factors give
+$\pi_E=(1+o(1))A_W^{|E|}=x^{-o(1)}$ uniformly: the logarithmic
+quadratic error is $O(|E|^2/W)$, and
+$|E|\log(1/A_W)=o(L)$. For disjoint labels the ratio of joint
+to separate probabilities is at most $1+o(1)$ uniformly, by the
+earlier collision bound $O(L^{2\alpha} L/(W\log W))$ in the
+logarithm. For two labels of different colors with a common root
+it is at most $(1+o(1))/A_W$: remove the common vertex once in
+the local expansion and use the same collision bound. Different
+colors share at most one vertex because their product exceeds $X$.
+
+For $S_p=\sum_r w_{E_{p,r}}$, one has $\mathbb E S_p\le1$ and
+$\operatorname{Var}S_p=o(1)$ uniformly; the same-label diagonal
+is at most $x^{o(1)}/p$. Given the tilt draw one label from each
+color independently with probabilities $w_E/\max(1,S_p)$, leaving
+any residual probability unused. The expected size lost to this
+normalization is $o(u_p)$ per color since it is bounded by
+$(1+\epsilon_x)u_p\,\mathbb E(S_p-1)_+$. The expected sum of
+pairwise intersections is at most
+\[
+   (1+o(1))\,\frac{N_a}{2A_W}
+                \left(\sum_{p\in P}1/p\right)^2=o(U),
+\]
+since a vertex has at most one label per color and
+$\sum 1/p=o(A_W)$. The union inequality therefore gives expected
+coverage $(1-o(1))U$. Each used residue is a legal row and consists
+of surviving targets. The deterministic upper bound
+$(1+\epsilon_x)U$ and Markov applied to the nonnegative deficit
+of the optimum give the high-probability conclusion.
+
+There is also a pointwise supply statement. Fix $0<\beta<\alpha$
+and restrict colors to $(x/(2L^\beta),x/L^\beta]$. With probability
+tending to one, for all but a vanishing fraction of these colors
+there are $x^{1-o(1)}$ distinct post-tilt residues each containing
+at least $cL^\beta$ mixed targets, with an absolute $c>0$ for the
+fixed cutoff exponent $100$. For all but a vanishing fraction of
+surviving targets there are likewise $x^{1-o(1)}$ distinct colors
+in this band whose residue through that target contains at least
+$cL^\beta$ surviving targets. For the first assertion truncate
+each typical fiber deterministically to $k=\lfloor c L^\beta\rfloor$
+vertices. At almost every color there are $(1-o(1))p$ such
+fibers; their common full survival probability is
+$(1+o(1))A_W^k=x^{-o(1)}$. The uniform disjoint-pair estimate
+above makes the variance $o(1)$ times the squared mean, including
+the diagonal. For the second assertion start with the density-one
+set of raw roots having typical fibers at a proportion $1-o(1)$
+of colors. For each root individually truncate its good fibers
+to $k$ vertices retaining that root. Conditional on its survival
+the probability becomes $(1+o(1))A_W^{k-1}$, and pairs through
+the root have relative joint probability at most $1+o(1)$ by the
+same calculation. Chebyshev and averaging over roots give
+$o(A_W N_a)$ expected exceptions among survivors. Their total
+number of survivors is concentrated around $A_W N_a$, completing
+the incidence assertion. This supply concerns medium prime colors;
+its many choices do not multiply the number of usable rows per color.
+
 \paragraph{Degree available from revealing different prefixes for different colors.}
 A scale-dependent exposure changes the degree calculation for this
 mixed layer. Reserve all primes $p\in(x/L^\alpha,x]$, with fixed

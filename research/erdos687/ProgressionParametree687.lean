@@ -110,7 +110,7 @@ theorem progression_at_reference_with {d θ η : ℝ} (ht : 0 < θ) (ht1 : θ < 
   have hquot : (J:ℝ)/Real.log J ≤ ((1+θ)/(1-θ))*(M/L) := calc
     _ ≤ ((1+θ)*M)/((1-θ)*L) :=
       div_le_div₀ (by positivity) rounded (mul_pos (sub_pos.mpr ht1) hl) hlogJ
-    _ = _ := by ring
+    _ = _ := by rw [div_mul_div_comm]
   obtain ⟨b,hb⟩ := charge_le_index_sieve (N := N) prime hzp a
   have incl : siftedIndices ⌊z⌋₊ (N/q+1) b ⊆ siftedIndices ⌊z⌋₊ J b := by
     intro i hi
