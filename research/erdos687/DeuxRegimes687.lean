@@ -4,6 +4,20 @@ import Mathlib.Tactic.NormNum
 
 namespace DeuxRegimes687
 
+theorem half_dimension_margin :
+    720 * ((1:ℝ)/10^6) < (9/10) * Real.sqrt (1/10^6) := by
+  have sq : Real.sqrt ((1:ℝ)/10^6) = 1/1000 := by
+    rw [show (1:ℝ)/10^6 = (1/1000:ℝ)^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  rw [sq]
+  norm_num
+
+/-- Two integer centres need not leave a witness strictly between them. -/
+theorem interior_sixteen (n : Fin 15) :
+    ∃ p ∈ ({2,3,5,7,11,13} : Finset ℕ),
+      (n.val+1)%p = (if p=5 ∨ p=11 then 0 else 16)%p := by
+  revert n
+  decide
+
 /-- At the split H^(499/2000) the linear lower sieve has s>2,
 and the prime witness budget at the endpoint H^(43/80) is positive. -/
 theorem split_margin :
@@ -27,3 +41,5 @@ theorem split_margin :
 
 end DeuxRegimes687
 #print axioms DeuxRegimes687.split_margin
+#print axioms DeuxRegimes687.half_dimension_margin
+#print axioms DeuxRegimes687.interior_sixteen

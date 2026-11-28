@@ -788,6 +788,30 @@ $L_2=-35/36-(\log2)^2+3\log2$ de \cite{survivors}, on obtient
 \[
                   I=47/24-3\log2+(\log2)^2>0.3593.
 \]
+Un second calcul retrouve la correction de parité par une seule
+intégrale à partir de la résolvante cubique $F(S,h)$.
+Posons $A(h)=[S^2]F(S,h)$ et $Tf(h)=\int_1^h f(t)\,dt/t$.
+Au rang $k$, la masse cubique translatée s'écrit
+$M_k(S,h)=\int_0^\infty 2(y+S/2)^2\Phi_k(2y+2,h)\,dy$:
+on change de variable dans la masse originale et le profil
+$\Phi_k$ est nul lorsque son premier argument est $\le4$.
+Par conséquent $D_k(h)=\int_0^\infty 2\Phi_k(2y+2,h)\,dy
+=4[S^2]M_k(S,h)$. La récurrence cubique donne $D_{k+1}=TD_k$.
+Le facteur $2y^2$ est remplacé par $2(y^2-1)$ exactement aux
+rangs impairs. La masse à retrancher est donc
+$O=\sum_{k\ {\rm impair}}D_k$, tandis que $\sum_{k\ge0}D_k=4A$.
+Ces identités se passent à la limite en trois valeurs de $S$ par
+interpolation quadratique; les itérés ont un majorant factoriel
+uniforme sur $1\le h\le2$ pour chaque $S$ fixé.
+On a $O=T(4A-O)$, d'où $(hO(h))'=4A(h)$ et $O(1)=0$.
+La formule explicite de la résolvante donne, avec $l=\log h$,
+\[
+ A(h)=(1-l-l^2)/4+h(-1/4+l/2-l^2/8).
+\]
+Une primitive de $A$ est $h(l-l^2)/4+h^2(-9/32+5l/16-l^2/16)$.
+Il s'ensuit que $O(2)=-27/16+(7/2)\log2-(3/2)(\log2)^2$,
+et $F(0,2)-O(2)=49/72$. Cette voie évite de sommer séparément
+des intégrales à un nombre croissant de variables.
 La majoration $e^\gamma<1.79$ résulte de
 $\gamma\le H_{128}-7\log2<5.4332-4.8520=0.5812$
 et de $\log(1.79)>2(79/279+(79/279)^3/3)>0.5812$.
@@ -1181,6 +1205,41 @@ Le coût total est donc $\le C_0\nu+o_\nu(1)$ dans les mêmes unités.
 Choisir $\nu$ assez petit pour que $C_0\nu<c\sqrt{\nu}/2$
 laisse une proportion positive à l'échelle du stock.
 Enfin $V(z)\gg_K(\log H)^{-1/2}$ par l'hypothèse de dimension.
+On peut donner un choix numérique pour cette première version:
+$\nu=10^{-6}$ convient. En voici une majoration du coût qui
+rend la constante indépendante de la vitesse du lemme fondamental.
+Pour un premier tardif $p$ et une classe initiale modulo
+$K_1=q\operatorname{rad}q$, cribler la progression d'indices de
+longueur $J=L/(K_1p)+O(1)$ par le carré de Selberg de support
+$d\le J^{0.49}$. Aux premiers $r\le W=H^{1/16}$ ne divisant
+pas $K_1p$ il y a $v(r)=1+1_E(r)$ résidus interdits de $\ell$:
+la classe nulle et, aux défauts, une classe inversible distincte.
+Le terme principal est $J/G$, avec
+\[
+ G=\sum_{d\le J^{0.49},\ d\mid P}\prod_{r\mid d}\frac{v(r)}{r-v(r)},
+ \qquad P=\prod_{r\le W,\ r\nmid K_1p}r .
+\]
+Dans la somme sans troncature normalisée à une probabilité, les
+diviseurs premiers sont tirés indépendamment avec probabilités
+$v(r)/r$. Ainsi $\mathbb E\log d\le (2+o(1))\log W$ par Mertens.
+Comme $0.49\log J\ge0.24\log H$ pour $H$ grand, Markov laisse
+plus d'un tiers de la masse dans $G$. Le reste du carré est
+$O(J^{0.98}(\log H)^{O(1)})$: les coefficients optimaux vérifient
+$|\lambda_d|\le\prod_{r\mid d}(1-v(r)/r)^{-1}\ll(\log H)^{O(1)}$,
+et $v([d,e])\le2^{\omega(d)}2^{\omega(e)}$. Ces erreurs sont
+uniformément $o(J/\log^{10}H)$. Les facteurs de $1/G$ sont donc
+majorés ensemble par trois fois le produit des densités de survie.
+Le produit ordinaire sur $r\le W$ vaut
+$(e^{-\gamma}+o(1))/\log W$; les facteurs omis aux diviseurs de
+$K_1p$ coûtent au plus $(K_1/\varphi(K_1))p/(p-1)$.
+Le produit supplémentaire $V(W)$ vaut au plus $3V(z)$ par
+l'hypothèse de demi-dimension, car $\sqrt{(1/2)/(1/16)}<3$.
+Après sommation sur les classes initiales le coût d'un premier
+est donc au plus $(144+o(1))/(p-1)$ en unités $LV(z)/(q\log H)$.
+La masse de la bande ne dépasse pas $5\nu+o(1)$ et la formule
+intégrale donne $f_{1/2}(s)\ge2\sqrt{e^\gamma/\pi}\sqrt{s-1}/s
+>0.9\sqrt{\nu}$. L'inégalité $720\nu<0.9\sqrt\nu$ est stricte
+au choix annoncé.
 On obtient bien un exposant $1/(1/2+\nu)<2$ pour la longueur des
 couvertures dans cette famille. Pour les classes arbitraires, il
 resterait à obtenir une approximation rationnelle de cette qualité,

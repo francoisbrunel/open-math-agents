@@ -1107,6 +1107,166 @@ To exclude the long cover it suffices to prove one translate exceeds
 this threshold in each such progression for a single chosen prefix.
 Lean verifies \texttt{TranslationsCarrees687.obstruction}.
 
+\section*{The square threshold for a partially randomized band}
+
+The public Left to Solve note of 28 November 2026 at 13:51 UTC by
+\texttt{officialhelsing} proves matching linear order for the longest
+cover after randomizing $x^\alpha<p\le\lambda x$ and adapting all
+other rows, for fixed $0<\alpha<1/2$, $0<\lambda<1$. There is a
+precise obstruction at the endpoint. Write $m(z)$ for the least
+possible number of survivors on $[1,z^2]$ after the rows through
+the integer $z$ have been set. Take any deterministic cutoff
+$w=w(x)=x^{1/2+o(1)}$. For fixed $0<\lambda<1$, the following
+properties are equivalent:
+\begin{enumerate}
+\item $\liminf_{z\to\infty}m(z)\log z/z^2>0$.
+\item There is $B>0$ such that for every sufficiently large $x$
+some setting of just $w<p\le\lambda x$ prevents \emph{every}
+completion from covering $[1,\lceil Bx\rceil]$.
+\item For some fixed $B,c>0$, the proportion of such settings
+is at least $1-\exp(-c w\log x)$ for all sufficiently large $x$.
+\end{enumerate}
+Consequently Granville's Corollary 1 under infinitely many Siegel
+zeros implies that for \emph{every} $B$ there are arbitrarily large
+$x$ where \emph{every} middle setting allows an adaptive
+cover of $[1,\lceil Bx\rceil]$. This includes $w=\sqrt x/(\log x)^A$
+for any fixed $A$. This conclusion concerns the partial randomization
+model and does not establish the exceptional-zero hypothesis.
+
+Here are the uniform comparisons needed for the equivalence.
+On an interval of length $H$ and between any two cutoffs
+$z_1,z_2=H^{1/2+o(1)}$, changing which of the two cutoffs is
+used changes the survivor count by $o(H/\log H)$ for every fixed
+assignment. Indeed for each intervening $p$ its class lies on a
+progression of length $H/p+O(1)=H^{1/2+o(1)}$. The surviving
+indices there avoid one residue at all primes below
+$\min(z_1,z_2)$ and different from $p$. The elementary upper
+sieve up to $(H/p)^{1/4}$ gives $O(H/(p\log H))$ hits per class.
+The reciprocal-prime mass between the cutoffs is $o(1)$ by Mertens.
+Rounding a square root changes the interval length by $O(\sqrt H)$,
+also negligible here.
+
+Assume (2), enlarging $B$ to at least two if necessary. For
+$x=\lfloor z^2/B\rfloor$ and $H=\lceil Bx\rceil$, take the
+middle setting from (2). After \emph{any} prefix through $w$
+there must still be more survivors before the middle than there
+are fresh primes above $\lambda x$: otherwise separate fresh
+rows would cover them, regardless of the middle. This lower bound
+is $\gg_{B,\lambda} z^2/\log z$ by the prime number theorem.
+The cutoff comparison just proved transfers it to $z$. If $w>z$,
+extend a prescribed assignment arbitrarily before comparing.
+Since $H\le z^2$ this proves (1).
+
+Conversely assume (1) and take $H=\lceil Bx\rceil$, with $B$
+fixed but large. On $[1,H]$ every prefix through $w$ leaves
+$\gg H/\log x$ survivors, with the implied constant independent
+of fixed $B$, by (1) and the cutoff comparison. Each position
+survives the independent middle rows with probability
+$\prod_{w<p\le\lambda x}(1-1/p)=1/2+o(1)$.
+Changing one such row changes the stock by $O(H/(p\log x))$
+for $p\le H^{2/3}$ by the same progression sieve, and by
+$O(H/p)$ otherwise. The sum of squares of these bounds is
+$O(H^2/(w\log^3x))$: the second range contributes at most
+$O(H^{4/3})$. Bounded differences, followed by a union bound
+over at most $\exp((1+o(1))w)$ prefixes, shows that with the
+probability in (3) all middle stocks exceed $c_0H/\log x$,
+where $c_0>0$ is independent of fixed $B$. Each tail row lies
+on $J=H/p+O(1)$ indices with $J\asymp_\lambda B$; the small
+prefix sieve up to $J^{1/4}$ gives an upper bound $O(J/\log B)$
+uniformly in that row. Summing over the tail gives
+$O_\lambda(H/(\log x\log B))$. Choose $B$ large enough to
+leave a survivor. This proves (3), which implies (2).
+Under Granville's hypothesis his Corollary 1 at $u=2$ supplies
+$m(z)=o(z^2/\log z)$ along a sequence; here $f(2)=0$, and the
+interval shift is a legal residue assignment by CRT.
+
+\paragraph{A uniform additive error at the critical square.}
+In fact random late rows preserve the stock of \emph{every} adaptive
+prefix to a smaller additive error than a rowwise bounded-differences
+estimate alone gives. Let $w\to\infty$, $H=w^{2+o(1)}$ and
+$w\le v\le w^A$ with $A$ fixed. Independently and uniformly set the
+rows at any predetermined subset $P$ of $(w,v]$ and put
+$\rho=\prod_{p\in P}(1-1/p)$. Write $S(a)$ for the survivors in
+$[1,H]$ of prefix $a$ through $w$, and $S'(a)$ for their survivors
+after $P$. Given $D>0$ there is $C_D$ for which, with probability
+at least $1-\exp(-Dw)$, simultaneously for every prefix,
+\[
+   \big||S'(a)|-\rho |S(a)|\big|\le C_D H/(\log w)^2.
+\]
+The constants allow fixed $A$, and the threshold can depend on the
+rate in the hypothesis on $H$. In particular the same error
+holds between the two minima over $a$. The random settings work
+even for prefixes chosen after all the draws.
+
+Fix $a$. Reveal $P$ in order; let $S_j$ be the nested stocks and
+$M=|S_0|$. The Doob martingale is the current stock size times the
+remaining survival probability. At prime $p$ its increment is
+$-\rho_{>p}(m_{p,r}-|S_{j-1}|/p)$, where $r$ is uniform and
+$m_{p,r}$ counts that class in $S_{j-1}$. Its absolute value is
+bounded by $K=C H/(w\log w)$: for $p\le H^{2/3}$ sieve the
+$O(H/p)$ progression indices by the prefix up to $(H/p)^{1/4}$
+to bound every class by $O(H/(p\log w))$; for larger $p$ use
+$1+H/p$. All constants are uniform in the prefix.
+
+On \emph{every} revelation path the sum of conditional variances
+is at most $V\ll M(1+H/w^2)(\log(2H))^2\log(2v)$. Indeed for a
+prime $p$ its conditional variance is at most
+\[
+   p^{-2}\sum_{h=1}^{p-1}
+       \left|\sum_{n\in S_{j-1}}e(hn/p)\right|^2
+\]
+by Parseval. For each fixed path, order the points of $S_0$ by
+deletion time so every $S_{j-1}$ is a prefix of this order.
+Each prefix is a disjoint union of at most $O(\log(2H))$ dyadic
+blocks in this ordering. Square by Cauchy, and sum over \emph{all}
+blocks of the dyadic tree. For $p\sim Q$, apply the additive large
+sieve on $[1,H]$ to the indicators of the blocks, with common bound
+$H+O(Q^2)$, since the reduced fractions $h/p$ are separated by
+$\gg Q^{-2}$. The sizes of the blocks sum to $M$ on each level.
+After division by $Q^2$ the bound per dyadic prime range is
+$O((1+H/Q^2)M(\log(2H))^2)$. Summing proves the claimed bound
+even though the deletion order depends on the draws. The large
+sieve applies to a deterministic order once a path is fixed.
+
+For completeness the Bennett bound for increments bounded by $K$
+and total conditional variance $\le V$ is
+$\exp[-(V/K^2)((1+u)\log(1+u)-u)]$ on each tail, with
+$u=tK/V$. This follows by iterating the conditional exponential
+moment bound with coefficient $(e^{sK}-1-sK)/K^2$ on each
+conditional variance, then optimizing over $s>0$; apply the same
+argument to the negatives. Use the deterministic upper proxy
+$V=C H(1+H/w^2)(\log(2H))^2\log(2v)$ and
+$t=C_D H/(\log w)^2$. Then $tK/V=w^{1+o(1)}$ and
+$t/K=(C_D/C)w/\log w$. The individual failure bound is at most
+$2\exp(-(C_D/C)(1+o(1))w)$. A union bound over
+$\prod_{p\le w}p=\exp((1+o(1))w)$ prefixes finishes the proof.
+Using only the quadratic version of Bernstein would discard the
+factor $\log(1+u)$ needed in this union bound.
+Equivalently, no sharp exponential-moment constant is required.
+For $|y|\le U$ one has $e^y\le1+y+2e^U y^2$ (use the Taylor
+bound for $|y|\le1$ and $|y|\le y^2$ otherwise). Take
+$s=(\log w)/(2K)$; the conditional means vanish and the
+total exponential correction is at most $2s^2\sqrt w V
+=w^{1/2+o(1)}$, whereas $st=C_D w/(2C)$. Subtracting the
+predictable variance correction at each step gives a nonnegative
+exponential supermartingale and the same uniform conclusion.
+
+As a concrete application take $w=\lfloor\sqrt x\rfloor$ and
+$H=\lfloor w^2/(\log w)^2\rfloor$. The positive survivor estimate
+in the quadratic Jacobsthal manuscript (Theorem 1.2; the copied
+variable-cutoff estimate in \texttt{SourcePubliee687}) gives
+$|S(a)|\gg H\log\log w/(\log w)^2$ uniformly.
+Rounding the interval by one has negligible cost. Since
+$\rho\ge 1/2+o(1)$ up to $x$, with probability
+$1-\exp(-Dw)$ every prefix still leaves
+$\gg H\log\log w/(\log w)^2$ holes. One may withhold any
+$o(H\log\log w/(\log w)^2)$ primes from $(H,x]$ from the draw
+and set them adaptively afterwards: each hits at most one position.
+Thus randomizing these late rows reduces the maximum attainable
+length to $O(x/(\log x)^2)$ at this critical cutoff, even with
+the entire prefix and the withheld rows optimized. The uniform
+additive-error argument is an analytic proof.
+
 \section*{Two limits of weighted interval estimates}
 Suppose small-prime classes have already been fixed. Put nonnegative
 weights on the remaining positions, with total $W>0$. For a remaining
