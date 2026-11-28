@@ -747,6 +747,53 @@ donne sur papier $Y(x)\ll x^2/(\log x)^{2+2/25}$. Cette amélioration
 porte sur une puissance du logarithme. L'écart entre les puissances de
 $x$ dans les deux bornes générales subsiste.
 
+\paragraph{Somme exacte des pertes dans (6.15).}
+Pour $m\ge3$, fixons les trois dernières coordonnées
+$a=x_{m-2}\ge b=x_{m-1}\ge c=x_m$. Posons $k=m-3$,
+$S=\sum_{j=1}^k x_j$, $U=a+b+2c$ et $V=2a$. Alors
+$A_m=S+U$ et $A'=S+V$. L'intégrande est symétrique dans le
+préfixe de longueur $k$. Son intégrale ordonnée vaut donc $1/k!$
+fois son intégrale sur $[a,2]^k$ avec mesure produit $dx_j/x_j$.
+Après sommation sur $k$, les moments d'ordres zéro, un et deux de
+$S$ sont respectivement
+\[
+ M_0=2/a,\qquad M_1=M_0(2-a),\qquad
+ M_2=M_0\big((2-a)^2+(4-a^2)/2\big).
+\]
+En effet, une coordonnée désignée contribue $\int_a^2 dx=2-a$,
+une coordonnée au carré contribue $\int_a^2 x\,dx=(4-a^2)/2$,
+et la série des coordonnées libres est $\exp(\log(2/a))$.
+La masse des $k$ impairs, ceux pour lesquels $m$ est pair, vaut
+$M_*=\sinh(\log(2/a))=1/a-a/4$. La sommation terme à terme est
+absolument convergente par comparaison à
+$\sum_k (1+k)^3(\log 2)^k/k!$. L'équation (6.15) donne ainsi
+\[
+ \sum_{m\ge3}L_m=
+ \int_1^2\!\int_1^a\!\int_1^b
+ \frac{M_0(U^3-V^3)+3M_1(U^2-V^2)+(3M_2-12M_*)(U-V)}
+ {12abc^2}\,dc\,db\,da.
+\]
+En intégrant en $c$ puis en $b$, l'intégrande restant, avec
+$l=\log a$, est
+\[
+ (-23/9-20l/3+2l^2)/a^2+2l/a+7/3-l/2+2a/9-al/6.
+\]
+Une primitive est
+\[
+ (47/9+8l/3-2l^2)/a+l^2+17a/6-al/2+a^2(11/72-l/12).
+\]
+La différence de ses valeurs en $2$ et $1$ est $49/72$.
+Avec $I_{\rm full}=8/3$, $L_1=1$ et
+$L_2=-35/36-(\log2)^2+3\log2$ de \cite{survivors}, on obtient
+\[
+                  I=47/24-3\log2+(\log2)^2>0.3593.
+\]
+La majoration $e^\gamma<1.79$ résulte de
+$\gamma\le H_{128}-7\log2<5.4332-4.8520=0.5812$
+et de $\log(1.79)>2(79/279+(79/279)^3/3)>0.5812$.
+Avec $M_g\le4e^\gamma$, le transfert précédent donne donc
+$Y(x)\ll x^2/(\log x)^{2+9/100}$.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et
