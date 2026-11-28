@@ -4122,3 +4122,602 @@ agrees with the prescribed rows on $E$, of probability
 $\exp(-\sum_{p\in E}\log p)$, exceeds the exceptional probability.
 Within that event one could then install the chosen rows on $U$
 and obtain a cover within the prohibited budget.
+
+\paragraph{Common directions for late primes in the block grid.}
+One can choose a squarefree grid period $x/2<M\le x$ while preserving
+all zero classes through a cutoff $w\sim\log x$. Take the largest
+initial primorial $m$ at most $x/(\log x)^2$ and a prime
+$x/(2m)<s\le x/m$ (Bertrand's postulate, with rounding). Then $s>w$
+eventually, where $w$ is the last prime in $m$, and $M=ms$ works.
+One may use Bertrand at $\lfloor x/(2m)\rfloor$; the integer prime
+strictly greater than this floor is also greater than $x/(2m)$.
+The loss from fixing zero on these primes is at most $M-1$.
+
+Use cells $n=M j+r$ with $0\le j<K$ and $1\le r\le M$.
+In a window of $W\le M$ consecutive columns, two hits of the same
+residue modulo $p$ give a displacement $(u,v)$ with $|u|<K$,
+$|v|<W$, and $p\mid Mu+v$. For any two such displacements
+$(u,v),(a,b)$, even from different windows and different residues
+of this prime, $p\mid ub-av$. If $2KW<p$ this determinant vanishes.
+For $p\nmid M$ the nonzero displacements then have a common
+primitive integer direction $(u_0,v_0)$, oriented with $u_0>0$.
+In fact neither coordinate of a nonzero displacement can vanish.
+The factor by which the direction was multiplied is less than $p$,
+so $p\mid Mu_0+v_0$. This integer lies in $[1,MK]$. Consequently
+distinct primes $p,q>\sqrt{MK}$ admitting such displacements cannot
+share the primitive direction. If one fiber has $t\ge2$ hits in any
+one window, its first and last hits are at least $t-1$ primitive
+steps apart. Thus
+\[
+   u_0\le K/(t-1),\qquad 0<|v_0|\le W/(t-1).
+\]
+All statements are uniform over the chosen prime residues.
+
+Rough columns further reduce the global count of exceptional directions.
+For $p>\max(2KW,\sqrt{MK})$, let $L_p$ be the maximum number of
+$w$-rough cells that one class hits in any one window, maximizing over
+the class and the window separately for each prime. Then for $t\ge2$
+\[
+ \#\{p:L_p\ge t\}\ll
+   \frac{KW}{t^2\log^2(2\min(w,\sqrt t))}.
+\]
+Indeed $L$ consecutive primitive steps spanning $t$ rough hits have
+$L\ge t$ and $L-1\le\min(K/u_0,W/|v_0|)$. For every prime
+$q\le w$ not dividing $v_0$ exactly one index residue in those
+steps is forbidden. The interval large sieve at
+$D=\min(w,\lfloor\sqrt L\rfloor)$ bounds the rough count by
+$O(C(v)L/\log(2D))$, $v=|v_0|$, $C(v)=v/\varphi(v)$. To see
+the dependence on $v$, split each squarefree $d\le D$ into its
+part supported on primes dividing $v$ and its coprime part. This gives
+\[
+ \sum_{d\le D}\frac{\mu^2(d)}{\varphi(d)}
+ \le C(v)\sum_{\substack{d\le D\\(d,v)=1}}\frac{\mu^2(d)}{\varphi(d)}.
+\]
+The left side is $\asymp\log(2D)$ and $L+D^2\le2L$.
+Writing $E=t\log(2\min(w,\sqrt t))$, the two direction bounds become
+$u_0\ll K C(v)/E$, $v\ll W C(v)/E$. For $T>0$,
+$\sum_{v\le TC(v)}C(v)\ll T$: on $2^iT<v\le2^{i+1}T$ use
+$C(v)>2^i$ and $\sum_{v\le X} C(v)^3\ll X$, then sum the resulting
+geometric series and include $v\le T$. The third moment bound follows
+by expanding $\prod_{q\mid v}(1+(1-1/q)^{-3}-1)$ as a divisor sum;
+the mean is bounded by the convergent product with factors
+$1+((1-1/q)^{-3}-1)/q$. Counting $u_0$ and both signs of $v_0$
+now proves the estimate by injectivity of the prime-to-direction map.
+
+\paragraph{An extra prime-density factor for the last band.}
+Fix $0<\alpha<1$ and $\epsilon>0$. Suppose $x/2<M\le x$,
+$p\nmid M$ for primes $\alpha x<p\le x$, $K,W\ge1$,
+$2KW<\alpha x$, and $W/K\ge x^\epsilon$. Let $D_p$ be the maximum
+number of cells, including nonrough ones, hit by a single residue in
+any $K$ by $W$ window. Uniformly for all integers $t\ge2$,
+\[
+ \#\{\alpha x<p\le x:D_p\ge t\}
+       \ll_{\alpha,\epsilon}\frac{KW}{(t-1)^2\log x}.
+\]
+Indeed the preceding primitive direction satisfies
+$d p=M u_0+v_0$ with $1\le d\ll_\alpha K/(t-1)$.
+For fixed $d$ there are $O_\alpha(d)$ possibilities for $u_0$,
+since $M>x/2$ and $|v_0|\le W\le M$. For each such pair $p$ lies
+in an interval of length $2W/(d(t-1))$ centered at $M u_0/d$.
+This length is $\gg_\alpha W/K\ge c_\alpha x^\epsilon$.
+The interval prime upper sieve therefore gives
+$O_{\alpha,\epsilon}(W/(d(t-1)\log x))$ primes. One can use
+$D=\lfloor\sqrt{\mathrm{length}}/\log x\rfloor$ in the interval
+large sieve, counting only primes $>\alpha x>D$. Summing first over
+$u_0$ and then over $d$ proves the claim. It does not require a
+distribution theorem for primes in arithmetic progressions.
+
+Consequently for any subset of $N$ primes in this band, even using
+different maximizing windows for different primes, the sum of the
+excesses $(D_p-1)_+$ is
+\[
+ O_{\alpha,\epsilon}\!\left(\min\!\left\{
+ KW/\log x,\sqrt{NKW/\log x}\right\}\right).
+\]
+Sum the lesser of $N$ and the preceding inverse-square bound over
+$t\ge2$. In any complete cover, after all primes outside that subset
+have acted, every window must have at most $N$ plus this error in
+surviving cells. The conclusion simultaneously controls all windows,
+all choices of residues and all subsets. For instance take
+$K\le x^{1/2-\delta}$ and $W=\lfloor\eta x/K\rfloor$ with
+$x^{-\delta/2}\le\eta<\alpha/3$, for fixed $\delta>0$.
+All but $O_{\alpha,\delta}(\eta x/\log x)$ primes in the band have
+at most one hit in \emph{every} such window, in \emph{every} class.
+The remaining question is to force a surplus of survivors before
+this last band acts, or to construct assignments within its capacity.
+
+\paragraph{Averaging grid periods at all currently possible heights.}
+The restriction $W/K\ge x^\epsilon$ can be dispensed with by varying
+the period of the grid. This operation preserves a \emph{single} cover.
+Normalize the zero prefix only at the primes dividing a small primorial
+$m$. For every multiple $M=mh$, roughness with respect to $m$ is
+constant down each grid column. The cost of this normalization is
+$m-1$, independently of how many periods are subsequently used.
+Fix $0<\alpha<1$, take $m<\alpha x$, and choose $h$ uniformly among
+integers in $[\alpha x/4,\alpha x/2]$. Then $p\nmid M$ for every
+prime $p\in(\alpha x,x]$. Assume $K,W$ are positive integers,
+$2KW<\alpha x$, and that $W\le M$ for the periods under consideration.
+For each such $p$ and every $t\ge2$,
+\[
+  \Pr_h(D_p(mh)\ge t)\ll_\alpha\frac{KW}{x(t-1)^2}.
+\]
+Indeed a nonzero direction supplies integers
+$1\le u\le K/(t-1)$, $0<|v|\le W/(t-1)$ with $mhu+v=0\bmod p$.
+Each pair gives at most one $h$ in the sampling interval, since
+$p\nmid mu$ and the interval length is smaller than $p$. There are
+at most $2KW/(t-1)^2$ candidate pairs. This proof uses neither the
+prime number theorem nor an approximation for primes in short intervals.
+Consequently for \emph{any fixed subset} $P$ of $N$ band primes,
+\[
+ {\mathbb E}_h\sum_{p\in P}(D_p(mh)-1)_+\ll_\alpha NKW/x .
+\]
+The expectations concern only the period. The maximum at a prime
+already optimizes over its residue and every window. At least half
+of the periods have total excess bounded by twice the displayed
+mean bound. For the full band this is $O_\alpha(KW/\log x)$.
+In particular at each of those periods and in every window simultaneously,
+a survivor set covered by the selected $N$ primes has at most
+$N+O_\alpha(NKW/x)$ cells. The exceptional half can depend on $P$,
+but the periods for the full band work for all assignments at once.
+
+This gives a test directly on actual near-maximizers. Choose $m$ the
+largest primorial at most $\sqrt{\log x}$, normalize once, and let $H$
+be the length of the resulting interval. Take
+$K=\lfloor H/(mx)\rfloor$ so that all $K$ blocks at every sampled
+period fit inside this interval. The known superlinear lower bound
+gives $K\to\infty$ for such near-maximizers. The known upper bound
+$H\ll x^2/(\log x)^2$ gives $x/K\gg m(\log x)^2$. Thus for small
+fixed $\eta>0$ with $2\eta<\alpha$, the window
+$W=\lfloor\eta x/K\rfloor$ has growing width, even at the upper end
+of the current range. For a positive proportion of all these periods,
+the maximum repeated-hit charge above one per band prime, summed over
+the entire band, is $O_\alpha(\eta x/\log x)$, uniformly in every
+residue. A complete cover must obey this bound for the same previously
+chosen middle rows across all the good periods.
+
+The two improvements can be combined, without changing any residues
+of the original cover. For arbitrary classes prescribed at the primes
+through $w$, with their primorial $m\mid M$, whether a cell survives
+these classes depends only on its column. This remains true after
+translating the origin of the whole grid, with shifted excluded column
+residues. Along every primitive line the same interval sieve, omitting
+primes dividing $v_0$, applies. Define $D'_p(mh)$ as the maximal
+occupancy of one residue after this small sieve, allowing even the
+window, the small residues, the origin and the class to be adversarial.
+The preceding count of candidate primitive directions was independent
+of all those choices. For each candidate $(u,v)$ the relation
+$mhu+v=0\bmod p$ still selects at most one period multiplier.
+Therefore, for every fixed band prime and $t\ge2$,
+\[
+ \Pr_h(D'_p(mh)\ge t)\ll_\alpha
+ \frac{KW}{x\,t^2\log^2(2\min(w,\sqrt t))}.
+\]
+
+At any genuine maximizing height $H=Y(x)$, the normalization divisor
+can be chosen to give a convergent second moment for this maximal
+occupancy. Put $L_2=\log\log x$, let $m$ be the largest initial
+primorial $\le H/(xL_2)$, and let $w$ be its last prime. The known
+lower and upper estimates ensure $w\gg L_2$ and $m<\alpha x$,
+eventually. Indeed $\log(H/(xL_2))\gg L_2$, the next prime is $O(w)$,
+and $\log m\sim w$. With $K=\lfloor H/(mx)\rfloor$, we have
+$L_2-1\le K\ll wL_2\ll w^2$. Distinct cells in a repeated row must
+have distinct row indices because $W<p$. Consequently $D'_p\le K$,
+and for every $2\le t\le K$ the logarithmic denominator in the tail
+bound is $\gg\log^2(2t)$. Summing the tail with the increments of
+$(t-1)^2$ now gives
+\[
+ {\mathbb E}_h\sum_{\alpha x<p\le x} (D'_p(mh)-1)_+^2
+       \ll_\alpha KW/\log x.
+\]
+The convergence used here is $\sum_{t\ge2}1/(t\log^2 t)<\infty$.
+One may also insert a factor $(\log(2+D'_p))^\beta$ in the moment
+for any fixed $0\le\beta<1$. For at least half the periods the
+unweighted squared sum is $O_\alpha(KW/\log x)$. On each of these
+same periods, every subset of $N$ band primes, now chosen even after
+the period is revealed, can cover at most
+\[
+                     N+O_\alpha\big(\sqrt{NKW/\log x}\big)
+\]
+small-sieve survivors in any translated window. This follows from
+Cauchy--Schwarz on the excesses. For a subset fixed in advance, the
+earlier first moment bound is complementary. If a window of a full
+cover contains $s$ survivors of all primes outside the last band,
+the number of band primes actually used there must therefore be
+$\gg_\alpha\min(s,s^2\log x/(KW))$ on these periods. The period
+selection and its estimates are independent of the maximizing vector.
+
+\paragraph{Sharpness of the direction tail, even at a fixed early profile.}
+Put $E=t\log(2\min(w,\sqrt t))$, $t\ge2$. For a fixed band prime
+$p\nmid m$, take $h$ uniformly in $\{p+1,\ldots,2p\}$, and omit
+the degenerate residue $h=0\bmod p$ from the event being counted.
+Assume $2KW<p$ and $\min(K,W)\ge C E$ for a sufficiently large
+absolute constant. Fix \emph{any} early assignment through $w$.
+With this assignment held fixed, the probability that some window
+and some class at $p$ have at least $t$ survivors is comparable to
+$KW/(pE^2)$, with absolute constants. The same comparison holds
+for the event with $h$ uniform on $[x+1,2x]$ when $\alpha x<p\le x$,
+with constants allowed to depend on $\alpha$ (integer $x$). Thus the
+inverse-square tail and its two logarithmic factors cannot be improved
+in order for this particular maximal occupancy.
+
+To prove the lower bound, take $L=\lceil C_0 E\rceil$. There is a
+set of at least $t$ indices in $[0,L)$ omitting some residue at
+every prime through $w$. For $w\le\sqrt t$, independent uniform
+exclusions leave $L\prod_{q\le w}(1-1/q)\gg L/\log(2w)$ indices
+in expectation. For $w>\sqrt t$ take primes strictly between $L/2$
+and $L$. They omit zero at primes through $L/2$, and their number
+is less than $q$ when $q>L/2$. The prime number theorem supplies
+$\gg L/\log L$ such indices, and a larger constant handles bounded $t$.
+
+Choose primitive positive directions $u\le(K-1)/L$, $v\le(W-1)/L$.
+There are $\gg KW/L^2$ choices: among positive pairs up to integer
+bounds $U,V$ the noncoprime pairs number at most
+$UV\sum_{n\ge2}n^{-2}<0.65UV$. Each direction selects a nonzero class
+$h=-v/(mu)\bmod p$. Two directions selecting the same class have zero
+determinant since $2KW<p$, hence coincide by primitivity and orientation.
+For each selected multiplier, choose a starting column $1\le r_0\le m$
+by CRT. For $q\mid v$ require $r_0$ to avoid the prescribed early
+class $a_q$. For $q\nmid v$, if the index set omits $b_q\bmod q$,
+require $r_0=a_q-vb_q\bmod q$. Then all its indices $i$ give
+surviving cells $(iu,r_0+iv)$, hit by the same prime residue because
+$p\mid M u+v$. These fit in the sampling grid and a single
+width-$W$ window since $M=mh\ge m+W-1$. The CRT adjustment uses
+the window location; the early profile is untouched. Counting period
+residues proves the lower bound. For the upper bound in a full residue
+system each candidate direction still occurs at most once. On an
+interval of length $x$ each residue occurs between one and
+$O_\alpha(1)$ times. This sharpness result concerns potentially
+different maximizing windows for different primes, a distinction
+that matters when trying to bound simultaneous coverage.
+
+In the range $W\ge8m$, the lower construction can in fact use a
+single prescribed window. Moreover assume $m=o(\log x)$,
+$KW/((\log x)E^2)\to\infty$ and $\min(K,W)\ge C E$ as above,
+with $\alpha$ fixed. There exists one $x<h\le2x$ and a set of
+\[
+             N\gg_\alpha KW/((\log x)E^2)
+\]
+distinct band primes such that, in any specified width-$W$ window
+and for any fixed early profile, one can choose a class for each of
+these primes containing $t$ small-sieve survivors, with all $Nt$
+designated cells distinct. The choices of classes and cells can
+depend on the window and profile. This statement imposes no
+additional prime rows between the early sieve and the last band.
+
+Restrict the previous candidate directions to
+$u\le(K-1)/(4L)$, $v\le(W-1)/(4L)$. This only changes the absolute
+constants in the lower count. Average over $x<h\le2x$ and sum over
+band primes to obtain a single $h$ with at least a constant times
+$KW/((\log x)E^2)$ viable primes. Keep precisely the floor of a
+small enough constant times that expression; eligibility already
+guarantees $p\nmid mh$. For each chosen prime, realize $t$ points
+as in the preceding CRT construction, starting in the first $m$
+columns of the prescribed window and at row zero. These points
+occupy a span of at most $K/4$ rows and $W/4$ columns. They have
+$\gg KW/m$ permissible translations: translate by any of the first
+$\lfloor K/2\rfloor$ nonnegative row offsets, and by multiples of
+$m$ in the first half of the column width. These translations preserve
+the fixed early sieve and the property of belonging to one prime
+class. Given a previously used cell and a point of the new template,
+at most one translation identifies them. After $i<N$ steps at most
+$it^2$ translations are blocked. Since $Nt^2\ll KW/(\log x\,
+\log^2(2\min(w,\sqrt t)))=o(KW/m)$, a greedy choice of translations
+packs all the designated sets. The proof controls overlaps of the
+designated points; full residue classes may have additional hits.
+
+These packs can also be tested beyond the initial sieve. Use the
+prime-index construction with $L\asymp t\log(2t)$, so the $t$ chosen
+indices omit a class at \emph{every} prime. An affine image in actual
+integer positions has the same admissibility: a prime not dividing
+the step permutes residue classes, and a prime dividing the step sees
+one residue. Choose independent uniform classes on $w<q\le\alpha x$.
+For each previously planted block, the chance that all $t$ designated
+cells survive these additional primes is at least
+\[
+  \prod_{q\le2t}\frac1q
+       \prod_{2t<q\le\alpha x}\left(1-\frac tq\right)
+       \ \ge\ \exp(-t\log\log x-O(t)).
+\]
+Only factors with $q>w$ are necessary; inserting the others weakens
+the lower bound. The estimate follows from Chebyshev's bound on the
+prime product, Mertens' reciprocal estimate, and
+$t^2\sum_{n>2t}n^{-2}=O(t)$. Linearity of expectation therefore gives
+one middle assignment retaining at least this fraction of all the
+disjoint planted blocks. No independence between different blocks
+is required.
+
+For instance let $H$ be any integer in the range between the known
+construction lower bound for $Y(x)$ and the known quadratic-logarithmic
+upper bound, including $H=Y(x)$. Choose $m$ the largest primorial
+at most $\sqrt{\log x}$, $K=\lfloor H/(2mx)\rfloor$,
+$W=\lfloor\eta x/K\rfloor$ for a small fixed $0<2\eta<\alpha$,
+and $t=\lfloor\log\log x\rfloor$. Then $2mxK\le H$;
+$K\gg\sqrt{\log x}\log_3 x/\log_2 x$ by the classical lower
+bound, and $W\gg m(\log x)^2$ by the upper bound. All the packing
+hypotheses with $L\asymp t\log(2t)$ hold eventually. For any fixed
+early prescription, a single period, window, and simultaneous profile
+through $\alpha x$ admit $x^{1-o(1)}$ pairwise disjoint designated
+sets of $t$ genuine survivors, each in one class of a different last-band
+prime. This construction concerns the existence of rich late rows.
+To obtain a full cover they would also have to reach every other survivor
+with one class per available prime.
+
+\paragraph{Many genuine choices per rich prime after the entire middle sieve.}
+In the same range of $H$, with fixed $\alpha,\eta$ and the same
+$m,K,W$, take $t=\lfloor w/(100\log(2w))\rfloor$. At some one period
+$x<h\le2x$ and in a prescribed width-$W$ window there is an
+assignment through $\alpha x$, extending any given early profile,
+with the following property. At least
+\[
+           c_{\alpha,\eta}\frac{x}{\log x\,t^2\log^2(2t)}
+\]
+different primes of $(\alpha x,x]$ each have $x^{1-o(1)}$ distinct
+residue choices containing $t$ surviving positions in that window.
+The choices for different primes in this stronger count are allowed
+to overlap. The small $o(1)$ is uniform over the retained primes.
+
+Use the preceding lower construction with $L\asymp t\log(2t)$.
+Among positive candidate primitive directions a positive proportion
+also satisfy $u\gg K/L$ or $v\gg W/L$. Indeed the coprime count is
+at least $0.35UV$ at the integer bounds $U,V$, and the rectangle
+$u\le U/3$, $v\le V/3$ removes at most $UV/9$ pairs. These directions
+ensure that any one prime class can occupy only $O(L)$ raw cells
+in the window, by parallelism with its chosen primitive direction.
+In selecting the period we may also require
+$S(h)=\sum_{q\mid h,\,q>w}1/q\le1/(10t)$. In fact for $h$ uniform
+in $(x,2x]$, $\mathbb E\exp(w S(h))=O(1)$: expand over squarefree
+divisors using coefficients $\prod_{q\mid d}(e^{w/q}-1)$.
+The probability of divisibility by $d$ is at most $2/d$, and the
+Euler product converges with absolute bound since
+$\sum_{q>w}(e^{w/q}-1)/q\ll w\sum_{n>w}n^{-2}=O(1)$.
+The exceptional probability is $O(e^{-w/(10t)})=o(L^{-2})$.
+Dropping these periods from the incidence average costs
+$o(\pi(x)/L^2)$ candidate primes on average. Thus one good period
+retains the required order of primes, with $p\nmid mh$ for each of
+them.
+
+Allow translations in both coordinates as in the preceding packing,
+with $\asymp K$ row offsets and $\asymp W/m$ column offsets. Expose
+the longer axis last: let $J$ be its number of offsets, so
+$J\gg\sqrt{x/m}$. If the long axis is horizontal the integer step is
+$m$ and all primes above $w$ act invertibly. If it is vertical the
+step is $M=mh$. In that case choose the rows at $q\mid h$,
+$w<q\le\alpha x$, first. Uniform choices destroy at most a $1/10$
+fraction in expectation of the pairs (prime template, short-axis
+offset), by $tS(h)\le1/10$. Fix an outcome at least this good.
+At least a fixed positive fraction of the candidate primes keep at
+least half their short-axis offsets. For each retained pair these
+exceptional divisors preserve every long-axis translate. The early
+rows are invariant under both translations.
+
+For completeness, consider one of the resulting intervals of $J$
+possible shifts. At each remaining middle prime $q$ the bad shifts
+form a random common translate of $\nu_q$ index residues, with
+$\nu_q\le t$ and $\nu_q<q$ by the global admissibility of the
+prime-index template. These random common translates are independent
+over $q$. Put $B=\lceil\exp(10t\log\log x)\rceil$. After imposing
+all nonexceptional $q\le B$, whatever their residues, the count of
+remaining shifts is
+\[
+   J\prod_{w<q\le B}'(1-\nu_q/q)+O(J e^{-10t\log\log x}),
+\]
+where the prime omits frozen divisors. Indeed use adjacent
+Bonferroni truncations at orders within two of $100t\log\log x$.
+The density tail is bounded by
+$(e\sum_{q\le B}\nu_q/q\,/\,k)^k$, giving the stated error.
+The total CRT rounding error is at most
+$(2tB)^{100t\log\log x+2}=x^{o(1)}$, negligible at this $J$.
+The full density product is at least
+$\exp(-t\log\log x-O(t))$ by the previous admissibility estimate.
+Consequently, conditional on the small prime choices, the expected
+final count is at least $J\exp(-2t\log\log x)$ for large $x$.
+
+Reveal the remaining primes independently. At prime $q>B$, at most
+$t(J/q+1)$ current candidates are deleted and their conditional
+expected number is at most $tJ/q$. The martingale of the conditional
+final count therefore has increments bounded by $t(J/B+1)$ and
+total conditional variance $O(t^2(J^2/B+J\log\log x))$.
+Freedman's bound at half the displayed lower mean is $o(x^{-4})$:
+both $B e^{-4t\log\log x}$ and $J e^{-4t\log\log x}$ dominate
+$t^2(\log x)^2$. Union over the polynomially many retained pairs.
+Each retained prime now has $\gg (KW/m)\exp(-2t\log\log x)
+=x^{1-o(1)}$ intact translated templates. Their starting
+cells are distinct. One residue can account for only $O(L)$ such
+starts, as they all lie in the window and differ by the same
+prime-lattice displacements when the translated templates use the
+same class. (Fix one designated template index, which is translated
+along with the start.) Dividing by $O(L)=x^{o(1)}$ proves the
+claimed multiplicity of distinct late classes. This identifies a
+remaining obstruction for a coverage proof: high row occupancy and
+abundant residue choices can coexist after the middle sieve, while
+coverage of every remaining position is still an additional condition.
+
+\paragraph{Exact occupancy law on a complete set of nonzero periods.}
+Take one prime $p>2KW$, $p\nmid m$, and sample $h=p+1,\ldots,2p-1$,
+$M=mh$. For every positively oriented primitive pair
+$1\le u<K$, $0<|v|<W$, set
+\[
+ L_{u,v}=1+\min(\lfloor(K-1)/u\rfloor,\lfloor(W-1)/|v|\rfloor),
+ \qquad
+ A_m(v,L)=\max_{s\bmod m}\#\{0\le i<L:(s+iv,m)=1\}.
+\]
+For every $t\ge2$ the number of sampled periods at which one prime
+class in some window has at least $t$ small-sieve survivors equals
+\[
+       \sum_{\substack{1\le u<K,\ 0<|v|<W\\(u,|v|)=1}}
+                      {\bf1}_{A_m(v,L_{u,v})\ge t}.
+\]
+In particular this integer is independent of $p$ and of the prescribed
+early residues at the primes dividing $m$. Indeed the CRT converts any
+early assignment to the coprimality condition by a single column shift.
+A primitive pair selects exactly one nonzero multiplier residue at $p$,
+and distinct pairs select different residues. For that multiplier,
+every fiber in a window lies on its unique direction, hence in at
+most $L_{u,v}$ consecutive primitive steps. Conversely take all
+$L_{u,v}$ steps from row zero and choose their starting column so
+the span lies in $[1,M]$ and attains the maximizing phase modulo $m$.
+There is room for every phase since $M\ge W+m-1$, including for
+negative $v$ by shifting the bottom end of the column span. One
+residue at $p$ hits every chosen point. With no short direction
+every occupancy is at most one. This proves the exact tail formula.
+
+Without the small sieve the raw excess has two exact moment identities:
+\[
+ \sum_{h=p+1}^{2p-1}(D_p(mh)-1)=2(K-1)(W-1),\qquad
+ \sum_{h=p+1}^{2p-1}(D_p(mh)-1)^2
+     =2\sum_{u=1}^{K-1}\sum_{v=1}^{W-1}(2(u,v)-1).
+\]
+Here $(u,v)$ in the second sum is the greatest common divisor.
+Every positive multiple $s$ of a primitive direction fitting in the
+short-displacement rectangle contributes one to the first sum and
+$2s-1$ to the second. All signed displacements occur once, and their
+step multiplier is exactly $(u,|v|)$. In particular the unfiltered
+second moment sum is asymptotic to
+$(24/\pi^2)KW\log(\min(K,W))$ when $\min(K,W)\to\infty$, from
+$(u,v)=\sum_{d\mid u,\,d\mid v}\varphi(d)$ and
+$\sum_{d\le T}\varphi(d)/d^2=(6/\pi^2)\log T+O(1)$. Floor errors
+in the divisor sum are $O(KW)$ since $\varphi(d)\le d$.
+The bounded second moment for the sieved windows thus uses the
+arithmetic of the excluded small residues.
+
+There is a finite multi-period test for every proposed final cover.
+Let $S$ be the survivor set immediately before applying a set $P$
+of $N$ primes, all $p>2KW$ and $p\nmid m$. For $h$ define
+\[
+  s_h=\max_a\#\{(j,r):0\le j<K,\ 0\le r<W,\ a+jmh+r\in S\}.
+\]
+The translate may be chosen separately for each period. Whenever
+one class per prime in $P$ covers $S$, for any $X$ consecutive
+integer multipliers in an interval $I$,
+\[
+      \sum_{h\in I}(s_h-N)_+
+       \ \le\ (K-1)(2W-1)\sum_{p\in P}\lceil X/p\rceil .
+\]
+This counts grid cells, even if a very small step were to represent
+the same integer more than once. In any translate one prime contributes
+at most its raw maximal occupancy for that multiplier. For nonzero
+$h\bmod p$ the preceding complete-cycle identity gives excess sum
+$2(K-1)(W-1)$. When $h=0\bmod p$ the maximum is exactly $K$ since
+the columns are distinct modulo $p$. Thus the full-cycle excess is
+$(K-1)(2W-1)$. Each residue occurs at most $\lceil X/p\rceil$
+times, and summing over all primes proves the inequality. The
+right-hand side uses no unspecified constant. A violation, even by
+one, certifies failure with the given survivor set. For an unrestricted
+upper estimate this test would have to detect a violation for every
+earlier assignment, or be combined with a further obstruction.
+The same finite test is necessary for a fractional cover of $S$:
+within each window sum the pointwise coverage inequalities, then
+bound the average charge of each prime by $D_p$. In particular the
+previous exact fractional witness at height 5292 satisfies these
+tests although the fixed-prefix integer completion fails. The test
+quantifies a geometric obstruction to fractional coverage, while
+incompatibility between different chosen classes requires separate
+information.
+
+The planted lower examples can make even the \emph{full} selected
+late rows disjoint throughout $[1,H]$, after imposing all primes
+through $\alpha x$. Here is a short argument independent of martingale
+concentration. Use $t=\lfloor\log\log x\rfloor$, $L\asymp t\log(2t)$
+and the outer primitive directions from the construction above; no
+restriction on $S(h)$ is needed. For each of
+$N\gg_{\alpha,\eta}x/((\log x)L^2)$ viable primes in the common
+window, the $\gg KW/m$ translations give at least $\gg KW/(mL)$
+distinct residues, since a single class has only $O(L)$ possible
+starting cells. Choose one globally admissible $t$-point template
+for each such residue. Choose the middle rows uniformly, independently
+of an integer $d$ uniform in $[1,\lfloor\alpha^2 x^2/3\rfloor]$.
+At \emph{all} band primes choose the same integer residue $-d$.
+For each viable prime the chance of selecting one of its designated
+residues is $\gg_\alpha KW/(mLx)$, by counting full periods modulo
+$p$. Conditional on that choice its template survives the middle
+sieve with probability at least $\exp(-t\log\log x-O(t))$.
+The expected number of intact chosen rows is therefore at least
+\[
+      N\,\frac{c_\alpha KW}{mLx}\exp(-t\log\log x-O(t))
+      =x^{1-o(1)} .
+\]
+Some one pair of choices of the middle profile and $d$ achieves
+this bound. Since $H=o(x^2)$, every $1\le n\le H$ has
+$0<n+d<\alpha^2x^2<pq$ for distinct band primes $p,q$. Thus two
+selected classes never intersect anywhere in the full interval.
+This realizes many rich, mutually compatible full rows using a
+single common translate, with a fixed early prescription and one
+common window. It does not require them to cover every survivor.
+
+\paragraph{Dense windows and a sharp deterministic last-band capacity.}
+The finite multi-period upper test in fact needs only $K,W\le p$
+for every $p\in P$. For one fiber subtract a hit in the least
+occupied row from all other hits: the other row indices are strictly
+larger because $W\le p$. The differences inject into
+$1\le u<K,\ |v|<W,\ p\mid mhu+v$. Each pair selects exactly
+one multiplier residue since $K\le p$, including zero when $v=0$.
+This proves the same finite inequality irrespective of the box area.
+For dense windows there is a sharper estimate with leading coefficient one.
+
+For $h$ uniform in the nonzero residues of a prime $p$, any
+$1\le K,W\le p$ and $p\nmid m$, put $\mu=KW/p$. If $C_h(a)$
+counts the raw cells with $mhj+r=a\bmod p$, then
+\[
+     {\mathbb E}_h\max_a|C_h(a)-\mu|\ll 1+\sqrt{\mu}.
+\]
+To see this, fix $0<\delta\le1/2$. An interval $I_J$ of length $J$
+on the cyclic group has nonnegative upper and lower smoothing functions
+with masses $J+O(\delta J)$ and unnormalized Fourier $\ell^1$ norms
+$O(p/\sqrt\delta)$. Put $b=\max(1,\lfloor\delta J\rfloor)$ and
+convolve an interval enlarged or contracted by $b-1$ with a uniform
+interval of length $b$. Position the functions to majorize or minorize
+the original indicator; if the enlargement exceeds $p$, use the
+constant one. Parseval and Cauchy--Schwarz bound the Fourier norm
+by $p\sqrt{(J+b-1)/b}$. This includes $b=1$.
+Use both upper functions or both lower functions for the two intervals.
+Fourier inversion bounds the absolute nonconstant contribution to
+each smoothed count, for every $a$, by
+\[
+ p^{-1}\sum_{\ell\ne0}|\widehat{F_W}(\ell)|
+                         |\widehat{F_K}(-mh\ell)|.
+\]
+At fixed nonzero $\ell$ the second frequency runs over all nonzero
+residues. Averaging bounds this by $O(1/\delta)$, whereas the
+constant term differs from $\mu$ by $O(\delta\mu)$. Choose
+$\delta=\min(1/2,1/\sqrt{\max(1,\mu)})$. Including the zero
+multiplier once per cycle adds at most $K/p\le1$ to the mean error.
+An interval of multipliers of length $\gg_\alpha p$ obeys the same
+estimate with an $\alpha$-dependent constant, by residue multiplicity.
+
+For an early assignment $f$ through $w$, whose primorial is $m$,
+let $C_{h,f}(a)$ count the cells avoiding those early rows. Uniformly,
+\[
+ \mathbb E_h\sup_{f,a}|C_{h,f}(a)-\mu V(w)|
+   \ll_\alpha 2^{\pi(w)}(1+\sqrt\mu).
+\]
+Inclusion-exclusion over $d\mid m$ gives one column progression of
+length $\lfloor W/d\rfloor$ or $\lceil W/d\rceil$ per divisor. Its
+initial term is absorbed into the optimized residue $a$. Divide by
+$d$ modulo $p$ and apply the preceding estimate for both possible
+lengths, skipping zero. The multiplier still permutes all nonzero
+frequencies. Each main term differs from $\mu/d$ by at most $K/p$,
+and their signed sum with $\mu/d$ is $\mu V(w)$. Translation of the
+grid only changes the early assignment and the tested residue.
+
+At any $H$ in the known range containing $Y(x)$ take $R=H/x$,
+$m$ the largest primorial $\le R^{1/4}$, $K=\lfloor H/(2mx)\rfloor$,
+$W=\lfloor\alpha x/4\rfloor$, with $x<h\le2x$.
+Here $R\to\infty$, $K\to\infty$, $K<\alpha x$ eventually because
+$H=o(x^2)$, and $\mu\asymp_\alpha R/m$ on the band.
+We have $2^{\pi(w)}=R^{o(1)}$ and $V(w)^{-1}=R^{o(1)}$.
+The expectation of the sum of the supremum errors over the band,
+relative to $KW V(w)\sum_{\alpha x<p\le x}1/p$, is
+$O_\alpha(R^{-3/8+o(1)})$. Thus for a $1-o(1)$ proportion of
+these periods the relative error sum is $o(1)$.
+At each such period, in every translated K-by-W box inside $[1,H]$,
+and for every early assignment, the maximum number of early-surviving
+cells coverable by this last prime band equals
+\[
+          (1+o(1))\,KW V(w)\sum_{\alpha x<p\le x}1/p .
+\]
+Sum the maximal fibers for the upper bound. One common negative anchor
+$-d$ with $0<n+d<\alpha^2x^2$ throughout $[1,H]$ gives disjoint
+full rows and the matching lower estimate. Cells are distinct since
+$mh\ge W$, and the same anchor works for all windows and early
+profiles on the good periods. In an actual cover the stock left by
+the intervening primes must fit within this capacity on all these boxes.

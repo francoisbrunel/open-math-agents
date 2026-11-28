@@ -1244,3 +1244,26 @@ Additional two-sided interval information and the counting threshold
   mixed_maximum and eventual_bound refer directly to Erdos687.Y in
   the pinned catalogue conventions. The mixed bound preserves exact
   rows on P and excludes any single class at each coprime q in Q.
+
+  For the block-window results build DirectionsBlocs687, then
+  FibreBlocExacte687, then TestMultiperiodique687 and
+  ObstructionFenetres687. These prove parallelism and uniqueness of
+  primitive directions, exact attainment in sufficiently sparse
+  windows, the full-period displacement count, and a finite necessary
+  inequality starting from an actual cover of an arbitrary set S.
+  The final test allows a different window translate at each period.
+  MassePeriodes687 checks the signed count over the nonzero period
+  residues separately. OccupationsBlocs687 checks the squared-excess
+  layers and the adaptive-subset inequality. PaquetsTranslates687
+  verifies disjoint translated templates and disjoint full classes
+  from a common negative anchor.
+
+  python -B occupations_blocs_687.py compares the exact direction
+  histogram to enumeration over all period residues, window starts
+  and prime classes with K=8, W=14, m=30, p=227. The sieved histogram
+  is {1:168, 2:48, 3:8, 5:2}; the raw first and second excess sums
+  are 182 and 414. The two methods are independent. The analytic
+  sieve, asymptotic occupancy and probability estimates are documented
+  in the manuscript and have a different verification scope.
+  MoyenneSpectrale687 proves the exact frequency averaging identity,
+  its error summation and the Cauchy--Schwarz smoothing bound.
