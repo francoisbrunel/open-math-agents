@@ -1197,6 +1197,30 @@ une proportion fixe des témoins. En particulier une couverture complète,
 dans cette plage, exige une masse réciproque au moins $c_0$ de
 lignes dont la classe diffère de celles des deux extrémités.
 
+Pour les deux classes exactes, un autre décompte donne un seuil
+numérique explicite plus grand que $10/19$. Dans la révision
+\href{https://github.com/subfish-zhou/goldbach-lean/tree/9d4c3a4010d42aedd9e7231bf94386019cfffccc/research/wu2008}
+{du développement Wu04/Wu08}, \texttt{ordinary\_count} et le
+certificat du coefficient $4491/5000$ alimentent
+\texttt{WuTarget.RefinedExit.from\_actual\_count}. Sa première
+conclusion minore le nombre de premiers distincts raffinés par
+$(\mathrm{margin}/2)M(N)$, avec marge strictement positive et
+$M(N)=\mathfrak S_{\rm Wu}(N)N/\log^2 N$. Ces témoins satisfont
+$r^{5000}\le q^{4469}$, donc $q^{9469}\ge (rq)^{5000}$.
+Par conséquent, en posant $y=\lfloor N/\log^3 N\rfloor$, pour
+$x^{9469}\le y^{5000}$ les témoins avec $\ell>x$ et $N-\ell>y$
+fournissent $\gg M(N)$ survivants. Les deux bords coûtent au
+plus $x+y+2=o(M(N))$ puisque la série singulière est minorée
+par une constante pour $N$ pair. Plus généralement, le même
+crible supérieur en deux variables que ci-dessus donne l'exposant
+$5000/9469+\delta'$ pour un $\delta'>0$ absolu: si le grand facteur
+$q\le N^{5000/9469+\delta'}$ et $N-\ell>N^{1-\delta'}$, le petit
+facteur premier vérifie
+$N^{4469/9469-2\delta'}<r\le N^{4469/9469+(4469/5000)\delta'}$.
+Cette fenêtre coûte $O(\delta')M(N)+o(M(N))$. Ce renforcement
+utilise le décompte du dépôt externe; sa chaîne de dépendances
+Wu n'a pas été rejouée localement.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et

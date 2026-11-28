@@ -1055,6 +1055,27 @@ the orthant contains its positive rays. This proves the converse.
 In particular one must control the weights on the primes, in
 addition to estimating an unweighted count of rich progressions.
 
+Alternatively, two averaged incidence statistics suffice. Let $N$
+be the number of target primes and take
+$k=\lceil C t L_2^{a+1}\rceil$ for a sufficiently large fixed $C$,
+so $D_0=|P_Q|k/N\ge200A$. For each color choose $M_p\ge x^{1-o(1)}$
+disjoint blocks of exactly $k$ primes each and put $V_p$ equal to
+their union. Use equal weights $1/M_p$. It suffices to prove the
+single upper estimate
+\[
+ \sum_{p\ne q}\frac{|V_p\cap V_q|}{M_pM_q}
+ \ \le\ N D_0^2+o\!\left(D_0^2 x/(LA)\right),
+\]
+where pairs are ordered. Indeed $\sum_\ell d_\ell=ND_0$ exactly.
+In the second moment $\sum_\ell d_\ell^2$ the off-diagonal terms
+are exactly the displayed intersections and the diagonal terms sum
+to $\sum_p k/M_p=x^{o(1)}=o(D_0^2x/(LA))$.
+Thus $\sum_\ell(d_\ell-D_0)^2=o(D_0^2x/(LA))$. At most
+$o(x/(LA))$ primes can have degree below $D_0/2$, as required.
+This criterion requires an adequate supply of blocks for each
+participating color and a bound on their pairwise overlap averaged
+over colors. It avoids a pointwise prime-tuple estimate for every root.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.

@@ -48,5 +48,43 @@ theorem feasible {ι : Type*} [Fintype ι] (degrees : Set (ι → ℝ))
     rw [← dual, ← dual] at ineq
     exact (not_lt_of_ge ineq) ((small d hd).trans (uv.trans lt0))
 
+/-- The second moment of rooted incidences is an average over pairs
+of colors. No pointwise conjecture on the prime vertices enters this identity. -/
+theorem pair_sum {P V : Type*} (colors : Finset P) (vertices : Finset V)
+    (inc : P → V → ℝ) :
+    ∑ v ∈ vertices, (∑ p ∈ colors, inc p v)^2 =
+      ∑ p ∈ colors, ∑ q ∈ colors, ∑ v ∈ vertices, inc p v * inc q v := by
+  simp only [sq,Finset.sum_mul,Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply sum_congr rfl
+  intro p hp
+  rw [Finset.sum_comm]
+
+theorem deficient {V : Type*} (vertices : Finset V) (d : V → ℝ) {avg : ℝ}
+    (pos : 0 ≤ avg) (mean : ∑ v ∈ vertices, d v = vertices.card * avg) :
+    ((vertices.filter (fun v => d v ≤ avg/2)).card : ℝ) * (avg/2)^2 ≤
+      (∑ v ∈ vertices, (d v)^2) - vertices.card * avg^2 := by
+  classical
+  let bad := vertices.filter (fun v => d v ≤ avg/2)
+  have less : (bad.card : ℝ) * (avg/2)^2 ≤ ∑ v ∈ vertices, (d v-avg)^2 := by
+    calc
+      _ = ∑ _v ∈ bad, (avg/2)^2 := by simp
+      _ ≤ ∑ v ∈ bad, (d v-avg)^2 := by
+        apply sum_le_sum
+        intro v hv
+        have small := (mem_filter.mp hv).2
+        change d v ≤ avg/2 at small
+        nlinarith [mul_nonneg (show 0 ≤ avg/2-d v by linarith) (show 0 ≤ 3*avg/2-d v by linarith)]
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun v _ _ => sq_nonneg _)
+  have eqn : (∑ v ∈ vertices, (d v-avg)^2) =
+      (∑ v ∈ vertices, (d v)^2) - vertices.card*avg^2 := by
+    simp_rw [sub_sq]
+    simp only [sum_add_distrib,sum_sub_distrib,← Finset.sum_mul,← Finset.mul_sum,
+      mean,sum_const,nsmul_eq_mul]
+    ring
+  exact less.trans_eq eqn
+
 end DualiteBlocs687
 #print axioms DualiteBlocs687.feasible
+#print axioms DualiteBlocs687.pair_sum
+#print axioms DualiteBlocs687.deficient
