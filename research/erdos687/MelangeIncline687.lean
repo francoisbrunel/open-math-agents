@@ -74,7 +74,7 @@ theorem several_budgets {Ω J : Type*} (states : Finset Ω) (tests : Finset J)
         simp only [normalized,Finset.mul_sum,mul_div_assoc]
       _ = ∑ j ∈ tests, (∑ s ∈ states, law s*(prime s*count j s))/minimum j := by
         rw [Finset.sum_comm]
-        simp only [Finset.sum_div]
+        simp only [div_eq_mul_inv,Finset.sum_mul]
       _ ≤ _ := sum_le_sum fun j hj => div_le_div_of_nonneg_right (caps j hj) (min_pos j hj).le
   simpa using survivor_budget states law prime normalized weights total floor_pos scale_pos
     (show (0:ℝ)<1 by norm_num) prime_floor nonneg cases' costs

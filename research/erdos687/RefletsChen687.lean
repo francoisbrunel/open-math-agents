@@ -48,17 +48,17 @@ theorem semiprime {x ell u v : ℕ} (a : ℕ → ℕ) (prime : ell.Prime) (large
   intro p px pp pd q qx qp qd
   exact (same p px pp pd).trans (same q qx qp qd).symm
 
-theorem asymmetric {x ell r q : ℕ} (a : ℕ → ℕ) (prime : ell.Prime) (large : x < ell)
-    (form : r=1 ∨ r.Prime) (qp : q.Prime) (imbalance : r^10 ≤ q^9)
-    (length : x^19 < (r*q)^10)
+theorem asymmetric_powers {x ell r q u v : ℕ} (a : ℕ → ℕ) (prime : ell.Prime) (large : x < ell)
+    (form : r=1 ∨ r.Prime) (qp : q.Prime) (imbalance : r^u ≤ q^v)
+    (length : x^(v+u) < (r*q)^u)
     (ends : ∀ p ≤ x, p.Prime → (a p ≡ 0 [MOD p]) ∨ (a p ≡ ell+r*q [MOD p])) :
     misses x ell a ∨ misses x (r*q) a := by
   have qlarge : x < q := by
     by_contra! h
-    have lim : (r*q)^10 ≤ q^19 := by
-      rw [mul_pow,show (19:ℕ)=9+10 by decide,pow_add]
+    have lim : (r*q)^u ≤ q^(v+u) := by
+      rw [mul_pow,pow_add]
       exact Nat.mul_le_mul_right _ imbalance
-    exact (Nat.not_lt_of_ge ((lim.trans (Nat.pow_le_pow_left h 19)))) length
+    exact (Nat.not_lt_of_ge (lim.trans (Nat.pow_le_pow_left h (v+u)))) length
   rcases form with h | hp
   · subst r
     simp only [one_mul] at ends ⊢
@@ -68,6 +68,13 @@ theorem asymmetric {x ell r q : ℕ} (a : ℕ → ℕ) (prime : ell.Prime) (larg
     · exact (pp.ne_one bad).elim
     · omega
   · exact semiprime a prime large hp qp qlarge ends
+
+theorem asymmetric {x ell r q : ℕ} (a : ℕ → ℕ) (prime : ell.Prime) (large : x < ell)
+    (form : r=1 ∨ r.Prime) (qp : q.Prime) (imbalance : r^10 ≤ q^9)
+    (length : x^19 < (r*q)^10)
+    (ends : ∀ p ≤ x, p.Prime → (a p ≡ 0 [MOD p]) ∨ (a p ≡ ell+r*q [MOD p])) :
+    misses x ell a ∨ misses x (r*q) a :=
+  asymmetric_powers a prime large form qp imbalance length ends
 
 theorem count {N : ℕ} (witnesses survivors : Finset ℕ)
     (inside : ∀ p ∈ witnesses, p ≤ N)
@@ -88,10 +95,10 @@ theorem count {N : ℕ} (witnesses survivors : Finset ℕ)
 open Classical in
 /-- The public Li–Liu distinct-prime count can be used directly. The two
 endpoint intervals are paid explicitly, even when their lengths overlap. -/
-theorem finite_transfer {N x y : ℕ} (a : ℕ → ℕ) (witnesses : Finset ℕ)
-    (balance : x^19 ≤ y^10)
+theorem finite_transfer_powers {N x y u v : ℕ} (a : ℕ → ℕ) (witnesses : Finset ℕ)
+    (positive : 0 < u) (balance : x^(v+u) ≤ y^u)
     (rep : ∀ p ∈ witnesses, p.Prime ∧ ∃ r q : ℕ, (r=1 ∨ r.Prime) ∧
-      q.Prime ∧ N=p+r*q ∧ r^10 ≤ q^9)
+      q.Prime ∧ N=p+r*q ∧ r^u ≤ q^v)
     (ends : ∀ s ≤ x, s.Prime → (a s ≡ 0 [MOD s]) ∨ (a s ≡ N [MOD s])) :
     let survivors := (Finset.Ioo 0 N).filter (fun n => misses x n a)
     witnesses.card ≤ x+1 + (y+1) + 2*survivors.card := by
@@ -106,10 +113,10 @@ theorem finite_transfer {N x y : ℕ} (a : ℕ → ℕ) (witnesses : Finset ℕ)
     obtain ⟨pp,r,q,hr,hq,hn,hw⟩ := rep p inW
     have hand : N-p = r*q := by omega
     rw [hand] at py ⊢
-    have sz : x^19 < (r*q)^10 := balance.trans_lt (Nat.pow_lt_pow_left py (by decide))
+    have sz : x^(v+u) < (r*q)^u := balance.trans_lt (Nat.pow_lt_pow_left py (by omega))
     have edge : ∀ s ≤ x, s.Prime → (a s ≡ 0 [MOD s]) ∨ (a s ≡ p+r*q [MOD s]) := by
       simpa only [← hn] using ends
-    rcases asymmetric a pp px hr hq hw sz edge with h | h
+    rcases asymmetric_powers a pp px hr hq hw sz edge with h | h
     · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨pp.pos,by omega⟩,h⟩)
     · exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨by omega,by have := pp.pos; omega⟩,h⟩)
   have cg := count good survivors (fun p hp => inside p (Finset.mem_filter.mp hp).1) witness
@@ -130,6 +137,16 @@ theorem finite_transfer {N x y : ℕ} (a : ℕ → ℕ) (witnesses : Finset ℕ)
   rw [Finset.card_range] at cl
   change witnesses.card ≤ x+1+(y+1)+2*survivors.card
   omega
+
+open Classical in
+theorem finite_transfer {N x y : ℕ} (a : ℕ → ℕ) (witnesses : Finset ℕ)
+    (balance : x^19 ≤ y^10)
+    (rep : ∀ p ∈ witnesses, p.Prime ∧ ∃ r q : ℕ, (r=1 ∨ r.Prime) ∧
+      q.Prime ∧ N=p+r*q ∧ r^10 ≤ q^9)
+    (ends : ∀ s ≤ x, s.Prime → (a s ≡ 0 [MOD s]) ∨ (a s ≡ N [MOD s])) :
+    let survivors := (Finset.Ioo 0 N).filter (fun n => misses x n a)
+    witnesses.card ≤ x+1 + (y+1) + 2*survivors.card :=
+  finite_transfer_powers (u:=10) (v:=9) a witnesses (by decide) balance rep ends
 
 /-- Deleting witnesses touched by an exceptional row costs at most
 the sum of the losses on the individual rows, with no disjointness required. -/
@@ -162,3 +179,4 @@ end RefletsChen687
 #print axioms RefletsChen687.count
 #print axioms RefletsChen687.finite_transfer
 #print axioms RefletsChen687.count_with_changes
+#print axioms RefletsChen687.finite_transfer_powers

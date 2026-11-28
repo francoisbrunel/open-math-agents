@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 state r, and an edge labelled x leaves its child at r-x. -/
 namespace AdmissionDouble687
 
-def cutoff (T h r : ℝ) : ℝ := min ((r-h)/2) (max T (r/3))
+noncomputable def cutoff (T h r : ℝ) : ℝ := min ((r-h)/2) (max T (r/3))
 
 theorem admitted {T h r x : ℝ} (ht : h ≤ T) :
     x ≤ cutoff T h r ↔

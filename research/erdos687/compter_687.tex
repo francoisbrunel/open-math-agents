@@ -1076,6 +1076,262 @@ This criterion requires an adequate supply of blocks for each
 participating color and a bound on their pairwise overlap averaged
 over colors. It avoids a pointwise prime-tuple estimate for every root.
 
+There is a version using directly the factorial moments of the
+ordinary prime counts in the residue classes. Let $z_{p,r}$ count
+the target primes in residue $r\bmod p$, and now define
+\[
+ M_p=\sum_{r\bmod p}\binom{z_{p,r}}k,\qquad
+ b_{p,\ell}=\binom{z_{p,\ell\bmod p}-1}{k-1}/M_p .
+\]
+It is sufficient that $M_p\ge x^{1-o(1)}$ uniformly on $P_Q$ and
+\[
+       \sum_{p\ne q}\sum_{\ell} b_{p,\ell}b_{q,\ell}
+             \le N D_0^2+o(D_0^2 x/(LA)).
+\]
+Use every $k$-subset of a prime fiber as a label, with weight
+$1/M_p$. Its size is $k=L^{o(1)}$. The labels of a single color
+may overlap, but only within a single residue, whose total
+original weight is $\le(2B+2)^k/M_p=x^{-1+o(1)}$. Here is the
+modification to the reweighting proof. For the unrooted variance,
+the total contribution from two labels in the same residue is at
+most $x^{o(1)}$ times the sum of the squares of the residue
+weights: each inverse survival factor is $\le x^{o(1)}$.
+This costs $x^{-1+o(1)}$ per color. In the rooted variance, all
+same-color pairs at $\ell$ cost at most
+$x^{o(1)}\sum_p b_{p,\ell}^2\le x^{-1+o(1)}d_\ell$,
+also conditionally on the root. Pairs from different colors
+through $\ell$ still share only that root. The marginal
+probability after reweighting of any selected label containing
+a prescribed vertex is bounded in total by its original
+residue weight times $x^{o(1)}$. The capped laws therefore
+satisfy the same sparsity and codegree estimates.
+Finally $\sum_\ell b_{p,\ell}=k$ by double counting the labels
+and their $k$ marked vertices, while
+$\sum_{p,\ell} b_{p,\ell}^2\le x^{-1+o(1)} |P_Q|k=x^{o(1)}$.
+The second-moment exceptional-set argument goes through unchanged.
+Both arithmetic inputs to this version refer only to primes in
+$(x,X]$ and primes indexing the final colors.
+
+The first input is unconditionally available at a smaller order:
+for some absolute $c>0$, uniformly for every prime $x/2<p\le x$,
+there are $x^{1-o(1)}$ distinct residue classes each containing at
+least $\lfloor c\log L\rfloor$ target primes. To see this choose
+$r=\lfloor L^{1/10}\rfloor$ and $r$ distinct primes
+$r<h_i\le2r^2$. The forms $n+h_ip$ are admissible: for primes
+at most $r$ the shifts avoid zero and $p$ is invertible, for
+larger primes there are fewer shifts than classes, and at $p$
+itself all shifts are zero. Take $x\le n\le2x$; all forms lie
+in $(x,X]$ for large $x$. Apply
+\href{https://arxiv.org/abs/1405.2593}{Maynard, \emph{Dense clusters
+of primes in subsets}, Theorem 3.1} with base set the integers,
+level $1/3$ and coefficient exponent $2$. For the shifted endpoints,
+use the exceptional-prime-deleted Bombieri--Vinogradov estimate of
+his (6.15)--(6.18) up to $xL^2$ (equivalently the uniform
+shift check for (6.26) in the tilted manuscript). The common
+exceptional modulus is chosen at that upper endpoint; evaluating
+the character estimates between $x$ and $xL^2$ preserves an
+$O(xL^2e^{-c'\sqrt L})$ error at level $x^{1/3}$. This is
+$o(x/L^{100r^2+1})$. Each shifted interval has prime count
+$(1+o(1))x/L$ by the ordinary prime number theorem with its
+classical error term. The other two parts of Maynard's Hypothesis 1
+hold for the integers by counting a single residue. His theorem
+thus gives $\gg xL^{-r}e^{-Cr}=x^{1-o(1)}$ shifts with at least
+$c'\log r$ prime forms. Each residue modulo $p$ corresponds to
+at most three shifts in this interval, proving the claim.
+For $a=0$ the larger size required by the two-moment sufficient
+condition is of order $(\log L)\log\log L$, and the upper estimate
+for its pairwise overlaps is a separate requirement.
+
+One can check both inputs at the full value of $k$ in a random
+model even after arbitrarily fixing a growing set of small-prime
+classes. This locates the missing arithmetic information more
+precisely. Let $z=B^{1/(C_aL_3)}$ with $C_a$ sufficiently large.
+Delete one fixed class at each prime through $z$ from $(x,X]$ and let
+$V=\prod_{s\le z}(1-1/s)$. Keep the remaining integers independently
+with probability $\rho=1/(LV)$. With probability $1-o(1)$, every
+$p\in P_Q$ and every retained vertex satisfy the factorial-moment
+and degree requirements above, with the model points as targets.
+The probability estimate is uniform in the initially deleted classes.
+
+Here are details. Write $H=X-x$, $m_p=HV/p$, and let $n_{p,r}$
+be the number available before the independent thinning in residue
+$r\bmod p$. Uniformly $n_{p,r}=m_p(1+O(k^{-3}))$. Indeed the
+progression has $H/p+O(1)\asymp B$ indices and excludes one
+class at each $s\le z$. Truncate inclusion-exclusion at two
+consecutive orders near $j=C'_aL_3$, one even and one odd.
+The error in the main density is at most
+$(\sum_{s\le z}1/s)^j/j!$, which is $O(Vk^{-4})$ by Mertens
+and Stirling if $C'_a$ is sufficiently large. The aggregate
+rounding error is $O(jz^{j+1})=O(B^{1/2})$ upon choosing $C_a$
+after $C'_a$. This is $o(m_p/k^3)$. The total model count $N$
+is therefore $(H/L)(1+O(k^{-3}))$ with probability tending to one,
+by summing the available counts for a single color and applying
+Hoeffding's inequality.
+
+For each $p$, $\overline M_p=\mathbb E M_p=
+\rho^k\sum_r\binom{n_{p,r}}k=x^{1-o(1)}$ as a lower bound.
+Indeed $\rho m_p=H/(pL)\gg1$, and $k\log(2k)=o(L)$.
+Each summand of the random $M_p$ is bounded by $(2B+2)^k=x^{o(1)}$
+and the summands for different residues are independent. Hoeffding
+gives $M_p/\overline M_p=1+O(x^{-1/10})$ simultaneously for all
+colors with failure probability $\exp(-x^{1/2})$ or smaller.
+Conditional on retention of a vertex $\ell$, its unnormalized
+root counts $\binom{z_{p,\ell\bmod p}-1}{k-1}$ for different
+colors are independent as well: two fibers through $\ell$
+have no second common integer because $pp'>H$.
+Their means divided by $\overline M_p$ are
+\[
+ \frac{\rho^{k-1}\binom{n_{p,\ell\bmod p}-1}{k-1}}{\overline M_p}
+            =\frac{kL}{H}(1+O(k^{-2})).
+\]
+Here variation of the binomial factors due to the $O(k^{-3})$
+relative change in $m_p$ costs $O(k^{-2})$, and $k^2/m_p=o(k^{-2})$.
+The normalized summands are bounded by $x^{-1+o(1)}$ and
+their summed mean is $x^{-o(1)}$ or larger. Hoeffding and a
+union bound over at most $X$ roots give relative error
+$O(x^{-1/10})$ simultaneously in their sums, using the deterministic
+denominators. Replacing these by $M_p$ on the previous event now
+gives $d_\ell=D_0(1+O(k^{-2}))$ for every retained vertex. This
+also gives the required pairwise-overlap error, since
+$N L A/x=O(k)$ and $Nk^{-4}=o(x/(LA))$. Transferring these
+moment bounds from independently retained sifted integers to the
+actual primes is the unresolved step.
+
+\paragraph{A conditional transfer requiring only one-variable prime tuples.}
+For fixed $a\ge0$, assume the following quantitative
+Hardy--Littlewood hypothesis for the forms below, up to the chosen
+$k=\lceil C tL_2^{a+1}\rceil$. On any compatible interval, the
+number of simultaneous prime values is the usual singular series
+times the integral of the product of reciprocal logarithms, with
+absolute error $O(x^{1-\epsilon})$ for a fixed $\epsilon>0$,
+uniformly in the forms and intervals. Only two types of forms
+are needed:
+\[
+        n+h_i p\quad (p\in P_Q\ \hbox{fixed}),\qquad
+        n,\ \ell+h_i n\quad(\ell\in(x,X]\ \hbox{a fixed prime}).
+\]
+The offsets are distinct integers of size at most $2B+2$; in the
+second type they are nonzero. The variable in the second type
+is restricted to $(3x/4,x]$, which we take as our prime colors,
+and target forms take values in $(x,X]$. The strong uniformity
+assumption is unproved. It implies $Y(x)\gg_a x L L_2^a$ without
+postulating a separate theorem about overlaps between two colors.
+
+Use the preceding small sieve with zero residues, and write
+$Q=\prod_{s\le z}s=x^{o(1)}$. Uniformly in either type of tuple
+its singular product over $s>z$ is $1+o(k^{-4})$. Outside primes
+dividing leading coefficients or pairwise determinants the local
+factor is $1+O(k^2/s^2)$. In the first type the determinants are
+$p(h_i-h_j)$; in the second they are $\ell(h_i-h_j)$ or $\ell$
+up to sign, and the nonunit slopes are among the $h_i$. In
+particular the large coefficient $p$ or $\ell$ contributes at
+only one large prime. All other exceptional primes divide a
+product of nonzero integers of size at most $4B+4$, one per
+pair or slope. The logarithmic contribution is
+$O(k^3\log(4B+4)/(z\log z)+k^2/z+k/x)=o(k^{-4})$.
+Any inadmissibility occurs already below $z$ and its main term
+is zero.
+
+For a tuple of size $j\le k$, its small-prime singular product
+equals $V^{-j}$ times the fraction of the $Q$ residue classes
+where its forms are units. Replacing reciprocal logarithms by
+$1/L$ incurs relative error $O(k\log(2B)/L)=o(k^{-4})$.
+On each compatible interval, replacing the small-prime density
+times length by its actual count costs at most $O(Q)$ before
+the factor $(LV)^{-j}$. There are at most $(4B+5)^{k+1}=x^{o(1)}$
+offset shapes for each fixed color or fixed root. Thus the sum
+of all additive errors at a fixed color or root is
+$O(x^{1-\epsilon+o(1)}+x^{o(1)})$. The bounds also hold on a
+subinterval for the variable; the number of prime forms is read
+on the intersection where they all have the required ranges.
+
+For the first type anchor each subset at its least member
+($0=h_1<h_2<\cdots<h_k$). Summing shows
+$M_p=(1+o(k^{-3}))\overline M_p$ with $\overline M_p$ precisely
+the small-sieve model mean above, uniformly divided by a main
+term $\ge x^{1-o(1)}$. For the second type split $(3x/4,x]$
+into $O(k^3)$ intervals $I$ of comparable length $\asymp x/k^3$.
+At root $\ell$, enumerate the other $k-1$ vertices by their
+ordered-increasing signed offsets, counting each subset once.
+The same evaluation gives
+\[
+ \sum_{p\in I,\ p\ {\rm prime}}\binom{z_{p,\ell\bmod p}-1}{k-1}
+  =(1+o(k^{-3}))\,\rho^k
+     \sum_{\substack{n\in I\\(n,Q)=1}}
+        \binom{n_{n,\ell\bmod n}-1}{k-1},
+\]
+where on the right $n_{n,r}$ denotes the number of integers in
+$(x,X]$ of residue $r\bmod n$ coprime to $Q$. The root is
+automatically one such integer. For every $(n,Q)=1$ the earlier
+inclusion-exclusion gives $n_{n,r}=(HV/n)(1+O(k^{-3}))$;
+primality of the spacing was not used there. Also $I$ contains
+$|I|V+O(Q)$ integers coprime to $Q$. The right-hand side is
+$\ge x^{1-o(1)}$, so the additive error is absorbed as claimed.
+Replacing $n$ or $p$ by one representative spacing per bin changes
+the binomial factors and $\overline M_p$ relatively by $O(k^{-2})$.
+After dividing by $M_p$, the contribution of $I$ to $d_\ell$
+is $(1+O(k^{-2}))(|I|/L)\, kL/H$. Summing the bins yields
+$d_\ell=(1+o(1))D_0$ for every target prime, by the prime number
+theorem. This verifies the degree condition at the full $k$.
+It is crucial to count the variable spacing itself as a prime
+form in the rooted calculation.
+
+\paragraph{Why a few fixed nonzero centers do not remove the prime cost.}
+In the same range $B=L L_2^a$ and $t\asymp L_3$, take arbitrary
+fixed residues $b_p$ for $w<p\le x/2$. A row may select zero or
+$b_p$, with any joint dependence between the decisions, provided
+its probability of selecting a nonzero residue is
+$\le C_1\exp(-t\log p/L)$. Suppose the $b_p$ for $p>x^\alpha$
+come from a list of $J$ integer centers of absolute value at most
+$X^{C_2}$, for fixed $0<\alpha<1$ and $C_2$, and
+$J e^{-\alpha t}=o(1)$. In particular any fixed number of centers
+is allowed. For every fixed $\eta>0$, with probability at least
+$1-\eta$ the preliminary rows leave at least
+\[
+                   c_\eta\,\frac{X t\log w}{L^2}
+\]
+prime targets. No independence or equidistribution of the selected
+nonzero residues is used here. The residue available at a given
+prime is fixed before the zero/nonzero decisions.
+
+To prove it take $z=\exp(KL/t)$ with $K$ a sufficiently large
+constant. Inside $(X/2,X]$ let $T$ consist of primes avoiding the
+class $b_s$ for every $w<s\le z$ (replace a zero class by any
+nonzero class for this test). The fundamental lemma of the linear
+sieve on primes, with level $X^{1/3}$, gives uniformly
+$|T|\gg (X/L)(\log w/\log z)$. Indeed each product of the
+forbidden congruences selects a single reduced residue class and
+Bombieri--Vinogradov bounds the sum of absolute errors at this
+level by $O_A(X/L^A)$ for every fixed $A$. The sifting parameter
+tends to infinity and the Euler product is
+$\asymp\log w/\log z$. Small rows selecting zero cannot hit $T$.
+
+For $z<p\le x^\alpha$, each fixed nonzero residue modulo $p$
+contains $O_\alpha((X/(p L))(\log w/\log z))$ members of $T$.
+Indeed write the primes in that residue as $pn+b$. On the
+progression of length $\asymp X/p$ sieve the prime form $pn+b$
+and the second forbidden residue at primes $w<s\le z$. The two
+residues there are distinct. At primes $s\le(X/p)^{1/100}$
+outside that band only the root of $pn+b$ is forbidden, with at
+most the single prime $p$ omitted. Since $z<(X/p)^{1/100}$
+eventually, the dimension-two Selberg upper bound gives the
+stated product uniformly (as in the two-form argument above).
+The expected number lost from $T$ in this middle range is therefore
+$O_\alpha(C_1 e^{-K}/K)|T|$, by partial summation of
+$\sum_{p>z}p^{-1-t/L}$.
+
+For $\ell\in T$ distinct from every center $b$, each nonzero
+$\ell-b$ has $O_{\alpha,C_2}(1)$ distinct prime factors
+$>x^\alpha$ by size. The union bound, now on the possible large
+rows for a single target, costs at most
+$O_{\alpha,C_1,C_2}(J e^{-\alpha t})$. The $J$ centers themselves
+are $o(|T|)$. Choosing $K$ after $\eta$ and applying Markov to
+the aggregate loss leaves at least $|T|/2$ with the indicated
+probability. This confines attempts to save the factor $t$ by
+altering the destinations of the nonzero rows: a bounded list of
+large-row centers still has the prime-survival order of the
+uniformly randomized construction.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.
