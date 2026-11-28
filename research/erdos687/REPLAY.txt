@@ -1174,3 +1174,11 @@ Additional two-sided interval information and the counting threshold
   repeated are kernel-checked. The manuscript combines them with the
   interval sieve to get a common growing pattern on many distinct
   primes for every fixed power cutoff between H^(1/2) and H.
+  Fractionnaire5292 imports Partition5247. Lean verifies prime_rows,
+  row_masses and fractional_cover using the same exact rational
+  assignment. The last theorem checks every n in [1,5292] missed by
+  the fixed early rows, including all 181 survivors. The independent
+  SAT infeasibility check at this height is a separate computation.
+  PoidsFractionnaires687.no_weight verifies the double-counting argument
+  over arbitrary nonnegative real weights, given fractional coverage
+  and an upper bound for the weighted mass of each permitted class.
