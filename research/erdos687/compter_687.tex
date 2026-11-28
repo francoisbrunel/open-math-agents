@@ -811,6 +811,121 @@ of $f$ is $2+(4y-w)/t$. The explicit formula at $2$ gives
 $e^{-\gamma}f(2+\xi)=\xi+O(\xi^2)$. Including the denominators $t^2v$
 leaves $16(4y-w)+O(h^2)$ on this triangle. Integration gives the claim.
 
+\paragraph{The whole hit distribution inside a fixed exponent band.}
+Let $k\ge1$ be a fixed integer and $1/(k+1)\le a<b<1/k$.
+Assume $\log H/\log x\to2$ and at most $o(H/\log x)$ holes.
+On the positions $S_a$ avoiding the classes through $x^a$, count
+the hitting primes in $(x^a,x^b]$. Denote this count by $m$ and the
+number of positions having $m=j$ by $N_j$.
+In units of $H/\log x$, all but $o(1)$ positions have $m\le2k-1$,
+and a positive limiting number have $m=2k-1$. For example, throughout
+$1/3\le a<b<1/2$ a positive proportion of $S_a$ has three hits in
+this band, and a vanishing proportion has four or more.
+
+Put $d=2k-1$, $B_j=F$ for $j$ odd and $B_j=f$ for $j$ even. For
+$1\le j\le d+1$ set
+\[
+ T_j=e^{-\gamma}\int_{a<t_j<\cdots<t_1<b}
+ B_j\!\left(\frac{2-\sum_{i=1}^j t_i}{t_j}\right)
+ \frac1{t_j}\prod_{i=1}^j\frac{dt_i}{t_i}.
+\]
+Then $T_{d+1}=0$, $T_d>0$, $N_0=|S_b|$, and for $1\le l\le d$
+\[
+ \lim\frac{N_l\log x}{H}
+    =\sum_{j=l}^d(-1)^{j-l}\binom{j-1}{l-1}T_j .
+\]
+These limits are necessary conditions on arbitrary nearly quadratic
+covers, without randomizing their classes.
+
+Fix a decreasing tuple $P=(p_1,\dots,p_j)$ in the band, with
+$D=\prod p_i$ and $t_i=\log p_i/\log x$. Write $C_P(v)$ for the
+number of positions hitting all its classes and avoiding the primes
+below $x^v$. Include the bottom endpoint at the fixed cutoff $x^a$,
+and exclude the previous prime at the top. At the root include all
+primes through $x$. The exact smallest-hit decomposition is
+\[
+ C_P(t_j)=C_P(a)-\sum_{x^a<p<p_j} C_{Pp}(\log p/\log x).
+\]
+For $v=a$ or $v=t_j$ the one-sided linear sieve envelope for
+$C_P(v)$, in units $H/(D\log x)$, is
+$E_P(v)=e^{-\gamma}B_j((2-\sum t_i)/v)/v$. It is an upper
+envelope for odd $j$ and a lower envelope for even $j$, up to
+uniform $o(1)$. If the lower function vanishes, nonnegativity
+suffices. The positive length exponent $2-2kb$ keeps floor errors
+negligible. The upper sieve argument exceeds $1$ on the band
+tuples where it is used.
+
+For every $1\le j\le2k$ we claim
+\[
+ \frac{\log x}{H}\sum_{P}
+ \left|C_P(t_j)-\frac{H}{D\log x}E_P(t_j)\right|\ \longrightarrow 0.
+\]
+The least-prime squeeze above gives the initial case by restriction
+to the band. At a nonterminal even parent, $2-\sum t_i>2t_j$
+because $j\le2k-2$ and $(j+2)b<2$. At an odd parent
+$2-\sum t_i>t_j$ since $(j+1)b<2$. The delay equations therefore give
+\[
+ E_P(a)-E_P(t_j)
+ =\int_a^{t_j} e^{-\gamma}B_{j+1}
+       ((2-\textstyle\sum t_i-t)/t)\,\frac{dt}{t^2}.
+\]
+Prime harmonic summation on the fixed compact range approximates
+this integral uniformly in the parent. At a lower parent, subtract
+the envelope identity from the exact count identity. The discrepancy
+(actual minus lower) equals the lower discrepancy at $a$ plus the
+sum of upper minus actual over its children, with the stated harmonic
+summation error. At an upper parent all signs reverse. The sum of
+the negative parts of the oriented discrepancies is $o(H/\log x)$
+by the one-sided errors and $\sum_P1/D=O_{a,b,j}(1)$. Thus the sum
+of the absolute child discrepancies is bounded by that at the parents
+plus $o(H/\log x)$, giving the claim by induction.
+
+Each position with $m\ge1$ contributes $\binom{m-1}{j-1}$ tuples at
+depth $j$, because $p_j$ must be its least hitting prime in the band.
+The limit and prime harmonic summation give $T_j$ for this binomial
+moment. At $j=2k$ the even sieve argument is at most $2$ by
+$(2k+2)a\ge2$. At $j=2k-1$ the odd argument exceeds $1$ and the
+integrand is strictly positive. For $m>d$ and $1\le j\le d$,
+$\binom{m-1}{j-1}\le\binom d{j-1}\binom{m-1}d$.
+The last moment controls the error from truncating all previous moments
+at $m=d$. Finite binomial inversion gives the asserted distribution.
+
+The same limiting counts have the positive symmetric expression
+\[
+ G_l=\frac{e^{-\gamma}}{b\,l!}\int_{[a,b]^l}
+ B_l\!\left(\frac{2-\sum t_i}{b}\right)\prod_i\frac{dt_i}{t_i},
+ \qquad 0\le l\le d.
+\]
+Here $B_0=f$, and an empty cube has integral equal to its integrand.
+To verify this, fix $j\ge1$ selected exponents with minimum $t$ and
+sum $s$. For $t\le h\le b$ the function
+\[
+ \sum_{u=0}^{d-j}\frac1{u!}\int_{[t,h]^u}
+ \frac{B_{j+u}((2-s-\sum v_i)/h)}h\prod_i\frac{dv_i}{v_i}
+\]
+is constant in $h$. The derivative through each upper face cancels
+the derivative of the preceding integrand by the delay equation.
+The last derivative has the factor $B_{d+1}=f$ at argument at
+most $2$, since all $d+1$ exponents are at least $a$. The earlier
+derivatives are in the ranges checked above, with strict slack.
+Comparing the evaluations at $t$ and $b$ and then integrating the
+selected exponents proves
+$T_j=\sum_{l=j}^d\binom{l-1}{j-1}G_l$: for $l$ distinct ordered
+exponents there are precisely $\binom{l-1}{j-1}$ ways to select
+$j$ containing the smallest. This identifies each $G_l$ by the
+inversion already proved. For $l=0$ use the stock limit at $b$.
+In particular the mass of the largest nonnegligible multiplicity is
+\[
+ G_d=\frac2{d!}\int_{[a,b]^d}
+        \frac1{2-\sum t_i}\prod_i\frac{dt_i}{t_i},
+\]
+since the upper sieve argument lies in $[1,3]$. As $b\downarrow a$
+this is asymptotic to $2(b-a)^d/(d!a^d(2-da))$. For example, at
+$a=2/5$, $b=9/20$ we have $d=3$ and
+$G_3\ge(5/12)\log^3(9/8)>(5/12)(2/17)^3>1/1500$.
+Thus eventually at least $H/(1500\log x)$ positions must avoid the first
+cutoff and hit exactly three primes in this band.
+
 \paragraph{A uniform estimate at the transition.}
 There is a direct lower estimate when the split moves with the
 interval length, with no assumption on the number of holes. Fix a
