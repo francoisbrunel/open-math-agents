@@ -3540,3 +3540,511 @@ contains a zero-mass position, the other $2s$ positions can already
 be paired along edges of the walk. This proves that ignoring zero
 vertices in the parity computation misses no violation. All of the
 checks use \texttt{verifier\_cycles\_5292.py} with no external solver.
+
+For fixed chosen classes $E_p\subset S$ there is an explicit way to
+identify the tolerances in the packing test. By Hall's theorem with
+one copy of each row for each unit of its quota, disjoint subsets of
+sizes $(b_p-t)_+$ exist exactly when every subfamily $A$ satisfies
+\[
+ \sum_{p\in A}b_p-\left|\bigcup_{p\in A}E_p\right|\le t|A|.
+\]
+For sufficiency, restrict $A$ to its positive quotas before applying
+the displayed inequality. Necessity follows by summing the realized
+quotas inside each union. Thus the smallest tolerance is the ceiling
+of the largest average deficit on a nonempty subfamily, or zero if
+that ceiling is negative. For maximizing classes, $b_p=|E_p|$. If
+all primes exceed $\sqrt H$, each pair meets in at most one position,
+since two distinct intersections would differ by a multiple of $pq>H$.
+On $a$ rows the loss in the union bound is at most $\binom a2$.
+Consequently every $2t+1$ maximizing rows (or all rows if fewer)
+admit disjoint subsets after trimming at most $t$ points per row.
+In particular $\nu_t\ge\min(|P|,2t+1)$ and the sum of the rank
+corrections is at most $\lfloor |P|^2/4\rfloor$. This restriction
+on the possible gain applies to actual row maxima on a linear
+intersection system; it does not require a full cover.
+
+\paragraph{Raw window correlations already have the critical order in incomplete profiles.}
+Continue with $z=\lfloor\sqrt H\rfloor$, $x=\lfloor\sqrt H A^\lambda\rfloor$
+and $L=\lceil A^2\rceil$. Use the actual early survivors in every
+selected late class, counting all their copies, and denote the
+normalized left side of the window test by $W_k$. For every fixed
+$k\ge2$ and every assignment of all the classes,
+\[
+ W_k\ll_{k,\lambda} H B_2/A^{k+1}.
+\]
+Indeed, in a chosen row of $J=H/p+O(1)$ quotient positions a fixed
+shape $D$ omits $k$ classes modulo every $q>2k$ with $q\nmid\Delta$,
+where $\Delta=\prod_{i<j}(d_j-d_i)$. The missing classes are the
+translates of $-D$ in quotient coordinates; the translation depends
+on the row but their number does not. Take $Q=\lfloor\sqrt J\rfloor$,
+$y=Q^{1/(8k)}$. The large-sieve inequality for a sifted interval
+bounds the starting positions by $(J+Q^2)/G(Q)$, with the generalized
+denominator summing over squarefree $d\le Q$ the products
+$\prod_{q\mid d}\nu_q/(q-\nu_q)$. Retain only primes $2k<q\le y$,
+$q\nmid\Delta$, and replace each factor by $k/q$. In the unrestricted
+Euler product $\prod(1+k/q)$, normalized to a probability distribution,
+the expected log of its represented divisor is at most
+$k\sum_{q\le y}\log q/q\le(\log Q)/8+O_k(1)$.
+Thus the divisors $d\le Q$ retain at least half of the product for
+large $H$. Mertens' theorem gives the uniform upper bound
+$O_k(J f(\Delta)/(\log J)^k)$, with $f(u)=\prod_{q\mid u}(1+k/q)$.
+The numerator in the large-sieve inequality can equally be replaced
+by a constant multiple of $J+Q^2$.
+
+The translation factor $L-d_k$ turns the shape average into an
+average over distinct offsets in $[0,L)$. Put $\ell=\binom k2$.
+Since $f(\Delta)$ is at most the product of the $\ell$ individual
+difference factors, it is bounded by the sum of their $\ell$th powers.
+For each pair of coordinates a fixed positive difference occurs in
+at most $2L^{k-1}$ ordered tuples. Moreover
+$\sum_{d\le L} f(d)^\ell\ll_k L$: expand a squarefree divisor sum,
+bound the number of multiples of $a$ by $L/a$, and use the convergent
+product $\prod_q(1+((1+k/q)^\ell-1)/q)$. This proves bounded mean
+and hence the asserted upper bound after summing over $p$.
+
+In fact fix \emph{any} late residues and draw the early ones uniformly
+and independently. With $V(z)=\prod_{q\le z}(1-1/q)$ one gets
+\[
+ {\mathbb E}W_k=(1+o(1))H\!\sum_{z<p\le x}p^{-1}\,V(z)^k
+   =(2^{k+1}\lambda e^{-k\gamma}+o(1)) H B_2/A^{k+1}.
+\]
+For a fixed start and shape the survival probability is exactly
+$V(z)^k\mathfrak S_z(D)$, with the singular series truncated at $z$.
+All primes above $z>L$ see distinct offsets, so the omitted product
+is $1+O_k(1/z)$. The mean of the full singular series on distinct
+$k$-tuples in $[0,L)$ tends to one by Gallagher's theorem (see
+K.~Ford, \url{https://arxiv.org/abs/1108.3861}). The number of
+possible starts differs from $H/p$ by $O(L)$ uniformly, negligible
+since $L=o(H/x)$. This gives the expectation.
+
+These expectations can be attained up to $o(HB_2/A^{k+1})$ by
+\emph{incomplete} assignments for each fixed $k$ and fixed late
+choices. Indeed the random early stock has mean $HV(z)$ and variance
+$o((HV(z))^2)$. For the second moment apply the same singular-series
+mean to pairs in $[1,H]$. Their nonzero difference has at most one
+prime divisor above $\sqrt H$, so the omitted tail changes the
+nonzero singular series by $1+O(1/z)$ uniformly. The diagonal is
+negligible. In contrast a full cover requires stock
+$O(HB_2/A^2)$: the $O(H/p)$ indices in each selected row avoid
+one class at every prime up to their length, with at most an endpoint
+discrepancy when that length exceeds $z$ by one; split that row
+into two pieces if necessary and apply the uniform one-row sieve.
+Chebyshev's inequality now gives $o(1)$ probability of full coverage.
+By the deterministic upper bound just proved, those outcomes contribute
+$o(HB_2/A^{k+1})$ to the expectation. Thus an unconditional
+little-$o$ improvement of this raw correlation envelope is impossible.
+For exclusion one could still use the atypically small early stock
+forced by coverage, designated owners, or sharper conditional constants.
+
+One incomplete profile can witness these lower benchmarks simultaneously.
+Let $J_*=\sum_p(H/p+O(1))$ denote the actual total number of interval
+positions in the prescribed rows, counting a point once per row, and
+$T$ their total surviving incidence count. Then $\mathbb E T=J_*V(z)$
+by linearity, and $T\ll J_*/A$ uniformly by the one-row sieve.
+The early stock lies in $(1+o(1))HV(z)$ with probability tending to
+one (choose an error tending to zero slowly enough in the preceding
+variance estimate). Discarding the other profiles costs $o(J_*V(z))$
+in mean $T$. Hence a profile with this usual stock and with
+$T\ge(1-o(1))J_*V(z)$ exists for \emph{each} fixed choice of all late
+classes. It is incomplete by the total capacity bound. Apply the
+same window count to all the surviving row incidences, keeping separate
+copies of a position belonging to different rows. Since $K_L\sim J_*$
+and $LV(z)\to\infty$, this one profile satisfies
+$W_k\ge(1-o_k(1))J_*V(z)^k$ for every fixed $k$.
+Indeed the integer floor already gives the explicit simultaneous bound
+$W_k\ge K_L((m-k+1)_+/L)^k$ for every integer $k\ge1$,
+where $m=\lfloor LT/K_L\rfloor$. Taking a $k$th root shows the
+per-coordinate benchmark $W_k^{1/k}/K_L^{1/k}\ge(1-o(1))V(z)$
+uniformly for $k=o(LV(z))$. For $L=\lceil A^2\rceil$ this includes
+all $k=o(\log H)$. No rate in the convergence of the random stock
+or in Gallagher's fixed-order estimate is needed for this root bound.
+
+\paragraph{Sharp generic capacity when the fresh-prime band is logarithmically narrow.}
+There is a simultaneous version with a vanishing, explicitly determined
+coverage fraction. Keep $H,z,x,L,\lambda$ as above and fix $k\ge1$.
+Put $w=H^{1/(10000(k+1)B_2)}$, $v=w/A^{4k+10}$. Choose the residues
+at $v<q\le z$ independently and uniformly. Outside an exceptional event
+of probability $\ll_{k,\lambda}\exp(-c_k w/A^{2k+4})$, the following
+hold simultaneously for \emph{every} choice at $q\le v$ and
+\emph{every} choice at $z<p\le x$. The early stock is
+$(1+o(1))HV(z)$; the optimal fraction of that stock coverable by the
+late rows is
+\[
+ (1+o(1))\sum_{z<p\le x}1/p=(2\lambda+o(1))B_2/A .
+\]
+For each $1\le j\le k$, the raw normalized window moment for \emph{any}
+selection of late classes is $(1+o(1))J_*V(z)^j$. This is an
+almost-all statement about the middle primes with the other two
+prime ranges fully adaptive.
+
+To verify it, test every late row, its residue, and every fixed shape
+of $j\le k$ offsets in $[0,L)$, also testing the full interval for
+the one-point shape. There are $H^{O_k(1)}$ tests. The permissible
+starts form an interval of length $J=H/p+O(L)\ge H^{0.49}$ in a row
+or $J=H$ for the full test. Modulo each early $q$ they omit
+$\nu_q=|D\bmod q|\le k$ residues, depending on the early choice by
+a translation. For any fixed choices through $w$, adjacent Bonferroni
+truncations of orders within two of $100(k+1)B_2$ give
+$J\prod_{q\le w}(1-\nu_q/q)+O_k(J/A^{k+2})$ remaining starts.
+Indeed $\sum_{q\le w}\nu_q/q\le 2kB_2$ eventually. The corresponding
+elementary symmetric tail bound $\sigma^i/i!$ is $O_k(A^{-k-3})$
+there, while all CRT rounding errors sum to at most
+$(2kw)^{100(k+1)B_2+3}=o(J/A^{k+2})$.
+
+Reveal $w<q\le z$ successively. The Doob martingale is the surviving
+count times the remaining survival probability. Its increments are
+bounded by $O_k(J/w+1)$, since a row removes at most $k(J/q+1)$
+starts. Its conditional variance sum is at most
+$O_k(J^2/w+JB_2)$, by multiplying this per-row cap by the expected
+removals, at most $kJ/q$. Freedman's inequality at deviation $J/A^{k+2}$
+gives failure probability $\ll\exp(-c_k w/A^{2k+4})$ per test.
+Condition on the assignments in $(v,w]$ and take the union over the
+tests and all settings through $v$ (at most $\exp(O(v))$). Both
+logarithmic costs are absorbed after decreasing $c_k$. Every test
+therefore equals $J\prod_{q\le z}(1-\nu_q/q)+O_k(J/A^{k+2})$.
+For $j=1$ sum the row sizes for the upper coverage bound. For the
+matching lower bound take residue zero at all late primes: distinct
+late primes have product greater than $H$, so these particular rows
+are disjoint on $[1,H]$. Dividing by the full stock gives the stated
+fraction, including its leading constant. For general fixed $j$, sum
+the test formula over translated shapes and apply the singular-series
+mean above; the additive error is smaller by a factor tending to zero.
+
+\paragraph{A uniform perturbation bound of reciprocal mass three halves.}
+At the same cutoffs take instead $w=H^{1/(10^7 B_2)}$, $v=w/A^{12}$.
+Except on a set of middle choices of probability
+$O(\exp(-c w/A^6))$, the following assertion holds: choose the rows
+through $v$ freely, change any set $Q$ of the assigned rows in
+$(v,z]$ with $\sum_{q\in Q}1/q\le3/2$, and choose every late row
+freely. There remain at least $(1/16-o(1))HV(z)$ uncovered integers,
+uniformly in all these choices. In particular every full cover is
+outside this reciprocal-distance neighborhood of a generic middle
+assignment, even with both exterior ranges free.
+
+For the proof put $\beta=249/1000$. Test, on the stock of the
+original early assignment, any intersection of at most three prescribed
+classes at distinct primes of $(v,H^\beta]$, and any one additional
+prime in $(H^\beta,x]$ together with at most two primes of the former
+range. The unrestricted interval is also tested. In each nonempty
+CRT progression the modulus $d$ is at most
+$\max(H^{3\beta},xH^{2\beta})\le H^{0.999}$ eventually. When a
+pinned early residue equals its old forbidden value the intersection
+is empty. Otherwise apply the preceding concentration proof in
+quotient coordinates with the prime divisors of $d$ omitted from
+the sieve. The starting interval now has length $H/d+O(1)\gg H^{0.001}$.
+With Bonferroni orders within two of $200B_2$ the CRT error
+$(2w)^{200B_2+3}$ is negligible at this length. Deviation $J/A^3$
+has failure probability $O(\exp(-c w/A^6))$. The number of tests is
+polynomial in $H$, and the free prefix through $v$ costs $\exp(O(v))$.
+Thus every compatible intersection has stock
+$(1+o(1))HV(z)/d$, uniformly: restoring the at most three omitted
+local factors costs a relative $1+O(1/v)$. For an actual change use
+only its new class, different from the old one. The same test through
+the original assignment gives the stock for the prefix selected by
+the adversary.
+
+Write $s=\sum_{q\in Q,\ q\le H^\beta}1/q$, and let $u$ be the
+reciprocal mass of the larger changed primes together with all late
+primes. Then $u\le \log((1/2)/\beta)+o(1)<7/10$ and
+$s+u\le3/2+o(1)$. Define $P_2(s)=1-s+s^2/2$ and
+$P_3(s)=P_2(s)-s^3/6$. The weight of the original stock remaining
+after the smaller changes is at least $(P_3(s)-o(1))HV(z)$ by
+Bonferroni. On each larger row the charge from that remaining stock
+is at most $(P_2(s)+o(1))HV(z)/p$ by the other Bonferroni inequality.
+The relative intersection errors can be summed here: the total mass
+is bounded and the largest individual reciprocal tends to zero, so
+the elementary symmetric sums of orders two and three are
+$s^2/2+o(1)$ and $s^3/6+o(1)$. Subtraction leaves
+$(P_3(s)-uP_2(s)-o(1))HV(z)$. If $s\le4/5$, use $P_2(s)\ge1/2$
+to bound the coefficient below by $3/20-(4/5)^3/6>1/16$.
+Otherwise use $u\le3/2-s+o(1)$ and the exact identity
+\[
+ P_3(s)-(3/2-s)P_2(s)-1/16=(s-3/2)^2(s-3/4)/3 .
+\]
+
+For a fixed margin, the adversarial initial range can have polynomial
+size. There is an absolute $\delta>0$ for which the first
+$H^\delta$ cutoff may be assigned freely and the exceptional
+probability for independent uniform middle rows up to $\sqrt H$ is
+$O(\exp(-H^{3\delta/2}))$. Under the same $3/2$ change budget, at
+least $HV(z)/20$ positions then remain. Here $\delta$ is independent
+of the fixed $\lambda$, and the threshold in $H$ may depend on it.
+Indeed set $v=H^\delta$, $w=H^{2\delta}$. For the tests just used,
+replace the small-prime Bonferroni truncation by the dimension-one
+fundamental lemma at level $J^{1/2}$. Every squarefree modulus
+formed from the unpinned primes has interval remainder at most one
+by the CRT; the total remainder for bounded sieve weights is
+$O(J^{1/2}\log^{O(1)} J)$. The density hypothesis holds uniformly
+on omitting up to three primes, by Mertens' product estimate.
+Since $\log(J^{1/2})/\log w\ge 0.001/(4\delta)+o(1)$, choosing
+$\delta$ sufficiently small makes the uniform relative error less
+than $1/2000$ before the remaining primes are revealed. Freedman's
+bound with the same deviation and union argument as above then
+gives relative error less than $1/1000$ for all compatible
+intersections relative to $HV(z)/d$. Indeed $w/A^6$ dominates
+$H^{3\delta/2}$ and the log cardinality of all choices through $v$.
+The absolute coefficients of the tested masses sum to at most
+$1+s+s^2/2+s^3/6+u(1+s+s^2/2)+o(1)<7$ for large $H$.
+Thus the loss due to the fixed tolerance is at most $7/1000+o(1)$,
+leaving more than $1/20$.
+
+\paragraph{Excluding perturbations of a typical profile at the scale of actual optima.}
+Choose one infinite reference vector $a^*$ by independent uniform residues at
+the primes. Fix $0\le d<1-\log 2$. There are deterministic $C=C(d)>0$
+and $\eta=\eta(d)>0$ such that, almost surely, for every sufficiently large
+integer $x$ the following assertion holds. Put
+\[
+ H=\lceil Cx\log x/\log\log x\rceil,\quad A=\log H,\quad B=\log A,
+ \qquad z=\lfloor\sqrt H\rfloor,\quad v=\sqrt A.
+\]
+Allow every prime through $v$ and every prime in $(z,x]$ to be chosen after
+seeing the entire reference. Allow arbitrary changes on $Q\subset(v,z]$
+with $\sum_{q\in Q}1/q\le d$. Every resulting vector leaves at least
+$\eta HV(z)$ uncovered positions in $[1,H]$, where
+$V(t)=\prod_{p\le t}(1-1/p)$. All prime sums and products below are over
+primes. The choices can vary with $x$.
+
+For the proof first impose the freely chosen small residues and the
+reference residues on $(v,z]$, and call the survivors $S$. Put
+$w=\lfloor A^{10}\rfloor$ and $J_0=\exp(3000 B^2)$. Test the whole
+interval and each residue progression at each prime $v<p\le x$. A
+progression has $J=H/p+O(1)$ positions. Omit its pinned prime from the
+sieve, which always gives an upper bound on its intersection with $S$.
+No prime is omitted in the whole-interval test. All other primes sieve
+one residue of its index interval, by invertibility of the step. Conditional
+on the residues on $(v,w]$, fix the choices through $v$. The reference
+primes above $w$, excluding the pinned prime, still act independently and
+uniformly. Conditioning here is only used for fixed small choices; a union
+bound below makes the conclusions simultaneous for adaptive choices.
+
+For $J\ge J_0$ the deterministic count through $w$ is
+$J\prod_{q\le w,\,q\ne p}(1-1/q)+O(J/A^3)$, with the omission dropped
+in the whole interval. Indeed adjacent Bonferroni orders within two of
+$200B$ give a CRT rounding error $O((2w)^{200B+2})=o(J/A^3)$, and the
+density error is at most $(e\sum_{q\le w}1/q\,/\,k)^k=o(A^{-3})$ at those
+orders. For $w<J<J_0$ use just the upper bound $O(J/\log w)$:
+the pinned prime is $>z$ there, and the index interval is covered by at
+most $\lceil J/w\rceil$ blocks of length $w$ to which the uniform interval
+upper sieve applies. On all $J>w$, the martingale of the conditional final
+count has increments bounded by $J/w+1$, with sum of conditional variances
+$O(J^2/w+JB)$, as follows by summing $(J/q+1)J/q$. Freedman's inequality
+at $J/A^2$ bounds the two-sided failure probability by
+$2\exp(-c\min(w/A^4,J/(A^4B)))$. The conditional mean is the initial
+count times the product of the unexposed factors. Omitting one prime $>v$
+costs a relative $1+O(1/v)$. Consequently the full stock is
+$(1+o(1))HV(z)$, the long rows have at most $(1+o(1))(H/p)V(z)$
+points each, and the medium rows at most $O(J/A)$, uniformly on success.
+
+For $J\le w$, the pin is again $>z$. Initially the sieve through $w$
+leaves $N\ll J/\log J$ candidates, by the same uniform interval sieve.
+Here $J\ge H/x-1\gg A/B$ and $\log J\gg B$.
+Every unexposed prime $q>w$ sees distinct indices, so its probability of
+preserving a specified $k$-set is $1-k/q\le(1-1/q)^k$ for $k\le N$.
+Writing $X$ for the final count, the factorial moment gives
+\[
+ \Pr(X\ge t)\le {N\choose t}\rho^t\le(e\mu/t)^t,\qquad
+ \rho=\prod_{w<q\le z}(1-1/q)\ll B/A,\qquad \mu=N\rho\ll J/A .
+\]
+For $t>N$ the event is empty. When $J\le A^{3/2}$ use
+$t=\lceil60 A/B\rceil$: $\log(t/(e\mu))\ge (1/2-o(1))B$.
+For $A^{3/2}<J\le w$ take $t=\lceil K(J/A+A)\rceil$ with a fixed
+sufficiently large $K$ so the failure is at most $\exp(-10A)$.
+Union over $O(x^2)$ tests and at most $\exp(O(v\log v))$ settings through
+$v$. The probability of any failure is $O(\exp(-3A))$, summable over
+integer $x$. Borel--Cantelli makes the assertion simultaneous eventually
+for the one infinite reference. No independence across $x$ is needed.
+
+Use the union bound for the positions charged to replacement rows and
+late rows. All changed middle rows are long and their charge is at most
+$(d+o(1))HV(z)$. The long late rows charge at most
+$(\log 2+o(1))HV(z)$ by Mertens' theorem. The $J/A$ charges for rows
+with $A^{3/2}<J<J_0$ sum to $o(H/A)$ since their primes lie between
+$H/(2J_0)$ and $x$ and have reciprocal sum $o(1)$ by Mertens.
+The extra $O(A)$ charges for $A^{3/2}<J\le w$ sum to
+$O(A\,\pi(2H/A^{3/2}))=O(H/A^{3/2})$. Finally the shortest rows charge
+at most $(60+o(1))x/B$, while $HV(z)\sim 2e^{-\gamma}Cx/B$.
+Choose $C$ so this last fraction is less than $(1-d-\log 2)/2$.
+The remaining original survivors escape every changed or late row.
+
+For each fixed infinite vector $b$ at finite reciprocal distance from
+$a^*$, its own covered initial length using its prescribed residues through
+$x$ is therefore $O(x\log x/\log\log x)$: its tail distance past $v$
+tends to zero. On the same probability-one event this applies to every
+such $b$, with an eventual threshold depending on $b$. Taking a supremum
+over all finite modifications at a single $x$ would lose this conclusion.
+In contrast, the lower-bound construction of Ford, Green, Konyagin,
+Maynard and Tao gives
+$Y(x)\gg x\log x\log_3 x/\log_2 x$, eventually exceeding this $H$
+for each fixed $C$. Hence all optimizing vectors have middle distance
+greater than $d$ at the cutoffs above, for all sufficiently large $x$.
+This is an exclusion criterion for maximizers, with the unrestricted
+upper estimate still open.
+
+The same argument gives a larger excluded radius when the freely optimized
+upper band starts later. Take $z=\lfloor H/(2J_0)\rfloor$ instead, keeping
+$H,A,B,v,w,J_0$ as above. Now $z<x$ eventually, $V(z)\sim e^{-\gamma}/A$,
+and every changed row through $z$ has $J\ge J_0$. Every row with $J<J_0$
+still has its pin beyond $z$. The proofs for each test and their union
+apply verbatim: they use only $\sum_{q\le z}1/q=O(B)$ and
+$\prod_{w<q\le z}(1-1/q)\ll B/A$ in this regime. The harmonic mass of
+all late rows is now $o(1)$, since $\log z/\log x\to1$. Thus for each
+fixed $d<1$ with $d\ge0$ and sufficiently large $C=C(d)$ there remain
+at least $\eta(d)HV(z)$ survivors. Every true maximizer eventually changes
+more than $d$ in reciprocal mass in this wider middle range, for one
+typical infinite reference, simultaneously over all maximizers at that $x$.
+The probability-one events may also be intersected over countably many
+fixed $d$. A deterministic consequence is that if a set of prescribed
+middle rows $T$ suffices to cover $[1,H]$ together with the two free
+ends, then $\sum_{q\in T}1/q>d$. Otherwise install those rows on a
+successful reference test and retain the reference outside $T$, which
+contradicts the positive remaining count.
+
+\paragraph{A power of the logarithm below the construction scale.}
+In the wider-middle version take instead $H=\lceil x(\log x)^c\rceil$,
+$0<c<1$, and retain $z=\lfloor H/(2J_0)\rfloor$. The same exclusion
+holds whenever
+\[
+                     d+2e^\gamma\log(1/c)<1 .
+\]
+In particular the anchored maximum of every infinite vector at finite
+reciprocal distance from a typical reference is eventually at most
+$\lceil x(\log x)^c\rceil$ for every fixed
+$c>\exp(-e^{-\gamma}/2)$ with $c<1$. The threshold may depend on the
+vector and on $c$. To make the assertion simultaneous over real $c$,
+intersect the events for rational $c$ and positive rational $d$
+satisfying the strict inequality and use monotonicity of the anchored
+length bound.
+
+Indeed the full, long, medium and short-row probability estimates still
+hold, now with $\log J\ge(c+o(1))B$ and constants allowed to depend on
+$c$. Among the shortest rows with $A\le J\le A^{3/2}$ there are only
+$O(\pi(2H/A))=O(H/A^2)$ primes, so their total charge at $O(A/B)$
+per row is $o(H/A)$. For $J<A$ use the deterministic interval upper
+sieve before thinning. It gives $(2+o(1))J/\log J$ uniformly as
+$\min J\to\infty$. Explicitly, apply the large sieve with
+$D=\lfloor\sqrt J/\log J\rfloor$; each prime $\le D$ excludes a
+residue. The numerator is at most $J+D^2$, and the denominator is
+at least $\sum_{m\le D}\mu^2(m)/\varphi(m)\sim\log D$. These are
+index intervals and the pinned prime is $>z$ throughout this range.
+By partial summation with the prime number theorem,
+\[
+ \sum_{H/A<p\le x} \frac{H}{p\log(H/p)}
+      =(\log(1/c)+o(1))\frac H A .
+\]
+Here $\log p\sim A$ uniformly and the integral after putting
+$u=\log(H/p)$ is $\int_{(c+o(1))B}^{B}du/u$.
+Endpoint changes from $J=H/p+O(1)$ contribute $o(H/A)$,
+as does summing the unit rounding error per row.
+The large-sieve errors are uniform on this range and the medium and
+long late charges are still $o(H/A)$. Subtracting this shortest-row
+charge and the changed-row bound from the stock
+$(e^{-\gamma}+o(1))H/A$ proves the assertion. For example $c=0.9$
+and $d=1/4$ leave a positive proportion. For a completely explicit
+interval sieve in the formal archive, replacing $2$ with $255$
+also yields an exponent $c<1$, by \texttt{CribleTransfert687.index\_upper}.
+
+There is also a lower obstruction to improving this family bound all
+the way to $O(x)$. Use the corrected proof of Ford, Konyagin, Maynard,
+Pomerance and Tao, \emph{Long gaps in sieved sets}, Sections 2 and 4,
+\url{https://www.ford126.web.illinois.edu/wwwpapers/gaps_sievedsets_Corrigendum.pdf}.
+For the singleton sieve and any fixed $0<\delta<C(1)$ from their
+Theorem 1, put $y=\lceil x(\log x)^\delta\rceil$ and
+$u=y\log\log x/\sqrt{\log x}$. Their proof of Theorem 2 gives, with
+probability $1-o(1)$ for uniform residues through $u$, a completion by
+the primes in $(u,x]$ covering $[1,y]$. This uses their probabilistic
+proof of the good-prefix statement, beyond the existential gap theorem.
+
+For almost every single reference $a^*$ and every $\epsilon>0$ there
+is one infinite vector $b$ with $\sum_{p:b_p\ne a^*_p}1/p<\epsilon$
+whose anchored covered length exceeds or equals $x(\log x)^\delta$
+at infinitely many $x$. Here $b$ is fixed once constructed. To see
+this, choose a deterministic increasing sequence $x_j$ recursively.
+Require $u_j>x_{j-1}$ and $\sum_{u_j<p\le x_j}1/p<2^{-j-1}\epsilon$,
+possible by Mertens. If the unconditioned bad-prefix probability is
+$e(x)$, additionally require
+\[
+             e(x_j)\prod_{p\le x_{j-1}}p <2^{-j}.
+\]
+Under the uniform product measure, the sum, over all assignments through
+$x_{j-1}$, of the bad-prefix probabilities for the remaining independent
+block is exactly the left side. Thus with probability at least $1-2^{-j}$
+the same reference block $(x_{j-1},u_j]$ works for \emph{every} frozen
+prefix. Borel--Cantelli gives this at every sufficiently late stage.
+Start there, keep the reference up to $u_j$ except for previously
+frozen edits, choose a successful completion on $(u_j,x_j]$, and keep
+that enlarged prefix forever. The disjoint edit budgets are summable.
+Intersect over rational $\epsilon>0$ (and countably many admissible
+$\delta$ if desired). This lower example and the upper exclusion
+both concern the same probability-one collection of references.
+
+\paragraph{A finite-prefix criterion for the unrestricted maximum.}
+Write $Y_b(x)$ for the anchored length for a fixed profile. Given a
+finite set $P$ of primes, prescribe any values $f_p$ on $P$, and put
+$M=\prod_{p\in P}p$. For every integer $x$,
+\[
+ Y(x)-(M-1)\ \le\ \max_{b:\,b|_P=f}Y_b(x)\ \le\ Y(x).
+\]
+Take a maximizing vector $a$. The CRT gives $0\le t<M$ with
+$t\equiv a_p-f_p\bmod p$ on $P$. Translate the entire vector by
+$-t$. Each $1\le n\le Y(x)-t$ is covered since $t+n$ was covered
+originally. If $P$ contains primes beyond $x$ their assignments cause
+no difficulty. For a moving $P=P(x)$ of product at most $x$, this
+loses at most $x-1$, uniformly over every prescription including
+zero. Since $Y(x)/x\to\infty$, these constrained maxima are
+asymptotic to $Y(x)$. One may, in particular, fix all primes through
+the last prime whose primorial is at most $x$. Their cutoff is
+$(1+o(1))\log x$ by the prime number theorem. This reduction alone
+does not bound the remaining primes.
+
+There is an equivalent route to a general upper estimate that
+distinguishes the two notions of size for profile families. Give the
+space $\mathcal A=\prod_p\mathbb Z/p\mathbb Z$ its product topology.
+For any positive scale $F(x)\to\infty$,
+\[
+ Y(x)=O(F(x))\quad\Longleftrightarrow\quad
+ \{b\in\mathcal A:Y_b(x)=O_b(F(x))\}\ \text{is nonmeagre}.
+\]
+Indeed the family of profiles satisfying the eventual bound is specified
+by a countable union over positive integers $K,N$ of closed constraints
+$Y_b(x)\le KF(x)$ for every $x\ge N$. Each single-$x$ constraint depends
+only on finitely many coordinates. If the union is nonmeagre then at
+least one of those closed sets has nonempty interior. On its finite
+prefix cylinder the constants $K,N$ are uniform, and the CRT inequality
+gives $Y(x)\le KF(x)+M-1$ for all $x\ge N$. Conversely a global upper
+bound applies to every vector, and $\mathcal A$ is a nonempty compact
+metrizable Baire space. Thus probability one for the upper estimate
+proved above can coexist with a meagre set of profiles enjoying it.
+In fact this coexistence is forced by the known lower bound for $Y$
+when $F(x)=x(\log x)^{0.9}$.
+
+For any fixed unbounded sequence of integer cutoffs $x_j\to\infty$,
+and any $g(x_j)\to\infty$, a comeagre set of profiles satisfies
+$Y_b(x_j)\ge Y(x_j)-g(x_j)$ infinitely often. For every tail $j\ge J$
+the union of these finite-coordinate events is open and dense: every
+prefix cylinder has a product $M$, so the inequality holds for some
+extension of that prefix at any sufficiently large $x_j$ with
+$g(x_j)\ge M-1$. Intersect over $J$. In particular an argument aiming
+at the worst upper bound may study category-generic near-maximizers
+on any preselected subsequence where a candidate estimate fails.
+
+One can prescribe an exact class on $P$ and simultaneously prohibit
+one arbitrary class $h_q$ at each prime of a disjoint set $Q$.
+If $Q$ consists of primes at most $z$, the loss in length is at most
+$M(Y(z)+1)-1$. To see this, write the initial aligning translation
+as $t_0$, $0\le t_0<M$, and seek $t=t_0+Mk$. At $q\in Q$ the
+condition $a_q-t\not\equiv h_q\bmod q$ excludes exactly one class
+of $k$, since $q\nmid M$. Among $0,\ldots,Y(z)$ there is an allowed
+$k$: otherwise translating by one and extending the excluded classes
+to all primes through $z$ would cover $[1,Y(z)+1]$. The same bound
+with $Y(z)$ replaced by the maximum using only $Q$ follows identically.
+The translated cover starts at one after losing at most $t$ positions.
+In particular for $P=\varnothing$ and $z=\lfloor\sqrt x\rfloor$,
+forbidding any specified class independently at each prime through
+$z$ still permits coverage of $(1-o(1))Y(x)$. Indeed
+$Y(z)\ll z^2/(\log z)^2=o(x)$ by the known general upper estimate.
+This exclusion applies uniformly to arbitrary templates, including
+those chosen after seeing a maximizer.
+More generally the same relative conclusion holds through
+$z=\lfloor\sqrt x(\log x)^{3/2-\epsilon}\rfloor$ for any fixed
+$\epsilon>0$: the cost is $O(x(\log x)^{1-2\epsilon})$ and the
+known construction gives $Y(x)\gg x(\log x)^{1-o(1)}$.

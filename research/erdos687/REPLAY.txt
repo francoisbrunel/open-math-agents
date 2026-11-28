@@ -1197,3 +1197,26 @@ Additional two-sided interval information and the counting threshold
   The cycle check uses integer shortest-path comparisons on the parity
   lift. The earlier Lean certificate Fractionnaire5292 is a different
   rational solution, and only claims fractional coverage.
+
+  Native Lean 4.34.1, with the same mathlib binary search path:
+  QuotasFibres687 provides Hall's condition for a prescribed quota at
+  each row and a union bound using pair intersections of size at most one.
+  CapaciteBandeEtroite687.envelope compares the optimal late union with
+  disjoint zero classes when products of two distinct moduli exceed H.
+  RobustesseTroisDemi687 checks the finite Bonferroni inequalities and
+  the 1/16 polynomial margin. BudgetReference687 checks the finite
+  survivor subtraction and adaptive replacement-row charge. The
+  probability estimates and asymptotic conclusions in the manuscript
+  are analytic arguments, separate from these kernel checks.
+
+  Build MultiplicitesTriees687, Donnees5316, then Certificat5316 in
+  that order, with Partition5247 and Enumeration1223 already available.
+  Certificat5316.fixed_prefix excludes length 5316 for the specified
+  prefix through 617 at x=1223. It uses 173 distinct survivors in that
+  interval, while the 87 available primes can cover at most 172 of them.
+  The finite checks use kernel reduction. The bound is prefix-specific.
+
+  ExtensionsCoherentes687.assemble constructs a single infinite row
+  profile realizing compatible finite-stage covers; edits can occur
+  only in the allocated bands. The existence of successful extensions
+  from typical prefixes uses the source cited in the manuscript.
