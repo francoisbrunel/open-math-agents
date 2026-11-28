@@ -373,6 +373,68 @@ a diverging factor. Along that subsequence the probability of a
 completion tends to zero. Taking logarithms and using
 $\log B\asymp_\delta\log_2 x$ gives the claimed restriction on $t$.
 
+\paragraph{Keeping every redundant large row for the final choices.}
+There are more usable final primes than just those in $(x/2,x]$.
+At $X=xB$, $w=L^{100}$, every composite candidate is $w$-rough.
+A prime above $X/w$ cannot divide it. Thus it costs no missing
+zero multiple of a target composite to leave all primes in
+$(X/w,Kx]$ for the final choices. The deterministic sum of rough
+capacities alone becomes much larger. Nevertheless the random
+preliminary sieve still imposes the necessary condition
+\[
+           t e^{-t}\log B\ll_{K,\delta}1+\log(L/B)
+            \qquad(L^\delta\le B\le L,\quad 1\le t\ll\log_3 x)
+\]
+for completion with probability bounded away from zero. Here the
+preliminary tilt from above is applied only through $X/w$, and all
+the remaining choices can be fully adaptive. In particular at
+$B=cL/t$, this yields $t e^{-t}\log B\ll_{K,c}1+\log(2t)$.
+
+Indeed let $\mathcal C$ be the same squarefree $w$-rough composites
+in $(x,X]$, and put $\theta=t e^{-t}$. Omitting the tilt at
+$(X/w,x/2]$ changes all their singleton probabilities by a factor
+$1+O(\log w/L)$: these coordinates are nonzero and their reciprocal
+mass is $O(\log w/L)$. Consequently $q_n\asymp\theta\log w/L$
+and the total surviving count concentrates at $\asymp X\theta/L$
+by the same gcd-variance argument. In any final fiber of a prime
+$p>X/w$, all its distinct vertices are incongruent at every
+preliminary coordinate $s>w$. Their differences are nonzero
+$hp$ with $|h|\le X/p<w$. At a single coordinate the probability
+of missing several distinct residues is at most the product of
+the individual avoidance probabilities, for arbitrary probabilities
+of the forbidden residues (including zero). By independence across
+coordinates the joint inclusion is bounded by the product:
+$\Pr(E\subset S)\le\prod_{n\in E}q_n$ in one fiber.
+
+Put $H=X/p$. The rough count per fiber is $O(H/\log H)$ uniformly
+since $B/K\le H<w$ and the progression permits the elementary
+upper sieve through $H^{1/4}$. Hence its surviving count $Z$ has
+mean $\mu\ll_{K,\delta}\theta H/L$, and
+$\mathbb E\binom{Z}{j}\le\mu^j/j!$ for every $j$. We use three
+ranges, all with probability $1-o(1)$ simultaneously:
+\begin{itemize}
+\item For $H\le L$ use the deterministic cap $O(H/\log B)$.
+The sum over these colors is
+$O_K(X(1+\log(L/B))/(L\log B))$ by dyadic prime counting.
+\item For $L<H\le L^{3/2}$, one has $\mu\ll L^{1/2}$.
+Taking $j=\lceil 12L/\log L\rceil$ gives
+$\Pr(Z\ge j)\le(e\mu/j)^j\le e^{-4L}$ eventually.
+There are $O_K(x^2)$ fibers. There are $O_K(X/L^2)$ colors
+in this range, so their total chosen capacity is
+$O_K(X/(L\log L))$.
+\item For $H>L^{3/2}$ take $j=\lceil 10L+e^2\mu\rceil$;
+the same factorial bound gives failure probability $\le e^{-10L}$
+per fiber. The constant term $O(L)$ summed over these colors
+costs $O(X/L^{3/2})$. Their mean terms total
+$O_{K,\delta}((X\theta/L)\sum_{X/w<p<Kx}1/p)
+=O_{K,\delta}(X\theta\log w/L^2)=o(X\theta/L)$.
+\end{itemize}
+Comparison with the concentrated total proves the claim.
+This shows quantitatively why simply reserving all these smaller
+primes does not allow an arbitrarily weak homogeneous tilt at
+$B=cL/t$. The logarithmic allowance from the first range is
+absent when only the top fixed-proportion band is reserved.
+
 \paragraph{A restriction valid for prime-dependent tilts.}
 The requirement of uniformly small one-vertex marginals also
 constrains nonconstant tilts. Keep $w=(\log x)^a$ with $a>0$
@@ -777,6 +839,26 @@ the deterministic maximum $O_K(X/(L\log B))$ removable by the
 remaining rows by a factor tending to infinity. Averaging over
 $Q$ gives the assertion for an arbitrary mixed law.
 
+The same leading necessary cost holds if every redundant prime
+above $X/w$ is reserved, provided $\log(1+\log(L/B))=o(U)$.
+In this version $Q$ is chosen only through $X/w$ and the baseline
+$A_0$ ends there. Its relative change is $1+O(\log w/L)$.
+In the preceding Matom\"aki--Shao bound omit $(X/w,x/2]$ from
+$\mathcal P$: its reciprocal mass is $o(1)$ and the Euler-product
+comparison is unchanged. Apply the three-range fiber argument
+above to just the witnesses counted by $\Psi(X;\mathcal P)$
+in $(x,X]$. Their singleton probabilities are
+$\ll R\log w/L$, $R=A_Q/A_0\ll U/\log U$, and their joint inclusion
+in a fiber is still bounded by the product. For $H\le L$ the same
+deterministic estimate applies. For $L<H\le L^{3/2}$ the mean is
+$O(R L^{1/2})=L^{1/2+o(1)}$, so the same union bound works.
+For $H>L^{3/2}$ the total of the mean terms is now
+$O(XR\log w/L^2)$. The total capacity for witnesses is thus
+$O(X(1+\log(L/B))/(L\log B)+X/L^{3/2}+XR\log w/L^2)$.
+When $R\le(1-\eta)U/\log U$, each term is little-oh of the
+concentrated lower bound $(X/L)\exp(-(1-\eta/3)U)$. This proves
+the claim, in particular at $B$ of order $L\log_4x/\log_3x$.
+
 The constant one is sharp for this comparison of the total count
 against $X/(L\log B)$. For fixed $\eta>0$ put
 $v=(1+\eta)U/\log U$, $z=X^{1/v}$, and give zero precisely to
@@ -808,6 +890,51 @@ same capacity scale with probability tending to one. This proves
 sharpness of the aggregate obstruction. Obtaining actual residue
 classes that cover these survivors still requires information on
 the distribution of the surviving smooth composites among the colors.
+
+More generally this gives the leading exponential tradeoff before
+the total-count obstruction disappears. For fixed $0<\delta'<1$
+let $R\to\infty$ with $R\log R\le(1-\delta')\log B$. Let $C_Q$
+count all surviving composites of $(x,X]$ under the above preliminary
+law. Uniformly along these parameters,
+\[
+ \log\!\left(\frac{L}{X}
+       \inf_{Q:\,A_Q/A_0\le R}\mathbb E(C_Q\mid Q)\right)
+                    =-(1+o(1))R\log R .
+\]
+For the lower bound fix a small $\epsilon>0$,
+$v=e^{1+2\epsilon}R$ and $u=1$. The allowed reciprocal mass in
+$(X^{1/v},X]$ exceeds $1+\epsilon$. The fixed-$u$ theorem above
+gives $A_Q\Psi(X;\mathcal P)\gg_\epsilon
+(X/L)\exp(-(e^{2\epsilon}+o(1))R\log R)$.
+For $\epsilon$ small in terms of $\delta'$ the subtraction of $xA_Q$
+is negligible: $A_Q L\ll R\log w$ and
+$B\exp(-(e^{2\epsilon}+o(1))R\log R)\gg B^{\delta'/2}$ after
+decreasing $\epsilon$. Take the lower limit and then $\epsilon\to0$.
+For the reverse bound use the interval cutoff $z=X^{1/v}$,
+$v=(1-\epsilon)R$, whose cost ratio is $(1+o(1))v\le R$.
+The same truncated small-prime sieve applies uniformly in this
+range ($v=O(\log B)$), giving $\mathbb E(C_Q\mid Q)
+\ll (X/L)v\rho(v)$. Taking the upper limit and
+$\epsilon\to0$ proves the formula. It concerns the preliminary
+tradeoff; it gives no matching asymptotic for the optimal cover.
+
+There is also some rigidity at the critical cost. Put
+$R_* = U/\log U$. For any sequence of deterministic $Q$ with
+$A_Q/A_0\le(1+o(1))R_*$ and a completion probability bounded
+below along it, one must have
+\[
+       \sum_{\substack{p\in Q\\p\le X^{1/(e R_*)}}}\frac1p=o(1).
+\]
+In fact, for every fixed $\epsilon>0$ use $v=(1-\epsilon)eR_*$
+and $u=1$. If the allowed mass in $(X^{1/v},X]$ reaches
+$1+\epsilon$, the same concentration argument exceeds the total
+final-row capacity by a factor tending to infinity. Otherwise
+the zero mass above $X^{1/v}$ is at least
+$\log v-1-\epsilon-o(1)$. The total zero mass is at most
+$\log R_*+o(1)$, leaving at most
+$-\log(1-\epsilon)+\epsilon+o(1)$ below this threshold.
+The threshold contains the interval in the assertion. Taking
+$\epsilon$ arbitrarily small gives the stated restriction.
 
 This yields an alternative target that involves smooth numbers instead
 of unusually large clusters of ordinary primes. Fix

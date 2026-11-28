@@ -44,7 +44,7 @@ theorem two_marks {F : Type*} [Field F] [Fintype F] (left right : Finset F)
     (Finset.univ.filter (fun p : F => allowed left 1 p)).card *
       (Finset.univ.filter (fun q : F => allowed right 1 q)).card := by
   classical
-  rw [Finset.card_product, fiber left unit, fiber right unit]
+  rw [Finset.product_eq_sprod, Finset.card_product, fiber left unit, fiber right unit]
 
 end FacteursLocaux687
 #print axioms FacteursLocaux687.scale
