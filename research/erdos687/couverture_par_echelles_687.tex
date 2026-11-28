@@ -613,3 +613,86 @@ The conclusion permits prescribed small-prime classes through
 $L^{(3+\delta)/100}$ for sufficiently small fixed $\delta>0$.
 Integers all of whose prime factors are at most $\sqrt X$ are
 outside this assertion.
+
+\paragraph{A common exponent for any fixed number of prime factors.}
+Let $\Omega(n)$ count prime factors with multiplicity. For every
+fixed positive integer $r$ and every fixed
+\[
+                  0<c<\frac{2}{3e^2-1}
+\]
+the classes can cover \emph{every} $n\in(x,xL^{1+c}]$ with
+$\Omega(n)\le r$. The exponent here is independent of $r$, while
+the threshold for $x$ may depend on it. For example $c=0.09$ is
+permitted. Use the optimized bands just above with $V$ replaced
+by one. Choose independent uniform nonzero classes from the end of
+the prescribed initial prefix to $x/L$; no zero interval above a
+smoothness cutoff is used. Put $F=L^c$, $X=xLF$, and now take
+$K=\lceil F\Lambda L_2^{r+3}\rceil$. For a surviving target
+the unit survival probability satisfies $A_w\sim\log w/L$, and
+divisibility by a prime in the random rows changes this by at
+most a factor $\exp(O(r/w))$. This is uniform even though the
+multiplier of its largest prime can now be large.
+
+Here are the two progression estimates required to make this
+extension independent of the locations of the prime factors.
+Use the deterministic envelope $N_*=C_r xF(1+L_2)^r$ in place
+of $N$ in upper estimates. Writing a target $n'=m q$ with $q$
+its largest prime gives $q>x^{1/r}$,
+$m\le X/x^{1/r}$ and $\Omega(m)\le r-1$. For squarefree
+$d\le L^H$ supported above $w$ put $g=(i,d)$.
+From $n'=i\bmod d$ one has $(m,d)=g$. For compatible $m=g b$,
+$q$ lies in a reduced class modulo $d/g$. The upper sieve for
+primes through $X/m$ in that progression is
+$O_{r,H}(X/(mL\varphi(d/g)))$, since $X/m\ge x^{1/r}$.
+Summing over $b$ uses
+$\sum_{b\le X,\ \Omega(b)\le r-1}1/b\ll_r(1+L_2)^{r-1}$,
+by the reciprocal prime sum and expansion over ordered prime
+factors. Hence each class has at most $O_{r,H}(N_*/\varphi(d))$
+targets, uniformly even before the prefix. Taking $d=1$ also
+gives the envelope itself.
+
+For rooted neighbor slots use $n'=u_0+hp=mq$ as before, with
+$0<|h|\ll F\Lambda L$. For each multiplier $m$ compatible
+with the requested class modulo $d$, put $\ell=[m,d]$ and
+$e=(i'-u_0,\ell)$, where $i'$ is the combined residue.
+The color prime $p$ exceeds $\ell$ for sufficiently large $x$,
+because $\ell\le X L^H/x^{1/r}$ and $p\ge x/L$.
+There are $O(F\Lambda L/e)$ nonzero choices of $h$ and the
+parameter for the two prime forms has interval length
+$\asymp ye/\ell\ge x^{1/r-o(1)}$. Both primes exceed
+$x^{1/(10r)}$. The two-dimensional upper sieve therefore still
+costs $O_{r,H}(L_2^{C}/L^2)$ in density, uniformly: the primes
+at which there may be fewer than two distinct roots divide
+$2\ell h u_0$, whose logarithm is $O_{r,H}(L)$. The forms may
+have large slopes, but the remainder in counting residue classes
+in the parameter interval is bounded per residue independently of
+the slopes. Summing over multipliers uses
+\[
+ \sum_{\substack{m\le X/x^{1/r}\\\Omega(m)\le r-1}}\frac1{[m,d]}
+ \le \frac{2^{\omega(d)}}d
+           \sum_{\substack{b\le X\\\Omega(b)\le r-1}}\frac1b .
+\]
+Indeed expand $(m,d)=\sum_{g\mid(m,d)}\varphi(g)$ and set
+$m=g b$. Thus the rooted bound is
+$O_{r,H}((xF/L)L_2^{C+r}2^{\omega(d)}/d)$. The case $r=1$
+also follows directly with $m=1$.
+
+For completeness an upper envelope is sufficient even if early
+choices exclude most of these targets. The number of blocks at
+color $p$ is at most $p+\lceil N_*/K\rceil\sim p$; use its
+reciprocal times $1-\epsilon$ as raw weight. The unrooted
+variance main term involves $N_*^2/(pK)^2=O_r(1)$.
+The rooted bound is divided by $|P|K$, using the same padding
+argument. Errors are again $O(L^{-(1+\delta/2)c})$ after
+absorbing the fixed powers of $L_2$. The expected total rooted
+deficit is bounded using at most $N_*$ raw vertices with survival
+$O(A_w)$. The normalization loss is bounded directly by
+$O(K|P|L^{-(1+\delta/2)c})$ per band. Relative to
+$N_* A_w D_J$ this costs only a fixed power of $L_2$; also
+$N_* A_w\ll_r xF L_2^{r+1}/L$. Thus outside $o(x/L)$ vertices
+the total degree exceeds one by a fixed amount, whether or not
+the preliminary population is concentrated. The degree integral
+is the same one with $V=1$. The preceding covering schedule and
+the distinct unused large primes finish all targets. This proves
+a lower-side covering statement for almost primes of every fixed
+order. It does not give a covering of the full interval.

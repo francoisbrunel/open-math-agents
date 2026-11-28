@@ -924,3 +924,13 @@ Additional two-sided interval information and the counting threshold
   StockAsymptotique687, compiled after BorneProduitNatif687, proves
   the transfer of any fixed fraction r^3 of the reference mass,
   for 0<r<1. Its native stock theorem has the same axiom audit.
+  Compile ExposantLimite687 after StockAsymptotique687 and
+  BorneCoefficientExact687. The upper_of_lt theorem transfers
+  every strictly subcritical reference saving s in (0,1]; the
+  upper theorem gives Y(x) = O(x^2/(log x)^2.128). Both native
+  Lean 4.34.1 audit outputs list only propext, Classical.choice
+  and Quot.sound.
+  The final part of couverture_par_echelles_687.tex gives a
+  paper proof covering all n of any prescribed fixed order
+  Omega(n) <= r in (x,x (log x)^(1+c)], for c<2/(3 exp(2)-1).
+  The remaining unrestricted lower bound and 687(i) are open here.
