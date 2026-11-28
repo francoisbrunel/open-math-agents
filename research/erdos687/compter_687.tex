@@ -2599,6 +2599,43 @@ residue weights would change the first-moment comparison; establishing
 such weights with the required joint survival and overlap estimates
 is a separate arithmetic problem.
 
+For this comparison one can explicitly test an arithmetic way of
+increasing the density of raw multiplier labels. Suppose the
+offsets in a residue class have been aligned modulo the small
+primes so that the tests on a cofactor reduce to
+$m\mid h$ and $(h/m,\prod_{s\le y}s)=1$. In a uniformly random
+complete period the average number of labels per offset for
+$m\le y$ is $\prod_{s\le y}(1-1/s)\sum_{m\le y}1/m\sim e^{-\gamma}$
+(one may use a common period divisible by every $m\prod_{s\le y}s$).
+Over the positive dyadic window $(y^d,2y^d]$ for fixed $d>1$ the
+corresponding average has limit
+\[
+                 \int_{d-1}^d \omega(v)\,dv ,
+\]
+where $\omega$ is Buchstab's function, extended by zero below one.
+Indeed for a fixed multiplier the complementary interval has
+parameter $v=d-\log m/\log y$. The rough-number asymptotic on
+compact subintervals of $v>1$ gives density
+$(\omega(v)+o(1))/\log y$. For $v<1-\delta$ the interval contains
+no rough integer (its lower endpoint is at least $y^{d-1}$);
+the band $|v-1|\le\delta$ contributes $O(\delta)+o(1)$ by the
+prime upper bound since the only possible rough integers there
+are primes for $\delta<1/2$. Harmonic summation in $m$ and then
+$\delta\downarrow0$ give the integral.
+
+The largest limiting dyadic-window gain relative to the complete
+period is exactly $e^\gamma\log 2$, at $d=2$. On $1<d\le2$
+the integral increases to $\log 2$. One has
+$\omega(v)\le2/3$ for $v\ge3/2$: on $[3/2,2]$ this is explicit,
+on $[2,3]$ use $(1+\log(v-1))/v$ (the maximum of
+$1+\log(v-1)-2v/3$ there is negative), and thereafter integrate
+$(v\omega(v))'=\omega(v-1)$ inductively. On $[2,5/2]$ the
+derivative of the displayed integral is nonpositive since
+$\omega(d-1)\ge2/3$. For $d\ge5/2$ the integral is at most
+$2/3<\log 2$. This bounds the gain for that aligned local count
+averaged over the given windows; individual shorter exceptional
+intervals and the full prime configurations require other estimates.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.

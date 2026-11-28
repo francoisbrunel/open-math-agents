@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 /-! Square-sum sparsity for finite covering rounds and the factorial
 moment cost of a residue with many surviving vertices. -/

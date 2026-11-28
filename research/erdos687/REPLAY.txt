@@ -849,3 +849,27 @@ Additional two-sided interval information and the counting threshold
   inputs satisfying the parity length condition. Dilution687 imports
   Distribution687 and the same kernel verifies factorial and upper_tail,
   used in the optimized tail estimates in compter_687.tex.
+
+  November 28, 2026, native Lean 4.34.1. In the upper-bound build use
+  the OAI Jacobsthal dependencies and native companion modules for this
+  toolchain. The file TransfertLimiteNatif687.lean supplies the theorem
+  TransfertLimite687.transfer_with. BorneTransfert687.upper then
+  proves Y(x) = O(x^2/(log x)^2.104) on natural cutoffs. The axiom
+  audit for the final statement lists propext, Classical.choice and
+  Quot.sound.
+
+  On the same toolchain, compile Occupation687 before QuatreMoments687.
+  Occupation687.sandwich gives finite upper and lower bounds for the
+  indicator of exact class size at every order. QuatreMoments687 checks
+  the pointwise upper and lower tests and the two moment comparisons.
+  Multiplicateurs687 is independent of those modules. Its conservation,
+  product_mass and cdf_min check the small-prime exponent law and the
+  monotonicity of the multiplier distribution under zeroing rows.
+  RareteQuadratique687.weighted_bad_sum transfers an occupancy variance
+  estimate to the incidence count on exceptional fibers. Each of these
+  audits uses only the usual axioms.
+
+  The sharp asymptotic for survivors with a large prime factor and
+  the two-moment analysis of their residue classes are paper proofs in
+  compter_687.tex. Their uses of prime distribution and concentration
+  extend beyond the finite and local statements checked above.
