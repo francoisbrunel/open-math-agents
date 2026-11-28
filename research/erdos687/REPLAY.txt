@@ -1182,3 +1182,18 @@ Additional two-sided interval information and the counting threshold
   PoidsFractionnaires687.no_weight verifies the double-counting argument
   over arbitrary nonnegative real weights, given fractional coverage
   and an upper bound for the weighted mass of each permitted class.
+
+  RangFibres687.capacity charges the loss from the best simultaneous
+  disjoint near-maximal classes at each integer tolerance. For the
+  sliding-window tests, FenetresEcarts687 proves the triangular
+  intersection size and the second-moment bound. JensenEntier687 gives
+  the exact integer factorial-moment floor for arbitrary cell loads.
+  MotifsFenetres687 imports JensenEntier687 and transfers the floor to
+  occurrences of actual point sets. The asymptotic consequences and
+  the tilted input at a genuine maximum are in couverture_par_echelles_687.tex.
+  python -B verifier_cycles_5292.py checks an exact rational witness on
+  the 5292 prefix against every clique and every odd cycle of the
+  conflict graph, in addition to the original 181 coverage constraints.
+  The cycle check uses integer shortest-path comparisons on the parity
+  lift. The earlier Lean certificate Fractionnaire5292 is a different
+  rational solution, and only claims fractional coverage.

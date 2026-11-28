@@ -3437,3 +3437,106 @@ upper bound on the logarithm of the number of patterns becomes
 $(1-\alpha)A-((1-\alpha)(1-b)-o(1))AC/B$. This is a restriction
 at every fixed power strictly between the square root and the
 length of the interval.
+
+\paragraph{Losses from incompatible near-maximal classes at all tolerances.}
+Let $S$ be any test subset of the early survivors, and $P$ the remaining
+primes. For each $p$ let $b_p$ be an integral upper bound for its largest
+class on $S$, and let $B=\max_p b_p$ (take zero if $P$ is empty).
+Let $\nu_t$ be the largest number of distinct rows from which one can
+choose mutually disjoint subsets of $S$, each in one class of its row
+$p$ and of size at least $b_p-t$. Then every completion satisfies
+\[
+ |S|+\sum_{t=0}^{B-1}(|P|-\nu_t)\ \le\ \sum_{p\in P} b_p.
+\]
+Indeed, give each covered point a single owner, and let $d_p$ be the
+difference between $b_p$ and its owned count. At threshold $t$ all rows
+with $d_p\le t$ certify one allowed packing. Thus at least $|P|-\nu_t$
+rows have $d_p>t$. Sum over integer $t$ and use
+$\sum d_p=\sum b_p-|S|$. Any independently established upper bound on
+$\nu_t$ can be used, with the positive part of the deficit. At $t=0$,
+using the actual individual maxima, the packing consists of entire
+maximizing classes. The result is \texttt{RangFibres687.capacity}.
+
+\paragraph{A necessary correlation bound at the quadratic logarithmic scale.}
+Give every one of $M$ covered early survivors a single actual late
+owner. For row $p$ mark the quotient indices of its owned vertices in
+$[0,\lfloor H/p\rfloor]$. Include all sliding windows of $L$ consecutive
+indices intersecting this last interval, taking indices outside it as
+unmarked. There are $K_L=\sum_{p\in P}(\lfloor H/p\rfloor+L)$
+row-window pairs. Their loads $J_w$ sum to $LM$. For
+$D=\{0=d_1<\cdots<d_k<L\}$ let $N_p(D)$ count starts of copies
+of $D$ in the owned quotient indices. Each copy belongs to exactly
+$L-d_k$ windows. Hence
+\[
+ \sum_{p,D}(L-d_k)N_p(D)=\sum_w {J_w\choose k}
+ \ge K_L{m\choose k}+r{m\choose k-1},
+ \quad LM=mK_L+r,\quad 0\le r<K_L,\quad k\ge1.
+\]
+The lower bound follows directly from the nondecreasing first
+differences of the binomial coefficient, and it is exact given only
+the total load. On the left one may count all pairs or tuples in the
+actual selected residue class that survive the early primes. Doing
+so only increases the expression. The same residue must be used for
+all shapes within a row.
+
+In particular put $A=\log H$, $B_2=\log_2H$, $z=\lfloor\sqrt H\rfloor$,
+$x=\lfloor\sqrt H\,A^\lambda\rfloor$, where $\lambda>0$ is fixed.
+Take $P$ to consist of primes in $(z,x]$ and $L=\lceil A^2\rceil$.
+The prime number theorem with its classical remainder, followed by
+partial summation, gives $\sum_{p\in P}1/p\sim2\lambda B_2/A$.
+Consequently $K_L\sim2\lambda H B_2/A$; the $O(L|P|)$ endpoint
+term is negligible. Suppose the early survivors number at least
+$m_0 H B_2/A^2$ for a constant $m_0>0$, as in the earlier uniform
+stock bound. For a full cover, $LM/K_L\gg A$. For each fixed integer
+$k\ge2$, the selected rows must therefore satisfy
+\[
+ {k!\over L^k}\sum_{p,D}(L-d_k)N_p(D)
+ \ \ge\ \left({m_0^k\over(2\lambda)^{k-1}}-o(1)\right)
+             {H B_2\over A^{k+1}} .
+\]
+For $k=2$ this tests an average over normalized gaps with triangular
+weights; it uses the short width of the prime band at this scale.
+An upper bound beating the indicated coefficient uniformly over early
+assignments and actual late rows would exclude a full cover. The
+display provides the necessary lower bound on correlations only.
+
+At a genuine maximum one can also strengthen the earlier common-pattern
+bound without a power-law assumption on $x$. Write $C=\log_3 H$, with
+$A,B_2$ as above. The tilted construction, theorem (1.2) of 25 August
+2026 (Lean: \texttt{Erdos4.Tilted.covering\_theorem}), gives
+$H=Y(x)\gg x\log x/\log_3 x$. Since $\log x\asymp A$, it follows
+that $|P|\ll HC/A^2$ and therefore $M/|P|\gg B_2/C$.
+For a sufficiently small absolute $c>0$, put
+$j=\lfloor c B_2/C\rfloor$. Choose
+$L=\lceil C_0jA^2/B_2\rceil$ with a sufficiently large absolute
+$C_0$. Now $j|P|\le M/4$, and $jH\sum_{p\in P}1/(pL)\le M/4$.
+The owner-cell argument gives at least $M/(2L)$ occupied cells with
+enough vertices, with at most $\binom Lj=\exp(O(B_2^2/C))$ possible
+patterns. Thus every maximizing assignment has one admissible pattern
+of $j$ offsets in a window of length $O(A^2/C)$ occurring in at least
+$H\exp(-O(B_2^2/C))$ disjoint copies, at at least
+$\sqrt H\exp(-O(B_2^2/C))$ distinct assigned prime dilations.
+Here the tilted lower bound is a separate input, whose public formal
+statement is in
+\url{https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos4Tilted.lean}.
+
+For the 5292 instance there is a further obstruction to using ordinary
+conflict-graph inequalities. Use one vertex per maximizing class on
+the 175 tight survivors $T$. Two distinct vertices conflict if they
+belong to one prime or hit the same member of $T$. An integral solution
+would be an independent set, so its class indicators satisfy all
+clique inequalities and all odd-cycle inequalities. The 275 positive
+numerators in \texttt{FractionnaireCycles5292.json}, with denominator
+$d=176\,694\,789\,694\,849$, satisfy the fractional coverage conditions
+on all 181 survivors as well as both of these entire families.
+The verifier reconstructs prime capacities from residue classes using
+integer arithmetic. It enumerates the 271 maximal cliques on the
+positive support and checks each one. To check odd cycles it gives an
+edge $ij$ length $d-c_i-c_j\ge0$, duplicates each vertex by parity,
+and verifies that every path from $(i,0)$ to $(i,1)$ has length at
+least $d$. A closed odd walk of length $2s+1$ thus has
+$\sum c_i\le sd$, counting occurrences with multiplicity. If a walk
+contains a zero-mass position, the other $2s$ positions can already
+be paired along edges of the walk. This proves that ignoring zero
+vertices in the parity computation misses no violation. All of the
+checks use \texttt{verifier\_cycles\_5292.py} with no external solver.
