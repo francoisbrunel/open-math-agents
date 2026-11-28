@@ -794,6 +794,59 @@ et de $\log(1.79)>2(79/279+(79/279)^3/3)>0.5812$.
 Avec $M_g\le4e^\gamma$, le transfert précédent donne donc
 $Y(x)\ll x^2/(\log x)^{2+9/100}$.
 
+\paragraph{Masse de renouvellement exacte.}
+Avec les notations de la section 4 de \cite{survivors}, écrivons
+$A=2e^\gamma$, $E=\phi_{\rm e}$ et $O=\phi_{\rm o}$. Prolongeons
+les densités $\pi_{\rm e}=E$ et $\pi_{\rm o}=(1-s^{-2})O$ par zéro
+au-dessous de $2$ et $1$ respectivement. Les équations différentielles
+des poids donnent, presque partout sur les demi-droites indiquées,
+\begin{align*}
+ \pi_{\rm o}(s-1)-\pi_{\rm e}(s)&=-((s-2)E(s))' && (s\ge2),\\
+ \pi_{\rm e}(s-1)-\pi_{\rm o}(s)&=-((s-2+1/s)O(s))' && (s\ge1).
+\end{align*}
+La seconde identité vaut aussi pour $1<s<3$, car $O=A$ sur ce
+segment. Dans la définition de $M_g$, scindons
+$g(s)=\log(s+1)-\log s$ et translatons d'une unité le premier
+terme. Les deux identités, intégrées par parties contre $\log s$,
+donnent
+\[
+ M_g=\int_2^\infty (1-2/s)E(s)\,ds
+       +\int_1^\infty(1-1/s)^2O(s)\,ds.
+\]
+Les produits de bord s'annulent aux extrémités inférieures et la
+décroissance de Dickman annule ceux à l'infini. Les formules des
+déficits de la source donnent
+$\int_2^\infty E/s+\int_1^\infty O/s=2A$ et
+$\int_1^\infty O/s^2=F(1)-F(\infty)=A-1$. De plus
+\[
+ \int_2^\infty E+\int_1^\infty O
+  =\int_1^\infty(2s+1)(a(s)+c(s))\,ds
+  =2A e^\gamma+A .
+\]
+La première égalité vient de $E=s(a(s)+c(s-1))$ et
+$O=s(c(s)+a(s-1))$, avec $a=1$ sur $[0,2]$.
+La seconde emploie $s(a+c)=A\rho(s-1)$,
+$\int_1^\infty(a+c)=A$ et $\int_0^\infty\rho=e^\gamma$.
+Pour cette dernière identité, la transformée de Laplace $D(t)$ de
+$\rho$ satisfait $-D'(t)=D(t)(1-e^{-t})/t$ par la formule
+$u\rho(u)=\int_{\max(0,u-1)}^u\rho(v)\,dv$.
+Comme $tD(t)\to1$ lorsque $t\to\infty$ et que
+$\lim_{t\to\infty}(\int_0^t(1-e^{-v})\,dv/v-\log t)=\gamma$,
+on obtient $D(0)=e^\gamma$.
+En réunissant les trois intégrales,
+\[
+ M_g=4e^{2\gamma}-4e^\gamma-1,\qquad
+ \mathcal C=
+ \frac{2(47/24-3\log2+(\log2)^2)}{4e^{2\gamma}-4e^\gamma-1}
+ -\frac1{100}=0.1474490185\ldots .
+\]
+En particulier $Y(x)\ll x^2/(\log x)^{2+147/1000}$ sur papier.
+Pour certifier la marge, $\gamma\le H_{4096}-12\log2<0.5774<
+\log(1.7815)$ et $I>0.3593$ suffisent. Les inégalités sur les
+logarithmes se vérifient par les huit premiers termes de
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$, avec $z=(t-1)/(t+1)$ pour
+$\log t$, et une queue majorée géométriquement.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et
