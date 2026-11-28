@@ -3297,3 +3297,65 @@ divisible by this same primorial. The modular bound is
 \texttt{CubesCongruences687.nonzero\_directions}. These
 structures are necessary for a cover; the counting argument
 does not rule them out.
+
+In particular admissibility alone cannot contradict this dimension
+and diameter. At step $i\ge1$ take $d_i$ to be the least positive
+multiple of $\prod_{p\le2^i}p$ larger than the sum of all earlier
+directions. This makes the cube proper and its diameter
+$\exp(O(2^r))$ by the prime number theorem and the recursion
+$\sum_{i\le m}d_i\le2\sum_{i<m}d_i+\prod_{p\le2^m}p$.
+For $2^{i-1}<s\le2^i$ prime, every direction from $i$ onward
+vanishes modulo $s$ and the earlier directions generate at most
+$2^{i-1}<s$ residues. Larger primes also see fewer than $s$
+points. Thus there are admissible cubes smaller than the allowed
+diameter; what remains to control is their simultaneous occurrence
+in the actual survivors at the many prescribed prime dilations.
+
+For the first pairing step at a genuine maximum, write
+$h=\sum_{p\in P}1/p$. Given $d>0$, let $A_p(d)$ be the maximum,
+over residues modulo $p$, of the number of pairs $n,n+pd\in S$
+whose first point has that residue. The same block argument gives
+the residue-independent finite necessary inequality
+\[
+ (L-1)\max_{1\le d<L}\sum_{p\in P}A_p(d)
+       \ \ge\ M-|P|-(H/L)h,\qquad L\ge2 .
+\]
+It holds with any subset of $S$ in place of $S$. For
+$L=\lceil4H/M\rceil+1$ at a maximum, $|P|=o(M)$ and
+$h<1$, hence there is a single even $d\ll
+(\log H)^2/\log_2 H$ supporting
+$\gg H(\log_2 H)^2/(\log H)^4$ mutually disjoint pairs
+at the actual assigned residues, with dilations from at least
+$\gg\sqrt H(\log_2 H)^2/(\log H)^4$ distinct primes.
+
+\paragraph{A longer finite cover and an obstruction with its first 113 rows fixed.}
+The vector in \texttt{Couverture1223\_5261.json} assigns one residue to
+each of the first 200 primes. Direct enumeration covers the whole of
+$[1,5261]$ and misses both $0$ and $5262$. Consequently $Y(1223)\ge5261$.
+The search started from the 5247 certificate, left the rows through 617
+unchanged and changed 16 of the other 87 rows. To repeat the discovery,
+run \texttt{recherche\_classes\_687.py} with target 5248 and seed 7316.
+It finds the vector on the 575955th move evaluation. For comparison,
+Weeks, \emph{Computing Jacobsthal's Function on Primorials:
+Exact Values and Constructive Bounds}, HexagonMath
+2610.00660v1, gives $h(200)\ge5172$, with $h(200)=1+Y(1223)$.
+
+Fix these first 113 rows. In $[1,5292]$ they leave 181 points. Delete
+$118,430,1650,3078,3712,4986$ to obtain a set $T$ of size 175.
+For each remaining prime $p$ let $b_p$ denote the largest number
+of elements of $T$ in a residue class modulo $p$. Integer enumeration
+gives $\sum b_p=175$. In any completion, equality in the union bound
+forces every row to attain $b_p$, and every element of $T$ to be
+covered exactly once. The six deleted points must each be covered at
+least once. Encoding a variable for each maximizing class gives 693
+variables and 8667 clauses (pairwise exclusions for each exactly-one
+constraint). CaDiCaL 1.9.5 and Glucose4 both return UNSAT. The integer
+instance is reconstructed from the seed by \texttt{saturation\_5292.py}.
+This computer obstruction gives an upper bound of 5291 with the fixed
+prefix. Optimizing the initial 113 residues is outside its scope.
+
+A shorter counting obstruction works at 5316. Of the 182 survivors
+delete $118,346,672,780,1650,3208,4396,4402,4432$. In the remaining
+173 points each of the 87 fresh primes covers at most two, and
+1103 and 1163 each cover at most one. Thus at most 172 of the
+173 points can be covered. This argument uses no SAT inference.
