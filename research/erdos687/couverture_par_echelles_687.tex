@@ -2091,3 +2091,64 @@ either branch the residue is forced. When a row is changed, its originally priva
 positions must all be covered by other changed rows; bounding their
 total capacity gives a necessary pruning test. This finite result
 leaves the global existence of a cover of length $5249$ undecided.
+
+\subsection*{An exact renewal cost for the unrestricted upper estimate}
+Use $A=2e^\gamma$, $l=1-f$, $u=F-1$ for the normalized lower and upper
+linear-sieve deficits. Write $E(s)=\mathbf1_{s\ge2}\phi_e(s)$,
+$O(s)=\mathbf1_{s\ge1}(1-s^{-2})\phi_o(s)$ and $D=E+O$.
+In the source normalization the cost mass is
+$C=\int D(s)\log(1+1/s)\,ds$. It has the exact value
+\[
+                       C=4e^{2\gamma}-4e^\gamma-1 .
+\]
+Indeed form the sum of the two fluxes
+\[
+ B(s)=\mathbf1_{s\ge2}(s-2)\phi_e(s)
+       +\mathbf1_{s\ge1}(s-2+1/s)\phi_o(s).
+\]
+Both fluxes vanish at their respective left endpoints and are
+continuous there. Their derivatives away from the finitely many
+breakpoints sum to $D(s)-D(s-1)$ by
+\texttt{CoutRenouvellement687.even\_flux} and
+\texttt{CoutRenouvellement687.odd\_flux}; below the support the
+derivatives are zero. Consequently
+$B(s)=\int_{s-1}^s D(t)\,dt$. Tonelli, using $D\ge0$, now gives
+$C=\int_1^\infty B(s)/s\,ds$.
+
+Substitute $\phi_e(s)=s(l(s)+u(s-1))$ on $[2,\infty)$ and
+$\phi_o(s)=s(u(s)+l(s-1))$ on $[1,\infty)$. After shifting
+variables the reciprocal terms are
+$\int_1^\infty(u(s)+l(s-1))/s\,ds=u(1)=A-1$,
+because their integrand is $-u'(s)$ and $u$ tends to zero.
+This also equals $\int_0^\infty l$. All other terms and their
+first moments are absolutely integrable by the source's Dickman
+bounds. Collecting terms gives
+\[
+ C=\int_2^\infty(s-2)l(s)\,ds+\int_0^\infty s l(s)\,ds
+                     +\int_1^\infty(2s-3)u(s)\,ds .
+\]
+Using $l=1$ on $[0,2]$, $\int_2^\infty l=A-3$ and
+$\int_1^\infty u=2$ this becomes
+$2\int_1^\infty s(l(s)+u(s))\,ds-2A-1$.
+Finally $s(l(s)+u(s))=A\rho(s-1)$, with $\rho$ the Dickman
+function, and its mass on $[0,\infty)$ is $e^\gamma$ from
+the Laplace transform at zero. See the transform formula in
+\url{https://people.maths.ox.ac.uk/gorodetsky/vibrant.pdf}.
+
+The displacement $1/100$ in the root node can independently be
+made any fixed $0<\delta\le1$. The reference limit at this root is
+$e^\gamma(2I/C-\delta)$; the compact stopped-error theorem
+requires $\delta>0$ and the prime-bin geometry requires
+$0\le\delta\le1$. Both are satisfied before taking the limit in
+the cutoff. Given any fixed $s<2I/C$, take $s<b<2I/C$ and then
+choose a fixed sufficiently small $\delta$ to leave a strict
+margin at $b$. The same stock and progression comparison yields
+for every $0<s<2I/C$ the unrestricted estimate
+\[
+     Y(x)\ll_s x^2/(\log x)^{2+s},\qquad
+     \frac{2I}{C}=
+     \frac{2(47/24-3\log2+(\log2)^2)}
+          {4e^{2\gamma}-4e^\gamma-1}=0.1574490185\ldots .
+\]
+The implied constants are allowed to depend on the fixed saving.
+No endpoint estimate at $s=2I/C$ follows by this passage.

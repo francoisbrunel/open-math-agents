@@ -1018,3 +1018,15 @@ Additional two-sided interval information and the counting threshold
   above 1000 is 1531, and the anchored maximum is exactly 530.
   Phase concentration, the fixed-count Gamma limit, and the endpoint
   separation obstruction are proved on paper in the same source.
+
+  Compile ReferenceLibre687, MargeLibre687, SurplusLibre687 in order,
+  with the existing native dependencies used by CoutPair687. The free
+  displacement tends to zero after the exponent has been chosen.
+  SurplusLibre687.upper_of_lt proves the estimate for 0 < s <= 1
+  and s < 2I/C. SurplusLibre687.upper certifies 2+s = 2.1472 for
+  unrestricted Y(x). Both axiom audits give propext, Classical.choice
+  and Quot.sound. Compile FluxIntegre687 separately for its two
+  integrated renewal identities, audited with the same three axioms.
+  The final section of couverture_par_echelles_687.tex derives an
+  exact cost constant on paper. The 2.1472 certificate is independent
+  of that evaluation.
