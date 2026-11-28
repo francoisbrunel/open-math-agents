@@ -3196,3 +3196,104 @@ Charge the remaining ones to the actual late rows or to the
 final uncovered set. In particular $D\le1/13600$ forces
 $U>H/(100\log H)$. The argument controls changes measured at
 the original zero assignment even if every later row is reoptimized.
+
+\paragraph{A common growing pattern in every maximizing cover.}
+Let $H=Y(x)$ and take any assignment attaining it. Write
+$z=\lfloor\sqrt H\rfloor$, $P=\{p:z<p\le x\}$ and $S$ for the
+survivors through $z$. For all large $x$ there is a single set
+$D\subset[0,L)$ of size $j=\lfloor\sqrt{\log_3 H}\rfloor$, with
+$L=\lceil j(\log H)^2\rceil$, such that $S$ contains
+$H^{1-o(1)}$ pairwise disjoint copies of the form $u+pD$.
+Here $p\in P$, $u\equiv a_p\bmod p$, and at least
+$H^{1/2-o(1)}$ distinct primes $p$ are used. Every copy is
+covered by its actual prescribed row. The same $D$ works at
+all these primes and is admissible: it misses a residue at each
+prime. Neither $D$ nor the set of dilations is fixed in advance.
+
+Indeed $M=|S|\gg H\log_2 H/(\log H)^2$ by the uniform stock
+estimate above. The Ford--Green--Konyagin--Maynard--Tao lower
+bound and the quadratic upper bound give $\log H\asymp\log x$
+and $M/|P|\gg\log_3 H$ when $P$ is nonempty. The empty case
+is impossible since $M>0$. Consequently $j|P|=o(M)$.
+Assign each $n\in S$ a single actual owner $p\in P$.
+In row $p$, split the quotient $\lfloor n/p\rfloor$ into
+consecutive blocks of $L$ indices. All owner-blocks together
+number at most
+\[
+ B=\sum_{p\in P}(\lfloor H/(pL)\rfloor+1)
+ \le |P|+(H/L)\sum_{p\in P}1/p .
+\]
+The reciprocal sum is bounded by Mertens' theorem since $x\le H$.
+Thus $jB=o(M)$. Blocks with fewer than $j$ owned points hold
+at most $jB$ points. At least $(M-jB)/L$ other blocks each
+supply one $j$-point copy. The offsets in a block form a
+subset of $[0,L)$; there are at most $\binom Lj$ choices for
+the selected pattern. Since $j\log L=o(\log H)$ the stated
+copy count follows. Ownership and block membership make these
+copies disjoint even between different rows. Each prime has at
+most $1+H/p\ll\sqrt H$ occupied blocks. For each early prime
+$s$, reducing any copy modulo $s$ preserves the number of
+distinct residues since $s\ne p$, and excludes the assigned
+early residue. For $s>z$ admissibility follows from $j<s$.
+The finite owner and binomial counting statement is
+\texttt{MotifCommun687.cover\_pattern}.
+
+At the power scale $H=k^{20}$, $x=k^{12}$, the same conclusion
+holds under the assumption of a full cover with the stronger
+choice $j=\lfloor c\log H/\log_2 H\rfloor$, for any fixed
+$0<c<1/5$. With $L=\lceil j(\log H)^2\rceil$ one now uses
+$\binom Lj\le(eL/j)^j=H^{2c+o(1)}$. There are
+$H^{1-2c-o(1)}$ disjoint copies. For every fixed $\epsilon>0$
+discard primes supplying fewer than $H^{2/5-2c-\epsilon}$
+copies: they supply at most $H^{1-2c-\epsilon}$ in total.
+At least $H^{1/2-2c-o(1)}$ different dilating primes remain.
+
+\paragraph{Cubes with common directions across many owner rows.}
+In the power-scale case there is a more structured alternative.
+A proper cube with directions $d_1,\ldots,d_r$ means the set
+$D_r=\{\sum_{i\in I}d_i:I\subseteq[1,r]\}$ of $2^r$ distinct
+integers, with $D_0=\{0\}$. Fix $0<c<1/5$ and take
+$r=\lfloor\log(c\log H/\log\log H)/\log 2\rfloor$.
+There exist such common directions with $\max D_r\le H^{c+o(1)}$,
+and $H^{1-2c-o(1)}$ vertex-disjoint owned copies $u+pD_r$
+in $S$. The same multiplicity bounds on dilating primes as
+above apply. If $2^r=(\log H)^{a+o(1)}$ with fixed $0<a<1$,
+the diameter is $H^{o(1)}$ and there are $H^{1-o(1)}$ copies.
+
+Start with the $M$ disjoint singleton copies. Suppose $N$ disjoint
+copies of a common proper cube are assigned to their respective
+primes and $N\ge4|P|$. The anchors of these copies still lie in
+$[1,H]$ in the selected residue of their respective owner. Bin
+their quotients as above, now with $L=\lceil4H/N\rceil+1\le6H/N$.
+Since $\sum_{p\in P}1/p<1$ eventually, at most $N/2$ cells are
+occupied. In each nonempty cell subtract its smallest occupied
+offset from each of the other offsets. There are at least $N/2$
+such occurrences and at most $L-1$ possible positive differences.
+One difference $d$ occurs in at least $N/(2L)$ distinct cells:
+within a cell the smaller offset is fixed. Pair the two cubes in
+each such cell. Different pairs have disjoint vertex sets, and
+each pair forms a proper cube with added direction $d$, since
+the old copies were disjoint. Thus
+\[
+       N_{\rm next}\ge N^2/(12H),\qquad d\le 6H/N.
+\]
+Induction gives $N_i\ge12H(M/(12H))^{2^i}$. For $i\le r$
+this is at least $H^{1-2c-o(1)}\gg |P|$, validating all the
+pairing steps. At the last step $2^{r-1}\le(c/2)\log H/\log\log H$,
+so every direction and their sum are at most $H^{c+o(1)}$.
+The positive difference count is \texttt{EcartCommun687.owned\_pairs}.
+
+The directions must obey simultaneous divisibility constraints.
+For each prime $s\le z$, at most $s-2$ directions can be
+nonzero modulo $s$. Indeed their binary subset sums omit a
+residue, while adjoining $\{0,d_i\}$ for each nonzero direction
+raises the cardinality of the sumset by at least one until it
+reaches $s$, by Cauchy--Davenport. Hence for every $w\le z$
+at least $r-\sum_{s\le w,\ s\ {\rm prime}}(s-2)$ directions
+are divisible by the entire primorial through $w$. Taking
+$w=b\sqrt{r\log r}$ for fixed $0<b<1$ gives a subcube of
+dimension at least $(1-b^2-o(1))r$ with all directions
+divisible by this same primorial. The modular bound is
+\texttt{CubesCongruences687.nonzero\_directions}. These
+structures are necessary for a cover; the counting argument
+does not rule them out.

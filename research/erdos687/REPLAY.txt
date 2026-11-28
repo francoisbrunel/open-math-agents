@@ -1140,3 +1140,13 @@ Additional two-sided interval information and the counting threshold
   early zero residues for every assignment at H=k^20, x=k^12. The
   semiprime_slack and semiprime_margin theorems in QuotientsExterieurs687
   check the constants for the H^(9/5) distant-origin example on paper.
+
+  Compile MotifCommun687, EcartCommun687 and DoublementCube687 in that
+  order; CubesCongruences687 imports Mathlib directly. cover_pattern
+  extracts the same offsets in multiple cells with one designated owner
+  per vertex. anchor_pairs extracts injective, disjoint pairs with a
+  common normalized displacement. double_copy and double_card verify
+  the affine cube step, and nonzero_directions bounds the number of
+  nonzero directions at each omitted prime residue. The asymptotic
+  counts for maximizing assignments and the iterated power-scale cube
+  bounds are deduced in couverture_par_echelles_687.tex.
