@@ -2911,3 +2911,49 @@ than $1/50$ in the dyadic reduction. These choices leave strict
 slack in both constraints. Then
 $G=50(f(101/4)-f(25))$; no numerical rounding of this small
 positive difference is required.
+
+\paragraph{An unconditional constraint on every maximizing assignment.}
+There are absolute $\theta>1/4$ and $c_0>0$ with the following property.
+Take any full cover of $[1,H]$ through $x\le H/6$, and any integer
+$b\in[1,H]$. Its changed rows necessarily satisfy
+\[
+  \sum_{\substack{H^\theta<p\le x\\a_p\not\equiv b\ (p)}}
+    \frac1p\left(\frac{\log H}{\log(2H/p)}\right)^2\ge c_0
+  \qquad (H\text{ sufficiently large}).
+\]
+In particular the assertion applies simultaneously to all local
+centers in every assignment attaining $Y(x)$ for large $x$: the
+lower bound of Ford--Green--Konyagin--Maynard--Tao implies
+$Y(x)/x\to\infty$ (\emph{Long gaps between primes}, Section 3,
+\url{https://arxiv.org/abs/1412.5029}).
+
+To see the weighted bound, take the long side of $b$, and use
+$n=b\pm gq$ with $g=1$ or $2$ as prescribed by parity and
+$H/5<q<2H/9$ prime. Then $q>x$ and $gq$ fits that side.
+Impose one forbidden nonzero class on $q$ for every odd prime
+through $H^\theta$, using a fictitious nonzero class if the row is
+aligned. Choose $1/4<\theta<1/4+\epsilon_0$ so the fixed change
+from $H$ to $H/5$ in the prime-interval theorem is harmless.
+At least $cH/(\log H)^2$ witnesses remain. A changed $p>H^\theta$
+specifies one progression of candidate primes of length $O(H/p)$.
+On its index interval, every odd prime
+$s\le(H/p)^a$ excludes two distinct classes: the nonprime
+condition $q\equiv0$ and the forbidden nonzero class already imposed.
+Here $a>0$ is a sufficiently small absolute constant, so $s<p$ and
+all these classes were imposed. The upper sieve in dimension two
+gives $O((H/p)/(\log(2H/p))^2)$ surviving indices. In detail take
+level $(H/p)^{1/4}$, with $1/(4a)$ sufficiently large; the
+rounding errors sum to $O((H/p)^{1/4}(\log(2H/p))^{O(1)})$
+and are absorbed when $H/p$ is large. Bounded lengths use the
+trivial count. The prime 2 may be omitted throughout this upper
+sieve. Comparing total charge to the stock proves the formula.
+
+This also forces polynomially many changed large primes. Choose
+$e>0$ small relative to $c_0,\theta$. The full band
+$(H^\theta,H^{\theta+2e}]$ contributes at most
+$(1-\theta-2e)^{-2}\log((\theta+2e)/\theta)+o(1)<c_0/2$.
+If at most $H^{\theta+e}$ changed primes remained above that band,
+their weighted sum would be $O(H^{-e}(\log H)^2)=o(1)$, impossible.
+Thus every such center differs from the assignments at more than
+$H^{\theta+e}$ primes exceeding $H^{\theta+2e}$. These are
+necessary conditions on completely unrestricted covers.

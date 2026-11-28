@@ -1107,3 +1107,11 @@ Additional two-sided interval information and the counting threshold
   finite short-interval late_budget. SeuilPuissance687 checks the integral,
   the threshold, the explicit prefix margin and the case alpha=5/3,
   eta=5/12. All named results passed the native Lean 4.34.1 axiom audit.
+
+  GainQuart687 imports the upstream WeightFutureIntegrals module.
+  Its gain_pos, cancellation and beyond_quarter audit the strict analytic
+  margin of the two-level linear sieve. The application of prime
+  distribution estimates and the resulting necessary discrepancy bound
+  for every maximizing assignment are written in the last sections of
+  couverture_par_echelles_687.tex. Those applications are not part
+  of this kernel check.
