@@ -847,6 +847,48 @@ logarithmes se vérifient par les huit premiers termes de
 $2\sum_{j\ge0}z^{2j+1}/(2j+1)$, avec $z=(t-1)/(t+1)$ pour
 $\log t$, et une queue majorée géométriquement.
 
+\paragraph{Optimisation du seuil de l'arbre continu.}
+Le calcul des trois dernières coordonnées vaut aussi sur $[1,h]$
+avec $1\le h\le3$, pour la règle
+$r-x\ge\max(2x,x+h)$ et le décalage $r=\log_w J+h-a_\star$.
+Dans la variable $y=r/h-1$, le premier rejet se produit pour
+$A'/h\le y<A_m/h$. Pour $m=2$ il faut maintenant $A'=h$.
+La monotonie au sein d'une parité vient de
+$x_{m-1}+2x_m-x_{m-2}\ge3-h\ge0$; pour $m=2$ elle vient de
+$x_1+2x_2\ge3\ge h$. Les mêmes moments de préfixe sont donnés
+par $M_0=h/a$, $M_1=M_0(h-a)$,
+$M_2=M_0((h-a)^2+(h^2-a^2)/2)$ et
+$M_*=(h/a-a/h)/2$. Le polynôme normalisé se compare à $1$,
+donc sa valeur de plein produit reste $I_{\rm full}=8/3$.
+Chaque fenêtre contribue
+\[
+ \frac1{x_m}\left(\frac{A_m^3-(A')^3}{3h^2}
+             -\boldsymbol 1_{2\mid m}(A_m-A')\right)
+ \prod_j dx_j/x_j .
+\]
+L'intégration symbolique des trois groupes $m=1$, $m=2$, $m\ge3$
+donne
+\[
+ I(h)=\frac{11}{12h}+2-\frac h4
+              -\frac32 h\log h+\frac h2(\log h)^2 .
+\]
+Le fichier \texttt{frontiere\_variable\_687.py} reproduit les
+coefficients rationnels, en conservant $h$ symbolique.
+Dans le calcul de référence seul, $r=h(y+1)$ donne au terme de
+renouvellement le facteur $hI(h)/M_g$, et la longueur
+$z^2/(\log z)^\kappa$ donne à la racine le décalage
+$h-\kappa-a_\star+o(1)$. Le seuil critique prévu par cet arbre
+est donc $K(h)=h+hI(h)/M_g-a_\star$. Les dérivées satisfont
+\[
+ M_gK'(h)=M_g+2+h((\log h)^2-2\log h-2),\qquad
+ M_gK''(h)=(\log h)^2-4<0 .
+\]
+Le maximum sur $[1,3]$ est unique, vers $h=2.219$, avec
+$K(h)\simeq2.16535$ pour $a_\star=0.01$.
+Pour utiliser ce seuil dans une borne sur $Y$, il faudrait encore
+transférer à la nouvelle règle les erreurs arithmétiques après arrêt
+des sections 7 à 11 de la source.
+
 \paragraph{Profils rationnels à dénominateur variable.}
 Posons $H=z^2$. Un profil de petites classes est ici associé à la
 forme primitive $qn+b$, avec $q\ge1$, $0\le b\le CqH$ et
@@ -1013,6 +1055,75 @@ décalage non nul. La même preuve marche en testant
 $p_0-r_p\in[1,p_0-1]$. Les deux déclarations
 \texttt{PetitsDecalages687.witness} et \texttt{adjacent}
 ont été vérifiées par Lean 4.34.1.
+
+\paragraph{Une distance uniforme sans hypothèse sur la somme des défauts.}
+La note publique 142421 de \texttt{officialhelsing} sur le tableau
+Left to Solve de 687(i) traite $q=1$, $x=H^{3/5}$ et un premier
+seuil $H^{1/2}$, en conservant le même produit de crible dans le
+stock et dans le coût d'une classe. Cette idée donne le critère
+suivant dans toute la plage de puissances, avec dénominateur variable.
+Fixons $\epsilon,\eta>0$, $A,C<\infty$. Pour $x\le H^{1-\epsilon}$,
+$q\le(\log H)^A$, $(q,b)=1$, $|b|\le CqH$, une couverture complète
+impose, pour un $\delta>0$ fixé assez petit et $H$ assez grand,
+\[
+ \sum_{\substack{H^\delta<p\le x,\ p\nmid 2q\\
+                  qa_p+b\not\equiv0\bmod p}}
+ \frac{\log H}{(p-1)\log(H/p)}\ge \frac12-\eta .
+\]
+En particulier la somme non pondérée des $1/(p-1)$ sur ces mêmes
+défauts dépasse $\epsilon(1/2-\eta)$, sans supposer bornée la
+somme sur les défauts antérieurs.
+
+Reprenons le segment signé et le choix $g\in\{1,2\}$ ci-dessous.
+Dans la variable première $\ell=|qn+b|/g$, son intervalle a
+longueur $L\asymp_C qH$ et ses valeurs sont $\asymp_C qH$.
+Les restrictions aux diviseurs de $q$ donnent $\varphi(R)$ classes
+premières à $K=qR$, avec $R=\operatorname{rad}(q)$.
+Soit $P$ l'ensemble des petits défauts impairs premiers à $q$,
+jusqu'à $H^\delta$, et $V=\prod_{l\in P}(1-1/(l-1))$.
+Bombieri--Vinogradov et le lemme fondamental inférieur de dimension
+un donnent, pour toute erreur fixée $\xi>0$, au moins
+$(1-\xi)LV/(q\log H)$ premiers témoins après ces restrictions.
+En effet chaque intersection en $e$ carré libre donne une classe
+supplémentaire modulo $e$ pour chacune des classes modulo $K$.
+Prendre le niveau $H^{1/3}$ et $\delta$ assez petit. La somme des
+erreurs aux modules $Ke$ est admissible par Bombieri--Vinogradov,
+même après multiplication par $\varphi(R)\le(\log H)^A$.
+Le produit $V\gg1/\log H$ absorbe les erreurs logarithmiques.
+
+Pour un défaut restant $p$ et une classe initiale modulo $K$, les
+valeurs possibles de $\ell$ forment une progression dont la longueur
+en indices est $J=L/(Kp)+O(1)\gg H^\epsilon/(\log H)^A$.
+Posons $N=Kp\prod_{l\in P}l$ et $U=\lfloor J^{(1-\xi)/2}\rfloor$.
+Majorons l'indicatrice des premiers par le carré des poids supérieurs
+de Selberg, de support $d\le U$, $(d,N)=1$, $|\lambda_d|\le1$.
+Sa moyenne principale est $J/G_N(U)$, où
+$G_N(U)=\sum_{d\le U,\,(d,N)=1}\mu^2(d)/\varphi(d)$.
+Sur chacune des $2^{\omega(e)}$ classes décrivant les conditions
+$\ell\equiv0$ ou $\sigma g^{-1}(qa_l+b)\bmod l$ pour $l\mid e$,
+$e$ porté par $P$, cette moyenne devient $J/(eG_N(U))$ avec
+erreur $O(U^2)$. Cela suit en développant le carré, puisque
+$(e,[d_1,d_2])=1$ et le reste de comptage d'une progression est $O(1)$.
+Appliquer le lemme fondamental supérieur de dimension deux à cette
+mesure positive, de niveau $H^{\epsilon\xi/4}$, en diminuant
+$\delta$ en fonction de $\epsilon,\xi$. Les erreurs sommées sont
+$O(U^2H^{\epsilon\xi/4}\log H)=o(J/(\log H)^{10})$.
+Le résultat est au plus
+$(1+\xi)J\prod_{l\in P}(1-2/l)/G_N(U)$ plus cette erreur.
+
+On a $G_N(U)\ge\log U\prod_{l\mid N}(1-1/l)$: dans la somme
+harmonique jusqu'à $U$, isoler d'abord la partie portée par $N$,
+puis regrouper les entiers restants suivant leur radical.
+Ainsi les facteurs sur $P$ donnent exactement $V$ dans la
+majoration. Après sommation sur les $\varphi(R)$ classes,
+le coût de $p$ est au plus
+\[
+ (2+O(\xi)+o(1))\frac{LV}{q(p-1)\log(H/p)} .
+\]
+Ici $\varphi(R)/\varphi(K)=1/q$ et
+$\log J=\log(H/p)+O_A(\log\log H)$ uniformément. Tous les témoins
+doivent être touchés par un de ces $p$. La comparaison avec leur
+minorant et le choix final de $\xi$ donnent l'inégalité.
 
 \paragraph{Dénominateurs polynomiaux et erreurs de produit limité.}
 Soient $H\ge16x$, $(q,b)=1$, $|b|\le CqH$, et $R=\operatorname{rad}(q)$.
