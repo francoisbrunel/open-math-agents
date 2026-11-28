@@ -924,7 +924,47 @@ this is asymptotic to $2(b-a)^d/(d!a^d(2-da))$. For example, at
 $a=2/5$, $b=9/20$ we have $d=3$ and
 $G_3\ge(5/12)\log^3(9/8)>(5/12)(2/17)^3>1/1500$.
 Thus eventually at least $H/(1500\log x)$ positions must avoid the first
-cutoff and hit exactly three primes in this band.
+cutoff and hit exactly three primes in this band. There is a conditional
+attainability check on the whole calculation. Under the hypothesis of
+infinitely many Siegel zeros in Granville's Corollary 1, its lower-sieve
+example at parameter $2$ gives actual translated intervals of length
+$x^2$ with $o(x^2/\log x)$ holes. Their residue classes therefore
+exhibit all the preceding band laws. An unconditional contradiction
+applying even to that many holes would also exclude the exceptional
+zeros in that corollary. Requiring full coverage, or quantitatively
+fewer holes, retains information absent from these limiting laws.
+See \href{https://arxiv.org/pdf/2010.01211}{Granville, Corollary 1}.
+
+There is a quantitative version that retains the number of holes.
+Let $\log H/\log x\to\theta$ for fixed $1<\theta\le2$, let $R$
+be the number of holes, and take
+$\theta/(2k+2)\le a<b<\theta/(2k)$, with $b<1$ and $a<\theta/2$.
+For $2\le j\le2k$ replace $2$ by $\theta$ in $E_P$ and in the
+integrals $T_j$. The sum of the oriented discrepancies at any one
+depth, in units $H/\log x$, is at most
+\[
+ \frac{R\log x}{H}+\frac2\theta\log\frac1{\theta-1}+o(1).
+\]
+The same estimate holds at the first depth by restriction to the
+band. Indeed use the formal continuation
+$e^{-\gamma}f_{\rm ext}(s)=2\log(s-1)/s$ at the root for $1<s<2$.
+For a first prime of exponent $t$ with $(\theta-t)/t<1$ the
+required upper envelope is $2/(\theta-t)$: sieve only to the square
+root of the progression length, where the linear upper sieve gives
+this constant. Thus the root delay identity still integrates exactly,
+since $e^{-\gamma}F(u)=2/u$ throughout the extra range $0<u<1$.
+Below the band root all the previous derivative checks hold with
+$\theta$ replacing $2$. Each split allocates the parent's discrepancy
+among a residual term and its children; there is no multiplier on
+the inherited error. In particular,
+\[
+ \frac{\log x}{H}\sum_{n\in S_a:\,m(n)\ge2k}
+       \binom{m(n)-1}{2k-1}
+ \ \le\ \frac{R\log x}{H}+\frac2\theta\log\frac1{\theta-1}+o(1).
+\]
+More generally one may sum discrepancies over disjoint branches
+stopped at different depths up to $2k$, with the same bound,
+by successively replacing the children by their parent.
 
 \paragraph{A uniform estimate at the transition.}
 There is a direct lower estimate when the split moves with the
