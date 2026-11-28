@@ -1707,11 +1707,316 @@ parameters. The arithmetic in \texttt{cout\_paquets\_687.py}
 uses exact fractions and counts ordered conflicts once, including
 when packets share both a label and a position.
 
+\paragraph{An unconditional matching between two bands of primes.}
+Fix positive constants $a,b,h$ with $b-a>h$. Take primes in the
+three dilated intervals
+\[
+ I=x[a,a+h],\qquad K=x[b,b+h],\qquad
+ P=x[(b-a-h)/2,(b-a+h)/2].
+\]
+There is a matching of $(1-o(1))hx/\log x$ triples $(u,v,p)$
+with $u\in I$, $v\in K$, $p\in P$ all prime and $v-u=2p$.
+Each prime in each of the three specified parts is used at most
+once. In the application the two target bands are above $x$ and
+the label band is below $x$.
+
+Here are the details of the moment estimates. Put $L=\log x$,
+$N=hx/L$, $s_0=x(a+b+h)/2$. Retain only triples with
+$|u+p-s_0|\le\eta hx$, where $\eta>0$ is fixed and small.
+For each fixed anchor in one of the three parts, let its envelope
+degree count the same triples without enforcing the other two
+interval restrictions, but retaining the strip condition and
+primality. All relevant numbers remain between fixed positive
+multiples of $x$ for sufficiently small $\eta$. Set
+\[
+ B=2\prod_{\ell>2,\ \ell\ {\rm prime}}
+ \frac{\ell(\ell-2)}{(\ell-1)^2},\qquad D=B(2\eta hx)/L^2 .
+\]
+In each part the sum of the envelope degrees is $(1+o(1))ND$
+and the sum of their squares is $(1+o(1))ND^2$. Apply the
+finite-complexity linear-forms theorem in primes, first to
+$(u,p,u+2p)$ and then to two copies sharing only their anchor.
+In coordinates consisting of the anchor and one free variable
+per copy, each free interval has length $2\eta hx$. These
+coordinates are integral with unit determinant (use $p$ as free
+variable when $u$ or $v$ is fixed, and $u$ when $p$ is fixed).
+The integration regions are convex and the finitely many linear
+forms have pairwise nonproportional linear parts. Logarithmic
+weights can be removed since every form is comparable to $x$;
+prime powers and the diagonals contribute negligible errors.
+At an odd $\ell$, after fixing any nonzero anchor, the free
+variable has $\ell-2$ allowed values. At 2 it has one. The local
+factor is therefore the displayed factor of $B$ for one copy
+and its square for two copies, by conditioning on the nonzero
+anchor. This computes the two moments for each part. The
+finite-complexity results used here are Green--Tao,
+\url{https://annals.math.princeton.edu/2010/171-3/p08}, and
+Green--Tao--Ziegler, \url{https://arxiv.org/abs/1009.3998}.
+
+The sum of squared deviations of envelope degrees from $D$ in
+each part is $o(ND^2)$ by the prime number theorem. Removing all
+edges incident to an envelope degree greater than $(1+\eta)D$
+costs $o(ND)$ edges by Cauchy--Schwarz. Before removal, at least
+$(1-4\eta+o(1))ND$ edges satisfy all three interval constraints:
+restrict the first anchor $u$ to distance at least $2\eta hx$ from
+the endpoints of $I$. Then its entire strip is valid, since
+$p=s_0-u+O(\eta hx)$ and $v=2s_0-u+O(2\eta hx)$, and the same
+first-moment calculation applies on this shorter interval.
+The hypergraph is linear (two vertices from distinct parts
+determine the third); Kahn's theorem now partitions the remaining
+edges into at most $(1+o(1))(1+\eta)D$ matchings. Letting first
+$x\to\infty$ and then $\eta\downarrow0$ proves the assertion.
+
+For example fix $0<\alpha<1/3$ and $1-\alpha<c<2-4\alpha$.
+For all sufficiently large $x$, every integer in $(x,(1+c)x]$
+can be covered with the rows through $\alpha x$ all prescribed to
+be zero. Indeed, composites have a prime factor below $\alpha x$.
+Choose $c-1+\alpha<h<c/2-\alpha$ and take the left and right
+bands of length $hx$ within this interval. Their label band is
+$x[(c-2h)/2,c/2]\subset(\alpha x,x)$. The matching saves
+$(h-o(1))x/L$ rows on the prime positions. The remaining primes
+in the interval can be assigned individually, since the initial
+number of prime targets minus the savings is
+$(c-h+o(1))x/L<(1-\alpha+o(1))x/L$, the available budget.
+The prescribed zero classes refer to these untranslated interval
+coordinates. Translating gives an ordinary cover. The conclusion
+is linear in $x$ and gives additional control over the residues;
+it does not improve the known unrestricted lower order for $Y$.
+
+\paragraph{Exact order and leading constant for a prescribed zero prefix.}
+Let $H_\alpha(x)$ be the greatest $J$ for which $(x,x+J]$ can be
+covered by primes through $x$, with zero prescribed at every
+prime through $\alpha x$. Here $x$ is a positive integer and
+$\alpha$ is fixed. The preceding matching and elementary upper
+bounds give the limit
+\[
+ \lim_{x\to\infty}H_\alpha(x)/x =
+ \begin{cases}
+   2-4\alpha,&1/5\le\alpha\le1/3,\\
+   1-\alpha,&1/3\le\alpha<1 .
+ \end{cases}
+\]
+For the singleton lower bound, all composites in any fixed linear
+interval above $x$ have a factor below $\alpha x$ for large $x$.
+There are $(c+o(1))x/L$ prime targets for length $\lfloor cx\rfloor$
+and $(1-\alpha+o(1))x/L$ unused primes. The matching just proved
+gives the remaining lower bound.
+
+For the upper bound it suffices by monotonicity to test fixed $c$
+arbitrarily close above the asserted limit. For $\alpha>1/3$
+choose $c<2\alpha$: a fresh row cannot cover two prime targets of
+the same parity at distance less than $2p$. For
+$1/5<\alpha\le1/3$ choose $c<6\alpha$ and $c<2$. Every fresh
+row then has at most two prime targets by the wheel at 2 and 3.
+Only $p\le cx/2$ can achieve two. In units of $x/L$ the total
+capacity is at most $1-\alpha+c/2-\alpha+o(1)<c$. At the
+endpoint $\alpha=1/5$ choose $6\alpha<c<8\alpha$. Allow one
+further target on each row with $p\le cx/6$. There are at most
+three targets per row: the first six progression indices allow
+at most two and the last two at most one. Capacity is at most
+$1-3\alpha+2c/3+o(1)<c$. Strict deficits preclude coverage.
+For example, when the first quarter of the cutoff is prescribed
+zero, the maximum such interval has length $(1+o(1))x$.
+The unrestricted $Y(x)$ optimizes those early residues too.
+
+For general fixed $\alpha>0$ the same upper test has a finite
+description at each fixed $c$. Let $d_t$ be the least diameter of
+an admissible $t$-tuple, with $d_1=0$. In a fresh row, progression
+indices of prime targets omit a class at each prime $q\le t$ once
+$x$ is large: $q\ne p$ and all targets are larger than $q$.
+For $q>t$ the omission is automatic. Hence $t$ targets require
+span at least $p d_t$. Counting rows able to supply a first,
+second, and each subsequent target separately gives the necessary
+inequality
+\[
+ c\le (1-\alpha)+\sum_{t\ge2}
+       \bigl(\min(1,c/d_t)-\alpha\bigr)_+ .
+\]
+Only finitely many terms can be positive since $d_t\ge t-1$.
+This count does not assert that the individual maximal loads
+of different primes can be attained simultaneously.
+
+\paragraph{Growth as the prescribed fraction decreases.}
+In the same anchored problem one has, for sufficiently small
+\emph{fixed} $\alpha>0$,
+\[
+ \liminf_{x\to\infty}H_\alpha(x)/x
+               \gg (\log(1/\alpha))^{1/1000}.
+\]
+Here the threshold for $x$ can depend on $\alpha$ without any
+effective control. The following occupancy argument uses only
+fixed systems of linear forms in the limit in $x$.
+
+Fix a large real $c$, put $m=\lceil(c+2)^{1000}\rceil$, and take
+$\alpha\le2^{-m-1}$. In band $j=2,\ldots,m$ put $\sigma=2^{-j}$
+and allow prime labels $\sigma x/2<p\le\sigma x$. Set
+$w=\lfloor c/\sigma\rfloor$, and let $\mathcal H$ be all primes
+in $(w/2,w]$, of size $k\ge w/(5\log w)$ for sufficiently large
+$c$. This tuple is admissible: for primes at most $k$ it omits
+zero, and larger primes cannot see every residue. For each label
+$p$ list the integer anchors $u\in[(1-c)x,(1+c)x]$ for which all
+$|u+h p|$, $h\in\mathcal H$, are prime. A chosen anchor uses the
+single residue $u\bmod p$. Signed prime values only enlarge the
+auxiliary list of allowed anchors; the targets to be covered are
+the positive primes $q\in(x,(1+c)x]$. For every such $q$ and
+every slot $h$, $u=q-hp$ lies in the anchor range.
+
+Let $B_j>0$ be the singular product for the homogeneous forms
+$p,(u+h p)_{h\in\mathcal H}$. Each local factor is positive
+by admissibility at nonzero $p$, and away from the finitely many
+primes dividing a difference of offsets it is $1+O_k(1/\ell^2)$.
+Write $D_P=B_j(2cx)/L^k$, $D_Q=B_j(\sigma x/2)/L^k$.
+The anchor count per prime label has mean $(1+o(1))D_P$ and
+variance $o(D_P^2)$. For a fixed slot $h$ the count of labels
+placing a given prime target there has mean $(1+o(1))D_Q$ and
+variance $o(D_Q^2)$ over targets. To verify these assertions apply
+the same first- and second-moment linear-forms calculation as in
+the two-band argument. On sharing a prime anchor, the other
+variables in the two copies are independent locally conditional
+on the shared nonzero value. The conditional count is constant
+on nonzero values by scaling, so the normalized local factor for
+the double system is exactly the square of that for a single
+copy. The two free variables range independently in the same
+interval. All linear parts are pairwise nonproportional after the
+one shared form is recorded just once. For a fixed target slot
+use coordinates $q,p,p'$ with other forms
+$q+(h'-h)p$ and $q+(h'-h)p'$ for $h'\ne h$.
+Split at the finitely many sign hyperplanes for the absolute
+values before applying the theorem. In dimension $d$ the points
+with a form of magnitude below $x/L^A$ are $O(x^d/L^A+x^{d-1})$;
+take $A$ larger than twice the fixed total number of forms so that
+removing the logarithmic weights is legitimate also across zero.
+
+Ignore labels having more than $2D_P$ anchors and skip labels
+with no anchors. By the variance estimate the former account for
+$o((x/L)D_P)$ incidences, counting anchors once per label. For
+each slot these deletions lose $o((x/L)D_Q)$ target incidences,
+since $D_P/D_Q$ is fixed in the $x$ limit. Thus, for all but
+$o(x/L)$ prime targets, at least $D_Q/2$ placements remain at
+every slot in every band. There are only finitely many bands
+and slots for fixed $c$. Independently at each remaining label
+select an anchor uniformly from its list. At a given label the
+anchors placing one target in different slots are distinct.
+Consequently the sum of the probabilities of hitting a
+nonexceptional target in this band is at least
+$kD_Q/(4D_P)=k\sigma/(16c)\ge1/(200\log(c/\sigma))$.
+The probability of avoiding all labels in all bands is at most
+the exponential of minus the sum of these lower bounds. Since
+\[
+ \sum_{j=2}^m\frac1{200(\log c+j\log2)}>\log(8c)
+\]
+for large $c$, the expected number of residual prime targets is
+at most $(1/8+o(1))x/L$. The primes in $(x/2,x]$ suffice to
+finish some realization singly. Zero classes through $\alpha x$
+already cover the composites. This proves the assertion by taking
+$c$ a sufficiently small absolute multiple of
+$(\log(1/\alpha))^{1/1000}$. It gives no rate for a fraction
+$\alpha=\alpha(x)$ varying with $x$.
+
+Conversely $H_\alpha(x)=O_\alpha(x)$ for every fixed
+$0<\alpha<1$. For a small fixed $\alpha$, one may use
+$\limsup H_\alpha(x)/x\le\alpha^{-600}$.
+Indeed, take $c=\alpha^{-600}$. In a row at $p\in(\alpha x,x]$
+there are at most $h=\lceil cx/p\rceil+1$ consecutive progression
+indices in the target interval. Their prime-producing subset
+omits a class at every prime through $h$ for all sufficiently
+large $x$. The finite upper sieve
+\texttt{CribleTransfert687.index\_upper} bounds its cardinality
+by $255(1+h/\log h)\le 300(cx/p)/\log c$, uniformly for $c$
+sufficiently large. Summing over $p$ and using the prime number
+theorem on this fixed macroscopic range gives capacity at most
+$(300c\log(1/\alpha)/\log c+o(1))x/L=(c/2+o(1))x/L$.
+The interval contains $(c+o(1))x/L$ prime targets. For $\alpha$
+bounded away from zero use monotonicity in the prescribed prefix;
+the singleton construction supplies the opposite linear bound.
+
+\paragraph{Excluding a range of origins from the unrestricted maximum.}
+For an arbitrary origin $T$ use $(T,T+J]$ in the definition of
+the anchored cover. Optimizing over $0\le T<\prod_{p\le\alpha x}p$
+recovers exactly the original coverage question. Given initial
+residues $a_p$ on $[1,J]$, take $T\equiv-a_p\bmod p$ at every
+early prime and translate all rows by $T$. Conversely subtract
+the common shift from the residues of an anchored cover.
+
+For every fixed $0<\alpha<1$, $\epsilon>0$ and all large $x$,
+no origin $0\le T\le x^{30/17-\epsilon}$ allows more than
+$O_{\alpha,\epsilon}(x)$ positions with this zero prefix. To see
+this, test length $cx$ with a sufficiently large fixed $c$.
+For $T\le cx$ the prime number theorem on compact dilated intervals
+(or a finite grid and monotonicity) supplies
+$(c-\alpha+o(1))x/L$ as a lower bound for prime targets above
+$\alpha x$. For $cx<T\le x^{30/17-\epsilon}$ the short-interval
+prime number theorem of Guth and Maynard gives
+$(1+o(1))cx/\log T\ge(1/2-o(1))cx/L$ uniformly: the length
+exceeds $T^{17/30+\delta}$ for a fixed $\delta>0$ in the
+nonempty range. See \url{https://annals.math.princeton.edu/2026/203-2/p06}.
+The row capacity estimate used above applies to these prime targets
+at any origin, since every prime target exceeds the bounded
+progression length and hence all its sieving moduli. Taking
+$300\log(1/\alpha)/\log c<1/4$ suffices. Since $Y(x)/x\to\infty$
+by the Rankin lower bound, any representative origin achieving the
+unrestricted maximum must eventually exceed $x^{30/17-\epsilon}$.
+This still leaves most origins of the early primorial uncontrolled.
+
+In fact one can determine the typical leading constant for a
+macroscopic prefix. Choose $T$ uniformly in one early primorial
+period, let $\rho=\prod_{p\le\alpha x}(1-1/p)$ and let $k$ count
+the fresh primes. The number $U$ of surviving positions in any
+length $J$ has mean $J\rho$ and variance at most $J\rho$ by
+\texttt{Variance687.variance\_bound}. CRT identifies uniform
+origins with uniform independent choices at the early primes.
+By Mertens and the prime number theorem,
+$\rho\sim e^{-\gamma}/L$ and $k\sim(1-\alpha)x/L$.
+For every fixed
+\[
+ \alpha\ge \alpha_0=\frac{e^\gamma}{2+e^\gamma},\qquad \alpha<1,
+ \qquad
+ H_{\alpha,T}(x)/x\ \longrightarrow\ e^\gamma(1-\alpha)
+ \quad\hbox{in probability}.
+\]
+Indeed, for $J\le2\alpha x$ each fresh row can cover at most one
+survivor, and $U\le k$ is exactly the completion criterion.
+For $\alpha>\alpha_0$ the transition $k/\rho$ lies a fixed linear
+distance inside this range. Testing lengths $k/\rho\pm t$ while
+they stay in the range gives failure probabilities
+$O_\alpha(xL/t^2)$ when $t\ge2$, by Chebyshev with integer
+rounding. In particular the centered length is
+$O_{\mathbb P}(\sqrt{xL})$. At equality the lower comparison still
+uses singletons; for $c$ just above $2\alpha_0$ use the capacity
+$k+(c/2-\alpha_0+o(1))x/L$ from the two-target bound. The mean
+$U=(e^{-\gamma}c+o(1))x/L$ exceeds it by a fixed multiple of
+$x/L$, since $e^{-\gamma}>1/2$. Here and above statements about
+the mean are followed by concentration using the variance bound.
+
+For every fixed $0<\alpha<1$ choose a sufficiently large fixed
+$c$ so that the uniform total capacity on $(T,T+cx]$ is less
+than half the mean survivor count $cx\rho$. The same index sieve
+applies to every early survivor: in each fresh row it avoids one
+index class modulo every prime up to its bounded length. For any
+fixed $A>0$ the proportion of origins permitting even this length
+is $O_{\alpha,A}(x^{-A})$. Apply the fixed even central-moment
+bound of Montgomery and Vaughan to the early primorial at length
+$\lfloor cx\rfloor$, where the mean tends to infinity; the
+$2r$th central moment averaged over origins is $O_r((cx\rho)^r)$.
+Markov's inequality with $r>A$ gives the stated bound. This also
+bounds the probability of finding such an origin among any fixed
+polynomial number of uniform trials by the union bound.
+See \url{https://annals.math.princeton.edu/1986/123-2/p04}.
+More generally, if a law $Q$ on the prefix finds such an origin
+with probability bounded below, its relative entropy from the
+uniform law is $\omega(\log x)$. Indeed, for success probability
+$s$ and uniform event probability $e$ the binary relative entropy
+lower bound is $s\log(1/e)-\log 2$. In particular polynomially
+many uniform trials still fail with probability tending to one
+even if one first prescribes arbitrary rows whose moduli have
+product $x^{O(1)}$: conditioning on their values costs at most
+this polynomial factor. Fresh rows continue to be fully adaptive.
+
 \paragraph{Finite check at $x=1223$.}
 Starting from the recorded cover of $5247$ positions, the exact
 bounded-change search in \texttt{echanges\_courts\_687.py} tests
 the three translations placing it inside $[1,5249]$. No extension
-exists within four changed residues of any of these three choices.
+exists within five changed residues of any of these three choices.
 At each step one may branch on the new owner of an uncovered point.
 Alternatively, if $h$ holes exceed the $b$ available moves, a new
 row must contain at least $\lceil h/b\rceil$ current holes. Branch

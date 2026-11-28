@@ -992,3 +992,20 @@ Additional two-sided interval information and the counting threshold
   used for unequal positive clock rates. Native Lean 4.34.1 audits both
   with only propext, Classical.choice and Quot.sound. The distribution
   of the winning clock and the small-codegree application are on paper.
+  The exact local extension search also exhausts --changes 5 for all
+  three translations. Independent full assignment enumeration checked
+  4200 small decisions of the final search. The finite packet moments
+  were compared with direct enumeration of the six random outcomes in
+  44 configurations using unequal clock rates.
+  The two-band prime matching, the exact anchored-prefix limiting
+  constant for 1/5 <= alpha < 1, and the small-alpha growth bounds
+  are derived in couverture_par_echelles_687.tex. The linear-forms
+  theorem and hypergraph edge coloring are used on paper.
+  After PaquetsFinaux687 compile BandesPremieres687; after
+  PetitesFibres687 compile CapaciteBandes687. After InverseNatif687
+  compile OriginePrefixe687 independently. Native Lean 4.34.1 audits
+  BandesPremieres687.anchored and .lower_of_interval,
+  CapaciteBandes687.three_bound and .thresholds, and
+  OriginePrefixe687.phases with only propext, Classical.choice and
+  Quot.sound. The last equivalence recovers the exact unrestricted
+  finite coverage question when all early primorial phases are allowed.
