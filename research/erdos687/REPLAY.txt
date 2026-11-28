@@ -1041,3 +1041,12 @@ Additional two-sided interval information and the counting threshold
   M <= 35000000/19647771 by a nonnegative square. ConstanteEuler687
   certifies exp(gamma) < 891/500. All these results were checked with
   Lean 4.34.1 and propext, Classical.choice and Quot.sound.
+
+  Compile BorneMasse687 after these modules and SurplusLibre687.
+  BorneMasse687.cost_bound proves C <= 4.56963 and BorneMasse687.upper
+  gives the exponent 2.15727 for arbitrary residues. The native kernel
+  audit of BorneMasse687.upper lists propext, Classical.choice and
+  Quot.sound. This estimate does not depend on the classical identity
+  M = exp(gamma). A fixed-power comparison with z = x^theta at the
+  end of the paper explains the limitation of summing the individual
+  upper-sieve estimates over the added primes.

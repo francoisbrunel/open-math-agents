@@ -2181,3 +2181,24 @@ Here the generating function converges absolutely at $z=1$.
 Since $H_n-\log n\to\gamma$, this proves $M=e^\gamma$
 and the stated exact cost. Each finite $n$ also gives an explicit
 two-sided enclosure for $M$.
+
+The cost calculation also quantifies the limitation of the present
+stock comparison. Let $z=x^\theta$, $1/2<\theta<1$ fixed, and
+$H=\lfloor z^2/(\log z)^2\rfloor$. The single-progression
+upper-sieve benchmark summed over the fresh primes has size
+\[
+ \sum_{z<p\le x}\frac{2H}{p\log(H/p)}
+ \sim \frac{H}{\theta\log x}\log\frac{1}{2\theta-1}.
+\]
+Indeed $\log(H/p)/\log x=2\theta-t+o(1)$ uniformly for
+$t=\log p/\log x\in[\theta,1]$. Mertens' theorem and partial
+summation give the limiting integral
+$2\int_\theta^1dt/(t(2\theta-t))$ after normalization by
+$H/\log x$. By contrast the certified source stock has order
+$H\log\log z/(\log z)^2$. For each fixed $\theta$ in this range
+the ratio of the benchmark to this stock tends to infinity.
+Thus optimizing the two constant coefficients of this particular
+comparison cannot by itself yield a fixed power saving in $x$.
+The computation concerns a sum of separate upper bounds; deciding
+how many \emph{distinct} survivors the fresh primes can actually
+cover is a different estimate.
