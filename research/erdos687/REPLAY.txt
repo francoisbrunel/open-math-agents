@@ -873,3 +873,16 @@ Additional two-sided interval information and the counting threshold
   the two-moment analysis of their residue classes are paper proofs in
   compter_687.tex. Their uses of prime distribution and concentration
   extend beyond the finite and local statements checked above.
+
+  On the native 4.34.1 tree, compile ProgressionParametree687 then
+  BorneProgression687 for the logarithmic exponent 2.117. On the
+  analytic branch compile SommeParite687 then CoefficientExact687:
+  its coefficient theorem evaluates the signed loss coefficient as
+  47/24 - 3 log(2) + log(2)^2. Combining those branches,
+  BorneCoefficientExact687.upper gives exponent 2.124. All four
+  kernel audit outputs list only propext, Classical.choice and
+  Quot.sound. MarquesLocales687.equicard proves the local unit
+  symmetry used by the two-moment sieve; PopulationApresCrible687
+  proves the finite generating-function inequality for a surviving
+  class. Both have the same axiom audit. The asymptotic theorem for
+  typical classes after the entire tilt is proved in compter_687.tex.

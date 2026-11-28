@@ -2938,6 +2938,53 @@ number of survivors is concentrated around $A_W N_a$, completing
 the incidence assertion. This supply concerns medium prime colors;
 its many choices do not multiply the number of usable rows per color.
 
+There is a saturation point when more colors are reserved. For any
+fixed $1\le D\le99$, stop the tilt at $x/L^D$ and let
+$P=(x/L^D,x]\cap\mathbb P$. Under the same typical-fiber
+restriction the maximum post-tilt coverage is now
+$(1+o(1))N_a\log L/L$, independently of $D$, with probability
+tending to one. The lower bound follows by using any fixed
+$\alpha<1$ from the preceding proof, then taking $\alpha\uparrow1$;
+stopping the tilt earlier changes $A_W$ by a relative $o(1)$.
+One may choose the tolerances tending to zero sufficiently slowly
+by diagonalization. For the upper bound the raw population bound
+already suffices for $p>x/L$.
+
+For $p\le x/L$ one has a stronger simultaneous estimate even for
+arbitrarily atypical raw fibers. Write $Z_{p,r}$ for their surviving
+population. Two distinct members differ by $hp$ with
+$|h|\le H/p<W$ also at $D=99$. At any tilted prime they have
+distinct nonzero residues. For any $j$ prescribed vertices the
+probability they all survive is at most $A_W^j$, since
+$1-jb_s\le(1-b_s)^j$ for the common nonzero hit probability $b_s$.
+Expanding $(1+v)^{Z_{p,r}}$ therefore gives conditional expectation
+at most $\exp(v A_W z_{p,r})$ given the initial assignment.
+Take $v=(\log L)^{-1/2}$ and apply exponential Markov and a union
+bound over at most $x^2$ fibers. With probability tending to one,
+simultaneously
+\[
+     Z_{p,r}\le(1+O(v)) A_W z_{p,r}+4L/v .
+\]
+Indeed $(1+O(v))$ may be chosen as $v/\log(1+v)$.
+The additive terms for all colors $p\le x/L$ sum to
+$O(x/(Lv))=o(N_a\log L/L)$. On typical fibers the sum of the
+first terms is $O_D(A_W N_a\log L/L)=o(N_a\log L/L)$.
+This proves saturation even when all redundant colors down to
+$X/W$ are kept.
+
+In particular, with no typicality constraint, if every selected
+row had $z_{p,r_p}\le R u_p$, the two estimates just proved would
+bound coverage by $(1+o(1))R N_a\log L/L+o(N_a\log L/L)$
+uniformly in $R\ge1$. Complete coverage up to $O(x/L)$ would
+therefore require
+\[
+        \max_{p\in P} z_{p,r_p}/u_p
+                   \ge (1-o(1))\,100 e^\gamma t
+\]
+for every fixed $1\le D\le99$. This stronger threshold follows
+from the loss of population in the smaller colors after the tilt.
+It concerns the indicated law and fixed-in-advance initial assignment.
+
 \paragraph{Degree available from revealing different prefixes for different colors.}
 A scale-dependent exposure changes the degree calculation for this
 mixed layer. Reserve all primes $p\in(x/L^\alpha,x]$, with fixed
