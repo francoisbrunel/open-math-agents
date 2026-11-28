@@ -108,6 +108,15 @@ theorem cost_upper_sharp : costMass ≤ 13*sieveA/9 := by
 theorem cost_upper : costMass ≤ 14*sieveA/9 := by
   linarith [cost_upper_sharp, phiOdd_pos 1, phiOdd_initial (s := 1) (by norm_num)]
 
+/-- Keep the odd contribution separate so that a sharper even estimate
+can be substituted without discarding its saving. -/
+theorem odd_cost_reduced : (∫ s, oddCost s) ≤ sieveA+1-5*sieveA/9 := by
+  have h := integral_mono (oddCost_integrable.add saved_integrable) oddMajor_integrable pointwise
+  change (∫ s, oddCost s + saved s) ≤ ∫ s, oddMajor s at h
+  rw [integral_add oddCost_integrable saved_integrable, saved_integral, oddMajor,
+    integral_indicator measurableSet_Ici, odd_majorant_integral.2] at h
+  linarith
+
 end OAI.Erdos970.CoutRenouvellement687
 #print axioms OAI.Erdos970.CoutRenouvellement687.even_flux
 #print axioms OAI.Erdos970.CoutRenouvellement687.odd_flux

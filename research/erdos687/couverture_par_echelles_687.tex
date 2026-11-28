@@ -1293,3 +1293,203 @@ $e^\gamma<9/5$ gives $M_g<4.877$ and hence
 $2I/M_g-1/100>0.137$. This supplies a short route to
 $Y(x)\ll x^2/(\log x)^{2.137}$ independent of the exact-cost
 calculation in the longer manuscript.
+
+\paragraph{A restriction on adaptive middle-prime algorithms.}
+Random middle rows need not be independent for the following
+obstruction. Take $0<\epsilon<1/2$, $y=x^\epsilon$, $X=xL^{1+c}$
+with $0\le c<1$, and prescribe the rows through $y$. Write $S$
+for the initial survivors in $(x,X]$; the lower linear sieve
+gives $|S|\gg_\epsilon X/L$. Expose the rows for primes
+$y<p\le x/L_2$ in any fixed order. Their laws may depend on
+the entire preceding history. For $n\in S$ write $\theta_p(n)$
+for the conditional probability of choosing its class at $p$.
+Suppose that along every history on which $n$ is still alive,
+the product of the factors $1-\theta_s(n)$ through the current
+step (including its predictable factor) is at least $q_0>0$.
+Then except with probability $\exp(-b_\epsilon q_0^2 yL)$ at
+least $q_0|S|/2$ vertices remain at the end of the middle rows.
+All the final primes can subsequently be optimized and still leave
+$\gg_\epsilon q_0X/L$ if $\log(2L_2)/L_2=o(q_0)$.
+
+Indeed form a martingale by counting each currently live vertex
+with weight equal to the reciprocal of its product of conditional
+survival factors so far. At a step, divide its old weight by
+$1-\theta_p(n)$ before testing the new class. The updated weighted
+count is the sum of these inflated weights less the weight of
+the chosen fiber. Its conditional mean is the old count. The
+increment is the conditional mean fiber weight minus the actual
+fiber weight; its absolute value is at most $F_p/q_0$, where $F_p$
+is a deterministic upper bound for one fiber of $S$. The earlier
+sieved-progression calculation gives $\sum F_p^2\ll_\epsilon
+X^2/(yL^3)$. Azuma's inequality gives the stated probability of
+losing half the original martingale value. Terminal weights are
+at most $1/q_0$. The final rows cost
+$O(X\log(2L_2)/(LL_2))$ by their deterministic capacity.
+For any fixed family of such feedback rules indexed by prefixes
+on common random seeds, the conclusion holds simultaneously in
+all prefixes after a union bound whenever $q_0^2 L\to\infty$;
+this assertion does not take a union over unspecified algorithms.
+
+For example the conditional law may place arbitrarily directed
+bias on the residues of up to $m=o(L_3)$ integer shifts in
+$[-x/2,x/2]$. Allow the shifts themselves to be selected during
+the algorithm provided the number of distinct shifts used along
+each realized path is at most $m$. Assume conditional mass at
+each favored residue is at most $1-\delta$, for a fixed
+$\delta>0$, and at any other residue at most $C/p$ for a fixed
+$C$. Here the pathwise bound on the number of shifts includes
+the menu offered at the current step. For each $n$ and shift $j$
+the nonzero integer $n-j$ has at most $\log(2X)/\log y$ prime
+divisors above $y$. Thus even along a feedback path the product
+for each live vertex is at least
+\[
+   \delta^{m\log(2X)/\log y}\prod_{y<p\le x/L_2}(1-C/p)
+        \ \gg_{\epsilon,C} \exp(-O_{\epsilon,\delta}(m)).
+\]
+Thus one can take $q_0=L_2^{-o(1)}$. It satisfies both requirements on
+$q_0$. In particular a strategy that spreads its large biases
+over a bounded family of neighboring translates while maintaining
+this positive chance to miss each favored residue leaves uncovered
+integers with probability tending to one, even with adaptive switching
+between the translates and complete freedom at the last primes.
+
+At the larger cutoff $y=\lfloor\sqrt H(\log H)^{1+8/125}/10\rfloor$
+the same martingale handles an arbitrary prefix followed by the
+feedback law at \emph{all} remaining primes. Here $y^2>2X$ for
+large $x$, so a single shift can give at most one favored prime
+per vertex. Consequently $q_0\gg_C\delta^m$ and Azuma with the
+square-root initial stock gives at least
+$\gg q_0 H\ell_2/\ell^2$ terminal survivors except with probability
+$\exp(-bq_0^2 y\ell_2^2/\ell)$, where $\ell=\log H$.
+For $0<\delta<1$ this still tends to zero for
+$m\le(1/4-\eta)\ell/|\log\delta|$ and any fixed
+$0<\eta<1/4$. This allows a logarithmically growing menu.
+
+There is a deterministic obstruction to a related construction
+even when an individual favored class is selected with certainty.
+Take $0<\epsilon<1$ fixed, $y=x^\epsilon$, assign zero up to $y$,
+and use either zero or one at each $y<p\le x/L_2$. Then every
+choice of the final classes leaves at least
+$(\rho(1/\epsilon)-o(1))X/L$ uncovered integers. To see this,
+every prime $x<q\le X$ with $P^+(q-1)\le y$ avoids both middle
+classes and the entire prefix. Their number is
+$(\rho(1/\epsilon)+o(1))X/L$ by the fixed-parameter shifted-prime
+Dickman law (equation (1.3) in
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/build/sections/01-introduction.tex}{The Poisson--Dirichlet law for prime predecessors}).
+The threshold $x^\epsilon$ has log ratio $\epsilon+o(1)$ to $X$;
+sandwich it between fixed exponents and use continuity of $\rho$.
+The early capacity of the final rows is $o(X/L)$ as above.
+This deduction uses the cited asymptotic as an external input.
+
+A Bombieri--Vinogradov argument gives a positive constant for
+larger fixed menus with no prime-predecessor distribution input
+if the cutoff is farther to the right. In addition to zero allow
+any $m\ge1$ distinct fixed nonzero integral shifts $j_i$ at the
+middle primes. Suppose $m(1-\epsilon)<1/2$. Choose fixed
+$1-\epsilon<a<b<\min(\epsilon,1/(2m))$. Require a prime
+$d_i\in[X^a,X^b]$ to divide $q-j_i$ for every $i$, with the
+$d_i$ distinct. For large $x$ each $d_i<y$ and the complementary
+factor is also $<y$. Thus no middle class can reach such a prime
+$q$. For every ordered tuple of $d_i$ the CRT prescribes one
+reduced class for $q$ modulo their product $D\le X^{mb}$.
+Bombieri--Vinogradov, counting $X/2<q\le X$, sums the prime-count
+errors to $o(X/L)$ because a modulus has at most $m!$
+representations. The reciprocal-totient sum over the tuples
+tends to $(\log(b/a))^m>0$; diagonals have vanishing weight.
+Each $q$ contributes at most $(2/a)^m$ tuples by factor size.
+Consequently $\gg_{\epsilon,J}X/L$ distinct prime witnesses
+remain, even after freely optimizing all final rows.
+
+The last argument tolerates exceptional early classes, including
+an arbitrary change of parity. Let $D$ be the product of the
+primes up to $y$ whose chosen class is nonzero, and suppose
+$D\le L^{1+c-\eta}$ for some fixed $\eta>0$. Use vertices
+$n=Dq$ with $X/(2D)<q\le X/D$ prime. Then $q>x$ eventually,
+and $n$ survives the prefix: each exceptional prime divides
+$D$, whereas every early zero prime divides neither factor.
+For the middle menu force $d_i\mid Dq-j_i$ with the same
+exponent bands. As $d_i>D$ eventually, the prescribed class
+of $q$ is reduced for every $i$. The modulus range
+$X^{mb}$ is still below the Bombieri--Vinogradov level for
+$X/D$. Both factors of $Dq-j_i$ are at most $y$. This gives
+$\gg_{\epsilon,J} X/(DL)$ distinct witnesses. For each final
+$p$ the witness prime $q$ lies in one residue modulo $p$ if
+the vertex is hit. Sieve the index interval of length
+$h+O(1)$, $h=X/(Dp)\ge L^\eta$, for primality of $q$;
+its uniform upper bound is $O(h/\log h)$. This includes residue
+zero, which has no such prime. Summing over $x/L_2<p\le x$
+costs $O_\eta((X/(DL))\log(2L_2)/L_2)$. Thus a positive
+fraction of the witnesses still survive. For instance arbitrary
+prefix decisions through $(1+c-2\eta)L_2$ are allowed, for
+$0<2\eta<1+c$, if the other early classes are zero.
+
+One can also allow \emph{all} early classes through $w$ to be
+arbitrary, for $\log w=o(L_2^2/\log(2L_2))$, keeping zero
+through $y$ thereafter and the same fixed middle menu with
+$m(1-\epsilon)<1/2$. This includes $w=L^A$ for any fixed
+$A>0$. Put $D=2$ if the early parity class is odd and $D=1$
+otherwise. Let $\mathcal E$ consist of the odd primes $p\le w$
+whose early classes are nonzero, and write
+$V(v)=\prod_{p\in\mathcal E,\ p\le v}(1-1/(p-1))$. There
+remain $\gg_{\epsilon,J} X V(w)/L$ witnesses $Dq$ even after
+the final rows are optimized.
+
+To prove this add the early constraints to the sum over divisor
+tuples in the previous argument. At each $p\in\mathcal E$ the
+prime $q$ must avoid one nonzero class. For the count of primes
+in the tuple progression, apply lower Bonferroni up to odd order
+$j\asymp C_1\log\log(3w)$ with sufficiently large $C_1$ (or
+use all factors for bounded $w$). The error of its main density
+compared with $V(w)$ is at most the next elementary symmetric
+sum in $1/(p-1)$, which is $o(V(w))$ for growing $w$, since
+$V(w)\gg1/\log(3w)$. Each small modulus $e$ then satisfies
+$e\le w^j=X^{o(1)}$. The combined modulus $e\prod d_i$ still
+lies below the Bombieri--Vinogradov level by a fixed power.
+It determines $e$ and the unordered large tuple, so its total
+error is counted at most $m!$ times. CRT gives a reduced class
+at every combined modulus. The resulting prime count, divided
+by the fixed upper multiplicity per $q$, gives the lower bound
+before the final choices.
+
+For a final fiber $q=r+ip$ the index runs over $O(h)$ integers
+with $h=X/(Dp)$. Sieve out $q=0$ modulo every prime up to
+$h^\kappa$, and also the prescribed nonzero class at members
+of $\mathcal E$ up to $h^\kappa$. Here congruences refer to $q$,
+and the two forbidden classes when present are distinct.
+The elementary dimension-at-most-two upper sieve, at level
+$h^{1/2}$ with fixed sufficiently small $\kappa>0$, gives
+$O(h V(h^\kappa)/\log h)$ uniformly. Its local product is
+$\prod_{s\le h^\kappa}(1-1/s)V(h^\kappa)$. The remainder per
+squarefree modulus is at most $2^{\omega(e)}$ from layer
+rounding, and the usual level remainder is $O(h^{1/2}\log^C h)$,
+absorbed by the main majorant. Mertens gives
+$V(h^\kappa)/V(w)\ll\max(1,\log(3w)/\log h)$. Thus the total
+final cost relative to $XV(w)/L$ is
+\[
+ O\!\left(\frac{\log(2L_2)}{L_2}
+              \max\left(1,\frac{\log(3w)}{L_2}\right)\right)=o(1).
+\]
+
+If fewer final primes need freedom, the arbitrary prefix can
+extend to $w=x^\nu$ for fixed $\nu>0$. The condition is
+\[
+       m\max(1-\epsilon,\nu)+2\nu<1/2,\qquad \nu<\epsilon.
+\]
+Choose $\max(1-\epsilon,\nu)<a<b<\min(\epsilon,1/(2m))$
+and $2\nu<\lambda<1/2-mb$. Replace the small Bonferroni sieve
+on the witness primes by the lower linear sieve of level
+$X^\lambda$ for exclusions up to $w$. Its parameter tends to
+$\lambda/\nu>2$, giving a fixed positive multiple of $V(w)$.
+The local densities on the odd exceptional primes are $1/(p-1)$,
+zero elsewhere; their products satisfy the dimension-one upper
+bound uniformly in the early choices by Mertens. The bounded
+lower sieve coefficients are summed against the same
+Bombieri--Vinogradov error, since their moduli have prime support
+below every $d_i$ and the combined level is below $X^{1/2}$
+by a fixed power. Thus $\gg X V(w)/L$ witnesses survive if
+all remaining rows above $y$ use the stated menu. One may also
+allow any $o(x L_2^2/L^2)$ primes in $(x/2,x]$ arbitrary
+classes: the final fiber estimate just proved is
+$O((X/x)V(w)L/L_2^2)$ for each. For example the middle choices
+can be deterministically zero or one above $x^{7/10}$ after an
+arbitrary prefix through $x^{2/25}$ and zero classes in between.

@@ -961,3 +961,8 @@ Additional two-sided interval information and the counting threshold
   The upper endpoint for those primes is unrestricted. The necessary
   theorem passed native Lean 4.34.1 with only propext, Classical.choice
   and Quot.sound.
+  Recompile the included CoutRenouvellement687 with its separated
+  odd_cost_reduced estimate, then compile CoutPair687 after
+  ExposantLimite687. Its upper theorem establishes
+  Y(x) = O(x^2/(log x)^2.137). Native Lean 4.34.1 reports only
+  propext, Classical.choice and Quot.sound.
