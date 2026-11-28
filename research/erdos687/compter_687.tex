@@ -459,6 +459,70 @@ As $1-c_p\ge1-1/U$ on these primes, the product formula for $A$
 gives $A\gg (\log w/L)v$ as claimed. This restriction makes no
 assumption about independence between different surviving vertices.
 
+\paragraph{Recovering the full tilt obstruction in the presence of exceptions.}
+For independent rows with prime-dependent $c_p$, small prime factors
+can be included in the product test. This gives the stronger conclusion
+\[
+             A\gg_{a,C,\delta}(\log w/L)\,U,\qquad U=\log\log w,
+\]
+even when $L^\delta\le B\le L$ and the deterministic exceptions have
+total expected surviving mass $O(x/L)$. Let $A_*=\prod_{w<p\le x/2}(1-1/p)$.
+We may suppose $A\le A_* U$. By the formula for $B_p$,
+\[
+ \sum_{w<p\le x/2}(1-c_p)/p
+     =\log(A/A_*)+O(1/w)\le\log U+O(1).
+\]
+Also $T=\log(AL/C)=U+O(\log U)$. Fix $1/T\le h\le T/8$ and
+put $v=\lfloor T/(2h)\rfloor$, so $4\le v\le T^2$. We show that
+the primes with $b_p=-\log c_p<h$ in $(X^{1/v},\sqrt X]$, $X=xB$,
+have reciprocal mass $<3/4$. Suppose otherwise.
+
+Form a squarefree multiplier $m$ using the primes
+$w<p\le Z=X^{1/(10000v)}$ with $b_p\le1$. Give each such prime
+independent inclusion probability $1/(p+1)$. Thus each multiplier
+has probability proportional to $1/m$. The omitted primes of this
+range have harmonic mass $O(\log U)$ by the preceding display. The
+expected $\log m$ is at most $(1+o(1))\log Z$ and the expected
+$\sum_{p\mid m}b_p$ is $O(\log U)$ since
+$b\ll1-e^{-b}$ for $0\le b\le1$. Markov's inequality and Mertens
+therefore give
+\[
+ \sum_{\substack{m\le X^{1/(100v)}\\\sum_{p\mid m}b_p\le T/4}}
+       \frac1m \gg \frac{L}{v\,(\log w)\,U^{O(1)}},
+\]
+where the sum uses only the specified squarefree multipliers.
+These estimates hold uniformly in $h$.
+
+For each such $m$, put $X'=X/m$. Removing cheap primes above
+$\sqrt{X'}$ loses at most $-\log(1-1/(100v))+o(1)<1/20$
+of harmonic mass. The retained primes are in
+$(X'^{1/v},\sqrt{X'}]$. Apply Hypothesis P of Matom\"aki and
+Shao with $u=2$ and $\lambda=1/4$. It supplies
+$\gg X'/(L\exp(O(v\log(2v))))$ distinct squarefree products
+$j\in[X'/2,X']$ of at most $v$ cheap primes. Indeed one divides
+ordered tuples by at most $v!$ and discards repetitions: multiples
+of $p^2$ for $p>X^{1/v}$ cost $O(X'X^{-1/v})$ integers, negligible
+even with a factor $v!$. Distinct pairs $(m,j)$ give distinct
+$n=mj$ because their prime factors lie in disjoint ranges.
+As $X/2>x$ eventually and each prime factor is at most $\sqrt X$,
+these are admissible composites. Each has marginal
+$A\exp(-\sum_{p\mid n}b_p)\ge A e^{-3T/4}>C/L$ and must be an
+exception. Their expected surviving mass, divided by $x/L$, is
+at least
+\[
+  \gg \frac{BAL}{\log w}\,
+      \frac{\exp(-3T/4-O(v\log(2v)))}{v\,U^{O(1)}} .
+\]
+This tends to infinity uniformly, since $AL\gg\log w$ and
+$\log B\gg_\delta\log L\gg U^2\log U$. This contradicts the
+exception budget and proves the claim about cheap primes.
+Consequently $\sum_{p:\,b_p\ge h}1/p\ge\log(T/h)-O(1)$.
+Integrating against $e^{-h}dh$ from $1/T$ to $T/8$ gives
+$\sum(1-c_p)/p\ge\log T-O(1)$, hence $A/A_*\gg U$ as asserted.
+The independent tilt $c_p=p^{-t/L}$ with
+$t=U+\log U+O(1)$ has this order and its composite marginals
+satisfy the cap after increasing the constant in $t$.
+
 \paragraph{Arbitrarily correlated choices of the primes assigned zero.}
 The obstruction within one iterated logarithm survives a dependence
 between all decisions to select zero. Select an arbitrary random set
@@ -506,6 +570,114 @@ so $A_Q/A_0\gg v$. Always $A_Q\ge A_0$. Transforming back to
 the original law now gives $A_0/\bar A=\mathbb E_\nu(A_0/A_Q)
 \ll1/v$. The proof tests the same set of candidate integers for every
 realization of $Q$, which is essential when the zero choices are correlated.
+
+\paragraph{Short exponent bands close the gap for correlated zero rows.}
+Under the same hypotheses $L/U^D\ll B\le L$, in fact
+$\bar A\gg A_0 U$. The order agrees with the independent exponential
+tilt. The proof uses different test families for different scales,
+each fixed independently of the realized set $Q$.
+
+Write $L_X=\log X$ and $\mu_Q=\sum_{p\in Q}1/p$; uniformly
+$A_Q/A_0=\exp(\mu_Q+O(1/w))$. States with $\mu_Q>\log U$
+already have the claimed size pointwise. Put
+$v_0=\lfloor U/(20\log U)\rfloor$. The preceding coarse product
+test shows that, outside a set of $\nu$-measure $o(1/v_0)$,
+the primes outside $Q$ in $(X^{1/v_0},\sqrt X]$ have reciprocal
+mass $<3/4$. In fact its displayed probability estimate is
+$O(\exp(-U/2))$ for large $x$. It remains to account for exponents
+between $1/v_0$ and $1/U$.
+
+For $v=2^jv_0$, $j\ge1$, $v\le U$, put
+$J_v=(X^{1/v},X^{2/v}]$ and $\delta_v=(v/U)^{1/8}$. We claim
+\[
+  \nu\!\left(\mu_Q\le\log U,\ \sum_{p\in J_v\setminus Q}1/p
+                 \ge\delta_v\right)\ll \exp(-U/2).
+\]
+Let $Z=X^{1/(10000v)}$. Our common test counts pairs consisting
+of a squarefree $m\le X^{1/(100v)}$ supported on $(w,Z]$ and an
+ordered list of distinct primes of $J_v$ of length $1\le k\le2v$
+with $X/(2m)\le\prod p_i\le X/m$. Every test integer $m\prod p_i$
+is an admissible composite for large $x$: its factors are at most
+$X^{2/v}<X/2$ and the product is at least $X/2$; in particular
+$k=1$ cannot occur. All its factors are also $<x/2$. The split
+into $m$ and the large factors is unique and its multiplicity is
+at most $(2v)!$. For fixed $m,k$, after fixing the first $k-1$
+primes the last has harmonic mass $O(v/L_X)$ on the possible
+factor-of-two interval (by the prime number theorem). The whole
+band has mass $\log 2+o(1)<1$. Thus the total number of tests is
+$O(Xv^2/L_X)\sum_m 1/m\ll Xv/\log w$. The sum of unconditional
+survival probabilities over the tests is at most
+\[
+            O\big(Xv/(L\log w)+(2v)!\,x/L\big).
+\]
+
+On a state in the event of the claim, write
+$d=\sum_{p\in J_v\setminus Q}1/p\ge\delta_v$. Restricted to $m$
+avoiding $Q$, one has $\sum_m1/m\gg L_X/(vU\log w)$ by the
+squarefree Euler product and the same Markov bound on $\log m$;
+the lost product is $O(e^{\mu_Q})=O(U)$. For each such $m$,
+sample primes of $J_v\setminus Q$ independently with weights
+$(1/p)/d$. For some integer $k\le2v$, the probability that their
+product lies in $[X/(2m),X/m]$ is $\gg\sqrt v/L_X$. Here are
+details that make this local estimate uniform in the arbitrary set.
+
+Replace $t_p=v\log p/L_X$ by a uniform point of the grid cell of
+length $1/(100L_X)$ containing $t_p$. The resulting distribution
+has support in $[0.9,2.1]$ and density bounded by
+$K=C/\delta_v$: the ordinary prime number theorem with its classical
+exponential error bounds the harmonic mass in each cell by
+$O(1/L_X)$. Indeed each cell spans $1/(100v)$ in $\log p$, and
+$v\le U\ll(\log p)^{1/10}$, so this is uniform. Write $\theta$
+for the mean and choose the nearest integer $k$ to
+$v\log(X/m)/(L_X\theta)$. Then $k\asymp v$, $k\le2v$.
+The density of the sum of $k$ independent smoothed variables
+is $\gg1/\sqrt k$ within distance $2$ of $k\theta$.
+
+For clarity, the last fact follows by Fourier inversion uniformly
+for $K=O((\log k)^{1/8})$, which holds throughout these bands.
+An interval of length $1/(2K)$ has probability at most $1/2$,
+so the variance $\sigma^2\gg K^{-2}$. For the centered
+characteristic function $\phi$ and $|\xi|\le c$ one has
+$|\phi(\xi)|\le\exp(-c'\sigma^2\xi^2)$ by symmetrization. For
+$|\xi|\ge c$ the part of the support on which $\xi t$ lies within
+$\eta$ of any fixed angle modulo $2\pi$ has length $O_c(\eta)$.
+Taking $\eta=c''/K$ small gives $|\phi(\xi)|\le1-c'''/K^2$.
+Also $\int|\phi|^2\ll K$ by Plancherel. In Fourier inversion the
+ranges $k^{-2/5}<|\xi|\le c$ and $|\xi|>c$ consequently contribute
+$o(k^{-1/2})$. On $|\xi|\le k^{-2/5}$, the bounded third absolute
+moment gives $\phi(\xi)^k=\exp(-k\sigma^2\xi^2/2)(1+O(k^{-1/5}))$.
+The additional phase for a displacement at most $2$ is $1+o(1)$.
+The resulting Gaussian integral is $\asymp1/(\sigma\sqrt k)$.
+Using the central half of the target interval in the scaled
+logarithm gives the claimed probability since its width is
+$\asymp v/L_X$ and the accumulated smoothing error is at most
+$2v/(100L_X)$.
+
+On undoing the harmonic weights, the number of ordered lists for
+this $m$ is $\gg (X/m)d^k\sqrt v/L_X$. Lists with a repeated prime
+cost $O((2v)!\,(X/m)X^{-1/v})$, negligible uniformly. Every
+remaining test avoids $Q$, hence has conditional survival at least
+$A_Q$. As $d^k\ge\delta_v^{2v}$ on the nonempty event, summing over
+$m$ and integrating over the event gives a lower bound for the
+same unconditional test sum of
+\[
+  \gg \bar A\,\nu(\text{event})\,
+         X\delta_v^{2v}/(vU\log w).
+\]
+Compare with the upper bound. Since $L\bar A\gg e^U$,
+$2v\log(1/\delta_v)\le U/(4e)$ and
+$(2v)!=\exp(O(U\log U))=B^{o(1)}$, this proves the probability claim.
+
+Outside the union of these events and the coarse exception, each
+state with $\mu_Q\le\log U$ has complementary harmonic mass
+$O(1)$ from $X^{1/v_{\max}}$ to $\sqrt X$. Indeed the bands tile
+the missing interval and $\sum_j(2^jv_0/U)^{1/8}=O(1)$.
+As $v_{\max}>U/2$, Mertens gives $\mu_Q\ge\log U-O(1)$.
+All excluded states together have $\nu$-probability $o(1/U)$.
+Using $A_Q\ge A_0$ on them and $A_0/A_Q\ll1/U$ on the others
+gives $A_0/\bar A=\mathbb E_\nu[A_0/A_Q]\ll1/U$ as asserted.
+This tests the preliminary sampling model; the ultimate covering
+may use an entirely different law for its nonzero residues.
 
 \paragraph{A stronger obstruction for a deterministic or concentrated zero set.}
 Keep the same marginal and exception assumptions, take $w=L^a$ for a

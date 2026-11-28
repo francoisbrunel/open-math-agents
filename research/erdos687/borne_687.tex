@@ -1060,16 +1060,40 @@ numérique $l\le2.7/e<0.99328$ suffit, par $\log t\le t-1$ en
 $t=2.7/e$. Avec $M_g<4.57$ et $a=1/10000$, le seuil de référence
 $h+TI_{T,d}/M_g-a$ dépasse $2.183$.
 
-Il reste à distinguer dans le transfert la coupure discontinue en $T$
-de la coupure continue du paragraphe précédent. Les chemins sont
-contenus dans les chemins standards d'état initial augmenté de $d$,
-car chaque enfant inférieur vérifie $r_{\rm enfant}+d\ge2x$.
-Dans les estimations aux arrêts l'effet de ce déplacement sur le
-rapport est $d/b$. Pour traiter les boîtes qui traverseraient la
-discontinuité, on peut placer $T$ à l'extrémité de la maille
-immédiatement précédente et faire tendre cette extrémité vers $T$.
-La valeur $2.183$ ci-dessus est ici celle du calcul de référence;
-la comparaison arithmétique complète à ces deux seuils reste à vérifier.
+La coupure présente un saut quand on exprime l'état minimal en fonction
+du premier. Dans l'autre sens, l'exposant maximal admis à état parent
+$R$ est la fonction continue
+\[
+ U(R)=\min\{(R-h)/2,\max(T,R/3)\}.
+\]
+En effet, ses trois branches successives sont $(R-h)/2$ pour
+$R\le2T+h$, $T$ pour $2T+h\le R\le3T$, puis $R/3$.
+Ainsi l'admission ordinaire avec le plafond $b$ équivaut à
+$x\le\min(b,U(R))$. La fonction $U$ est $1/2$-lipschitzienne.
+Une perturbation d'au plus $\Delta$ des deux coordonnées $(R,x)$
+ne change la décision que dans $|x-U(R)|\le3\Delta/2$, en dehors
+des frontières usuelles des premiers décroissants. Sur la frontière
+$x=U(R)\ge1$, le rapport $t=R/x-1$ vaut respectivement
+$1+h/x$, $R/T-1$ ou $2$; il reste donc dans un compact fixe.
+Dans la bande de perturbation $x\ge1$, le même fait résulte de
+$R\le \max(2U(R)+h,3U(R),3T)$ sur les trois branches. Comme
+$|dx/dt|=R/(1+t)^2$, la largeur retirée à $R$ fixé reste
+$O_T(\Delta/R)$, y compris sur le plateau. On peut donc conserver
+une maille fixe traversant $T$ dans cette estimation de boîtes.
+
+Chaque enfant inférieur admis vérifie en même temps
+$r_{\rm enfant}\ge x+h$ et $r_{\rm enfant}+d\ge2x$. La première
+inégalité garantit que tout enfant suivant, de premier au plus $x$,
+garde une longueur physique au moins $w^a$. La seconde plonge tous
+les préfixes dans l'arbre standard d'état initial augmenté de $d$,
+car l'écart d'état reste exactement $d$ après toute suite commune
+de soustractions. Avant le premier exposant $\le T$ le chemin est
+standard dans son état d'origine. Le déplacement du rapport dans
+une majoration au temps d'arrêt est donc au plus $d/b$. Le fichier
+\texttt{AdmissionDouble687.lean} formalise les identités de coupure
+et les deux inégalités d'admission. La valeur $2.183$ désigne encore
+un seuil de référence; la comparaison arithmétique complète à cette
+valeur reste à vérifier.
 
 \paragraph{Deux extrémités, sans restriction sur les changements de profil.}
 Soit $N$ pair. À chaque premier $s\le x$, choisissons librement
