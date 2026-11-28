@@ -1189,3 +1189,107 @@ assignments now apply as above. Even for consecutive shifts, this
 union of target sets has cardinality $O(xL^{d_0})=o(X)$ before
 the preliminary choices, so a proof for the full interval needs
 additional targets.
+
+This construction reaches an explicitly counted part of the
+central multiplicities. Suppose $\sigma>0$ and use consecutive
+shifts $1\le j\le K=\lfloor L^\sigma\rfloor$. Let $U$ be the
+union of the intervals of these offsets after each prime $q$,
+$x<q\le X-K$. It has $(1+o(1))KX/L$ distinct members. Indeed a
+collision between two offsets requires two primes at a nonzero
+distance at most $K$. The two-linear-form upper sieve for each
+pair of offsets gives $O(X L_2^C/L^2)$ pairs of primes for an
+absolute constant $C$, using the Euler factors at divisors of
+their difference. The total collision correction is
+$O(K^2X L_2^C/L^2)=o(KX/L)$.
+
+Set $w_0=\exp(L_3^2)$. Uniformly for \emph{every} assignment
+through $w_0$, with the remaining preliminary classes through
+$x/L$ uniform and independent among all residues, the number
+of vertices of $U$ left for the final bands is
+\[
+              (e^{-\gamma}+o_{\mathbb P}(1))KX/L^2.
+\]
+All but $o_{\mathbb P}(KX/L^2)$ of these have central
+multiplicity $\alpha L_2<\Omega(n)<\beta L_2$. Thus the last
+rows of this construction jointly cover a population of central
+vertices larger than $x/L$ by a factor tending to infinity.
+
+For the first assertion let $N$ count the vertices of $U$
+surviving the prefix. For each prime $q$ the interval of
+$K$ offsets avoids one prescribed residue per small prime.
+Truncate inclusion-exclusion at adjacent orders near
+$C_1\log\log w_0$ with a sufficiently large constant $C_1$.
+The total rounding error is $w_0^{O(\log\log w_0)}=L^{o(1)}$;
+the omitted reciprocal-weight term is $o(1/\log w_0)$ by
+the factorial bound. The collision correction above is even
+$o(KX/(L\log w_0))$. Hence
+$N\sim (KX/L)\prod_{p\le w_0}(1-1/p)$ uniformly. Subsequent
+one-point survival is exactly
+$A=\prod_{w_0<p\le x/L}(1-1/p)$. For two different vertices,
+the joint-to-product ratio is at most
+$\prod_{p\mid n-m,\ p>w_0}(1+2/p)$, since only shared residues
+give a positive correction. For squarefree $d\le L^{10}$ in this
+product every progression contains $O(KX/(L\varphi(d)))$ vertices
+even before the prefix: sum the one-prime progression sieve over
+offsets, noting $q>d$. For $d>L^{10}$ the number of other
+vertices in a given progression relative to a root is at most
+$2X/d$. Expanding the product, the off-diagonal excess divided
+by $N^2$ is
+\[
+ O\!\left((\log w_0)/w_0+(X/N)L^{-5}\right)=o(1).
+\]
+Here the small-divisor Euler product uses
+$\sum_{p>w_0}2/(p(p-1))=O(1/w_0)$, and for the tail
+$\sum_{d\ge1}2^{\omega(d)}d^{-3/2}<\infty$. The diagonal adds
+$O(1/(AN))$ to the relative variance. Mertens' estimate and
+Chebyshev prove the count.
+
+For multiplicities it suffices to control the exceptional
+proportion by $O(1/L_2)$ \emph{before} the small prefix. For
+each $1\le j\le K$, count distinct prime factors $p\le X^{1/10}$
+of $q+j$. The first two moments over primes $x<q\le X-K$ agree
+up to negligible errors with those of independent indicators of
+mean $1/(p-1)$ for $p\nmid j$ and zero otherwise. Indeed the
+squarefree moduli in these moments are at most $X^{1/5}$, with
+bounded repetition, so Bombieri--Vinogradov with the maximum over
+reduced residues and endpoints applies uniformly in $j$. This
+is the shifted-prime moment argument of
+\href{https://dms.umontreal.ca/~andrew/PDF/ErdosKac.pdf}{Granville
+and Soundararajan}. The mean is $L_2+O(1+\log\log(3K))$ and the
+variance is $O(L_2)$. The omitted large prime factors number
+$O(1)$ per vertex. Repeated factors have bounded mean: for prime
+powers $p^a\le X^{1/3}$, $a\ge2$, sum the same progression
+estimate and use $\sum_{p,a\ge2}1/\varphi(p^a)<\infty$.
+Above $X^{1/3}$ sum the trivial $O(X/p^a+1)$ over powers up
+to $2X$. The reciprocal tail is $O(X^{-1/12})$ by comparison
+with $\sum_{p,a\ge2}p^{-3a/4}$, and the number of powers is
+$O(\sqrt X\log X)$. Markov and Chebyshev now give $O(1/L_2)$
+for the exceptional fraction, uniformly in $j$. Discarding the
+early rows can only reduce this exceptional count. Since
+$\log w_0=o(L_2)$, its expectation after the remaining random
+rows is $o(KX/L^2)$. Markov finishes the assertion. The events
+used here can be intersected with the successful covering event,
+which has probability tending to one for the same preliminary law.
+
+\paragraph{A short even-cost estimate for the upper bound.}
+The even branch of the fixed reference sieve contributes a
+computable saving already on $2<s\le4$. Write $A=2e^\gamma$
+and $g(s)=\log(1+1/s)$. The reference weight there is
+$E(s)=A(s/(s-1)-\log(s-1))$. For $u\ge1$ the trapezoid
+bound for $\int_1^u dt/t$ gives $\log u\le(u-u^{-1})/2$.
+It gives both
+$E(s)\ge A s(4-s)/(2(s-1))$ and
+$1/s-g(s)\ge1/(2s(s+1))$. Thus the even integral lies below
+its reference majorant by at least
+\[
+ A\int_2^4\frac{4-s}{4(s+1)(s-1)}\,ds
+    =\frac A8(8\log3-5\log5)>\frac9{100}A .
+\]
+For the last comparison use $\log(3/2)\ge2/5$,
+$\log(6/5)\ge2/11$ and $\log2<0.693148$ in the expression
+$3\log(3/2)+5\log(6/5)-2\log2$.
+Together with the previous odd saving $5A/9$, the bound
+$e^\gamma<9/5$ gives $M_g<4.877$ and hence
+$2I/M_g-1/100>0.137$. This supplies a short route to
+$Y(x)\ll x^2/(\log x)^{2.137}$ independent of the exact-cost
+calculation in the longer manuscript.
