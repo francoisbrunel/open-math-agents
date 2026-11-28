@@ -1085,3 +1085,16 @@ Additional two-sided interval information and the counting threshold
   the standard native audit. The final power-scale section of the
   paper derives a necessary density bound for all covers and rules out
   local alignment through the square root for alpha > 1+exp(-1/2).
+
+  Compile CapacitePuissance687 after CribleFinNatif687 and
+  TransfertLimiteNatif687. Its charge_bound gives, for H=k^20 and
+  x=k^12, total late incidence at most 47 H/(1000 log k), equivalently
+  0.94 H/log H, for all sufficiently large k and all row assignments.
+  Compile MomentMultiplicateur687 after Multiplicateurs687. Its moment
+  gives the mean p/(p-1)^2 of the local valuation, including p=2.
+  Its tail bounds the mass of any finite family of exponent vectors
+  whose logarithmic size is at least T, with the exact sum of means.
+  These three statements passed the Lean 4.34.1 kernel axiom audit.
+  The full asymptotic Buchstab formula for rational profiles, the
+  middle-prime discrepancy constraint, and its higher-order version
+  are proved on paper in couverture_par_echelles_687.tex.
