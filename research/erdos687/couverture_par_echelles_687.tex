@@ -2689,3 +2689,83 @@ continuous. Sum with $\sum_{m\le H^e}V_m/m=1-o(1)$, add the sides
 and let $e\to0$. For the underlying estimate for $\Phi$, see
 S. Fan, \emph{Numerically explicit estimates for the distribution
 of rough numbers}, \url{https://arxiv.org/abs/2306.03347}.
+
+The stock formula also holds for rational centers. Fix $A$ and allow
+$1\le k\le(\log H)^A$, $(k,b)=1$, $b/k\in[1,H]$. At primes
+dividing $k$ allow arbitrary rows. At primes not dividing $k$,
+replace alignment with $k a_p\equiv b\pmod p$ throughout the
+aligned band. Neither the constant $\omega(u)$ nor the allowed
+subpower prefix changes.
+
+Use the positive distances $|kn-b|$, omitting a possible zero.
+At $r\nmid k$, divisibility by $r^j$ still selects one progression
+in $n$; at $r\mid k$ it never occurs. Thus the log-moment estimate
+applies with the identical main bound and with the large powers
+truncated at $kH$, which does not affect the error. After removing
+large small-parts, factor the distance as $mR$ as above, excluding
+prime divisors of $k$ from the support of $m$. Put $K=k\operatorname{rad}k$.
+On each side, the permitted classes for the distance modulo $K$
+are exactly $\varphi(\operatorname{rad}k)$ units: $n$ ranges over
+the allowed classes modulo $\operatorname{rad}k$ and the
+map $n\mapsto\pm(kn-b)$ gives distinct units modulo $K$.
+Every factor of $mQ$ is prime to $K$, so the last prime ranges
+over the same number of reduced classes at modulus $K$. The
+small changed rows away from $k$ give exactly the previous
+density $V_m$. The remaining density factor among primes equals
+\[
+ \varphi(\operatorname{rad}k)/\varphi(K)=1/k .
+\]
+This cancels the factor $k$ in the length of the distance interval.
+The level $K H^{1/(4u)}$ is still within Bombieri--Vinogradov for
+$T\ge z$. The factors $k$ in $T$ and $\varphi(\operatorname{rad}k)$
+in the number of errors are absorbed by increasing the power of
+$\log H$ in the remainder bound. The number of prime factors
+of $R$ stays bounded in terms of $u$ since $R\le kH$; using
+$\lceil u\rceil+1$ as a bound suffices. The parameter of the
+ordinary rough count acquires only $O_A(\log\log H/\log H)$
+from $k$, so the same continuity argument finishes the proof.
+
+\paragraph{A higher-order test on the location of the discrepancies.}
+Return to the integer center, $z=\lceil\sqrt H\rceil$, and the full
+cover problem at $H=\lfloor x^\alpha\rfloor$. Fix an odd integer
+$s\ge1$, $0<\beta<1/(2s)$, a finite $B>0$ and a slack $\xi>0$.
+For some $0<\delta<\beta$ and all sufficiently large $H$, choose
+any subset $A$ of the changed primes in $(H^\delta,H^\beta]$,
+of reciprocal mass $M=\sum_{p\in A}1/(p-1)\le B$. Every full cover
+satisfies
+\[
+ \sum_{\substack{p\in D_b\setminus A\\H^\delta<p\le z}}
+       \frac1{p-1}
+ \ge \sum_{j=0}^s\frac{(-M)^j}{j!}-C_\alpha-\xi .
+\]
+For $s=3$ this improves the first-moment right side by
+$M^2/2-M^3/6$ whenever $0<M<3$.
+
+Use the small-multiplier witnesses in the middle-prime discrepancy
+proof. For any fixed $1\le j\le s$, the total mass of their
+intersections with unordered $j$-tuples from $A$, normalized by
+$H/\log H$, differs from $M^j/j!$ by
+$O_{s,B}(e+\delta/e)+o(1)$. In fact $m$ is prime to their product
+and each intersection imposes one reduced class modulo that product.
+After the two fundamental-lemma sieves on the small changed primes,
+all moduli have size at most $H^{j\beta+e}$, within the same
+Bombieri--Vinogradov level if $e$ is sufficiently small in terms
+of $1/2-s\beta$. The small and large prime factors of each
+squarefree modulus uniquely determine $d$ and the unordered tuple.
+Removing the lower endpoint $q\le z$ for these intersections can
+be done before estimating: apply maximal Bombieri--Vinogradov
+at the two endpoints on the common ambient range $T=h/m$ and
+use $\operatorname{li}(T)-\operatorname{li}(z)$ as main term.
+Its lower-end contribution after summing the main terms is
+$O_{s,B}(H^ez)=o(H/\log H)$. The difference of the elementary
+symmetric sum from $M^j/j!$ is $o_{s,B}(1)$ since all its atoms
+are $O(H^{-\delta})$.
+
+Odd Bonferroni truncation now gives the stated polynomial as a
+lower bound for the witness stock missing $A$, up to the fixed
+slack. Subtract the other changed rows with the first-moment and
+upper-tail bounds already proved, and subtract the late capacity.
+The polynomial is at most one for $M\ge0$ by the Taylor remainder
+for $\exp(-M)$, so in making all errors uniform it suffices to
+consider remaining discrepancy mass at most one. Choose $e$ and
+then $\delta/e$ small in terms of the stated parameters.
