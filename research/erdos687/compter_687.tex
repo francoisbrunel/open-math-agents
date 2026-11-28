@@ -936,6 +936,125 @@ direction already follows from the deterministic capacity bound:
 removing even all but $O(x/L)$ preliminary composite survivors
 requires that bound, since $B/\log B\to\infty$.
 
+\paragraph{A prime-only reduction beyond the known lower scale.}
+Fix $a\ge0$, put $L=\log x$, $L_2=\log L$, $L_3=\log L_2$,
+$B=L L_2^a$, $X=xB$, $w=L^{100}$. Split the primes of $(x/2,x]$
+into two sets $P_C,P_Q$ of size $\asymp x/L$. In the independent
+tilted preliminary law take $t-\log t=D L_3$, with fixed $D>a+3$,
+and $\tau=t/L$. Then the rows of $P_C$ alone can cover all but
+$o(x/L)$ preliminary \emph{composite} survivors of $(x,X]$
+with probability tending to one over the preliminary choices.
+
+To verify the range extension in Sections 3--5 of the tilted
+manuscript, use block size $K=\lfloor L/L_2^2\rfloor$. The set
+$\mathcal C$ of squarefree rough composites has size
+$\asymp X/\log w$. Its largest prime factor is at most $x/2$ since
+$2B<w$. Nonsquarefree rough numbers cost $O(X/w)=o(x/L)$.
+Equations (3.9)--(3.22) give prime survival
+$A\asymp tL_2/L$, and $q_v=(1+o(1))Ae^{-t}\asymp
+1/(L L_2^{D-1})$ uniformly on $\mathcal C$. Each $p$ now has
+$B_p\asymp|\mathcal C|/K\asymp xL_2^{a+1}$ blocks by (4.4).
+The inverse block probabilities are still $x^{o(1)}$, since
+$K\log(1/q_v)=O(L/L_2)$ and $\tau K\log X=o(L)$.
+The error in (4.22) is $O(K^2 L/(w\log w))$; the factors
+$H^2$, $L^2H^2$ in (4.25), (4.31), (5.22)--(5.23) are
+$L^{2+o(1)}$, $L^{4+o(1)}$ with $H=B$. The unrooted pair
+denominator $B_p(B_p-1)\gg x^2$ is sufficient for (4.12);
+the rooted change of measure in (5.10) requires only
+$\max B_p/\min B_p=O(1)$. Thus the same relative second-moment
+error $O(L^{-90}+x^{-1/8})$ suffices. In (5.34)--(5.35),
+$K|P_C|/M_0\asymp|\mathcal C|$ still holds because
+$M_0=\sum_{p\in P_C}1/B_p\asymp 1/(L L_2^{a+1})$.
+The expected number of exceptional surviving composites is
+$O((L^{-90}+x^{-1/8})|\mathcal C|Ae^{-t})=o(x/L)$.
+The intensity in (5.36) is now $\gg L_2^{D-a-2}\gg L_2$,
+so independent final choices miss an additional $o(x/L)$
+in expectation. Markov's inequality gives the stated assertion.
+
+Here is one sufficient condition involving only \emph{ordinary,
+unsieved} primes for the remaining prime stage. For each $p\in P_Q$
+take disjoint blocks of primes of $(x,X]$, each in one residue
+class modulo $p$ and each of size at most $K$. Assign nonnegative
+weights $\alpha_E\le x^{-1+o(1)}$ uniformly, of sum at most $1$
+per color $p$. Suppose that for every target prime $\ell$, except
+for $o(x/(LA))$ of them,
+\[
+                       d_\ell=\sum_{E\ni\ell}\alpha_E\ \ge 100 A .
+\]
+Then $Y(x)\gg_a x\log x(\log\log x)^a$. In particular $a=0$
+would remove the iterated logarithm denominator from the known
+lower bound. Existence of the required blocks and weights at
+this density remains a prime-distribution question.
+
+For the implication, write $\pi_E$ for the probability the whole
+block survives. Empty blocks are discarded. Distinct members of
+one block are incongruent at every tilted prime $s>w$: their
+difference is $hp$ with $0<|h|<2B<w$. Thus
+$\pi_E^{-1}=x^{o(1)}$ by the preceding block bound (or the
+product of the nonzero-residue factors). For disjoint blocks,
+their joint survival divided by $\pi_E\pi_F$ is at most
+$1+O(L^{-90})$: there are $O(K^2 L/\log w)$ collisions of a
+residue modulo $s>w$, by summing over divisors of the pairwise
+differences, each costing $O(1/w)$ in the logarithm; the errors
+from expanding the local factors total $O(K^2/(w-1))$.
+Conditional on a common surviving root prime, the same estimate
+holds for the two remaining lists: the row choices are still
+independent, the probability of any allowed nonzero residue at $s$
+is changed by a factor $1+O(1/s)$, and within a block no other
+vertex shares the root residue. Two blocks of different colors
+through the root have no second common vertex since $pp'>X$.
+
+Give each surviving block temporary weight $\alpha_E/\pi_E$.
+For each color the sum $Z_p$ has mean at most $1$ and variance
+$O(L^{-90}+x^{-1+o(1)})$ by the disjoint-block estimate and the
+diagonal bound. Use half these weights for $Z_p\le2$, and discard
+all weights of the other colors. Conditional on survival of a
+root $\ell$, its temporary degree has mean $d_\ell/A$ and
+relative variance $O(L^{-90}+x^{-1+o(1)}/d_\ell)$, by the
+rooted estimate and disjointness of blocks of a single color.
+The expected count of surviving good-input roots whose degree
+falls below $d_\ell/(2A)$ is $o(x/L)$. The total expected discarded
+incidence is at most $K\sum_p\mathbb E[Z_p\mathbf1_{Z_p>2}]
+\ll K|P_Q|(L^{-90}+x^{-1+o(1)})=o(x/L)$, since for a nonnegative
+$z>2$ and a mean $\le1$ one has $z\le2(z-\mathbb E Z_p)^2$.
+The excluded input roots have expected surviving count $o(x/L)$.
+After deleting these exceptions the capped laws therefore have
+degree at least $16$ at each remaining vertex, with probability
+tending to one (discard roots losing more than $10$ units before
+halving). Each one-vertex probability is $x^{-1+o(1)}$ and
+the number of surviving target primes is $O(x)$ with probability
+tending to one by its expectation $O(xL_2^{a+1}t/L)=o(x)$.
+The preceding constant-degree covering argument applies, using
+its auxiliary parameter $L/L_3$ and $K\ll L/(L_3 L_2)$.
+Together with the composite stage this leaves $O(x/L)$ total
+vertices. Distinct fresh primes through a fixed multiple of $x$
+cover these individually. Translating the interval and rescaling
+the cutoff by that fixed constant proves the implication.
+
+The prime condition has a spatially weighted test with no preliminary
+random variables. Fix the target primes to retain and the partitions
+into blocks, and choose an integer $m=x^{1-o(1)}$ as a cap parameter.
+For vertex weights $u_\ell\ge0$, sort the block masses
+$\sum_{\ell\in E}u_\ell$ separately for each color $p$, in decreasing
+order, padding by zeros. Write $T_{p,m}(u)$ for the sum of its first
+$m$ entries. Capped block weights $\alpha_E\le1/m$ giving every
+retained prime degree at least $100A$ exist precisely when
+\[
+       \frac1m\sum_{p\in P_Q}T_{p,m}(u)\ \ge\
+                    100A\sum_\ell u_\ell\qquad\text{for all }u\ge0 .
+\]
+In fact the attainable degree vectors form a compact convex set,
+the linear image of the product of the capped color simplices.
+A linear functional with nonnegative coefficients $u_\ell$ has
+maximum $m^{-1}\sum_p T_{p,m}(u)$, by assigning weight $1/m$ to
+the heaviest blocks. If the set misses the closed orthant above
+the constant vector $100A$, strong separation supplies a linear
+functional below its orthant infimum on the entire compact set.
+Every coordinate of this functional must be nonnegative because
+the orthant contains its positive rays. This proves the converse.
+In particular one must control the weights on the primes, in
+addition to estimating an unweighted count of rich progressions.
+
 \paragraph{The capacity obstruction also survives small initial cutoffs.}
 Allow an arbitrary initial choice of the rows through
 $W=\lfloor(\log x)/10\rfloor$, followed by the tilted law up to $x/2$.
