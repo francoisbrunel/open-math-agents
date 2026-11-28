@@ -904,3 +904,10 @@ Additional two-sided interval information and the counting threshold
   note uses this mesh to reach any fixed total fractional degree
   above one, and specifies a sufficient weighted inequality for the
   remaining smooth-number fibers.
+  The updated paper also locates the colors needed by these smooth
+  integers. It gives a sufficient expansion estimate for large
+  unweighted subsets of the smooth vertices after the rows up to
+  (log x)^30. Proving that arithmetic expansion remains open.
+  RangsClasses687.harmonic_cap checks the finite rank comparison
+  in this conversion after MoyenneCollisions687, with only propext,
+  Classical.choice and Quot.sound.

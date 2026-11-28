@@ -898,6 +898,29 @@ logarithmes se vérifient par les huit premiers termes de
 $2\sum_{j\ge0}z^{2j+1}/(2j+1)$, avec $z=(t-1)/(t+1)$ pour
 $\log t$, et une queue majorée géométriquement.
 
+Il existe aussi un encadrement convergent de $M_g$ qui utilise
+seulement les valeurs des poids sur une grille finie et la masse totale
+des majorants. Posons $g(s)=\log(1+1/s)$,
+$k_e(s)=1/s-g(s)$ et $k_o(s)=k_e(s)+g(s)/s^2$. Alors
+\[
+ 2A-M_g=\int_2^\infty E(s)k_e(s)\,ds+
+                 \int_1^\infty O(s)k_o(s)\,ds .
+\]
+Les deux intégrandes sont positives et décroissantes. En effet
+$k'_e(s)=-1/(s^2(s+1))$, $g(s)/s^2$ décroît, et les équations
+des poids donnent $E'\le0$, $O'\le0$ sur leurs domaines respectifs.
+Sur une grille de pas maximal $h$ joignant chaque borne inférieure
+à $T\ge2$, la somme aux extrémités droites minore ce déficit. Son
+erreur est au plus
+\[
+ hA\big(2 k_e(2)+k_o(1)\big)+\frac{3A}{2T}+\frac{A}{2T^2}.
+\]
+Pour la queue on utilise $E(s)\le E(2)=2A$, $O(s)\le A$,
+$k_e(s)\le1/(2s^2)$ et $g(s)\le1/s$. La borne sur $k_e$ découle de
+$u-\log(1+u)=\int_0^u t/(1+t)\,dt\le u^2/2$ avec $u=1/s$.
+Ainsi des approximations certifiées des seuls poids aux nœuds
+donnent un intervalle pour le coût avec une erreur explicite.
+
 \paragraph{Choix de la marge inférieure de longueur.}
 En gardant exactement la règle d'admission $\max(2x,x+2)$ de la
 source, on peut choisir $a_\star=a$ pour toute \emph{constante}

@@ -283,6 +283,33 @@ $o(x/L)$ uncovered mixed vertices can be assigned individual
 unused colors. No availability of the required smooth classes
 has been established by this calculation.
 
+One can also locate the necessary colors more precisely. Uniformly
+for $1\le U\le\exp(L_3^2)$ the number of these smooth survivors
+that can be covered using only $x/L<p\le x/U$ is at most
+\[
+       (1+o(1))\,\frac{x}{U L_2}+o(xv\rho(v))
+\]
+with probability tending to one. Here the estimate concerns the
+specified binary scheme. To prove it, colors below
+$x\exp(-L_3^2)$ have total capacity $o(xv\rho(v))$ by the same
+sum of maxima as above, now including all such colors above $x/L$.
+For higher colors the single-fiber factorial moment from the
+subset inequality is at most $\binom{h}{j}A_*^j$, where
+$h\le 2L\exp(L_3^2)$, hence $hA_*=\exp(o(L_2))$. Fix
+$\epsilon>0$ and $j=\lceil(1+\epsilon)L/L_2\rceil$.
+The probability any particular fiber reaches $j$ is at most
+$(e h A_*/j)^j=x^{-1-\epsilon+o(1)}$.
+For one color take a union bound over at most $x$ residues.
+The expected sum of the raw maximum lengths over exceptional
+colors is at most $x^{1-\epsilon+o(1)}=o(xv\rho(v))$, so Markov
+allows them all to be discarded in this estimate. Other colors
+contribute at most $j$ each. The prime number theorem gives
+$\pi(x/U)\sim x/(UL)$ uniformly; let $\epsilon\downarrow0$.
+In particular if $U v\rho(v)L_2\to\infty$, colors below $x/U$
+can cover only a vanishing fraction of the smooth population,
+even allowing the best class in each color after all random
+choices have been revealed.
+
 \paragraph{One explicit sufficient inequality for the remaining smooth targets.}
 For example take $v=(1+\eta)L_3/\log L_3$ with fixed $\eta>0$.
 Then $v\rho(v)=L_2^{-1-\eta+o(1)}$.
@@ -345,8 +372,8 @@ survival now follows its previous trajectory plus $\log(1/\sigma)$.
 The extra raw cost is at most $8\sigma$, since the unscaled
 schedule uses $8\,2^{-j}$, $j\ge1$. Truncate at the same terminal
 level $2\log L$. In total the raw degrees sum to at most
-$1+\delta/4$. For each round independently assign colors across
-rounds by a categorical draw per color, using probabilities
+$1+\delta/4$. Assign each color independently to at most one
+round by a categorical draw, using probabilities
 $h_i/(1+\delta/2)$ and leaving the spare mass unused.
 The expected degree at every vertex in every round exceeds its
 prescribed amount by a fixed relative factor. If the truncated
@@ -366,3 +393,94 @@ $vL\rho(v)$ becomes $L\exp(-(b+o(1))L_3\log L_3)$; (*) can use,
 for example, $k=\lfloor L/L_2^2\rfloor$, since its covering
 cost is still $o(L)$ and the required load is eventually below
 this cap by an unbounded factor.
+
+\paragraph{A sufficient test before exposure of the long random sieve.}
+For $v\sim bL_3$ with $0<b<1/2$, take $k=\lfloor L/L_2^2\rfloor$
+and keep $M=\lceil x^{9/10}\rceil$ and $P$ as above. Put $W=L^{30}$.
+Let $S_0$ be the $z$-smooth vertices that survive the actual classes
+through $W$ and set $A=\prod_{W<s\le z}(1-1/(s-1))$.
+It suffices that, with probability bounded below over these early
+rows, the inequality (*) holds on $S_0$ with right side
+$(1+\delta)A\sum_{n\in S_0}\lambda_n$ for some fixed $\delta>0$.
+In particular the arithmetic test involves only smooth numbers
+and the rows up to a fixed power of $\log x$.
+
+Indeed the same support-function calculation gives raw block
+distributions with per-residue mass at most $1/M$ and raw degree
+at least $(1+\delta)A$ throughout $S_0$. Thin each occurrence
+of a vertex independently to make the raw degree exactly
+$(1+\delta)A$; the size cap and residue cap still hold. Reweight
+each block by inverse joint survival in $(W,z]$ when it survives.
+For every root the later survival probability is
+$A(1+O(L/(W\log W)))$. In one block all residues are distinct
+at those rows, as its color is above $x/2$ and every nonzero
+offset difference is $O(L)$. Every inverse block probability is
+$x^{o(1)}$, since $k\log(1/A)=o(L)$. Between two disjoint
+blocks the joint-to-product ratio is at most $1+O(L^{-20})$:
+the sum of inverse prime divisors above $W$ of one nonzero
+difference is at most $O(L/(W\log W))$ and there are at most
+$k^2$ pairs. The same bound holds conditional on survival of a
+common vertex after removing it; all remaining row probabilities
+are inflated by at most $(1-1/(s-1))^{-1}$. These bounds are
+uniform in the early history.
+
+For the total mass of a single color, pairs of raw blocks in
+distinct residues are disjoint. The total product of raw weights
+within the same residue, summed over residues, is at most $1/M$.
+Even using the worst inverse probabilities there costs at most
+$x^{-9/10+o(1)}$ in the second moment. Hence the color mass
+has variance $O(L^{-20})$. Conditional on a vertex surviving,
+its raw reweighted degree has expectation $1+\delta+o(1)$.
+For different colors through the vertex there is only one common
+vertex. For equal colors let $d_p$ denote the raw inclusion
+probability of the root at that color; then
+$\sum_p d_p^2\le M^{-1}(1+\delta)A$. The same second-moment
+calculation gives variance $O_\delta(L^{-20})$. Normalization
+to total mass one per color loses at most $O(k|P|L^{-10})$
+in expected total degree. Chebyshev on the at most $X$ roots
+and Markov for the loss now leave $o(x/L)$ final smooth vertices
+with degree below $1+\delta/2$, with probability tending to one.
+Every later marginal at one color is at most $x^{-9/10+o(1)}$
+and pair codegrees have the same bound. The improved schedule
+therefore covers all but $o(x/L)$ smooth vertices. It is enough
+here to stop at $3\log L$ even using the trivial bound $X$ on
+the population: $X/L^3=o(x/L)$ and the logarithmic cost remains
+$o(L)$. This event can be intersected with the mixed-layer event
+of probability tending to one, since the early test has probability
+bounded below. The final color sets are disjoint. Establishing this
+weighted inequality before the long sieve is the remaining hypothesis.
+
+There is a version involving only large unweighted subsets.
+Write $H_k=\sum_{j=1}^k1/j$ and $F(T)$ for the left side of (*)
+at weights $1_T$, using the early smooth population. It suffices
+to prove
+\[
+ F(T)\ \ge\ (1+\delta)H_k A|T|
+ \qquad\text{for }\quad
+ |T|>\frac{|P|}{2(1+\delta)H_k A},\quad T\subseteq S_0 .
+\]
+To see the loss in this conversion, let $T_t=\{\lambda\ge t\}$
+for $t>0$. For a fixed color let $\lambda_{r,j}$ be the $j$th
+largest weight in residue $r$, with zero padding, and write
+$\operatorname{Top}_M$ for the sum of the largest $M$ entries.
+Integrating the top $M$ truncated counts in $T_t$ gives exactly
+$\sum_{j\le k}\operatorname{Top}_M((\lambda_{r,j})_r)$:
+at level $j$ the integrand counts up to $M$ residues with
+$\lambda_{r,j}\ge t$. Since $j\lambda_{r,j}\le u_{p,r}$,
+the integral is at most $H_k\operatorname{Top}_M((u_{p,r})_r)$.
+Summation over colors and integration of $|T_t|$ give the weighted
+inequality if the subset inequality holds for every $T$.
+
+Small subsets satisfy it automatically. For $t=|T|\ge2M$, a color
+with fewer than $M$ occupied residues has at least $t^2/(4M)$
+unordered colliding pairs, by Cauchy--Schwarz. Each pair collides
+at most once across colors, so there are at most $2M$ such colors.
+Every other color contributes at least one to $F(T)$. This suffices
+up to the displayed threshold since $M=o(|P|)$. For $0<t<2M$
+write $m_p$ for the occupied residue count; then
+$\sum_p(t-m_p)\le\binom t2$ by the same uniqueness. A color
+contributes at least $\min(m_p,M)/M\ge m_p/(2M)$.
+Therefore $F(T)\ge (1-o(1))|P|t/(2M)$, sufficient since
+$|P|/M\gg H_k A$. In this version every outstanding test set has
+size $\gg x/(vL_2^2)$. It remains to prove the asserted counts of
+members of these large subsets in the richest residue classes.
