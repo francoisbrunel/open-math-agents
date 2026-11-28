@@ -3006,3 +3006,86 @@ Thus for a full cover, the simultaneous congruences for the early
 rows cannot have even such an approximate representative in this
 polynomial range. Arbitrary residues can have their first common
 representative far beyond it.
+
+\paragraph{Averaging the quotient intervals extends the exclusion.}
+In the same power-length setting the upper limit on $T$ can be
+raised to $H^{5/3}$. More than $H/(50\log H)$ positions then
+remain uncovered, also under the same $o(1)$ reciprocal-mass
+perturbation. For $1\le v\le6/5$ use just the prime term above.
+For $6/5\le v\le5/3$ the original prime term still applies:
+$1/v\ge3/5>17/30$. Set $t_0=\max(1/2,v-1)$ and also test
+semiprimes with smaller prime factor
+\[
+       \max(z,T/H)<p\le\sqrt T .
+\]
+The critical difference is that a prime number theorem at every
+quotient $T/p$ is no longer required.
+
+Fix a small $\eta>0$ and use blocks $P\le p<(1+\eta)P$ in
+this range. One may discard the two incomplete end blocks at
+cost $o(1)$ in reciprocal prime mass. Set $X=T/P$ and
+$y=(1-2\eta)H/((1+\eta)P)$. Whenever $p$ belongs to the block,
+any integer $s$ between $T/p$ and $(T+\eta H)/p$ has
+$(s,s+y]\subset (T/p,(T+H)/p]$. The almost-all estimate in
+Corollary 1.4 of Guth and Maynard, on boundedly many dyadic
+ranges comparable to $X$, gives at most $O_A(X/\log^A H)$
+exceptional integer starts for this fixed $y$, for every fixed
+$A$. On the other starts one has $(1+o(1))y/\log X$ primes.
+Indeed with $t=\log P/\log H\le v/2$ one has
+$1-t-(2/15)(v-t)\ge 1-17v/30\ge1/18$. The upper length
+condition $y\le X^{0.99}$ follows from $v\ge6/5$.
+
+If a denominator $p$ fails the resulting lower bound, all
+$\gg_\eta H/P$ of its integer starts must be exceptional.
+Each such $s$ can serve at most $1+O(\eta HP/T)$ denominators:
+they lie between $T/s$ and $(T+\eta H)/s$.
+Double counting shows that the number of failing denominators
+in this block is $O_{\eta,A}((T/H+P)/\log^A H)$.
+Here $P\ge T/H$, so summing their reciprocals over
+$O_\eta(\log H)$ blocks costs $o(1)$. The bound applies before
+restricting the denominators to primes, which avoids assuming
+an exceptional-set theorem along a sparse sequence of primes.
+
+For every retained prime denominator sum the lower estimate,
+losing only a factor $1-O(\eta)$ compared with
+$H/(p\log(T/p))$. Its prime partners exceed $p$, so the
+products are distinct. Ordinary prime partial summation,
+uniformly for these $v$, and then $\eta\downarrow0$, give
+the following lower coefficient for the early stock:
+\[
+ \frac1v+\int_{t_0}^{v/2}\frac{dt}{t(v-t)}
+ =\frac{1+\log((v-t_0)/t_0)}{v}.
+\]
+Through $v=3/2$ this is at least one, by
+$\log(2v-1)\ge v-1$ on $[1,3/2]$. Above $3/2$ it
+decreases to $(3/5)(1+\log(3/2))$. Both this endpoint and
+$5/6$ exceed the late capacity $2\log(3/2)$ by more than
+$1/50$. Taking $\eta$ sufficiently small preserves the strict
+inequality. The finite double count is stated in
+\texttt{QuotientsExterieurs687.sample\_budget}.
+
+A tempting shortcut is to apply a prime estimate to every
+quotient in a Buchstab induction. Dividing an interval of
+length $X^{7/12}$ by $p\asymp X^{1/3}$ leaves length
+$X^{1/4}$ at scale $X^{2/3}$, below $(X^{2/3})^{7/12}$.
+This length hypothesis needs a separate argument at the
+induction from (51) to (52) in Theorem 4.1 of V. Starichkova's
+thesis, \url{https://doi.org/10.26190/unsworks/25425}.
+The averaged proof uses only the two stated prime estimates.
+
+\paragraph{What would give an unrestricted power saving.}
+At $H=k^{20}$, $x=k^{12}$ and $z=k^{10}$, the kernel-checked
+late incidence bound is $0.047 H/\log k=0.94H/\log H$. If
+\emph{every} early assignment left more than $0.94H/\log H$
+positions for each sufficiently large $k$, then
+\[
+              \limsup_{x\to\infty}Y(x)/x^{5/3}\le1 .
+\]
+Indeed no $[1,k^{20}]$ could be covered at $k^{12}$. For
+$k^{12}\le x\le(k+1)^{12}$ monotonicity would then give
+$Y(x)/x^{5/3}\le(k+1)^{20}/k^{20}\to1$.
+Alternatively, when an assignment has fewer early survivors,
+one could prove that its actual later rows necessarily miss one.
+The strict uniform lower bound is an outstanding hypothesis;
+even the displayed conclusion would still leave a gap with
+known constructions.

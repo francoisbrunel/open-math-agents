@@ -1125,3 +1125,11 @@ Additional two-sided interval information and the counting threshold
   CentreExterieur687 independently audits interval_slack and margin.
   The distant-center application of the Guth--Maynard short-interval
   theorem and the later-row sieve is proved in the accompanying paper.
+
+  Compile CentrePuissance687 after CapacitePuissance687 and
+  StockPremierPuissance687. Its uncovered theorem counts missed positions
+  for every locally aligned early assignment on [1,2*k^20+1], allowing
+  all later rows through k^12. QuotientsExterieurs687 checks the finite
+  exceptional-denominator double count and the margin at v=5/3.
+  The resulting distant-center sieve estimate in the paper also uses
+  the almost-all short-interval theorem of Guth and Maynard.
