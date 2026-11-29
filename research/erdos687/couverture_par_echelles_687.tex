@@ -10021,3 +10021,26 @@ problem. In particular this deficit gives no upper bound on $Y$.
 The prescribed-pattern and prime-cluster steps here use the paper
 arguments. The finite row bound, admissibility criterion, and transfer
 from an exact stock to a deficit on the interval have separate Lean proofs.
+
+\paragraph{What a terminal obstruction must quantify over.}
+Let $P=\{p:z<p\le x\}$ range over primes. For any fixed early
+assignment, draw an edge between surviving sites whose difference
+is divisible by an element of $P$. Any independent set $T$
+needs $|T|$ distinct terminal primes. If \emph{every} assignment
+through $z$ has such a set with $|T|>|P|$ in $[1,H]$, it follows
+that $Y(x)<H$. The triangles show a limitation of this sufficient
+criterion: their graph consists of $2g$ disjoint triangles, so
+its largest independent set has size $2g$, although $3g$ labels
+cannot complete the stock. A stronger test partitions marked sites
+into components between which no chosen row can pass. If a row in
+component $i$ has capacity at most $b_i>0$, covering $s_i$ sites there
+requires at least $\lceil s_i/b_i\rceil$ labels. These integer
+demands add. Applied to the triangles this gives $4g>3g$.
+
+At $x=1583$, changing the single residue at $1447$ to $478$ extends
+the previous complete interval to $6271$. Keeping its early residues
+through $1409$ forces failure at $6272$, even with all $27$ later
+prime residues free. There are $28$ certified sites avoiding all
+the fixed rows whose residues at each later prime are distinct.
+This gives an explicit obstruction to extending this construction
+by changing only the terminal primes.

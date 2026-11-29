@@ -1858,3 +1858,11 @@ Shared prime labels and the one-site extension at 1223
   and the obstruction from a decreasing staircase.
   Plein1583_6271 replays the improved bound at cutoff 1583. The residue
   at 1447 becomes 478 and the other residues of Plein1583_6265 are retained.
+  TemoinUniverselTerminal687 uses optimal_cover to connect a universal
+  independent-set obstruction to the strict catalogue bound Y(x) < H.
+  DemandeComposantes687 sums the rounded-up row requirements for arbitrary
+  component sizes and positive capacities. Prefixe1409_6272 checks an exact
+  obstruction with 28 sites and the final 27 primes. The earlier CRT
+  representative is the one from Plein1583_6271.
+  For the geometric search alone, run python -B escalier_terminal_687.py
+  Plein1583_6271.lean 6272 6; its seven-site witness uses six terminal labels.
