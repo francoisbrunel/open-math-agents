@@ -1791,3 +1791,13 @@ Shared prime labels and the one-site extension at 1223
   common reservoir of possible centers.
   Run python -B centres_temoins_687.py 1 2 4 8 16 to check planted
   chains against every site of the 6125-site certificate.
+
+  The Chebyshev route to the centered comparison builds in this order:
+  QueuePremiers687, EnergieCentre687, NormalisationCentre687,
+  CarreCentre687, CentreSurPrimes687, FenetreCentre687, CritereCentre687.
+  CentreSurPrimes687 also needs GreffeCentre687 and RayonUnite687.
+  InverseFenetreCentre687 and BandeCentre687 supply OrdreCentre687.
+  SourceCentre687 combines the finite criterion with SourcePubliee687
+  through the native RayonCatalogue687 import. TransfertOrdreCentre687
+  translates a scaled comparison into the Theta estimate for a candidate
+  f stable under x -> 128*x. ComparaisonCentre687 is the catalogue bridge.

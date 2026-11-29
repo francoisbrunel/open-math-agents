@@ -9228,6 +9228,46 @@ can take the next $o(x/L)$ primes, whose last member is $(1+o(1))x$
 by the prime number theorem. No special structure of the original
 maximizing assignment was assumed.
 
+For a fixed-factor comparison sufficient for the order question there
+is a shorter calculation. Write $T=\lfloor z^2/\log^2z\rfloor$ and
+suppose $T\le H\le BT$, $x\le2H$, where $B$ is fixed. Translate the
+source survivor theorem to the middle $T$ positions of $[1,H]$.
+Its stock satisfies $|S|\ge cT\log_2z/\log^2z$. An old $p$-row hits
+at most $1+H/p$ positions of either survivor population, with no
+further sieve. Consequently its two-population charge summed over the
+late primes satisfies
+\[
+ E\le 2x+2H^2\sum_{p>z}p^{-2}
+ \le 4H+\frac{64H^2}{z\log z}.
+\]
+For the sum over primes, bound each dyadic band's population using
+Chebyshev's upper bound on $\vartheta$ and sum a geometric series.
+It follows, when $\log^3z\le z$, that
+\[
+ \frac{E}{|S|}\le
+       \frac{4B+64B^2}{c}\frac{z}{\log z\,\log_2z}.
+\]
+Thus any reserve with strictly more primes than the right hand side
+suffices when $H\le x^2$. A given noncenter forbids at most one
+reserve prime: two would have product larger than the nonzero
+difference of the two positions. The strict charge bound and integer
+rounding give a center with at most one less exposure than the number
+of reserve primes, so an injective repair exists.
+
+For an arbitrary large $H=Y(x)$ take
+$z=\lfloor\sqrt H\log(\sqrt H)/8\rfloor$. Then $H/2048\le T\le H/32$,
+$z/\log z\le\sqrt H$, and $H\le 3\lfloor(H-T)/2\rfloor$. Applying
+the positive source survivor stock once at $x$ also gives
+$H\le x^2/\log^2x$. Hence the required number of reserve primes is
+$O(x/(\log x\,\log_2z))=o(x/\log x)$, whereas the elementary
+Chebyshev bounds give more than $x/\log x$ primes in $(x,128x]$.
+This proves the uniform comparison $Y(x)\le3R(128x)$ with completely
+specified dilations and rounding. It yields the order reduction for
+doubling-comparable increasing candidates without invoking an
+upper sieve for arithmetic progressions or a prime number theorem
+in short intervals. The sharper dilation results below retain their
+separate estimates.
+
 There is a matching elementary comparison in the reverse direction.
 If $q$ is the next prime after $x$, retain the centered assignment
 and let the new $q$-row pass through the center. Thus
