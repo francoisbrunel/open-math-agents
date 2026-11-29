@@ -10718,3 +10718,430 @@ uniformly in the translations. Thus any admissible pattern in their
 union can be prescribed there, irrespective of its cardinality or
 the spacings between windows. This rules out geometric obstruction
 certificates confined to such a union.
+
+\paragraph{A common large-prime residue must be biased across many disjoint windows.}
+Fix $1<\theta\le2$, put $H=\lfloor x^\theta\rfloor$, $L=\log x$,
+and split off $M$ disjoint windows of the same length $J$ in $[1,H]$,
+where $M$ is a fixed power of $L$ and $J\asymp H/M$. Take
+$z=\lfloor\sqrt J\log J/4\rfloor$, with $M\ge L^3$ when $\theta=2$.
+For an arbitrary common choice through $z$, let $U_i$ be the set of
+absolute sites surviving in window $i$. Write
+\[
+ B_{pi}(r)=p\,\frac{\#\{n\in U_i:n\equiv r\bmod p\}}{|U_i|},
+ \quad
+ \Sigma=\sum_{z<p\le x}\frac1p\longrightarrow \log(2/\theta).
+\]
+All prime sums in this section are restricted to primes. The translated
+height theorem used above gives $|U_i|\gg_\theta J\log L/L^2$.
+The upper interval sieve applied to progression indices gives, for
+$z<p\le x$, numerator count $\ll_\theta J/(pL)$: the index lengths
+are between $x^{(\theta-1)/2}$ and $z$ for all large $x$.
+Thus $0\le B_{pi}\le K=C_\theta L/\log L$, and the mean of each
+row function over its $p$ residues is exactly one.
+
+For full coverage by any assignment $a$, counting in each window
+with each survivor weighted $1/|U_i|$ forces
+\[
+  1\le \sum_{z<p\le x}\frac{1}{pM}\sum_i B_{pi}(a_p).
+\]
+More generally the deficit in this last expression is a lower bound
+on the mean uncovered proportion of the $U_i$.
+Consequently if $b>1$ and $b\log(2/\theta)<1$, every full cover
+needs a set of large primes of reciprocal mass at least
+$(1-b\Sigma)/K\gg_{\theta,b}\log L/L$ for which the \emph{same}
+residue has mean load greater than $b$ across the windows.
+This is a necessary condition on the original unmodified interval.
+Showing that the weighted sum of the maxima is below one for every
+prefix would give $Y(x)<H$. \texttt{ChargesFenetres687.mass} keeps
+the deficit before maximizing, so a few exceptional primes can be
+charged separately.
+
+\paragraph{How much synchronization is needed?}
+In each of the $M=\lceil L^3\rceil$ windows, permit one translation
+of its entire early survivor set; keep the later residues common to
+all windows. For every early prefix, some choice of these translations
+leaves $\gg_\theta H\log L/L^2$ sites uncovered \emph{simultaneously
+for all later choices}. The translations may be taken in
+$[0,D-1]$ with $D=\lceil C_\theta x/L\rceil$. Use windows of length
+$J=\lfloor H/M\rfloor-D$ at multiples of $\lfloor H/M\rfloor$,
+starting at 1, so their translated interiors stay disjoint inside
+$[1,H]$ and $MJ\sim H$.
+
+To prove this choose the shifts $s_i$ independently and uniformly.
+For each fixed $p,r$, the shifted load $X_i=B_{pi}(r-s_i)$ is
+bounded by $K$ and has mean at most $\mu_p=1+p/D$, since a residue
+has at most $D/p+1$ preimages. For $0<t<1$, the exponential secant
+bound on $[0,K]$ gives
+\[
+ \Pr\!\left(\frac1M\sum_iX_i>(1+\delta)\mu_p\right)
+ \le\exp\!\left(-[t(1+\delta)-(e^t-1)]M\mu_p/K\right).
+\]
+Fix a sufficiently small $\delta>0$ depending on $\theta$, then
+take $t$ sufficiently small depending on $\delta$. The bracket is
+positive, and a union bound over fewer than $x^2$ residue tests
+works since $M/K\gg L^2\log L$. The successful schedule has total
+normalized capacity at most
+\[
+ (1+\delta)\sum_{z<p\le x}\frac{\mu_p}{p}
+ \le (1+\delta)\big(\Sigma+\pi(x)/D\big)<1-c_\theta
+\]
+by choosing $C_\theta$ large. Since $\min_i|U_i|\gg_\theta
+J\log L/L^2$, the claimed number of survivors follows. The same
+proof works with any specified finite family of prefixes at the
+cost of multiplying the failure bound by its cardinality.
+The kernel lemma \texttt{DecalagesFenetres687.schedule} uses the
+joint product of the one-window bounds and thereby enforces one common
+schedule for every test; it assumes no independence between different
+prime labels within a window.
+
+There is also a version with the shifts \emph{fixed before all prime
+residues}, for every fixed $1+1/e<\theta\le2$. Choose constants
+$1/e<u<v<\theta-1$, with $2u<\theta-v$. Such a choice exists by
+taking $u,v$ sufficiently close to $1/e$. Use $z=\lfloor x^u\rfloor$,
+$M=\lceil x^v\rceil$, $J=\lfloor H/M\rfloor-D$, and the same
+shift range. Now $\log J/\log z\to(\theta-v)/u>2$.
+The lower linear sieve at a level slightly below $J$ gives
+$|U_i|\gg_{\theta,u,v}J/L$ for every choice of the prefix; the
+CRT remainder is $O(1)$ per squarefree modulus. Since $J/p$ is a
+fixed positive power of $x$, the progression upper sieve again gives
+$O_{\theta,u,v}(J/(pL))$, using primes through a sufficiently small
+fixed power of $x$ below $z$. Thus $K$ is now a fixed constant.
+There are at most $\exp(O(z))$ prefix assignments by Chebyshev, and
+the probability bound $\exp(-cM)$ dominates this factor and $x^2$.
+The reciprocal mass tends to $\log(1/u)<1$. A single deterministic
+schedule consequently leaves $\gg_\theta H/L$ sites uncovered for
+every prefix and every later assignment. One may describe this as
+applying the usual early sieve to each source window and shifting its
+survivors, or as shifting the early classes when testing integers in
+the translated windows. The shifts generally differ between windows;
+the original question needs the bound when all those shifts coincide.
+
+\paragraph{A constant-mass obstruction in the original problem.}
+At $H=x^\theta$, $\theta>1$ fixed, the preceding necessary condition
+can be strengthened without the deep boundary sieve. Take any
+$1/e<\alpha<1/2$, put $z=\lfloor x^\alpha\rfloor$ and use
+$M=\lceil L^3\rceil$ ordinary disjoint windows of length
+$J=\lfloor H/M\rfloor$. The lower linear sieve at level $J/L^3$
+gives $|U_i|\gg_{\theta,\alpha} J/L$ since
+$\log(J/L^3)/\log z\to\theta/\alpha>2$. The upper sieve on the
+progression of length $J/p+O(1)$ gives a fixed load cap $K=O_{\theta,\alpha}(1)$.
+Now $\Sigma\to\log(1/\alpha)<1$. Thus a set of primes of
+\emph{positive constant} reciprocal mass must exhibit the common
+residue bias. This applies regardless of the choice through $z$.
+
+There is a test using only intersections of lists. At level $t$ in
+a fixed fine mesh in $[0,K]$, let $R_{pi}(t)=\{r:B_{pi}(r)>t\}$.
+Let $d_p(t)$ be the mean over windows of $|R_{pi}(t)|/p$, and
+$q_p(r,t)$ the proportion of windows whose list contains $r$.
+The integrals over $t$ of $d_p(t)$ and $q_p(r,t)$ are respectively
+one and the mean load of $r$. Equivalently use integer bins of width
+$h$ with error at most $h$; the exact discrete identity and threshold
+extraction are in \texttt{SeuilsAlignes687}. At every full cover, for
+one mesh level and a set of primes of positive reciprocal mass,
+there is an $r$ with $q_p(r,t)\ge d_p(t)+c$, where $c>0$ and the
+mesh depend only on $\theta,\alpha$. This follows from the constant
+cap, choosing $h<(b-1)/4$, and pigeonholing over the fixed mesh.
+For $k=\lceil A\log x\rceil$ windows sampled independently with
+replacement the chance of a common residue in all their lists is
+at least $(d_p+c)^k$ at each such prime. Independently translating
+each sampled list uniformly modulo $p$ would give at most $p d_p^k$.
+For $A$ sufficiently large their ratio exceeds a fixed positive
+power of $x$, since $d_p/(d_p+c)\le1-c$. This inverse condition
+concerns the original common prefix and the actual late residue lists.
+
+\paragraph{Cyclic shifts break the alignment at length $Cx\log x/\log_2 x$.}
+Here is a sharper separation, using whole-window permutations that
+move no site out of its own window. Put $L_2=\log L$, choose
+$1/e<\alpha<1/2$ and $2\alpha<\beta<1$. Set $z=\lfloor x^\alpha\rfloor$,
+$J=\lfloor x^\beta\rfloor$, $M=\lfloor H/J\rfloor$,
+$H=\lfloor CxL/L_2\rfloor$. Use the first $M$ consecutive windows
+of length $J$. For each arbitrary prefix through $z$, some cyclic
+rotation of each window's entire survivor stock leaves $\gg H/L$
+distinct sites missed by every choice at the later primes, provided
+$C=C(\alpha,\beta)$ is sufficiently large. The sites missed may
+depend on the later choices. In particular this breakdown of
+coverage occurs at a length smaller than the ordinary proven lower
+bound for $Y(x)$ by a factor tending to infinity.
+
+The following argument needs only a stock of size $\ge c_0J/L$ in
+each window, supplied here by the lower linear sieve. Give each
+point of $U_i$ weight $\lambda_i=J/(L|U_i|)\le1/c_0$. A uniform
+cyclic shift makes the expected weight at each site exactly $1/L$.
+This is the finite counting identity \texttt{RotationLocale687.balance}.
+Thus for a fixed late row $(p,r)$ its total charge $X$ has mean
+$\mu=(MJ/p+O(1))/L$. It is the sum of independent nonnegative
+window charges bounded by $K_p=c_0^{-1}(1+J/p)$. Dependence between
+different sites of one window is allowed. A standard exponential
+moment estimate from the secant bound gives the relative upper
+tail $\exp(-c_\delta\mu/K_p)$ at $(1+\delta)\mu$ and, for
+$T\ge e\mu$, the upper tail $(e\mu/T)^{T/K_p}$ at $T$.
+Both follow by bounding the moment generating function of $X/K_p$
+by $\exp((e^t-1)\mu/K_p)$.
+
+For $z<p\le x/L^3$, $\mu/K_p\gg\min(M/L,L^3/L_2)$, so every
+row charge is at most $(1+\delta)\mu$ except on a set of schedules
+of probability $O(x^{-4})$ after summing the test probabilities.
+For $x/L^3<p\le x/\sqrt L$, $K_p=O(1)$; use
+$(1+\delta)\mu+C_\delta L$, increasing $C_\delta$ so the same
+union bound works. The additive costs total $O(x/\sqrt L)$.
+For $x/\sqrt L<p\le x$, $\mu=O(C\sqrt L/L_2)$ and $K_p$ is
+bounded uniformly. A threshold $A L/L_2$ has failure probability
+at most $x^{-6}$ per row for a sufficiently large $A$ depending on
+$c_0$ but independent of fixed $C$. Indeed
+$\log((A L/L_2)/(e\mu))\ge(1/2-o(1))L_2$.
+Thus all these last rows together cost at most $(A+o(1))x/L_2$,
+one per prime. The total available weight is $MJ/L\sim Cx/L_2$.
+Choose first $\delta$ such that $(1+\delta)\log(1/\alpha)<1$,
+then $C$ large enough to leave a fixed positive fraction of the
+weight. The individual weight cap gives the asserted number of sites.
+The same proof is uniform in any particular stocks of the stated
+sizes, with constants depending only on $c_0,\alpha,\beta$.
+
+\paragraph{Two fixed nested permutations suffice against all choices.}
+There is a version of this separation where \emph{all} permutations
+are fixed before \emph{all} the residues. The first level alone gives
+a uniform bound at any height $H=x^\theta$ with $\theta>3/e$ and
+$\theta\le2$. Choose $\alpha>1/e$, $2\alpha<\beta<1$ and
+$\theta-\beta>\alpha$, and make the same cyclic window construction.
+For each fixed early assignment, all rows are concentrated at
+$(1+\delta)\mu$ with failure probability $o(1)$, since
+$\mu/K_p\gg\min(M/L,H/(xL))$ is a positive power of $x$
+up to logarithms. Hence the expected \emph{maximum actually covered
+weight} over all late assignments is at most $(1-c)MJ/L$.
+For the exceptional schedules use the trivial total weight bound.
+Changing just one window rotation changes this maximum by at most
+$J/L$, the fixed total window weight: the bound holds for each late
+assignment and hence for their maximum. This last operation is checked
+in \texttt{RotationLocale687.sensitivity}. The bounded-differences
+inequality therefore bounds the probability of exceeding
+$(1-c/2)MJ/L$ by $\exp(-c' M)$. For example this follows by the
+Doob martingale of the independent rotations: each conditional
+increment has range length at most $J/L$, and multiplication of
+Hoeffding's exponential bounds gives the advertised estimate.
+This exponent pays for all $\exp(O(x^\alpha))$ early assignments.
+Thus one fixed schedule works for every assignment, leaving
+$\gg H/L$ survivors. This improves the one-level threshold above.
+
+At the shorter height $H=CxL/L_2$, take $z=\lfloor x^{2/5}\rfloor$
+and outer window length $J=\lfloor x^{1/2}\rfloor$. In each outer
+window use the preceding one-level \emph{universal} construction
+at cutoff $z$ and height asymptotic to $z^{5/4}$, with inner prefix
+cutoff $\lfloor z^{2/5}\rfloor$ and inner window length
+$\lfloor z^{33/40}\rfloor$. Here $33/40>2(2/5)$ and
+$5/4-33/40=17/40>2/5$, so the strict margins hold, including
+rounding. Reuse the same inner schedule in all the outer windows:
+translation of their origins simply changes the input residues,
+over which the inner conclusion is uniform. Unused end strips can
+be left fixed. All resulting outer stocks have size $\gg J/L$.
+Apply the short-height cyclic argument to these stocks at cutoff
+$x$. For each early assignment their expected optimum leaves a
+positive fraction of $MJ/L$; the optimum again has one-window
+bounded differences $J/L$. Now
+$M\asymp x^{1/2}L/L_2\gg x^{2/5}$, so the same concentration and
+union bound produce an outer schedule that works for every choice
+through $z$ and all later choices simultaneously.
+
+In ordinary integer coordinates there are three prime bands. The
+first tests its classes before either permutation, the second after
+the inner permutation, and the last after both. Their exact composition
+is \texttt{DeuxRotations687.composition}. Both permutations preserve
+the big windows and move each site by at most $\sqrt x+O(1)$.
+For the true covered interval the same residues must be tested on
+the same integer in all three bands. This comparison isolates the
+cost of relaxing that requirement and does not give a shorter
+unconditional bound for $Y$.
+
+\paragraph{Exceptional phases of the original primorial.}
+Fix $\epsilon>0$, let $x\le H\le x^{2-\epsilon}$, let $L=\log H$,
+$l=\log L$, $d=8/125$ and set $D=\sqrt H L^d l^2$.
+All statements below concern the ordinary, unpermuted interval.
+Choose $y=\lfloor\kappa\sqrt H L^{1+d}\rfloor$ with a sufficiently
+small fixed $\kappa>0$. Then $y<x$ eventually, uniformly in this
+range. At cutoff $y$ the length in
+\texttt{StockFinalQuantifie687.explicit} is of order
+$y^2/(\log y)^{2+2d}$, between a positive multiple of $H$ and $H$.
+Consequently every assignment through $y$ leaves a stock $S$ of
+size at least $s=cH l/L^2$ in any interval of length $H$. Translation
+is absorbed into the residue classes.
+
+Fix that prefix and choose the rows above $y$ independently and
+uniformly. Write $F$ for the number of sites left by all primes.
+Linearity gives $\mathbb EF=|S|\prod_{y<p\le x}(1-1/p)\gg |S|$
+by Mertens' theorem. A change of one row changes $F$ by at most
+$C_p=\max_r|S\cap[r]_p|$. Indeed, the loss is bounded by the new
+row and the gain by the old one. For $y<p\le H^{3/4}$, the indices
+in $[r]_p$ occupy an interval of length $J=H/p+O(1)$ and omit
+one residue modulo each prime up to $J^{1/4}$, all of which lie
+below $y$. The dimension-one Selberg upper sieve gives
+$C_p\ll H/(pL)$ uniformly (equivalently use its usual interval
+bound at any sufficiently small fixed power of $J$). For
+$p>H^{3/4}$ use $C_p\le H/p+1\le 2H/p$. Partial summation gives
+\[
+ \sum_{y<p\le x} C_p^2
+ \ll H^2/(yL^3)+H^{5/4}\ll H^2/(yL^3).
+\]
+The bounded-differences inequality now gives, uniformly in the prefix,
+\[
+  \mathbb P(F<c' H l/L^2)
+     \le \exp(-c_1 y l^2/L)\le \exp(-c_2 D).
+\]
+The theorem uses random choices only to count genuine CRT phases.
+It makes no assertion of independence between different origins.
+
+In fact fix the rows on $(u,y]$, where $u=\lfloor c_3 D\rfloor$.
+Except on a set of tail assignments of measure $\exp(-c_4D)$,
+the assertion holds simultaneously for every choice through $u$ and
+for every origin in any predetermined list of size at most $\exp(c_3D)$.
+This follows by a union bound since $\prod_{p\le u}p=\exp(O(u))$.
+Furthermore $\max C_p\ll H/(yL)$ in both ranges of $p$; changing
+at most $c_5D/l$ late rows, even after seeing the survivor set, costs
+at most half the guaranteed survivors for sufficiently small $c_5$.
+All constants can be chosen independently of the list and the fixed rows.
+For any one assignment of all residues, uniform translation through
+its primorial period is uniform on all assignments by CRT. In
+particular one can find $\lfloor\exp(c_3D)\rfloor$ consecutive
+origins for which each length-$H$ interval has $\gg H l/L^2$
+survivors. The bound on the exceptional fraction still permits
+individual fully covered intervals in the period.
+
+There is an exact obstruction to discarding these exceptions, already
+at $H=x$ with odd $x\ge5$. Use the interval $[2,x+1]$ and set the
+rows through $x/2$ to zero. Its surviving sites are precisely the
+$k=\pi(x)-\pi(x/2)$ primes in $(x/2,x]$: the right endpoint is even
+and each composite has a prime factor at most $\sqrt{x+1}\le x/2$.
+For each of the $k$ late primes the $k$ target residues are distinct,
+because the diameter of the target set is less than $x/2$.
+Every covering tail therefore gives a bijection between these labels
+and these sites, and every bijection prescribes a distinct covering
+tail. The exact conditional probability of a full cover is
+\[
+ k!\Big/\prod_{x/2<p\le x}p
+   =\exp\big(-(\tfrac12+o(1))x\log_2 x/\log x\big).
+\]
+Here $\log(k!)=k\log k-k+O(\log k)$, $\log p=\log x+O(1)$ and
+$k\sim x/(2\log x)$. This example gives a positive probability
+even though a typical tail leaves many holes in this very same
+prefix. More generally one can prescribe zero only through
+$y=\lfloor\kappa\sqrt x(\log x)^{1+d}\rfloor$. The remaining sites
+are precisely the primes in $(y,x]$. Partition them into the bands
+$(x/2^{j+1},x/2^j]$, truncating the last at $y$. Independently
+permute the assignments of sites to primes within each band. The
+assignments are distinct because every band has diameter smaller
+than its smallest prime. A band $(b,2b]$ with $k_b$ targets has log
+probability cost at most $k_b\log(2eb/k_b)$ (zero for an empty band).
+Using $k_b\ll b/\log b$ and summing the geometric lengths gives total
+cost $O(x\log_2 x/\log x)$. The same lower bound on the probability
+up to its absolute constant holds unconditionally, since fixing the
+prefix costs $\exp(-O(y))$. These are lower counts for a specific
+family, with the exact count only asserted at cutoff $x/2$.
+
+\paragraph{An exponentially rare middle band even with two adaptive ends.}
+For each fixed $0<\beta<1/2$ and $0<a<1$ there are $C,c>0$
+such that the following holds for all large $x$. Take $H=\lfloor Cx\rfloor$
+and $z=\lfloor H^\beta\rfloor$. Sample \emph{only} the rows at
+$z<p\le ax$, independently and uniformly. With probability at least
+$1-\exp(-c z\log H)$, every choice of all the other rows leaves
+at least $cH/\log H$ sites uncovered in $[1,H]$. The choices at
+both ends may depend on the entire sampled middle band.
+
+Indeed fix any rows through $z$, write $L=\log H$, and let $S$
+be their survivors. The lower dimension-one linear sieve, with a
+level $H^{1-\delta}$ chosen so $(1-\delta)/\beta>2$, gives
+$|S|\ge b_\beta H/L$; the interval remainder is $O(1)$ per divisor.
+The mean after sampling the middle rows is at least $b'_\beta H/L$
+by the Mertens product (the limiting ratio is $\beta$ for $H=Cx$).
+Both constants may be taken independent of the fixed $C,a$ for
+all sufficiently large $x$ depending on them. As before, the
+single-row change is bounded by $O_\beta(H/(pL))$ for
+$p\le H^{3/4}$: sieve each progression of length $J$ with primes up
+to $J^\eta$ for fixed $\eta<\min(\beta,1/8)$. For the larger $p$
+use $2H/p$. Thus the sum of the squared bounds is
+$O_\beta(H^2/(zL^3)+H^{5/4})=O_\beta(H^2/(zL^3))$.
+Bounded differences shows that the chance of falling below half
+the mean is $\exp(-\Omega_\beta(zL))$. There are only $\exp(O(z))$
+prefixes, so the same assertion holds simultaneously for all of
+them, even if one also tests a prescribed list of $\exp(czL)$
+origins with $c$ small enough.
+
+It remains to pay for fully adaptive rows on $(ax,x]$. Irrespective
+of the sampled rows, the survivors in such a row avoid one index
+class at each small prime through its index length $J=H/p+O(1)$:
+here $J\le 2C/a$ is fixed while $z\to\infty$. The finite upper
+sieve bounds the per-row loss by $O(H/(p\log C))$. Summing over
+$(ax,x]$ gives $O((1+\log(1/a))H/(L\log C))$ since
+$\sum_{ax<p\le x}1/p\sim\log(1/a)/\log x$.
+Choose $C$ sufficiently large that this is at most $b'_\beta H/(4L)$.
+This upgrades the earlier all-fixed-moments estimate for an adaptive
+terminal interval of primes and also permits a fully adaptive
+initial interval of primes.
+
+At the superlinear scale $H=\lfloor x^\theta\rfloor$, $1<\theta<2$,
+one can leave an entire \emph{power} range of terminal primes
+adaptive. Take any $0<\beta<1/2$ and $z=\lfloor H^\beta\rfloor$.
+There exists $\lambda<1$ with $\theta\beta<\lambda$ such that the
+same assertion holds sampling only $z<p\le x^\lambda$, with the
+same $\gg H/L$ survivors and failure $\exp(-\Omega_{\theta,\beta}(zL))$.
+The mean product now tends to $\theta\beta/\lambda\ge\theta\beta$.
+For $p>x^\lambda$ the progression length is at least of order
+$x^{\theta-1}$, so the small-prime upper sieve gives
+$O_{\theta,\beta}(H/(pL))$ uniformly. Mertens gives total loss at
+most $O_{\theta,\beta}((\log(1/\lambda)+o(1))H/L)$; choose
+$\lambda$ sufficiently close to $1$. This locates the exceptional
+choices on intermediate primes. The exceptional set is still allowed
+to contain the optimizing assignment in the definition of $Y$.
+
+For the linear-scale result the opposing lower bound holds for
+\emph{every} middle assignment. Use $z=\lfloor x^\beta\rfloor$
+throughout, and let $G$ denote the maximum covered length starting
+at 1 when only the middle is fixed. At length $H=\lfloor hx\rfloor$,
+a uniform prefix leaves at most $H\prod_{p\le z}(1-1/p)$ survivors
+in expectation, whatever the fixed middle. For $h<e^\gamma
+\beta(1-a)$ this is less than the number of terminal primes, which
+can cover the survivors individually. Hence $G\asymp_{\beta,a}x$
+with exceptional probability at most $\exp(-c x^\beta\log x)$.
+Replacing $(Cx)^\beta$ by $x^\beta$ in the upper proof changes
+only constants. This describes an optimized covering length in a
+partially prescribed problem.
+
+There is also a variational formula with an explicit limit in a
+subpower range. At fixed $H\asymp x$, let $m_z(H)$ be the minimum
+survivor count over the entire prefix through $z$, and put
+$v=\prod_{z<p\le ax}(1-1/p)$. With probability
+$1-\exp(-\Omega(x^\beta\sqrt{\log x}))$ when $z=\lfloor x^\beta\rfloor$,
+the minimum after observing the middle differs from $v\,m_z(H)$
+by at most $H/(\log x)^{5/4}$. Indeed each count concentrates on
+both sides about its own mean $v|S|$ by bounded differences; the
+stated failure probability includes the union over all prefixes.
+Minimizing preserves the same additive error. At lengths $H<2ax$
+all remaining sites have the same parity. Any one terminal residue
+hits at most one, and every one can be hit. Consequently one can
+complete the cover precisely when that minimum does not exceed
+$\pi(x)-\pi(ax)$.
+
+For $z=\lfloor\exp((\log x)^\sigma)\rfloor$, $2/3<\sigma<1$,
+the fundamental lemma of the sieve gives $|S|=(1+o(1))H
+\prod_{p\le z}(1-1/p)$ for every prefix: use level $H^{1/2}$
+and note that the ratio of its logarithm to $\log z$ tends to
+infinity. For $p\le H^{3/4}$ the upper sieve now gives
+$C_p\ll H/(p\log z)$, using e.g.\ primes to $z^{1/2}$. Thus
+$\sum C_p^2\ll H^2/(z(\log z)^3)+H^{5/4}$. Deviations of
+$\delta H/\log x$ for fixed $\delta>0$ have probability
+$\exp(-\Omega_\delta(z(\log z)^3/(\log x)^2))$ even after the union
+over $\exp(O(z))$ prefixes, since $(\log z)^3/(\log x)^2\to\infty$.
+It follows that for $a>e^\gamma/(2+e^\gamma)$ the optimized $G/x$
+converges in probability to $e^\gamma(1-a)$ despite \emph{both}
+ends being fully adaptive. Test two lengths on opposite sides of
+this value, both below $2ax$, and apply the exact completion
+criterion. Only the middle rows are random throughout.
+
+\paragraph{A finite interval and its sensitivity to one unit of translation.}
+The certificate \texttt{Plein1583\_6299.bound} proves $Y(1583)\ge6299$.
+For the earlier, independently certified interval of length 6275,
+keep its original classes through 1493 on $n\le3092$ and test $n+1$
+against those same classes for $3092<n\le6275$. Direct enumeration
+leaves 24 sites. For each of the twelve remaining primes, from 1499
+to 1583, all 24 sites have distinct residues. Thus any assignment
+leaves at least twelve sites, and assigning the primes to twelve
+different sites attains equality. Before the piecewise translation
+all 6275 sites could be covered. This example concerns this specific
+prefix and this specific translation.

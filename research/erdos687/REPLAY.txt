@@ -1925,3 +1925,30 @@ Shared prime labels and the one-site extension at 1223
   asymptotics and linear-sieve applications are in the paper. For the
   native compatibility replay of Distribution687 use the same source
   except for substituting InverseNatif687 for the catalogue import.
+
+  Plein1583_6283, Plein1583_6293 and Plein1583_6299 use the existing
+  BorneExtremites687 bridge. Each proves an unrestricted lower bound
+  at x=1583. Replay prolonger_fenetres_687.py with Plein1583_6293.lean
+  60 75 85 95 105 --rounds 15 --conflicts 4500 and python-sat installed
+  to search the translated windows. The certificates need only Lean.
+  Compile ChargesFenetres687, then SautUnite1583 (also imports
+  Plein1583_6275). Its stock, deficit and sharp lemmas certify the exact
+  effect of a one-site translation on part of that older interval.
+
+  DecalagesFenetres687 and SeuilsAlignes687 prove the finite translation
+  and shared-threshold estimates. RotationLocale687 and then
+  DeuxRotations687 check the balance, optimum sensitivity, composition
+  and loss for the two cyclic permutations in the paper. These
+  permutations modify the interval test. The ordinary, unmodified
+  primorial is used in the subsequent exceptional-phase argument.
+
+  QueueUniforme687 imports ChargesFenetres687 and TestsProteges687.
+  It proves the exact mean and the loss on editing one or several
+  residue classes. BijectionsTerminales687 counts all completions by
+  permutations for separated targets and equally many terminal labels.
+  MinimumMilieu687 combines the optimum comparison with the exact
+  singleton completion criterion after the two ends are optimized.
+  The asymptotic middle-band concentration, its variational formula
+  and the explicit limit with subpower cutoff are proved on paper in
+  couverture_par_echelles_687.tex. The full analytic derivations in
+  these new sections have not been replayed as Lean theorems.

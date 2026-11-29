@@ -11,13 +11,16 @@ from paquets_sat_687 import pack
 
 
 def release(primes, count, trial, rng):
+    if not 1 <= count <= len(primes):
+        raise ValueError("free-prime count must be between 1 and the number of primes")
     if trial == 0:
         return primes[:-count], primes[-count:]
     # Keep some large-prime freedom and sample additional labels from
     # the same witness further down the list, including isolated rows.
-    fixed_tail = count//2
-    pool = primes[len(primes)//3:-fixed_tail]
-    chosen = set(rng.sample(pool, count-fixed_tail)) | set(primes[-fixed_tail:])
+    fixed_tail = count // 2
+    stop = len(primes) - fixed_tail
+    start = min(len(primes) // 3, len(primes) - count)
+    chosen = set(rng.sample(primes[start:stop], count - fixed_tail)) | set(primes[stop:])
     return [p for p in primes if p not in chosen], [p for p in primes if p in chosen]
 
 
