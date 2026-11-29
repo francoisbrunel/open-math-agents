@@ -9310,7 +9310,7 @@ density zero. The argument gives no control over every individual
 exceptional cutoff and gives no explicit order of $Y$.
 
 \paragraph{Forcing growing chains of adjacent gaps at the unknown extremal scale.}
-More generally, let $1\le k=k(x)\le L^{2/3}$ and fix $\delta>0$.
+More generally, let $1\le k=k(x)\le L^{4/3}$ and fix $\delta>0$.
 Starting from a maximizing cover of length $H=Y(x)$, one can
 leave exactly $k$ sites uncovered through $(1+\delta)x$ on this
 same interval, with the $i$th site at
@@ -9341,8 +9341,10 @@ the rows through $T^{3/4}$ is at most
  =O\!\left(\frac{k\sqrt{k+1}\sqrt H}{L^2\sqrt{L_2}}\right)
  =o(x/L).
 \]
+Here the source upper bound $H\ll x^2/L^2$ is used in the last
+step (alternatively $H\ll x^2$ suffices up to $k=L^{2/3}$).
 For the tail the earlier unsimplified per-window estimate, summed
-$k$ times, is $O(H^{1/4}L^5+L^6)=o(x/L)$ throughout this range.
+$k$ times, is $O(H^{1/4}L^6+L^7)=o(x/L)$ throughout this range.
 For example $H T^{-3/4}\ll H^{1/4}((k+1)L_2)^{3/4}$ and
 $x/T\ll(k+1)L_2$. Every old prime through $z$ retains its class,
 and every erased or unused prime above $z$ has more than $k$ classes
@@ -9352,6 +9354,78 @@ bound to each center separately. Greedy distinct matching and
 completion give precisely the claimed uncovered set. This reduction
 allows a putative upper bound to test for an entire chain of
 nearly equal long gaps, even if an individual long gap is possible.
+
+For the reverse direction write $G_m(x)$ for the largest achievable
+minimum distance in $m$ consecutive unit gaps of the primorial
+period, allowing cyclic wraparound. If $q$ is the $(m-1)$st fresh
+prime after $x$ ($m\ge2$), then $mG_m(x)-1\le Y(q)$.
+Indeed the open interval between the two outer units is already
+covered except at the $m-1$ internal units. Assign a different
+fresh prime to each of them and translate the left endpoint to zero.
+Thus the two directions compare the actual extremal length with
+the minimum of many consecutive gaps, multiplied by their number.
+
+The same proof gives a height-sensitive range, relevant if $H$ is
+much smaller than the quadratic bound. For any covered trial height
+$x-1\le H\ll x^2/L^2$, take
+\[
+        k^3\le c\min\{x^2L^2/H,\;HL^2/L_2\}
+\]
+with a sufficiently small absolute $c>0$. Now $k\ll
+x^{1/3}L^{2/3}$ and $\log T\asymp L$. The second condition makes
+$z>k$ even at the low end of the height range, so the erased rows
+can avoid every chosen center. For an index progression of length
+$J>z$, partition its index interval into blocks of length
+$\lfloor z\rfloor$ and one remainder. Upper-bound the remainder by
+a full translated block. This gives $O(J/\log z)=O(J/L)$ from the
+same interval sieve, so the former restriction $H/z+1\le z$ is
+unnecessary. For $J\le z$ the earlier proof applies unchanged.
+The displayed small-row estimate is $O(x/(L\sqrt{L_2}))$ by the
+first condition. The remaining tail is at most a fixed power of $L$
+times $k^{7/4}H^{1/4}+k^2(1+x/H)$: substituting
+$k\ll (x^2/H)^{1/3}L^{2/3}$, its first term up to log powers
+is $x^{7/6}H^{-1/3}\ll x^{5/6}$; the second is at most
+$x^{2/3}$ up to log powers. Both are $o(x/L)$ including those
+powers. This proves the same exact planting and spacing conclusions.
+For $H=x^{1+o(1)}$ one can thus plant $x^{1/3-o(1)}$ centers at
+approximately equally spaced locations, conditional only on a cover
+at that trial height.
+
+If center locations may range over one rich set instead of prescribed
+windows, the quantifiers and cardinality can both be strengthened.
+For each covered height $x-1\le H\ll x^2/L^2$ there is a single set
+$S_*\subset[1,H]$, $|S_*|\gg H L_2/L^2$, such that \emph{every}
+$D\subset S_*$ with $|D|\le c xL/\sqrt H$ can be made the exact
+uncovered set at cutoff $(1+\delta)x$ (for each fixed $\delta>0$
+and all sufficiently large $x$). The set $S_*$ depends on the
+original cover but not on the requested subset.
+
+Indeed use $T=H$, $z=\sqrt H\log H/4$, and let $U$ be the prefix
+survivors over the whole interval. The stock and energy estimates
+already proved give $|U|\gg H L_2/L^2$ and mean full charge over
+$c_0\in U$ at most $O(\sqrt H/(L^2L_2))$. The tail
+$O(H^{1/4}L^3+L^4)$ is absorbed since $H\ge x-1$. Retain the
+at least half of $U$ whose charge is at most twice the mean.
+Deleting all the old rows meeting any $D$ from this retained set
+exposes at most $O(|D|\sqrt H/(L^2 L_2))=o(x/L)$ sites. Choose
+the absolute $c$ small so that $cxL/\sqrt H<z$, using $H\ge x-1$.
+Thus every erased prime has more classes than $|D|$, and at most
+$2|D|=o(x/L)$ reserve primes are forbidden to any noncenter.
+The same greedy repair works simultaneously in the stated sense
+(a separate assignment for every subset). In particular, for
+$H=x^{1+o(1)}$ this supplies arbitrary choices of at least
+$x^{1/2-o(1)}$ protected sites from the same dense set. An upper
+bound may therefore rule out a sufficiently rich family of patterns
+instead of ruling out every covered interval directly.
+
+As a finite replay, start from the kernel-checked $6125$-site seed
+at $x=1583$. The script \texttt{centres\_temoins\_687.py} verifies
+the full uncovered set after changing rows. With $k=1,2,4,8,16$,
+it achieves shortest covered runs of $2861,1845,1157,599,305$
+respectively, with no increase in cutoff. For $k=4$ its only
+uncovered sites on $[1,6125]$ are $1198,2356,3696,4870$.
+These planted examples are exhaustive checks of individual residue
+vectors in Python; the values are lower bounds for achievable runs.
 
 For comparison, the prescribed-set result above uses the 2018
 Ford et al. scale. The tilted covering theorem quoted earlier gives

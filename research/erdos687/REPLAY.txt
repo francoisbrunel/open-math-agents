@@ -1787,3 +1787,7 @@ Shared prime labels and the one-site extension at 1223
   DensiteRayon687 bounds the integral of a moving increment of a
   monotone real function. CentresMultiples687 checks the finite union
   budget for selecting one protected center per window.
+  StockCentres687 proves the deterministic subset budget in the
+  common reservoir of possible centers.
+  Run python -B centres_temoins_687.py 1 2 4 8 16 to check planted
+  chains against every site of the 6125-site certificate.
