@@ -1561,3 +1561,34 @@ Shared prime labels and the one-site extension at 1223
   is reported separately; only zero open leaves and zero covers give
   an impossibility proof. --nodes N uses HiGHS for at most N further
   LPs and writes the expanded tree. Existing completed leaves are reused.
+
+  MelangeExtension130 imports Partition5247 and proves all row masses
+  sum to 10000 and every residual site in [1,5262] receives at least
+  10028. Build ChoixConditionnels687 after CapaciteTrie687, then
+  ArbreExtension687 after MelangeExtension130 and ChoixConditionnels687.
+  ObstacleExtension130.obstruction is the ordinary Lean kernel proof
+  of the 8-leaf obstruction with all last 70 rows free and only the
+  first 130 fixed. python -B formaliser_arbre_130.py NEW.lean rebuilds
+  exactly that Lean source from the integer tree and the 5261 seed.
+  The 125-row and 120-row tree files contain partial results only.
+  At this checkpoint the respective counts were 363 certified leaves
+  and 10 open, and 27 certified leaves and 12 open.
+
+  MotifsIntacts687.few_sites counts arbitrary finite menus of tests
+  with independent local choices, bounding the full union of charged
+  sites for some assignment. The charged sites can include the parent
+  shapes of the surviving tests. CentresSepares687.from_pairs extracts
+  mutually separated centers from a bound on the total ordered pair
+  count. Both declarations were checked in Lean. The manuscript derives
+  the sharp asymptotic probability for a diameter-bounded shape and
+  gives its connection to the fixed-shape singular series literature.
+  DifferencesMotifs687 verifies positivity and diameter control of the
+  ordered difference product, injectivity modulo primes outside that
+  product, the finite bound on allowed choices, and the exact local
+  sizes of a primorial progression. ExtremumsMotifs687 verifies the
+  two-prime exchange gain and the exact triple example at diameter
+  30 (six surviving assignments versus four on progressions through
+  primes 2,3,5). Direct enumeration also agrees with the two-site
+  extremal formula for all 160 diameters from 1 to 160 and each of
+  the first ten prime cutoffs (1600 cases). The sharp leading
+  constant, including its growing-pattern range, is proved on paper.

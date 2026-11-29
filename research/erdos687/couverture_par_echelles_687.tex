@@ -6700,3 +6700,131 @@ enough unused primes. Intermediate primes $z<p\le x/(\log x)^B$
 are unconstrained, and the terminal pool itself has order $x/\log x$.
 This quantifies a growing obstruction to reusing rows within the
 family; it leaves the unrestricted extremal interval unresolved.
+
+\paragraph{How many different test shapes would be necessary.}
+There is a complementary obstruction to arguing only from patterns
+all of whose sites survived the small primes. Fix $K\ge2$, $A>0$
+and $\eta>0$ with $\eta<1$, and put $z=x^\eta$. Allow a menu of
+$M$ different $K$-site shapes of diameter at most $x^A$, each with
+at most $H$ permitted translates. The menu may depend on $x$ but is
+specified before the classes up to $z$. There is a choice of those
+classes for which the union of the fully surviving translates contains
+at most
+\[
+ O_{K,A,\eta}\left(MH\frac{(\log\log x)^{K-1}}{(\log x)^K}\right)
+\]
+sites. Indeed choose the classes independently and uniformly.
+For one shape the chance a fixed translate survives is
+$\prod_{\ell\le z}(1-\nu_\ell/\ell)$, with $\nu_\ell$ its number of
+different residues. Except at divisors of the nonzero product $\Delta$
+of pairwise differences, $\nu_\ell=K$. For $\ell>2K$ dividing
+$\Delta$ the correction to $1-K/\ell$ is at most
+$(1-1/\ell)/(1-K/\ell)$, whose logarithm is
+$(K-1)/\ell+O_K(1/\ell^2)$. Since $\log|\Delta|=O_{K,A}(\log x)$,
+\[
+ \prod_{\ell\mid\Delta}(1-1/\ell)^{-1}\ll_{K,A}\log\log x .
+\]
+For example, split at $\log x$ and bound the reciprocal sum of
+larger divisors by $\log|\Delta|/(\log x\,\log\log x)$.
+Mertens' product theorem now gives the asserted probability bound;
+sum over translations and shapes, counting at most $K$ sites apiece.
+The finite double count underlying this argument allows overlapping
+shapes and arbitrary pattern-specific local residue lists.
+
+In particular, if
+$MH=o\bigl(x(\log x/\log\log x)^{K-1}\bigr)$, there are fewer
+such sites than terminal primes. Give each site a distinct terminal
+prime. All sites in these intact patterns can then be covered.
+This exhibits a limitation of the method for arbitrary earlier
+classes. Even at $H=x(\log x)^{2+o(1)}$, a fixed menu of shapes of
+size $K\ge4$ cannot force a hole in this way. Partly covered patterns,
+menus chosen after the small classes, or a sufficiently large family
+of different shapes are therefore relevant to an unrestricted bound.
+
+More generally fix $2\le j\le K$. A translate with at least $j$
+early survivors has some entirely surviving $j$-subset. Apply the
+same expectation bound to the $\binom Kj$ subsets while charging all
+$K$ sites of their parent translate. When
+$MH=o(x(\log x/\log\log x)^{j-1})$, the terminal reserve can cover
+every site of every charged translate. Thus there is one common
+assignment for which each translate of every menu shape has at most
+$j-1$ uncovered sites, including the partly covered translates.
+For instance at the published lower-bound scale
+$H\asymp x\log x\,\log_3 x/\log_2 x$, any fixed finite menu admits
+an assignment leaving at most two uncovered sites per translate.
+This gives no control on isolated holes across the whole interval.
+
+\paragraph{Sharp extremal probability for a single surviving pattern.}
+The logarithmic factor in the preceding argument has an exact leading
+constant. For fixed $K\ge2$, let $D_K(L,z)$ be the maximum, over
+$K$ distinct integer sites of diameter at most $L$, of the probability
+that all sites avoid independent uniform classes at primes up to $z$.
+As $L,z\to\infty$ independently,
+\[
+ D_K(L,z)\ \sim\
+ e^{-\gamma}\frac{\min(\log z,\log\log L)^{K-1}}{(\log z)^K}.
+\]
+To see the upper bound set $t=\log L$. When $z\le t$, every nonempty
+pattern has probability at most $V(z)=\prod_{p\le z}(1-1/p)$.
+When $z>t$ use the same bound for the factors through $t$.
+Each larger prime gives the factor $1-K/p$, except possible divisors
+of $\Delta$. Uniformly in the sites their multiplicative correction
+is at most $\exp(O_K(\log|\Delta|/(t\log t)))=1+o_K(1)$, since
+$|\Delta|\le L^{\binom K2}$. Also
+$\prod_{t<p\le z}(1-K/p)=(1+O_K(1/t))(V(z)/V(t))^K$.
+Mertens' product formula gives the upper bound with the displayed
+constant, uniformly even when $z/t$ approaches one.
+
+For the matching construction take $u=\min(z,\tfrac12\log L)$,
+$W=\prod_{p\le u}p$, and sites $0,W,\ldots,(K-1)W$. Their diameter
+is at most $L$ for large $L$ by the prime number theorem. They occupy
+one residue for each $p\le u$ and $K$ distinct residues for every
+$p>u$ once $u\ge K$. Their probability is exactly
+$V(u)\prod_{u<p\le z}(1-K/p)$, giving the claimed asymptotic by the
+same product estimate. In the range $(K-1)\prod_{p\le z}p\le L$,
+the exact maximum is already $V(z)$. This probability is an average
+over chosen classes; it is a different extremal quantity from the
+covered interval length $Y(x)$.
+
+For $L=x^A$, $z=x^\eta$ with $A,\eta>0$ fixed, the same relative
+asymptotic holds when $K$ grows subject to
+$K\log(2K)=o(\log\log x)$. In the upper bound take
+$t=K^3\log L$. The correction for large divisors of $\Delta$ has
+logarithm $O(K^3\log L/(t\log t))=o(1)$; replacing the other large
+factors by $(1-1/p)^K$ costs $O(K^2/t)=o(1)$ in the logarithm.
+The Mertens estimate
+$V(v)=e^{-\gamma}(\log v)^{-1}(1+O(1/\log v))$ may be raised to
+power $K$ at $v=t,z$ because $K/\log t=o(1)$. Finally
+$(\log t/\log\log L)^{K-1}=1+o(1)$ by the assumed growth condition.
+The lower construction with $u=\tfrac12\log L$ still has diameter at
+most $L$, and its large-prime product incurs logarithmic error
+$O(K^2/u+K/\log u)=o(1)$.
+
+For $K=2$ the exact maximum is available for every $L\ge1$ and
+$z\ge2$. Let $q$ be the last prime in the longest initial segment
+of the primes up to $z$ whose product is at most $L$ (an empty
+segment is also permitted). The gap given by that product maximizes
+the probability, giving the exact value
+$\prod_{p\le q}(1-1/p)\prod_{q<p\le z}(1-2/p)$, with the products
+interpreted by segment membership. For a gap $d$, only primes
+dividing $d$ give a single occupied residue. Replacing $d$ by the
+product of these primes up to $z$ preserves all factors and reduces
+or preserves the diameter. If this set contains $p$ and omits a
+smaller prime $\ell$, exchanging $p$ for $\ell$ increases or
+preserves the count: the new local numerator $(\ell-1)(p-2)$
+exceeds the old $(\ell-2)(p-1)$ by $p-\ell$. Extend the initial
+segment as long as its product fits. The argument covers $\ell=2$
+without division by a vanishing factor.
+
+For the related comparison of untruncated singular series of fixed
+tuples with primorial progressions see S.~Feng and X.~Wu,
+\emph{The $k$-tuple jumping champions among consecutive primes},
+Acta Arith.\ 156 (2012), Section~4, especially (4.10).
+
+For triples, an arithmetic progression need not maximize the finite
+probability. With $L=30$ and $z=5$, $\{0,6,30\}$ survives six of the
+30 prefix assignments. The maximum is six: to obtain more, all
+three sites would have to coincide modulo each of $2,3,5$, requiring
+diameter at least $60$. An arithmetic progression must have a step
+divisible by six to survive both $2$ and $3$, hence its step is $6$
+or $12$ here. Either step gives exactly four surviving assignments.
