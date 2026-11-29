@@ -1813,3 +1813,14 @@ Shared prime labels and the one-site extension at 1223
   verifies the single protected integer at the 1583 cutoff. Compile
   DispersionSignes687 for the separate weighted obstruction on sign
   orientations, including a coherent seven-triple configuration.
+
+  For the signed correlation on an initial interval and after a
+  symmetric sieve, compile CorrelationCentre687 then CorrelationCrible687.
+  The latter includes the exact 5,7,11 sharpness example at length 82.
+  Compile FenetresCorrelation687 and ChoixPhases687, followed by
+  DensiteFenetres687 and TransfertCorrelation687. The theorem
+  TransfertCorrelation687.from_gap allows every cutoff remainder and
+  produces two nonzero later rows with large signed correlation from an
+  earlier empty window. The estimates using Mertens and Bertrand at
+  logarithmic sieve depth are derived in couverture_par_echelles_687.tex.
+  Run python -B fenetres_correlation_687.py for four constructive examples.

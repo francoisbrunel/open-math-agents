@@ -9696,3 +9696,89 @@ $\gg H/P(w)\gg x^{1+\epsilon/2}$ for large $x$. No prime through
 $w$ has an allowed hit, and each later prime has per-row capacity
 at most $(H/P(w)+1)/p+1$. Dividing by the number of weighted sites
 and summing gives $\sum_{w<p\le x}1/p+o(1)$, as required.
+
+\paragraph{Two signed rows on a centered interval.}
+Write $e_{p,a}(n)=1_{n=a\bmod p}-1_{n=-a\bmod p}$.
+For coprime odd moduli $p,q$ and nonzero classes $a,b$,
+\[
+ \left|\sum_{1\le n\le h}e_{p,a}(n)e_{q,b}(n)\right|\le1.
+\]
+The positive intersections are the two opposite residues $\pm u$
+modulo $L=pq$, and the negative intersections are $\pm v$. Full
+periods cancel. In a partial period of length $t$, an opposite
+pair contributes zero or one if $2t<L$, and one or two if $2t\ge L$.
+This proves the bound simultaneously for all orientations. If a fixed
+set of $k$ earlier coprime odd moduli excludes both of its nonzero
+opposite residues at each modulus, the same sum over surviving sites
+is at most $3^k$ in absolute value. Indeed removing $\pm c$ from
+a row $e_{q,b}$ replaces it by itself minus the two signed rows
+of modulus $qm$ obtained by lifting $(b,c)$ and $(b,-c)$ by CRT.
+The bound $3$ for one removed pair is attained in the actual prime
+order: sieve out $\pm1\bmod 5$, take $a=2\bmod 7$, $b=5\bmod 11$
+and $h=82$. The signed sum is $-3$. The special first modulus $3$
+costs no factor, since its surviving residue is just zero. Multiplying
+a signed row by $1_{n=0\bmod3}$ gives a single lifted signed row.
+
+\paragraph{How an earlier sieve transmits its interval discrepancy.}
+Let $W$ be any even indicator function of odd period $M$, and take
+distinct primes $8M<p<q$, both $1\bmod M$. For any two phases
+$d_1,d_2\bmod M$, choose $1\le s\le M$ and $2M<t\le3M$ with
+$2s=d_1-d_2$, $2t=d_1+d_2\bmod M$. Put $L=pq$,
+$u=tq+sp$, $v=tq-sp$. Then $0<v<u<L/2$, and the rows with
+$a=u\bmod p$, $b=u\bmod q$ have positive pair $\pm u$ and negative
+pair $\pm v$. Both rows are nonzero. For $H=kL+\lfloor L/2\rfloor$
+one obtains the exact identity
+\[
+ \sum_{n=1}^H W(n)e_{p,a}(n)e_{q,b}(n)
+ =\sum_{i=-k}^k W(d_1+i)-\sum_{i=-k}^k W(d_2+i).
+\]
+Indeed the positive pair contributes $W(iL+u)$ for $0\le i\le k$
+and $W(iL-u)$ for $1\le i\le k$. Evenness and $L=1\bmod M$ convert
+this into the first window sum. The second pair gives the other one.
+Thus at these lengths the largest absolute correlation over row choices
+is at least the difference between the largest and smallest counts of
+$W$ on windows of length $2k+1$.
+
+For example, sieve out $\pm1$ for every odd prime through $z\ge7$.
+No integer $4\le n\le z-1$ survives: for even $n$ the odd number
+$n-1\ge3$ supplies a prime factor, and for odd $n$ one of $n\pm1$
+is twice an odd number greater than one. Here
+$M=\prod_{3\le\ell\le z,\ \ell\ {\rm prime}}\ell$, and the mean of
+$W$ is $V=\prod_{\ell\mid M}(1-2/\ell)$. Choose the longest odd
+window in this gap. Its count is zero and, by averaging over a period,
+another window of the same length has at least $(z-5)V$ survivors.
+Since $V\asymp1/(\log z)^2$ by Mertens' theorem and convergence of
+$\prod_{\ell>2}(1-1/(\ell-1)^2)$ over primes, this supplies signed
+correlations $\gg z/(\log z)^2$ even when every sieving prime precedes
+both tested primes. Primes $p,q=1\bmod M$ exist by Dirichlet's theorem.
+The construction uses a large test cutoff relative to $z$ and lengths
+$H\asymp zpq$. It does not settle the size of these correlations in
+the shorter intervals relevant to the order of $Y$ without choosing
+the positions of the two tested primes.
+
+There is also a version at \emph{every prescribed large height} $H$.
+For any $8M<p<q$ coprime to $M$, write $C=L^{-1}\bmod M$ and use
+the rescaled sieve $W'(n)=W(Cn)$. Its excluded residues are
+$\pm L$ modulo each old odd prime. Choose $s,t$ in the same ranges
+but solve $2s=q(d_1-d_2)$ and $2t=p(d_1+d_2)\bmod M$. Then
+$Cu=d_1$ and $Cv=d_2\bmod M$. At the half-period cutoff the identical
+window formula holds with $W'$ on the left and $W$ on the right.
+Replacing the final remainder $\lfloor L/2\rfloor$ by any
+$0\le r<L$ changes the difference by at most one. Indeed for each
+opposite pair, the change removes at most one term when $r<L/2$
+or adds at most one when $r>L/2$. Both changes have the same sign,
+and $0\le W'\le1$.
+
+Take $z=\lfloor(\log H)/10\rfloor$. Chebyshev's estimate gives
+$M\le\exp(2z)$ for all large $H$. Bertrand's postulate gives a prime
+$p$ between $2\sqrt{H/z}$ and $4\sqrt{H/z}$ and a distinct prime
+$q$ between $4\sqrt{H/z}$ and $8\sqrt{H/z}$ (rounding endpoints
+changes only constants). Thus $p>8M$ and $k=\lfloor H/(pq)\rfloor$
+lies between $z/32-1$ and $z/8$, up to harmless rounding.
+The length $2k+1$ fits in the empty window. The preceding construction
+and averaging give a pair whose absolute sifted correlation is
+$\gg \log H/(\log\log H)^2$ at this $H$, with tested primes of order
+$\sqrt{H/\log H}$ and with all old odd primes through $z$.
+This rules out any constant bound on each individual pair even on
+such a restricted prime scale. An upper bound for the extremal radius
+would still have to control how these errors combine across rows.
