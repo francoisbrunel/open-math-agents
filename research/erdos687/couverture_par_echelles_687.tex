@@ -7354,3 +7354,596 @@ of this volume, suitable for the upper-bound transfer, must
 exhibit a genuine failure of integral rounding. Increasing the
 accuracy of the single-site fractional weights alone cannot
 produce such a certificate.
+
+\paragraph{How much conditioning can the covering LP see?}
+Use one-hot row variables $X_{p,r}$ and the linear inequalities
+$\sum_p X_{p,n\bmod p}\ge1$. In the Sherali--Adams lift, call $k$
+the maximum number of Boolean literals multiplying an original
+inequality (this convention avoids an index shift). Write
+$p_1<\cdots<p_N\le x$ and let $k_*$ be the first $k$ with
+$\sum_{i>k}1/p_i<1$. For every interval, every level $k<k_*$
+is feasible. On a full primorial period $[1,\prod p_i]$ the
+first infeasible level is exactly $k_*$. The lift is that of
+H.~Sherali and W.~Adams, \emph{A hierarchy of relaxations between
+the continuous and convex hull representations for zero-one
+programming problems}, SIAM J. Discrete Math. 3 (1990),
+\url{https://doi.org/10.1137/0403036}.
+
+For the lower bound use genuine moments of independent uniform
+row choices. A nonzero literal product conditions at most $k$
+rows; even ignoring all of them, the other rows have expected
+score at least $\sum_{i>k}1/p_i$ at every site. This also handles
+negative literals and several literals in one row. For necessity
+fix the first $k_*$ rows to values with positive joint moment.
+Such an atom exists by normalization and repeated use of the
+lifted row equalities; nonnegativity follows from the lifted
+variable bounds. Conditional row marginals on the other primes
+therefore sum to one on each row. Each has a residue of weight at
+most $1/p$. The Chinese remainder theorem simultaneously selects
+a site missing all fixed rows and attaining each of those small
+residues. This contradicts the site inequality conditioned on
+the positive atom. Even over the entire period one cannot detect
+this impossibility by conditioning only a bounded number of rows.
+Mertens' estimate with the classical prime number theorem error
+gives $k_*\sim e\,x^{1/e}/\log x$ (the accumulated reciprocal
+sum is $\log\log x+B+o(1/\log x)$). In boxes of fixed product
+volume at least $c>0$, the uniform-on-lists witness still survives
+every depth $k\le x^{c/e-\epsilon}$ for fixed $\epsilon>0$:
+after discarding the $k$ largest reciprocals, the forbidden hits
+remove at most $-\log c$ more reciprocal mass.
+
+\paragraph{Squares of the hit multiplicity on a full period.}
+For one fixed site write $I_p=X_{p,n\bmod p}$, $X=\sum I_p$,
+$u_p=1/p$, $\lambda=\sum u_p$, $r_p=u_p/(1-u_p)$, and
+$Z_p=(u_p-I_p)/(1-u_p)$. In the independent uniform model
+$Z_p$ has mean zero and second moment $r_p$. For real coefficients
+$h_S$ indexed by subsets of primes put $F=\sum_S h_S\prod_{p\in S}Z_p$
+and $r_S=\prod_{p\in S}r_p$. The exact forms are
+\[
+ B(h)=\mathbb E F^2=\sum_S r_S h_S^2,\qquad
+ A(h)=\mathbb E [X F^2]
+  =\sum_S r_S\sum_{p\notin S}u_p(h_S-h_{S\cup\{p\}})^2 .
+\]
+Indeed $Z_p=-1$ on $I_p=1$ and the other coordinates remain
+orthogonal. The recursive finite identities are verified over the
+rationals in \texttt{EnergieMultiplicites687}. On a full primorial
+period these are also exact averages over sites for \emph{each}
+fixed profile. Thus $A(h)<B(h)$ gives an explicit sum of the
+site inequalities multiplied by squares that must fail.
+
+The first square degree that can refute the system over the full
+period is $(1+o(1))\lambda=(1+o(1))\log\log x$. Here degree is
+the degree of the polynomial being squared, and the refutation is
+in the one-hot row algebra (or with its polynomial equalities).
+For sufficiency take $h_S=1_{|S|\le d}$. Write $e_j$ for the
+elementary symmetric sum in the $r_p$. Then $B=\sum_{j\le d}e_j$,
+$A=\sum_p u_p e_d(r_{\widehat p})\le\lambda e_d$. After
+division by $\prod(1+r_p)$ the $e_j$ equal the probabilities
+$\Pr(X=j)$. For $d=\lceil(1+\epsilon)\lambda\rceil$, the elementary
+Chernoff bound gives $\lambda\Pr(X=d)=o(1)$ and
+$\Pr(X\le d)=1-o(1)$, proving strict negativity of $A-B$.
+As a polynomial identity modulo the row algebra, the sum over
+sites is the same negative constant for all Boolean profiles.
+Multilinear reduction within each row does not increase degree.
+
+For necessity the independent row distribution satisfies every
+square-localized inequality through degree $d\le(1-\epsilon)\lambda$,
+on an interval of \emph{any} length. This includes polynomials
+in the full row variables. Write $E_p$ for averaging out row $p$
+and $D_p=1-E_p$. A polynomial $f$ of degree $d$ has orthogonal
+product components on at most $d$ distinct rows, hence
+$\sum_p\|D_pf\|_2^2\le d\|f\|_2^2$ and
+$\sum_p u_p\|D_pf\|_2^2\le b_d\|f\|_2^2$ with
+$b_d=\sum_{i\le d}1/p_i=o(\lambda)$ in this range.
+Apply the triangle inequality to the direct sum of the vectors
+$I_p E_p f$ and $I_pD_p f$. The first vector has squared norm
+at least $(\lambda-b_d)\|f\|_2^2$ by independence; the second
+has norm at most $\sqrt d\|f\|_2$. It follows that
+$\sqrt{\mathbb E[X f^2]}\ge(\sqrt{\lambda-b_d}-\sqrt d)\|f\|_2$,
+which exceeds $\|f\|_2$ eventually. All row equalities and
+variable bounds hold pointwise. This proves the lower bound on
+the degree of a square certificate; it does not restrict proofs
+that add other arithmetic inequalities.
+
+The finite replay \texttt{rangs\_multiplicites\_687.py} computes
+both the exact literal threshold and the first successful
+truncated-square degree by rational arithmetic. At $x=1223$
+they are 5 and 2, respectively, on the full period. The second
+is the degree for these specified coefficients, without a claim
+of finite-degree optimality. The replay compares the energy with
+direct enumeration of all hit patterns through $x=13$.
+
+\paragraph{Product cutoff in the square test for a short interval.}
+An obstacle to using the full-period formula for 687(i) is the
+error on incomplete joint congruences. Suppose $h_S=0$ unless
+$d_S=\prod_{p\in S}p\le R=x^\rho$, $0<\rho\le1$ fixed. This
+restriction bounds the mixed moduli in $XF^2$ by $xR^2$. Even
+in the ideal independent model there is a uniform obstruction:
+\[
+ A(h)/B(h)\ \ge\ \log(1/\rho)+2\log\varphi-\varphi^{-2}+o(1),
+ \qquad \varphi=(1+\sqrt5)/2
+ \quad(B(h)>0).
+\]
+The error is uniform in all the coefficients, with fixed $\rho$.
+To see this use the positive comparison vector
+$g_S=\prod_{p\in S}(1+\log p/\log R)^{-1}$ when
+$s=\log d_S/\log R\le1$, and zero outside.
+For an internal edge of weight $w=r_Su_p$ the inequality
+\[
+ (a-b)^2 \ge (1-v/u)a^2+(1-u/v)b^2
+\]
+holds for $u,v>0$ by completing the square. At a boundary edge
+with $b=0$ keep the full $a^2$. After summing, $A/B$ is at
+least the minimum vertex potential: each absent prime contributes
+$u_p(1-g_{S+p}/g_S)$, each present prime contributes
+$(1-u_p)(1-g_{S-p}/g_S)$. With $t=\log p/\log R$, the insertion
+term without $u_p$ equals $t/(1+t)$ when $t\le1-s$ and $1$
+otherwise. Deletion contributes exactly $-t$, before its
+factor $1-u_p$. Inserting the missing terms for already present
+primes in the upward sum costs nothing beyond $-\sum_{p\mid d_S}t=-s$
+for internal insertions: $t/(1+t)\le t$. Boundary insertions
+on present primes additionally cost at most $\sum_{p\mid d_S,\,
+p>R^{1-s}}1/p$. This is $o(1)$ uniformly for $s\le9/10$.
+By partial summation of the prime number theorem and Mertens'
+formula, the insertion sum over \emph{all} primes for $s\le9/10$
+is uniformly
+\[
+ \int_0^{1-s}\frac{dt}{1+t}
+    +\int_{1-s}^{1/\rho}\frac{dt}{t}+o(1)
+ = \log(1/\rho)+\log\frac{2-s}{1-s}+o(1).
+\]
+For $s>9/10$ retain only absent primes $p>R^{1/10}$ in the
+insertion sum, all outside the cutoff, and charge all deletions
+at most $1$. This gives $\log(1/\rho)+\log 10-1-o(1)$.
+The minimum of $\log((2-s)/(1-s))-s$ occurs at $s=\varphi^{-2}$
+and is the constant displayed above.
+
+In particular at $R=\sqrt x$ the ideal quotient is at least
+$1.27$ for large $x$. Thus if one bounds the mixed moduli by
+$H$ by imposing $R\le\sqrt{H/x}$, at $H=x^2$ this entire family
+of centered squares already has the wrong sign in the reference
+model. Exploiting correlations of incomplete congruences, or
+allowing larger moduli, is essential for this approach. The
+inequality is not a restriction on arbitrary methods for $Y$.
+For comparison, at any $R=x^\rho\le x$ take the specific
+$h_S=(1-\log d_S/\log R)_+$. The standard asymptotic
+$\sum_{d\le v}\mu^2(d)/\phi(d)\sim\log v$ and partial summation
+give $A/B=\log(1/\rho)+5/6+o(1)$. In this calculation dropping
+the condition $p\nmid d$ costs $o(\log R)$: the squared increment
+is at most $(\log p/\log R)^2$ for $p\le R$ and
+$\sum_{d\le R,\,p\mid d}\mu^2(d)/\phi(d)\ll\log(2R)/(p-1)$.
+After scaling, the core numerator divided by $\log R$ is
+$\int_0^1 v^2(1/2-\log v)\,dv=5/18$, versus denominator $1/3$.
+Thus this square does have the correct ideal sign when
+$\rho>e^{-1/6}$. Neither calculation transfers that sign to
+intervals near the desired order of magnitude.
+
+\paragraph{A specified statistic sufficient for an upper bound on $Y$.}
+For the degree truncation above let $A_d=\sum_{j\le d}e_j(r)$ and
+$W_d(n)=F_d(n)/A_d$. It equals one at every zero-hit site. For
+any actual profile $a$ on $[1,H]$ define
+\[
+ T_d(a,H)=\sum_{n=1}^H (1-X_n)W_d(n)^2,\qquad
+ G_d=\frac{A_d-\sum_p u_p e_d(r_{\widehat p})}{A_d^2}.
+\]
+Then $T_d(a,H)$ is a lower bound for the actual number of holes,
+by its sign at all the other sites. Its average over all source
+profiles is exactly $HG_d$. For $d=\lceil(1+\epsilon)\lambda\rceil$
+the earlier concentration bounds give $G_d=(1-o(1))V(x)$.
+Thus every genuinely covered interval produces a \emph{downward}
+discrepancy at least $(1-o(1))HV(x)$ for this one explicit
+polynomial of total degree at most $2d+1$. A uniform one-sided
+error strictly smaller than $HG_d$ at a proposed height $H$
+would prove $Y(x)<H$. It suffices to prove the error estimate
+inside a normalizing box, at the additive cost $K$ of the
+finite translation lemma. An estimate uniform over the required
+profiles at a near-linear height remains missing.
+
+On the actual fixed cover at $x=1223$, elementary symmetric
+coefficients were updated in exact integers using common
+denominator $\prod_p(p-1)$. At length 5262 there is one hole;
+the universal $T_d$ first detects it at $d=8$. At lengths 5500,
+6000 and 10000 the same profile has 31, 83 and 435 holes; the
+first positive values occur at degrees 5, 4 and 3. At degree
+8 the ceiling of the statistic recovers the actual hole count
+at all four heights. These are checks of one profile, including
+how far short intervals can depart from the full-period model;
+they supply no universal upper bound at 1223.
+
+One can isolate the large moduli on which the needed analytic
+estimate depends. In ordinary hit monomials $I_S=\prod_{p\in S}I_p$,
+the coefficient of $I_S$ in $W_d$ equals
+\[
+ c_S=(-1)^{|S|}
+ \frac{\Pr(X_{\bar S}\le d-|S|)}{\Pr(X\le d)},\qquad
+ X_{\bar S}=\sum_{p\notin S}I_p
+\]
+in the reference independent distribution. Expand each
+$Z_p=r_p-(1+r_p)I_p$ to get this formula, using
+$\prod(1+r_p)=1/V(x)$. In particular $|c_S|\le1$: setting every
+hit in $S$ to one only decreases the probability that the total
+is at most $d$. Put $b_T=\sum_{S\cup U=T}c_S c_U$,
+$g_T=(1-|T|)b_T-\sum_{p\in T} b_{T\setminus\{p\}}$. These
+are the coefficients of $W_d^2$ and $(1-X)W_d^2$, respectively,
+using $I_p^2=I_p$. Thus $|g_T|\le(1+2|T|)3^{|T|}$ and $g_T=0$
+for $|T|>2d+1$.
+
+Writing $m=\prod_{p\in T}p$, use $g_m=g_T$. If $B$ is chosen
+so that $B\equiv-a_p\bmod p$ for every row, direct counting gives
+\[
+ HG_d-T_d(a,H)=\sum_{m\mid\prod p}g_m
+       \left(\{(B+H)/m\}-\{B/m\}\right).
+\]
+For $m\le D$ the absolute total is
+$O(D(\log(2D))^2\log\log(3D))$, independently of $a,x,d$.
+Indeed $3^{\omega(m)}\le\tau_3(m)$ on squarefree integers;
+the elementary triple divisor sum is $O(D\log^2(2D))$.
+For the extra factor $\omega(m)$ mark one prime and sum the
+same bound at $D/p$, then use Mertens' estimate.
+Consequently for $\log H\asymp\log x$ and
+$D=H/((\log H)^3(\log\log H)^2)$, any complete cover forces
+the part with $m>D$ alone to be at least $(1-o(1))HV(x)$
+at degree $d=\lceil(1+\epsilon)\lambda\rceil$. The weights
+are explicit and depend only on $x,d$. Bounding this signed
+increment for all translations, on products of at most $2d+1$
+primes, is sufficient for the upper estimate. The aligned-profile
+obstruction below rules out this uniform bound as stated.
+
+\paragraph{An obstruction to uniform short-interval square estimates.}
+In the unrestricted problem make all $N=\pi(x)$ primes hit the
+same site of the interval. There $F_d=(-1)^d\binom{N-1}{d}$
+by the partial alternating binomial identity. Every positive term
+of $T_d$ is one, so
+\[
+ T_d\le H-(N-1)\binom{N-1}{d}^2/A_d^2 .
+\]
+Since $A_d\le1/V(x)$, this is negative for \emph{every} polynomial
+height $H=x^{O(1)}$ when $d\sim(1+\epsilon)\log\log x$.
+The profile has holes; the proposed universal signed-discrepancy
+estimate fails even where $Y(x)<H$ is already known.
+
+The obstruction persists in every rectangular box with $\mu\ge V(x)$
+provided $H\gg x$. Indeed, by counting forbidden incidences as
+before, some site is forbidden by at most
+$(-\log\mu)(1+x/H)=O(\log\log x)$ rows. Choose its residue at
+every row where it is permitted. Write $m=N-O(\log\log x)$
+for the resulting multiplicity. At this site the generating
+polynomial of the elementary coefficients of $F$ is
+$(1-t)^m\prod_{\text{miss}}(1+r_p t)$. The partial sum through
+degree $d$ is the coefficient of degree $d$ in this expression
+divided by $1-t$. Its leading term in absolute value is
+$\binom{m-1}{d}$. The sum of all other terms, relative to this
+one, is at most
+$\exp(d\sum_{\text{miss}}r_p/(m-d))-1=o(1)$, since consecutive
+binomial ratios are at most $d/(m-d)$. Thus the negative
+contribution of this one site overwhelms $H$ as before. Any
+useful application of this explicit square must first control
+large multiplicities or change the statistic.
+
+There is a general degree obstruction even if the scalar polynomial
+is optimized. Let $f$ be \emph{any} real polynomial of degree $d$
+in the multiplicity, normalized by $f(0)=1$. Assume the independent
+model has $\mathbb E[(1-X)f(X)^2]>0$, and demand that the same
+sum over the interval be positive for every unrestricted profile.
+Then, when $1\le d$ and $d^2\le N/64$,
+\[
+      H\gg N^3/(d^6\lambda^2).
+\]
+To prove this, realize any integer multiplicity $j\in[2,N]$ at
+one chosen site. Since every positive term of the interval sum
+is one, $(j-1)|f(j)|^2\le H$ is necessary. Write
+$M=\max_{[0,N]}|f|$, and $L=\lfloor N/(8d^2)\rfloor\ge8$.
+The Markov brothers' polynomial inequality gives
+$\|f'\|_\infty\le 2d^2M/N$. Within distance $L$ of a maximizer
+there is an integer $j\ge L$. Thus $3M/4\le |f(j)|$ and
+$M\ll d\sqrt{H/N}$. On the other hand, the probability of
+$\lambda/2\le X\le2\lambda$ tends to one (variance at most
+$\lambda$). At some integer there $|f(j)|\le1/2$, since otherwise
+the negative expected contribution exceeds the positive one
+$V(x)$. The mean value theorem gives
+$\|f'\|_\infty\ge1/(4\lambda)$, proving the claim. Hence at any
+height $H=x^{1+o(1)}$ a uniformly positive scalar-square
+test requires degree at least $x^{1/3-o(1)}$. This is a
+limitation for this reference-sign and uniform-test requirement,
+not a lower bound on the actual number of uncovered sites.
+
+A bounded alternative is the single signed statistic
+$T(t)=\sum_n(1-X_n)t^{X_n}$, $t=\alpha/\lambda$ for a fixed
+$0<\alpha<1$. It is still a lower bound for the hole count.
+Its independent mean per site is exactly
+\[
+ \prod_p(1-u_p+u_p t)
+ \left(1-\sum_p\frac{u_p t}{1-u_p+u_p t}\right)
+       \sim e^\alpha(1-\alpha)V(x).
+\]
+Here $\sum_p r_p=\lambda+O(1)$ and $\sum_p r_p^2=O(1)$.
+Once $t\le1/2$, the total charge from any single multiply-hit
+site is at most $t^2$, including a site hit by every prime.
+The ordinary hit-monomial coefficient at order $s$ is
+$(-1)^s((1-t)^s+st(1-t)^{s-1})$ (value $1$ for $s=0$),
+of absolute value at most one by the binomial probability of
+at most one success. This bounds the penalty at the exceptional
+site, at the cost of
+retaining large orders. It is a derivative of the previously
+studied load generating polynomial. A useful uniform lower
+estimate on this bounded statistic at short heights is open.
+
+\paragraph{A reversible finite transfer for the bounded statistic.}
+Put $N=\pi(y)-\pi(x)$, $y\ge x$, and $0\le t\le1/2$.
+With $U$ the actual number of holes, one always has
+$U-Ht^2\le T(t)\le U$. Thus a profile with $T(t)\le0$ gives
+an actual cover of length $H$ at cutoff $y$ whenever $Ht^2\le N$:
+there are at most $N$ holes and they can be assigned distinct
+fresh primes. Conversely if $Y(y)<H$, every profile has
+$T(t)\ge N+1-Ht^2$. This transfer prevents the bounded statistic
+from demanding an unjustified lower bound for the hole count.
+
+Here is an explicit signed divisor-sum version with a margin.
+Let $y=2x$, $N=\pi(2x)-\pi(x)$, $D=\lfloor N/4\rfloor$,
+$Ht^2\le N/4$ and $0<t\le1/2$. For each divisor $m$ of the
+primorial, use the binomial coefficient from the preceding
+paragraph as $g_m$ at $s=\omega(m)$, including its alternating
+sign, and let $G(t)$ be the displayed exact independent mean.
+Define
+\[
+ L(B)=\sum_{\substack{m\mid\prod_{p\le x}p\\m>D}}g_m
+        \big(\{(B+H)/m\}-\{B/m\}\big).
+\]
+The omitted terms cost at most $D$ since $|g_m|\le1$.
+The CRT identity now gives the sandwich
+\[
+ \begin{split}
+ Y(2x)<H&\quad\Longrightarrow\quad
+        \max_B L(B)\le HG(t)-N/2,\\
+ \max_B L(B)<HG(t)-N/4&\quad\Longrightarrow\quad Y(x)<H .
+ \end{split}
+\]
+For the first line use the uniform positive margin above; for the
+second add back the small divisors to obtain $T(t)>0$. The maximum
+ranges over integer translations modulo the primorial. Thus,
+for any fixed explicit nondecreasing candidate $f$ with
+$x=O(f(x))$ and $f(2x)=O(f(x))$, proving the second line's
+sufficient estimate for all large $x$ at height $\lceil C f(x)\rceil$
+for some constant $C$ is equivalent to proving $Y(x)=O(f(x))$.
+Indeed an upper bound for $Y$ gives the stronger first-line
+estimate by taking $C$ larger. One can choose a rational $t$,
+for example $1/(2+2\lceil\sqrt{H/N}\rceil)$ when $N>0$. Then
+$t\lambda=o(1)$ and $G(t)\sim V(x)$ in this range. This replaces
+the unrecoverable peak error of low-degree squares by a single
+large-divisor increment, with a reserve-prime margin. An upper
+estimate for this maximum of increments is still needed.
+
+The damping parameter may even be kept fixed. Fix $0<t<1/2$ and
+an odd positive integer $k$. At a site of multiplicity $j$, use
+\[
+ w_{k,t}(j)=t^j\sum_{i=0}^k(-1)^i\binom ji .
+\]
+It equals one at zero, vanishes for $1\le j\le k$, and otherwise
+equals $-t^j\binom{j-1}k$. Its negative part is bounded by
+$\eta=t(t/(1-t))^k$, since
+$\binom{j-1}k(1-t)^k t^{j-1-k}\le1$ by the binomial theorem.
+Consequently $U-H\eta\le T_{k,t}\le U$. In the divisor sum use
+the explicit weights
+\[
+ g_m=(-1)^s\,\Pr(\operatorname{Bin}(s,t)\le k),\qquad s=\omega(m).
+\]
+Indeed the binomial transform at load $j$ equals $w_{k,t}(j)$:
+expand the binomial probability, interchange the two finite sums
+and use $\binom js\binom si=\binom ji\binom{j-i}{s-i}$.
+The inner binomial sum equals $t^{j-i}$. The weights have modulus
+at most one, irrespective of $k$, and equal the ordinary M\"obius
+weight for $s\le k$. The same two-sided large-divisor reduction
+holds with $G_{k,t}=\sum_{m\mid\prod p}g_m/m$ whenever
+$H\eta\le N/4$. Choosing $t=1/4$ needs only
+$k=O(1+\log(1+H/N))$, hence $O(\log\log x)$ at any fixed
+polylogarithmic multiple of $x$. This uses one fixed generating
+parameter and its first $k$ derivatives; equivalently it takes
+the Taylor polynomial of the load generating function at $t$ and
+evaluates it at zero. To ensure $G_{k,t}\sim V(x)$ uniformly
+one may require in addition $\eta=o(V(x))$, since
+$V(x)-\eta\le G_{k,t}\le V(x)$.
+The replay \texttt{sommes\_amorties\_687.py} verifies the signed
+increment identity at every translation of the primorial for
+$x=7,11,13$, $H=x,2x$, and $k=1,3$ using exact integers. It also
+checks the binomial transform and the small-divisor error bound.
+
+\paragraph{A second moment for the damped arithmetic sum.}
+For $k=1$, let $P=\prod_{p\le x}p$, $\lambda=\sum_{p\le x}1/p$,
+$V=\prod_{p\le x}(1-1/p)$, and average $B$ uniformly modulo $P$.
+For any $H\ge1$ and $0\le t\le1/2$ with $t\lambda\le1/4$, one has
+\[
+  {\mathbb E}_B T=HG(t)\ge HV/2,\qquad
+  {\rm Var}_B(T)\ll HV.
+\]
+In particular the fraction of profiles for which $T\le HV/4$ is
+$O(1/(HV))$. This controls typical profiles even at short heights.
+The catalogue maximum requires exclusion of every exceptional profile.
+
+Write $a_p=1-(1-t)/p$, $b_p=(t-1)/p$ and let $q$ run over the
+divisors of $P$. Each additive character of exact conductor $q$
+has coefficient
+\[
+ A_q=\prod_{p\nmid q}a_p\prod_{p\mid q}b_p,\qquad
+ c_q=A_q\left(1-t\sum_{p\nmid q}(p+t-1)^{-1}
+                  -t\,\omega(q)/(t-1)\right)
+\]
+for the site functions $t^{X}$ and $(1-X)t^X$, respectively
+(all prime indices are at most $x$). Indeed the local factor
+$1+(t-1){\bf1}_{p\mid n}$ has these two coefficients and
+applying $1-t\partial_t$ gives the second formula. In particular
+$G=c_1\ge V(1-2t\lambda)$. Parseval gives
+\[
+ {\rm Var}_B(T)=\sum_{q>1}c_q^2
+     \sum_{(a,q)=1}\left|\sum_{n=1}^H e(an/q)\right|^2
+      \le H\sum_{q\mid P}q c_q^2 .
+\]
+For $r=H\bmod q$ the nonzero frequencies ignore the complete
+blocks. The energy of all nonzero frequencies modulo $q$ is
+$r(q-r)$ by orthogonality, hence at most $Hq$.
+To control the envelope, normalize the positive masses $q A_q^2$:
+the normalizing constant is
+\[
+ Z=\prod_p(a_p^2+p b_p^2)
+   =\prod_p(1-(1-t^2)/p+(1-t)^2/p^2)\ll V.
+\]
+Indeed the log of $Z/V$ is bounded by
+$\sum_p(t^2/(p-1)+(1-t)^2/(p(p-1)))=O(1)$.
+Under these normalized masses the prime choices are independent,
+with chance $p b_p^2/(a_p^2+p b_p^2)\le 4/p$. Hence
+$\mathbb E\omega(q)^2\le 4\lambda+16\lambda^2$. The multiplier
+$|c_q/A_q|$ is at most $1+2t\lambda+2t\omega(q)$, whose square
+has bounded expectation. This proves the envelope and the stated
+Chebyshev estimate. The replay computes the exact variance for
+six wheel-height pairs, once from the translation scores and once
+by summing character energies using integer pair counts.
+
+Termwise estimates at one translation already encounter large
+cancellation. Take $B=P-1$, $x\le H=o(x^2)$ and products
+$q=prs$ of three distinct primes in $(x/2,x]$. At the site zero
+modulo $P$ the sum of the primitive characters of conductor $q$
+is $\varphi(q)$. On the other $H-1$ sites its total absolute
+value is $O(H)$: each site there has at most one of these three
+prime divisors for large $x$, and the sites with that divisor
+$p$ contribute at most $p\lfloor(H-1)/p\rfloor$ in total.
+Thus their signed window sum is at least $q/2$ for large $x$.
+The coefficient $c_q$ is negative and has magnitude $\gg V/q$
+under the above assumptions on $t$. The negative contributions
+from these triple conductors alone therefore total at least
+$\gg V(x/\log x)^3$ in magnitude, by the prime number theorem.
+Yet $|T|\le H$. A lower bound obtained by throwing away all
+positive conductor terms loses more than the required scale,
+even though the site statistic is bounded. A uniform proof
+along this route must preserve cancellation between conductors.
+
+\paragraph{Uniform stability under the last primes.}
+One deterministic cancellation is available even on the exceptional
+translations. For the signed statistic at fixed $0\le t\le 1/4$,
+let $T_z(B,H)$ use only primes at most $z$. Put $L=H/x$. If
+$x,L\to\infty$ and $L\le x$, then uniformly in $B$,
+\[
+ |T_x(B,H)-T_{x/2}(B,H)|
+ \ll \frac{H}{\log x\,(\log\log L)^{1-2t}} .
+\]
+In fact one may also choose the late rows arbitrarily and
+independently in each of two profiles with identical early rows:
+compare each profile with their common early profile. Thus changes
+in the entire final dyadic band cost $o(HV(x))$ at all such heights.
+
+To see this, insert the late primes singly. A new hit at old load
+$j$ changes the site score by $t^j(j(1-t)-1)$, of absolute value
+at most $(2t)^j$ (use $j+1\le2^j$). Take
+$v=\lfloor(\log L)/4\rfloor$ and $Q=\prod_{p\le v}p$. By the
+prime number theorem $Q\le L$ eventually, and $v<x/2$.
+The single late progression at $p$ has length $M\le H/p+1$
+in its own index. In any complete block of $Q$ successive indices
+its early hits from primes at most $v$ give a total weight
+$Q\prod_{\ell\le v}(1-(1-2t)/\ell)$, by CRT and invertibility of
+$p$. Positivity bounds the last partial block by one complete block.
+The full contribution from this row is therefore at most
+$(M+Q)\prod_{\ell\le v}(1-(1-2t)/\ell)$. This also covers $t=0$
+with $0^0=1$ and gives the same stability statement for the
+ordinary hole count. Mertens' estimate bounds the product by
+$O((\log\log L)^{-(1-2t)})$, uniformly over the indicated $t$.
+Sum over $O(x/\log x)$ late primes and use $M+Q\ll L$.
+In particular, any cover of height $H$ has an early profile with
+$o(H/\log x)$ holes at $x/2$. The unconditional bound above
+controls the variation on the scale of the average hole count.
+The missing lower estimate is still the one for the exceptional
+early profiles themselves.
+
+A short upper-bound sieve improves the dyadic denominator to
+$(\log L)^{1-2t}$ and permits a growing band. Here are details
+which do not require any uniform prime-in-short-interval theorem.
+In a progression of $M$ consecutive indices with arbitrary one-class
+hits for primes $\ell\le v=M^{1/64}$, the sum of $s^j$, where $j$
+counts these hits and $0\le s\le1$, is
+$O(M/(\log M)^{1-s})$, uniformly in the residues. Independently keep
+each row with probability $1-s$. Given the retained set $E$,
+write $D=M^{1/8}$ and $G=\sum_{r\mid\prod E,\,r\le D}1/\varphi(r)$.
+On all divisors, these weights give independent inclusions of
+probability $1/\ell$ after normalization. The expected $\log r$
+is at most $\sum_{\ell\le v}(\log\ell)/\ell\le2\log v$ for
+large $M$. Markov gives $G\ge\frac12\prod_{\ell\in E}(1-1/\ell)^{-1}$.
+For completeness, put $y_r=\mu(r)/(\varphi(r)G)$ on the
+truncated divisors, zero elsewhere, and
+$b_d=d\sum_{d\mid r}\mu(r/d)y_r$. Then $b_1=1$, $|b_d|\le d$,
+and $\sum_{d:\,r\mid d}b_d/d=y_r$. Use the square of the sum of
+$b_d$ over divisors whose rows all hit as a pointwise upper sieve.
+The CRT counts each pair $d,e$ with error at most one. Its main term is
+$M\sum_r\varphi(r)y_r^2=M/G$ by
+$\gcd(d,e)=\sum_{r\mid d,e}\varphi(r)$. Its error is $O(D^4)$.
+Average over $E$ and apply Mertens to
+$\prod_{\ell\le v}(1-(1-s)/\ell)$. This proves the claimed
+weighted progression bound.
+
+More generally let $H=xL$, $1\ll L\le x$, $\sqrt{x}\le z\le x$,
+and $t\lambda\le 1/4$, $t\le1/4$. Inserting rows $z<p\le x$
+now costs uniformly
+\[
+ |T_x-T_z|\ll
+    \frac{H}{\log x}\frac{1+\log(x/z)}{\log L}.
+\]
+Indeed each progression length $M$ is within one of $H/p$.
+The sieving cutoff $M^{1/64}$ is below $z$; all its rows have
+already been inserted. Use $s=2t$, noting
+$(\log M)^{2t}=O(1)$ by Mertens and $M\le x^2$.
+The sum of $1/p$ over the band is
+$\ll(1+\log(x/z))/\log x$ by dyadic subdivision and the upper
+bound for $\pi(u)$. In particular take
+$z=x\exp(-\sqrt{\log L})$. An extremal cover at $x$ already has
+at most $O(H/(\log x\sqrt{\log L}))$ holes left by the primes
+up to $z$. This conclusion holds for actual profiles and for
+all choices of the late rows; it uses the real hole count by
+setting $t=0$. A positive lower bound of order $H/\log x$ for
+the minimum early hole count would therefore exclude coverage.
+
+This gives a search restriction with both ends of the profile free.
+Suppose $H=x^{1+o(1)}$, $L=H/x\to\infty$, fix $0<\epsilon<1/4$,
+put $w=H^{1/2-\epsilon}$ and $z=x\exp(-\sqrt{\log L})$.
+Fix \emph{any} rows through $w$, and choose rows for $w<p\le z$
+independently and uniformly. The probability that \emph{any}
+assignment of the remaining rows through $x$ can finish the
+interval is at most
+\[
+ \exp(-c_\epsilon H^{1/2-\epsilon}\log H).
+\]
+For the proof apply the lower linear sieve to the fixed profile at
+$w$ with level $D=H/(\log H)^3$. Every squarefree modulus has
+one residue class, with remainder at most one, so the total error
+is at most $D$. The sieve parameter $\log D/\log w$ stays separated
+from two on the right. Its lower function is positive there.
+Thus $U_w\gg_\epsilon H/\log H$. The conditional expectation of
+$U_z$ is $U_w\prod_{w<p\le z}(1-1/p)\gg_\epsilon H/\log H$.
+Changing row $p$ changes $U_z$ by at most the maximum number of
+old survivors in one such row. The preceding progression upper
+sieve bounds this by $C H/(p\log(2+H/p))$. For $p\le\sqrt{Hw}$
+the logarithm is $\gg\log H$; for larger $p$ discard it. Dyadic
+summation using $\pi(u)\ll u/\log u$ gives squared differences
+of total size $O(H^2/(w(\log H)^3))$. The bounded differences
+inequality at half the conditional expectation proves the
+displayed bound, since finishing requires $U_z=o(H/\log H)$ by
+uniform stability. The estimate is conditional on every initial
+profile and already allows optimal coordination of all final rows.
+It bounds their frequency, without ruling out the exceptional
+middle assignments. For the standard inputs see Friedlander and
+Iwaniec, \emph{Opera de Cribro}, Theorem 11.12, and C.~McDiarmid,
+\emph{Concentration}, Section 2,
+\url{https://www.cs.cmu.edu/~ctsourak/T797003/Readings/concentration/mcdiamird-conc-survey.pdf}.
+
+The same estimates give a distance from extendible profiles. There
+is a fixed $\delta_\epsilon>0$ such that, with the same probability
+of exception, even changing any $\lfloor w^{1+\delta_\epsilon}/
+\log w\rfloor$ middle rows after seeing all their values cannot
+produce an extendible middle profile. Indeed the change from a set
+of edits is at most the sum of the progression bounds, since the
+initial rows through $w$ remain fixed. The function
+$1/(p\log(2+H/p))$ decreases with $p$. By the prime number theorem
+the most expensive indicated number of rows is contained in
+$(w,w^{1+2\delta_\epsilon}]$ for large $w$. Pick $\delta_\epsilon$
+small enough that the logarithmic denominator on that band is
+$\gg\log H$. Mertens' formula bounds the total change by
+$C H(\log(1+2\delta_\epsilon)+o(1))/\log H$. Choose this
+smaller than a quarter of the conditional lower mean. The
+surviving margin is still larger than the entire terminal
+capacity. This gives a quantitative limit for local edits from
+random middle rows. It leaves structured exceptional profiles open.

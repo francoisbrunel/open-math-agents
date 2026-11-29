@@ -1631,3 +1631,38 @@ Shared prime labels and the one-site extension at 1223
   size and the odd-order Bonferroni lower bound for any finite sample
   of shifts or residue vectors. Both declarations passed the same
   Lean kernel and axiom check.
+
+  For the multiplicity and bounded-score calculations use Lean 4.34.1,
+  the same pinned mathlib, and the existing catalogue and research imports.
+  Compile in dependency order:
+    ConditionnementRangs687, PeriodeConditionnelle687,
+    EnergieMultiplicites687, PotentielProduit687, TemoinCarre687,
+    BorneCarreMaximum687, PicMultiplicite687,
+    ChargeAmortie687, MaximumAmorti687, AmortissementBinomial687,
+    TransformationAmortie687, SommeDiviseursAmortie687,
+    TranslationDiviseurs687, BorneSommeDiviseurs687, StabiliteAmortie687.
+  Each .lean source ends in its own axiom audit. The first group proves
+  finite identities for conditioned assignments, square energy, its
+  product potential, and the aligned-site obstruction. The paper also
+  analyzes asymptotic degree and cutoff thresholds. These asymptotic
+  evaluations are mathematical arguments in the manuscript.
+
+  MaximumAmorti687.repair and .margin compare the signed load statistic
+  with the actual catalogue maximum using a reserve of distinct primes.
+  BorneSommeDiviseurs687.upper and .margin state the resulting two
+  implications directly for a rational sum of integer floor differences
+  over squarefree divisors. TransformationAmortie687 handles any Taylor
+  order, including the coefficient bound. StabiliteAmortie687.band
+  controls the total change from a block of rows by an early weighted
+  progression sum. The manuscript applies this to the last primes using
+  a short interval upper sieve, and proves a conditional rarity estimate
+  for middle rows using the classical lower linear sieve and bounded
+  differences. The full analytic estimates are not Lean declarations.
+
+  Run python -B rangs_multiplicites_687.py for the square-energy tests
+  and the archived length-5261 example. Run python -B sommes_amorties_687.py
+  for the exact transform, signed divisor and truncation checks at every
+  translation for x=7,11,13, H=x,2x and k=1,3. In the order-one cases
+  the code checks the variance independently using character energies.
+  A uniform positive bound at a candidate height for all translations
+  is open. No proof of the catalogue target is asserted.
