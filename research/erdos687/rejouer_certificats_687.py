@@ -15,6 +15,22 @@ def crt(primes, residues):
     return a
 
 
+def interval_slices(x, bits, witnesses, start, stop, chunk_size):
+    lines, parts = [], []
+    for lo in range(start, stop, chunk_size):
+        hi = min(stop, lo+chunk_size)
+        digits = sum(d << (j*bits) for j, d in enumerate(witnesses[lo:hi]))
+        lines.append(f"private theorem s{lo} : Slice {x} residue {lo} {hi} := "
+                     f"slice (len := {hi-lo}) (word := {digits:#x}) (bits := {bits}) (by decide +kernel)")
+        parts.append(f"s{lo}")
+    while len(parts) > 1:
+        joined = [f"(appendSlice {parts[i]} {parts[i+1]})" for i in range(0, len(parts)-1, 2)]
+        if len(parts) % 2:
+            joined.append(parts[-1])
+        parts = joined
+    return lines, parts[0]
+
+
 def declaration(k, data, primes, chunk_size=0):
     x, h = data["x"], data["Y"]
     residues = data["residues"]
@@ -35,19 +51,9 @@ def declaration(k, data, primes, chunk_size=0):
              f"private def witness := entry words {bits}"]
     if chunk_size:
         lines=lines[:2]
-        parts=[]
-        for lo in range(1,h+1,chunk_size):
-            hi=min(h+1,lo+chunk_size)
-            digits=sum(d << (j*bits) for j,d in enumerate(witnesses[lo:hi]))
-            lines.append(f"private theorem s{lo} : Slice {x} residue {lo} {hi} := "+
-                         f"slice (len := {hi-lo}) (word := {digits:#x}) (bits := {bits}) (by decide +kernel)")
-            parts.append(f"s{lo}")
-        while len(parts)>1:
-            joined=[f"(appendSlice {parts[i]} {parts[i+1]})" for i in range(0,len(parts)-1,2)]
-            if len(parts)%2:
-                joined.append(parts[-1])
-            parts=joined
-        lines.append(f"theorem certificate : Window {x} {h} := window_of_slice {parts[0]}")
+        chunks, proof = interval_slices(x, bits, witnesses, 1, h+1, chunk_size)
+        lines.extend(chunks)
+        lines.append(f"theorem certificate : Window {x} {h} := window_of_slice {proof}")
     else:
         lines.extend([f"theorem certificate : Window {x} {h} := by",
                       "  apply assemble (a := residue) (w := witness)","  decide"])

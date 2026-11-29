@@ -1801,3 +1801,15 @@ Shared prime labels and the one-site extension at 1223
   through the native RayonCatalogue687 import. TransfertOrdreCentre687
   translates a scaled comparison into the Theta estimate for a candidate
   f stable under x -> 128*x. ComparaisonCentre687 is the catalogue bridge.
+  IncidencesCentre687 uses the square cutoff to prove uniqueness of
+  the forbidden late label for each collateral site. PermutationCentre687
+  proves the exact Hall criterion. For the 1583 donor switch, run
+  python -B transfert_prives_centre_687.py --budgets 0 --lean CertificatRayon687.lean
+  The generated file uses RayonDiviseur687 and TemoinIntervalle687 to
+  check both halves with the same CRT residue and the separate center guard.
+  The checked final theorems are ComparaisonCentre687.comparison and
+  ComparaisonCentre687.order, using the unchanged quantitative source
+  from the published Jacobsthal project. CertificatRayon687.certificate
+  verifies the single protected integer at the 1583 cutoff. Compile
+  DispersionSignes687 for the separate weighted obstruction on sign
+  orientations, including a coherent seven-triple configuration.

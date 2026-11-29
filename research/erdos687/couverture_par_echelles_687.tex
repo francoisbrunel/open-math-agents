@@ -9267,6 +9267,72 @@ doubling-comparable increasing candidates without invoking an
 upper sieve for arithmetic progressions or a prime number theorem
 in short intervals. The sharper dilation results below retain their
 separate estimates.
+The declarations \texttt{ComparaisonCentre687.comparison} and
+\texttt{ComparaisonCentre687.order} check this fixed-dilation
+argument end to end in Lean 4.34.1, including the invocation of
+\texttt{SourcePubliee687.source\_bound}. For the order statement
+the candidate need only satisfy $f(128x)=O(f(x))$ and
+$R(x)=\Theta(f(x))$. The kernel audit uses only propositional
+extensionality, classical choice and quotient soundness.
+
+When $z^2\ge H$ one can also reuse the late primes erased through
+the chosen center. For an old $p$-row let $v_p$ count its private
+sites in $[1,H]$ (sites covered by exactly that row). For a prefix
+survivor $c$ let $J$ be its set of old covering primes and $k=|J|$.
+Erasing those rows exposes $c$ and exactly the private sites of their
+owners other than $c$. Indeed two distinct primes of $J$ dividing
+$n-c$ have product greater than $H$. Any other late prime dividing
+$n-c$ is excluded by the same argument once the private owner is
+known. Thus for a collateral site owned by $p$ the legal labels in
+$J$ and any fresh band are precisely all labels except $p$.
+\texttt{IncidencesCentre687.owner} proves this statement.
+
+Let $m_p=v_p-\mathbf1_{\{k=1\}}$ for $p\in J$ and $M=\sum_{p\in J}m_p$.
+With $t$ fresh primes, assigning a different label to every
+collateral site is possible exactly when
+$M\le k+t$ and $\max_{p\in J}m_p\le k+t-1$. A group with a common
+owner sees all but one label, and a group with different owners
+sees every label, which proves Hall's condition.
+\texttt{PermutationCentre687.matching} verifies both directions.
+The least number of fresh primes for this injective procedure is
+$\max(0,M-k,\max_p m_p+1-k)$. A row simultaneously repairing
+multiple sites can further reduce the number actually needed.
+For instance if all rows of $J$ have at most one private site, no
+fresh prime is needed, including when $k=1$.
+
+If this repair fails at every center in a candidate stock $S$ for
+the same size-$t$ fresh band, summing $M\ge k+t$ gives the necessary
+condition
+\[
+  \sum_{p>z}|S\cap A_p|(v_p-1)\ \ge\
+  t|S|+|\{c\in S: |J(c)|=1\}|.
+\]
+In particular failure with no fresh prime forces the rows with
+$v_p\ge2$ to cover $S$. The replay
+\texttt{transfert\_prives\_centre\_687.py} tests actual assignments.
+At $x=1583$ the length-$6125$ seed can preserve exactly $c=3058$
+by replacing the row of $761$ and repairing its only other exposed
+site $6102$ with $1597$. It gives $R(1597)\ge3057$ by checking
+every site in Python.
+
+One more elementary switch removes even this fresh prime. Suppose
+$c$ has just one owner $p>z$, which has exactly two private sites,
+$c$ and $n$. Choose an old late prime $q\ne p$ with exactly one
+private site $d$ and with no site owned by exactly $\{p,q\}$.
+Deleting both rows exposes precisely $c,n,d$. Assign $p$ to $d$
+and $q$ to $n$. The first assignment avoids $c$ because $d$ was
+private to $q$. The second avoids $c$ because $p\mid n-c$ and
+$pq>H$. Hence exactly $c$ remains uncovered. The number of distinct
+donors barred by the joint-owner condition is at most the number
+of sites on the $p$-row other than its two private sites: each
+barred donor requires a distinct such site.
+For the same $6125$-site witness the choice
+$(c,p,n,q,d)=(3058,761,6102,1223,1846)$ realizes this switch.
+It gives $R(1583)\ge3057$ with every position from $1$ to $6115$
+except $3058$ covered in the centered window.
+\texttt{CertificatRayon687.certificate} checks this whole example
+in the Lean kernel, including the center avoidance and the common
+CRT residue of both halves.
 
 There is a matching elementary comparison in the reverse direction.
 If $q$ is the next prime after $x$, retain the centered assignment
@@ -9570,6 +9636,31 @@ $j=4,6,7,11$ have respective signed lists
 $(+3,-5,-7),(+5,+13),(+3,-13),(-3,+5,-7)$.
 The two middle pairs force $s_3=s_{13}=-s_5$; the other two
 then require opposite choices for $s_7$.
+
+An orientation test also applies when there are no two-row sites.
+Form the incidence matrix $A_{jp}=e_{jp}$ at eligible primes,
+zero elsewhere, and write $d_j$ for the row size. If both signed
+sites are covered, its positive and negative literal counts are at
+least one, so $|(As)_j|\le d_j-2$. Given weights $w_j\ge0$ test
+whether $A^\mathsf{T}\operatorname{diag}(w)A-\operatorname{diag}(u)$
+is positive semidefinite. If $\sum_p u_p>\sum_j w_j(d_j-2)^2$,
+there is no valid orientation, by substitution of the proposed sign
+vector into the quadratic form. This test uses correlations of
+different prime rows rather than just their individual capacities.
+
+For example take seven sites with exactly the coherent triples of
+the Fano plane on seven primes. Coherence means signs can all be
+made positive on their incidences by flipping rows and columns.
+Every prime belongs to three triples and each pair belongs to one,
+so $A^\mathsf{T}A=2I+\mathbf1\mathbf1^\mathsf{T}$ in these signs.
+The squared imbalances sum to at least 14 for every orientation,
+while coverage would give at most 7. Inside any larger palette
+containing these coherent triples, an extra eligible prime must
+therefore repair at least one of the seven sites if the interval
+is covered. \texttt{DispersionSignes687} verifies the weighted
+certificate and the seven-triple identity. This is an obstruction
+for palettes satisfying the incidence hypotheses; no general
+occurrence theorem for such a pattern is established here.
 
 \paragraph{A limitation of unsigned capacity inequalities with protected sites.}
 For a nonempty admissible $D$ allow at each $p$ only residues outside
