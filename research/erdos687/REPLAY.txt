@@ -1592,3 +1592,20 @@ Shared prime labels and the one-site extension at 1223
   extremal formula for all 160 diameters from 1 to 160 and each of
   the first ten prime cutoffs (1600 cases). The sharp leading
   constant, including its growing-pattern range, is proved on paper.
+
+  ListesDenses687 (imports PrefixeMaximum687 and TrancheRiche687)
+  verifies the forbidden-shift count, the finite transfer for the
+  attained catalogue maximum, the negative-log mass bound, and
+  near_maximum for every fixed volume margin above exp(-1).
+  ReparationCellules687, then HallCellules687, then
+  SupportFractionnaire687 verify integral repair of marginal scores,
+  the minimal Hall obstruction, sparse fractional repair, and the
+  multiplicity of low-score sites for a fractionally infeasible box.
+  All four files produced .olean objects under Lean 4.34.1; their
+  printed axioms were propext, Classical.choice and Quot.sound.
+  Run python translations_affines_687.py beside Couverture1223_5261.json
+  to verify the source cover and four finite affine obstructions.
+  The manuscript's asymptotic sharpness, fractional box volumes,
+  distinct-prime matching threshold and positive-volume two-reserve
+  comparison are written proofs. The full general estimate for
+  Erdős 687(i) remains open in this archive.

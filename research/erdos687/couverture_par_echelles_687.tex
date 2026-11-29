@@ -6828,3 +6828,284 @@ three sites would have to coincide modulo each of $2,3,5$, requiring
 diameter at least $60$. An arithmetic progression must have a step
 divisible by six to survive both $2$ and $3$, hence its step is $6$
 or $12$ here. Either step gives exactly four surviving assignments.
+
+\paragraph{Normalizing an actual maximizing cover under lists of permitted residues.}
+Write $D_p\subseteq\mathbb Z/p$ for the nonempty allowed lists,
+$b_p=p-|D_p|$, $B=\sum_{p\le x}b_p/p$, $S=\sum_{p\le x}b_p$,
+and $\mu=\prod_{p\le x}(1-b_p/p)$. Denote the restricted anchored
+maximum by $Y_D(x)$. Translating an optimal profile $a$ by $t$
+gives the classes $a_p-t$ and covers $[1,Y(x)-t]$. Among
+$0\le t\le K$, the forbidden shifts are at most
+$\sum b_p(\lfloor K/p\rfloor+1)\le KB+S$. Thus if $B<1$,
+\[
+ 0\le Y(x)-Y_D(x)\le \lceil S/(1-B)\rceil .
+\]
+In particular, if $\mu\ge c>e^{-1}$, then $B\le-\log c<1$
+and $S\le xB$. Uniformly over these boxes, even if chosen afresh
+after seeing a maximizing profile at each $x$, the loss is $O_c(x)$
+and the ratio tends to one since $Y(x)/x\longrightarrow\infty$.
+
+For a fixed infinite sequence of lists with positive limiting
+product, the stronger estimate $Y(x)-Y_D(x)=o(x)$ holds, even for
+an arbitrarily small positive product. Indeed $\sum_p b_p/p$ is
+finite. Fix $z$ so the tail sum is at most $1/2$. Let
+$W=\prod_{p\le z}p$. By the Chinese remainder theorem some
+$0\le t_0<W$ satisfies all the head lists; now use
+$t=t_0+Wj$, $0\le j\le K$. Each forbidden tail residue rules out
+at most $\lfloor K/p\rfloor+1$ choices of $j$. Taking
+$K=2\sum_{z<p\le x}b_p$ gives a surviving choice, so the loss is
+at most $W-1+2W\sum_{z<p\le x}b_p$. The sum is $o(x)$:
+split at a fixed $u$, then bound the part past $u$ by
+$x\sum_{p>u}b_p/p$ and let $u\to\infty$. This argument compares
+the restricted and unrestricted maxima without evaluating either.
+
+\paragraph{Sharp volume for avoiding translates of a specified profile.}
+For a specified source $a$, consider the largest volume of a box
+avoiding every translate indexed by $1\le t\le H$. The same counting
+argument forces $H\le (H+x)B$, hence volume at most
+$\exp(-H/(H+x))$. If $x=o(H)$ and $H=o(x^2/\log x)$, the largest
+volume tends to $e^{-1}$, uniformly in $a$. In fact the lower
+construction can avoid all affine pullbacks with $|t|\le H$ and
+$1\le |d|\le D$, tested on primes coprime to $d$, if
+$M=\mathrm{lcm}(1,\ldots,D)$ satisfies
+$M^2(H+x)\log x=o(x^2)$ and $D<x/2$.
+
+Choose $r\to\infty$ and $\epsilon\to0$ slowly enough that
+$r^3 M^2(H+x)\log x/(\epsilon^2 x^2)=o(1)$.
+Partition the pairs $(p,a_p)$, $x/2\le p\le x$, $0\le a_p<p$,
+by their two residues modulo $M$ and intervals of widths
+$\delta_p=\epsilon x^2/(r(H+x))$ and $\delta_a=\epsilon x/r$.
+There are $O(M^2x^2/(\delta_p\delta_a))$ boxes. The prime number
+theorem supplies $r$ distinct primes $p_i$ in one box. Set
+$q=p_1$, $A=a_q$. For each $(d,t)$ take the canonical
+$0\le \rho<q$ satisfying $d\rho\equiv A-t\bmod q$ and put
+$b=(d\rho-A+t)/q$. Then $v_i=(a_{p_i}-t+bp_i)/d$ is integral,
+since $d$ divides both $a_{p_i}-A$ and $p_i-q$.
+It represents the affine pullback modulo $p_i$ and
+\[
+ |v_i-\rho|\le\delta_a+O((1+H/x)\delta_p)=O(\epsilon x/r).
+\]
+Partition $[0,q)$ into $r$ consecutive bands of width $q/r+O(1)$.
+At $p_i$ forbid the residues of all integers within this last
+error bound of band $i$. For the band containing $\rho$ its prime
+excludes the pullback. Each excluded fraction is $(1+o(1))/r$,
+uniformly; taking all other lists full gives volume tending to
+$e^{-1}$. This is a sharp obstruction for transporting a given
+profile. Other source profiles may still attain a long interval
+inside the same box. The range includes $H\asymp Y(x)$ by the
+known superlinear lower bound and Iwaniec's $O(x^2/\log^2 x)$
+upper bound.
+
+For fixed $D$ the same sharp limit extends to $x=o(H)$,
+$H=o(x^2)$. For fixed $r,\epsilon>0$ (with $r$ integral) take
+$s$ greater than $rM^2$ times the number of intervals of length
+$\epsilon x/r$ in $[0,x]$. Maynard's dyadic prime-cluster sieve
+gives $s$ primes in a single interval of fixed length $C_s$ in
+$[x/2,x]$ for all sufficiently large $x$. One may use its count
+on $[N,2N]$ with $N$ just below $x/2$ and discard the $O_s(1)$
+boundary shifts. Pigeonhole in the residue and $a_p$ coordinates
+as above. In the displacement estimate the extra term is now
+$O((1+H/x)C_s)=o(x)$ for fixed $s$. Take limits in $x$ first,
+then $\epsilon\downarrow0$ and $r\to\infty$. The dyadic input
+is in J.~Maynard, \emph{Small gaps between primes}, Annals of
+Mathematics 181 (2015), Proposition~4.2 and its proof,
+\url{https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf}.
+The accompanying finite replay \texttt{translations\_affines\_687.py}
+specifies four boxes for the verified cover of length 5261 at 1223.
+For example allowing all but 582 classes modulo 1163 and 749 modulo
+1181, with all other primes unrestricted, leaves volume
+$250992/1373503$ but blocks all 63138 pairs $|t|\le5261$,
+$1\le|d|\le3$. The lists are reconstructed from the two half-bands
+and verified by exhaustive division with remainder.
+
+\paragraph{Volume of fractionally infeasible boxes with small tests.}
+Let $H=x^A$ (rounded down), $A>0$ fixed. At a site $n$, the
+uniform score is $\sigma(n)=\sum_{p:\,n\bmod p\in D_p}1/|D_p|$.
+If a box is fractionally infeasible but every set of fewer than
+$k$ sites is fractionally feasible, the localization argument
+gives $k$ distinct sites $T$ with score less than $k$ each.
+Write $\nu_p=|T\bmod p|$, $h_p=|D_p\cap(T\bmod p)|$. For $p>2k$,
+$|D_p|\le p-\nu_p+h_p$ and $|D_p|/(p-\nu_p)\le2$ imply
+\[
+ |D_p|/p\le(1-\nu_p/p)\exp(2h_p/|D_p|).
+\]
+The sum of $h_p/|D_p|$ is at most the total score on $T$, below
+$k^2$. Applying the preceding diameter and difference-product
+estimate with the finitely many primes $p\le2k$ omitted gives
+\[
+ \mu\ll_{k,A}(\log\log H)^{k-1}/(\log x)^k .
+\]
+Thus above this scale the fractional tests on fewer than $k$
+sites suffice for fractional feasibility of the whole interval.
+
+If the small tests are required to be integrally feasible, for
+$k=1,2,3,4$ the maximal volume of a fractionally infeasible box is
+asymptotic to
+$C_k e^{-\gamma}(\log\log H)^{k-1}/(\log x)^k$ with
+$(C_1,C_2,C_3,C_4)=(1,2,2,3)$. Indeed if all $k$-site tests
+are integrally feasible, the preceding bound at $k+1$ is lower
+order. Otherwise take a minimal impossible set $T$ of size $k$.
+The maximum-defect form of Hall's theorem implies that fewer than
+$k$ prime labels can hit any of its points. At primes up to
+$t=\log H$, use $1-1/p$ except for full labels, whose boost is
+$(1-1/p)^{-1}$. Above $t$ use $1-k/p$ except at primes dividing
+the difference product or among the fewer than $k$ possible labels.
+As before, the total multiplicative correction there is $1+o(1)$.
+For $k=2$ the sole full label gives a boost at most $2$.
+For $k=3$, if $2$ is full, another full prime would finish a
+cover after hitting a same-parity pair; without $2$ the boost
+is at most $(3/2)(5/4)<2$. For $k=4$, if $2$ is full at most
+one other label can be full by the same pair argument; without
+$2$ the boost is at most $(3/2)(5/4)(7/6)<3$.
+
+For attainment when $k=1$ exclude one site's residue at every
+prime. For $k=2$ allow both parities at $2$ and take two sites
+of opposite parity, excluding their residues at all other primes.
+For $k=3$ choose pairs modulo $(2,3)$ equal to
+$(0,0),(0,1),(1,2)$ and allow both parities and residues $0,1$
+modulo $3$. For $k=4$ use $(0,0),(0,1),(1,0),(1,2)$ and make
+both labels full. For these last two cases every proper subset
+of the sites is coverable; their positive weight vectors
+$(1,1,2)$ and $(1,2,1,2)$ certify fractional impossibility,
+since the maxima on the two rows sum to $3<4$ and $5<6$.
+At the ordinary primes forbid precisely the residues of the
+chosen sites. Use sites $c_iW$ where $W$ is the primorial through
+$\tfrac12\log H$ omitting the special primes, and bounded positive
+distinct $c_i$ realize the designated small congruences.
+At unexceptional small primes all sites coincide; at primes above
+the cutoff all are distinct for large $x$. Mertens' product gives
+the asserted constants. A test containing outside sites still
+passes: first serve its inside sites using the special labels.
+For each outside site $n$, all primes in $[x/2,x]$ except the
+divisors of $\prod_{s\in T}|n-s|\le H^k$ are available. There
+are only $O_{k,A}(1)$ exceptional large primes, so distinct
+unused labels can be allocated to these outside sites.
+
+\paragraph{Threshold for covering a set using distinct prime labels.}
+Fix $0<c<1$, let $N=\pi(x)$ and let $J$ be the smallest number
+of sites in $[1,H]$ which fail to admit a distinct-prime matching
+in some box of volume at least $c$. Suppose $x=o(H)$ and
+$H=x^{1+o(1)}$, or more generally $H=x^{1+\theta+o(1)}$ with
+$0<\theta<\min(c,1/3)$. Then
+\[
+ N+1-J\sim(-\log c)\,H/N .
+\]
+For a minimal Hall obstruction of size $m$ at least $r=N-m+1$
+prime labels exclude every site. Each excluded fraction is at
+least $m/(H+p)$, so $mr\le(-\log c)(H+x)$. Also a single site
+forces $c\le V(x)/V(p_{m-1})$ since at most $m-1$ primes can
+be used, where $V$ is the Mertens product and the empty initial
+segment has product one. Mertens' estimate forces
+$m\ge x^{c-o(1)}$. Thus $m\gg H/N$, then $r=o(N)$, and finally
+$r\le(-\log c+o(1))H/N$.
+Conversely take $r=\lfloor(-\log c-\eta)H/N\rfloor$ for fixed
+$0<\eta<-\log c$. By pigeonholing primes in $[x/2,x]$ there
+are $r$ in a subinterval of length $O(r\log x)$; let $q$ be the
+first. With $L=\lfloor H/q\rfloor$, $m=N-r+1$, and
+$w=\lceil m/L\rceil$, take $m$ sites from the grid
+$jq+t$, $0\le j<L$, $1\le t\le w$. Here $w<q$. At each of the
+$r$ primes the grid occupies at most $w+O(Lr\log x)=(1+o(1))w$
+classes since $L^2r\log x=o(N)$. Ban these classes. The volume
+is at least $(1-(1+o(1))N/H)^r>c$ eventually. The $m$ sites
+have only $N-r$ prime labels and cannot be matched. Let
+$\eta\downarrow0$. Ordinary one-residue-per-prime covers can
+hit several sites on one label, so this matching threshold alone
+does not give the asymptotic order of $Y$.
+
+\paragraph{Recovering superlinear covers in every positive-volume box.}
+For each fixed $c>0$, uniformly in all (possibly varying) boxes of
+volume at least $c$ at cutoff $x$, there is $\delta=\delta(c)>0$
+such that, for all sufficiently large $x$,
+\[
+ Y_D(x)\ \ge\
+ \min\{Y(\lfloor x/2\rfloor)-\lfloor\sqrt x\rfloor,\
+                 \lfloor x^{1+\delta}\rfloor\}.
+ \tag{*}
+\]
+In particular $Y_D(x)/x\to\infty$ uniformly even below the
+one-profile translation threshold. The extra primes matter in this
+comparison. The cutoff $\lfloor x/2\rfloor$ can also be replaced
+by the last prime preceding a terminal reserve of
+$\lceil x/(\log x)^2\rceil$ primes: this cutoff is $(1-o(1))x$
+by the prime number theorem. The following proof allows either
+choice. Use $y$ for the source cutoff, $N$ for the size of the
+terminal reserve $(y,x]$, $K=\lfloor\sqrt x\rfloor$, and $H$ for
+the right side of (*) with $y$ substituted. Write $C=-\log c$;
+the case $c=1$ is immediate. The total forbidden mass
+$\sum b_p/p$ is at most $C$.
+
+Take an odd integer $k$ with $C^{k+1}/(k+1)!<c/4$.
+Choose $\alpha>0$ so that $k\alpha<1/2$, $\alpha<1/2$, and
+$\log((1/2)/\alpha)>C+1$. Set $z=x^\alpha$ and take
+$0<2\delta<\alpha$. Start with a source maximizing profile.
+At least $(c/2)(K+1)$ of its shifts $0\le t\le K$ avoid every
+forbidden list at primes $p\le z$. To see this, apply the odd
+Bonferroni lower bound of order $k$ to the fraction of surviving
+shifts. For a set of $j$ primes the intersection has frequency
+$\prod b_p/p$ with absolute error at most $\prod b_p/(K+1)$
+by the Chinese remainder theorem. The total truncation error
+from these remainders is $O_{c,k}((1+z)^k/(K+1))=o(1)$ since
+$\sum_{p\le z}b_p\le Cz$. Under independent residues the same
+odd partial sum differs from the product by at most the next
+elementary symmetric sum, at most $C^{k+1}/(k+1)!$.
+The product through $z$ is at least $c$.
+
+On deleting illegal source rows with $z<p\le y$, charge at most
+$1+H/p$ sites to each. The mean charge over all $K+1$ shifts is
+bounded by
+\[
+ \sum_{z<p\le y} b_p(1/p+1/(K+1))(1+H/p)
+ \le C\{1+H/z+(x+H)/(K+1)\}.
+\]
+Nonnegativity and the preceding density bound give a shift
+passing all the small tests with at most $2/c$ times this mean
+charge. The initial clipped cover reaches $H$.
+
+Call a site difficult if fewer than $N/2$ terminal labels allow
+its residue. By counting forbidden incidences the number $s$ of
+difficult sites is at most $2C(H+x)/N$. Every such site has more
+than $\tfrac12 z$ legal medium primes in $[z,x^{1/2}]$ for large
+$x$: the harmonic sum there is $\log((1/2)/\alpha)+o(1)$ by
+Mertens, at most $C$ is forbidden for that site, and each summand is
+at most $1/z$. Thus assign distinct medium labels to all difficult
+sites, since $s=O_c(x^\delta(\log x)^2)=o(z)$. Overwriting these
+labels costs at most $s(1+H/z)$ further sites. Keep their new hits.
+The remaining holes number at most
+\[
+ O_c\big(1+H/z+(H+x)/(K+1)+s(1+H/z)\big)=o(N)
+\]
+by $2\delta<\alpha$. Each has at least $N/2$ legal terminal labels,
+so assigning distinct ones greedily fills all of them. Complete
+unused labels arbitrarily within their lists. This proves (*).
+
+Consequently for any positive nondecreasing explicit candidate
+$f=x^{1+o(1)}$ with $x=O(f)$ and $f(2x)=O(f(x))$, proving
+$Y_D(x)=\Theta(f(x))$ for any one such uniformly positive-volume
+family is equivalent to proving $Y(x)=\Theta(f(x))$. For the
+forward upper implication apply (*) at $2x$: the polynomial cap
+eventually exceeds the restricted upper bound there. In the
+opposite direction use $Y(\lfloor x/2\rfloor)\gg f(x)$ by
+doubling (for odd $x$, monotonicity and two doublings suffice).
+The lower implication in the forward direction and the upper
+implication in the reverse follow from inclusion. This reduction
+does not supply an independent estimate for a chosen box.
+
+There is also a same-cutoff conclusion away from an exceptional
+set independent of the lists. Take
+$y=\lfloor x-x/(\log x)^5\rfloor$. The classical prime number
+theorem with its de la Vall\'ee Poussin error gives
+$N\asymp x/(\log x)^6$; every polynomial saving in (*) absorbs
+these logarithms. On $[X,2X]$ write $h=\lceil 2X/(\log X)^5\rceil+1$
+and $g(n)=\log(1+Y(n))$. By monotonicity and the polynomial upper
+bound, the sum of $g(n)-g(n-h)$ on this dyadic interval is
+$O(h\log X)$ by telescoping. Thus at most $O(X/(\log X)^3)$
+integers there have $g(n)-g(y)>1/\log X$. The union $E$ of
+these exceptions satisfies $\sum_{n\in E}1/n<\infty$. Outside
+$E$, $Y(y)=(1-o(1))Y(x)$, so uniformly over the boxes of volume
+at least $c$ one has
+\[
+  Y_D(x)\ \ge\ (1-o(1))\min\{Y(x),x^{1+\delta(c)}\}.
+\]
+This statement retains the polynomial cap; a same-cutoff
+equivalence without that cap would follow from the subpower
+upper conjecture, which is open.
