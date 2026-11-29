@@ -1491,3 +1491,18 @@ Multiple hits in the same reserve prime
   16 of those 21 uncovered under any three rows from 180 candidate primes.
   The script also exhausts row sharing on the 15 prime-product sites
   and computes a minimum of 14 labels for 162000<p<=500000.
+  TestsPlans687.lines_core gives the sharp binomial(k+2,2) upper
+  bound on simultaneous tests for k planar lines. For concentrated
+  pair products, ProduitsDePaires687.line_recovers_row proves that
+  collinearity recovers the original prime class. The script checks
+  the equality of row and line on both double-hit residues in its example.
+  TestsProduits687.modular_core checks the full transfer for arbitrary
+  chosen prime labels on sites Q*s+v in a bounded integer rectangle.
+  python -B clauses_et_derogations_687.py reproduces the reduction of the
+  1220-site two-exception instance to 1084 equivalent constraints. With
+  --all-sites it retains 1738 out of 5262. The two outputs refer to
+  different input sets. --output NEW.json saves the selected sites.
+  python -B verif_deux_derogations_687.py independently branches on the
+  1220 input sites with exact binary propagation and a two-exception
+  budget. Its decisions were cross-checked against exhaustive enumeration
+  on 160 small deterministic test instances (92 feasible, 68 infeasible).

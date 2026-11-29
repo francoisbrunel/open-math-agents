@@ -6391,3 +6391,82 @@ pairs per prime and maximize the number of disjoint pairs with
 distinct prime labels. Unused primes cover the remaining singletons.
 The script \texttt{base\_de\_residus\_687.py} checks this and the
 representative-set examples against direct residue enumeration.
+
+The exact least uniform test size on bounded cofactor pair products,
+when the pool can include the vertex primes and $p>6D^3$, is
+$\binom{k+2}{2}$ for $k$ allowed rows and no exemptions. For the
+upper bound represent each site by its rational point $(s,v)$.
+Distinct unordered edges have distinct points since the sum and
+product determine the two roots. For a modular row hitting at least
+two points, their sums differ: equality would force equal products
+since $p>D^2$. The preceding determinant puts every other hit on the
+line through them. Conversely, substituting their common value of
+$Q s+v\bmod p$ in the collinearity identity shows that any point
+on the line is a hit, since the nonzero difference of sums is a unit
+modulo $p$. Thus the row cuts out exactly one rational line on this
+finite configuration. For zero or one hit one may choose a rational
+line meeting exactly that subset. A product of $k$ line equations
+is a polynomial of total degree at most $k$ in two variables, so
+a basis of evaluations on the $\binom{k+2}{2}$ monomials tests all
+choices. The preceding $k+2$ prime-vertex example realizes equality
+by taking the vertices large compared with the cube of their bounded
+diameter. No maximality hypothesis on $Y$ enters this sharp test-size
+result. Allowing $\ell$ exempt sites also gives the upper bound
+$\binom{k+\ell+2}{2}$, by adjoining a line meeting only each exempt
+point in the given configuration. The earlier pooled bound may be
+smaller when $\ell$ is large.
+The full implication for any finite set of actual modular sites
+$n\mapsto Qs(n)+v(n)$ with $0\le s(n)\le U$, $0\le v(n)\le V$
+and prime rows $p>\max(U,V,3UV)$ is the Lean theorem
+\texttt{TestsProduits687.modular\_core}. It chooses the test sites
+before either the primes or their residues. On pair products take
+$U=2D$, $V=D^2$ and absorb the common additive constant into each
+residue. \texttt{TestsPlans687} verifies the polynomial interpolation
+and monomial count on which the bound depends.
+
+There is a supplementary simplification for the finite binary
+translation problem. Assign to site $n$ the set $B(n)$ of ordinary
+(prime,choice) labels that can cover it. When testing whether $n$
+is needed, take earlier retained sites $m$ with $B(m)\subseteq B(n)$.
+If an assignment covers all these $m$ but misses $n$, its ordinary
+rows miss all of them. They must therefore all meet the exceptional
+rows, which also miss $n$. For a budget of two, pick one such site
+and branch over all eligible exceptional residues covering it.
+The second prime, distinct from the first, must divide the gcd of
+the differences from the first remaining site to every other one,
+and its forced residue must avoid $n$. Gcd zero allows every eligible
+prime. If no branch works, the constraint at $n$ is implied for
+every assignment. Starting from all 5262 sites this retains 1738
+constraints with exactly the same satisfying assignments. Starting
+instead from the saved 1220-site infeasible instance retains 1084.
+
+\paragraph{An endpoint degree test and its uniform limitation.}
+For a maximizing cover of $[1,H]$, the point $0$ is uncovered.
+Put a grid $n=\sum_j d_j i_j$ inside $[0,H]$ with positive $d_j$,
+$0\le i_j\le I_j$, $\sum d_j I_j\le H$. For each prime choose a
+unit $t_p\bmod p$ and integer representatives $s_{pj}\equiv t_pd_j
+\bmod p$. On the grid the form $\sum s_{pj}i_j$ ranges between
+$m_p=\sum\min(0,s_{pj})I_j$ and $M_p=\sum\max(0,s_{pj})I_j$.
+Write $c_p$ for the number of integers $u$ in that range congruent
+to $t_pa_p\bmod p$. The product of all forms $\sum s_{pj}X_j-u$
+over these levels vanishes everywhere on the grid except the
+origin. Hence $\sum c_p\ge\sum I_j$: the mixed finite difference
+of orders $(I_j)_j$ is nonzero on this point mass, and vanishes
+on polynomials of smaller total degree. No injectivity of the grid
+parameterization is needed.
+
+For fixed grid and representatives, a uniform upper bound on this
+degree by taking the worst residue of each row cannot close 687(i).
+Indeed average over all nonzero residues at $p$. On each side of
+zero at least $(1-1/p)$ of the positive distances are nonmultiples
+of $p$, so the average $c_p$ is at least
+$(M_p-m_p)/p\ge\sum_{j:p\nmid d_j} I_j/p$. If $H\le Cx^2$ and
+$1\le d_j\le H$, the minimum over such $d_j$ of the sum of $1/p$
+for $p\le x$ not dividing $d_j$ tends to infinity: the maximal
+removed sum is attained by an initial prime segment of product at
+most $H$, contributing only $\log_3 H+O(1)$ by Mertens and the
+prime number theorem. In addition, for any actual residues and
+representatives, the interval count $c_p\ge(M_p-m_p)/p-1$ shows
+that this test has slack uniformly once $\sum I_j\gg x/
+(\log x\,\log_2 x)$ with sufficiently large constant. This
+identifies the information lost by counting whole hyperplane levels.

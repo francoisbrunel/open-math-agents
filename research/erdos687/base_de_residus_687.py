@@ -1,13 +1,11 @@
 """Exact rational cores for simultaneous choices of a few residue classes."""
 import json
 from fractions import Fraction
-from itertools import product
-from math import prod
+from itertools import combinations, product
+from math import isqrt, prod
 from pathlib import Path
 from collections import Counter
 from functools import lru_cache
-from itertools import combinations
-from math import isqrt
 
 from extensions_semences_687 import first_primes
 from tranches_de_premiers_687 import prime_flags
@@ -177,6 +175,10 @@ def test_determinant():
             rows.setdefault(n % p,[]).append(i)
         assert all(len(row) <= 2 for row in rows.values())
         pairs = [tuple(row) for row in rows.values() if len(row) == 2]
+        for i,j in pairs:
+            rational_line = {h for h in range(len(edges))
+                             if determinant((edges[i],edges[j],edges[h])) == 0}
+            assert rational_line == {i,j}
         if pairs:
             double.append(pairs)
     @lru_cache(None)

@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -61,7 +62,27 @@ theorem edge_budget (V P : Finset ℕ) (a : ℕ → ℕ) (b : ℕ)
   rw [Finset.card_erase_of_mem hu] at small
   omega
 
+/-- Conversely every point on the rational line through two hits belongs
+to their modular row when their first coordinates differ modulo p. -/
+theorem line_recovers_row {p b Q s₁ s₂ s₃ v₁ v₂ v₃ : ℕ} [Fact p.Prime]
+    (distinct : ¬ s₁ ≡ s₂ [MOD p])
+    (one : b+Q*s₁+v₁ ≡ b+Q*s₂+v₂ [MOD p])
+    (col : s₁*v₂+s₂*v₃+s₃*v₁ = s₁*v₃+s₂*v₁+s₃*v₂) :
+    b+Q*s₁+v₁ ≡ b+Q*s₃+v₃ [MOD p] := by
+  have e := (ZMod.natCast_eq_natCast_iff _ _ _).mpr one
+  have det := congrArg (fun n : ℕ => (n : ZMod p)) col
+  have nz : (s₁:ZMod p)-s₂ ≠ 0 := fun same =>
+    distinct ((ZMod.natCast_eq_natCast_iff ..).mp (sub_eq_zero.mp same))
+  push_cast at e det
+  have vanishes : ((s₁:ZMod p)-s₂)*
+      ((b+Q*s₁+v₁)-(b+Q*s₃+v₃) : ZMod p) = 0 := by
+    linear_combination ((s₁:ZMod p)-s₃)*e + det
+  apply (ZMod.natCast_eq_natCast_iff ..).mp
+  push_cast
+  exact sub_eq_zero.mp ((mul_eq_zero.mp vanishes).resolve_left nz)
+
 end ProduitsDePaires687
 #print axioms ProduitsDePaires687.unique_neighbour
 #print axioms ProduitsDePaires687.three_edges
 #print axioms ProduitsDePaires687.edge_budget
+#print axioms ProduitsDePaires687.line_recovers_row
