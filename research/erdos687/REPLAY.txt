@@ -1866,3 +1866,29 @@ Shared prime labels and the one-site extension at 1223
   representative is the one from Plein1583_6271.
   For the geometric search alone, run python -B escalier_terminal_687.py
   Plein1583_6271.lean 6272 6; its seven-site witness uses six terminal labels.
+
+  Compile RecollementArbre687, UnionMarginale687, CouvertureArbre687,
+  then ForetVersCatalogue687 for rational schedule gluing, saturated
+  site coverage and the lower bound after repairing the exceptional sites.
+  Compile BudgetPaires687 and Carres1549_1567. The latter replays the
+  six-out-of-eight square example for four consecutive primes; regenerate
+  it with python -B carres_terminaux_687.py --lean. PlantationStock687
+  checks the finite cost and repair implications for multiple planted
+  shapes. The polynomial-scale placement uses the fixed-dimension sieve
+  analytically, as detailed in couverture_par_echelles_687.tex.
+  Use python -B elimination_terminale_687.py Plein1583_6271.lean 6272
+  27 28 --lean on one command line to reproduce the exact terminal
+  deficits and obtain Plein1583_6275.lean in a fresh directory with the
+  existing witness and scripts. Compile DeuxRetouches687, Retouches1583_6272
+  (regenerate with python -B certificat_retouches_687.py Plein1583_6271.lean
+  6272), Plein1583_6275, then SeuilRetouches1583. The lower certificate
+  rules out all pairs of changed prime residues. The upper certificate
+  verifies the three changed primes and the full cover under their CRT value.
+  GeometrieCarres687 checks that a third prime in the band cannot hit a
+  pair of square sites; QuatreCoins687 checks the missed corner with
+  arbitrary choices at the two designated primes. CapaciteCarres687
+  proves the joint capacity from the intersection corner. ArrondiDemi687 checks
+  the universal three-quarter lower bound by averaging Boolean choices.
+  CribleParBlocs687 verifies the telescoping lower weight and the
+  composition of local relative errors used in the elementary block
+  proof of the fixed-dimensional sifting estimate.

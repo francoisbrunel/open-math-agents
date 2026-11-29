@@ -10044,3 +10044,256 @@ prime residues free. There are $28$ certified sites avoiding all
 the fixed rows whose residues at each later prime are distinct.
 This gives an explicit obstruction to extending this construction
 by changing only the terminal primes.
+
+\paragraph{Gluing rational schedules and repairing the remaining sites.}
+Represent a rational choice of residues at each prime by $N$ equally
+weighted slots. Choose a set of contributing labels $P_n$ at each
+surviving site $n$. Suppose the sites can be ordered so that each next
+set $P_n$ meets the union of its predecessors in at most one label.
+This holds when the bipartite site--label incidence graph is a forest:
+root each component at a site and process sites in order of distance
+from its root. If $h_{np}$ original slots at $p$ hit $n$, the schedules
+can be rearranged to give, simultaneously at every site, exactly
+$\min(N,\sum_{p\in P_n}h_{np})$ covered slots using its indicated labels.
+Each prime retains its entire distribution of residue choices.
+For a single site place each next hit set on unused slots first,
+filling all remaining slots when its size exceeds the available space.
+A permutation of the original schedule realizes any hit set of the
+prescribed size since its complement also has the prescribed size.
+On adjoining a new site, match its schedule to the old one on the
+shared label by a permutation of slots, separately in each residue
+fiber. This permutation preserves the joint schedule at that site.
+Without a shared label any permutation works. Induction proves the claim.
+
+In particular a site with total demand at least $N$ is covered in
+every resulting slot. Deleting an exceptional set $D$ to obtain such
+an order costs at most $|D|$ extra primes, one per site. Thus fractional
+coverage of all retained early survivors with such a support implies
+$H\le Y(y)$ whenever $\pi(y)-\pi(x)\ge |D|$, with contributing labels
+at most $x$ and above the early cutoff. For weighted partial coverage
+one gains a sharper error bound. Write $d_n=\sum_p h_{np}/N$ and
+$m_n=\max_p h_{np}/N$ (zero for an empty family). Even at deleted
+sites the proportion covered is at least $m_n$ because the individual
+marginals are preserved. Averaging the resulting integral assignments
+therefore loses at most
+$\sum_{n\in D} w_n(\min(1,d_n)-m_n)$ from the indicated fractional
+objective for nonnegative weights $w_n$.
+
+\paragraph{A sharp half-integral gap at every large cutoff.}
+There exist constants $\gamma>0$ and $X_0$ such that for every integer
+$x\ge X_0$ one may fix the early rows and leave exactly $4g$ sites
+in $[1,13x]$, with $g=\lfloor x^\gamma\rfloor$ and precisely the last
+$2g$ primes through $x$ still unassigned. Each terminal prime can use
+two residues with probability $1/2$, giving fractional coverage one
+everywhere on the stock. Actual choices cover at most $3g$ of its
+sites, and achieve $3g$. The ratio $3/4$ is sharp for this rounding
+problem: if each site is hit with half probability by two distinct
+primes, independent choices cover it with probability $3/4$.
+
+Pair the consecutive terminal primes as $p<q$. They all exceed
+$0.9x$ by the prime number theorem, since $2g=o(x/\log x)$.
+The square for this pair is a translate of
+\[
+               \{0,6p,6q,6(p+q)\}.
+\]
+Only the designated $p$ and $q$ can cover two points of this square.
+For another terminal prime $s$, the only additional divisibility
+possibilities are $s\mid q-p$ and $s\mid p+q$. The former difference
+is strictly smaller than $s$ and the latter requires $2s=p+q$,
+impossible for consecutive $p,q$. The two nonempty $p$-classes
+and two nonempty $q$-classes form a two-by-two grid, so a $p$-row
+and a $q$-row cover at most three sites. Separate different squares
+at every terminal prime as described below. A nonempty chosen row
+then serves just one square. Using $t$ rows in one square covers
+at most $1+t$ sites: for $t=0,1$ this follows from row capacity
+two, for $t=2$ from the grid (a foreign row is a singleton),
+and for $t\ge3$ from the square size. Summing gives $3g$.
+Selecting one row in each of the two designated directions attains it.
+
+\emph{Planting many translated patterns while keeping the true early
+stock.} Start with a full interval cover through $z=\lfloor x/2\rfloor$.
+It covers $[1,H]$ at $H=13x$ for all large $x$, since $Y(z)/z\to\infty$.
+The following argument also works conditionally on a full cover for
+$13x\le H\le x^{1+\eta}$ if $\eta+\gamma<\alpha$, where $\alpha$
+is a sufficiently small fixed positive constant. Put $s=x^\alpha$.
+For each square choose its translation from $[1,x]$. At each prime
+$\ell\le s$ exclude from the translations all residues which put a
+site on the original $\ell$-row. At 2 and 3 there is only one such
+residue; at all other primes there are at most four. The number of
+surviving translations is $\gg x/(\log x)^4$ uniformly, even for
+different primes $p,q$ in each square. Here are the sieve hypotheses.
+For squarefree $d$ made of sieving primes let $\nu(d)$ be the product
+of the local numbers of forbidden residues. The intersection count
+is $x\nu(d)/d+O(\nu(d))$ by CRT. The local product satisfies the
+dimension-four bound by Mertens, uniformly since $\nu(\ell)\le4$
+and $\nu(\ell)<\ell$. In particular its density is
+$\gg(\log x)^{-4}$. Take level $x^{1/3}$ and use the lower fundamental
+lemma with $\log(x^{1/3})/\log s=1/(3\alpha)$ sufficiently large.
+The accumulated error is $O(\sum_{d\le x^{1/3}}4^{\omega(d)})
+=O(x^{1/3}(1+\log x)^3)$ by domination by the four-fold divisor
+function and its elementary summed bound. This is the usual fixed
+dimension sieve, as in Diamond--Halberstam, \emph{A Higher-Dimensional
+Sieve Method}, Chapter 4.
+
+Plant one square at a time. Excluding each congruence between a new
+and an earlier site at a terminal label rules out $O(1)$ translations
+because that label exceeds $0.9x$. There are $O(g^2)$ exclusions at
+each step. Choose $\gamma<\min(\alpha,1/2)$ so that this is negligible,
+and sample uniformly from the translations still permitted. Conditional
+on the past, a given old row at $\ell>s$ is touched with probability
+$O((\log x)^4(1/\ell+1/x))$ per square, by counting at most
+$4(x/\ell+1)$ translations. Thus the expected total number of
+originally covered sites exposed upon erasing all touched old rows
+is at most
+\[
+ O\!\left(g(\log x)^4
+       \sum_{s<\ell\le z,\ \ell\ {\rm prime}}
+                (H/\ell+1)(1/\ell+1/x)\right)
+ \ll g(\log x)^4\left(H/s+(1+H/x)\log\log x+1\right)
+ =o(x/\log x).
+\]
+Choose an outcome within this bound. Each erased row can be reassigned
+to avoid all marked sites because $\ell>s>4g$ eventually. To cover
+each remaining unmarked exposed site $n$, choose a distinct fresh
+prime in $(x/2,3x/4)$ at which $n$ differs from every marked site.
+Each nonzero difference has $O(1)$ prime divisors in this range
+since it is at most $H\le x^{1+\eta}$. This excludes $O(g)$ primes
+per site, in addition to $o(x/\log x)$ primes already used. The prime
+number theorem leaves a choice. Assign all other primes preceding the
+terminal pairs arbitrary residues avoiding the $4g$ sites. The
+survivors are now exactly the prescribed union. All estimates apply
+to the original fixed early rows however they were chosen. The
+translations of the individual squares are selected in the proof;
+their absolute positions cannot be specified in advance by this argument.
+This construction gives gaps for fixed early assignments at every large
+cutoff and does not settle the maximum over all assignments in $Y$.
+
+The same reasoning yields a contrapositive test for the official upper
+bound. Fix any positive integer $b$. For some fixed $\gamma,\eta>0$
+depending only on $b$, take up to $x^\gamma$ prescribed finite shapes,
+each of size at most $b$, each omitting a residue at every prime.
+For each choose in advance an interval of $x$ consecutive allowed
+translations, all putting its shape in $[1,H]$, with
+$x\le H\le x^{1+\eta}$. If $Y(\lfloor x/2\rfloor)\ge H$, some
+choice of one translate of each shape has union equal to the exact
+uncovered stock through $\lfloor 4x/5\rfloor$. Moreover all sites
+in different shapes can be made incongruent at each of any prescribed
+set of at most $2x^\gamma$ primes in $(0.9x,x]$. When that set is
+empty one may separately exclude literal coincidences at $O_b(g)$
+cost per step. In the proof use dimension $b$ (the finitely many
+primes $\ell\le b$ still omit at least one class), $b$ in place of
+four, and choose $\gamma+\eta<\alpha_b$ and $2\gamma<1$. Unused
+primes up to $4x/5$ can avoid the union. Thus an impossible
+family in this translation-window sense would imply
+$Y(\lfloor x/2\rfloor)<H$. This test permits polynomially many
+small prescribed shapes, at the expense of the independent translation
+windows. An impossibility that holds for every allowed choice of
+translations of one family is still needed at the proposed upper scale.
+
+There are in fact at least $(c x/(\log x)^4)^g$ distinct exact
+square stocks at $H=13x$ for some absolute $c>0$. At each step
+charge the entire sizes of the original rows touched by the single
+new square, including rows already charged. The conditional first
+moment above bounds the mean charge at every step uniformly in its
+history. At least half the currently permitted translations cost at
+most twice this bound, so any sequence following these choices has
+total repair cost $o(x/\log x)$. If the mean is zero every permitted
+translation works. The resulting sequences give different stocks:
+for each designated $p$, the points on its two residue classes of
+multiplicity two in the full stock are precisely its four square
+vertices; all other $p$-classes there have at most one site. The least
+of the four recovers the original translation. Thus a count of sparse
+residual configurations must allow this many possibilities even with
+the final primes and their pairing fixed.
+
+\paragraph{An elementary block proof of the polynomial sifting input.}
+For completeness, a fixed positive $\alpha_b$ in the preceding
+placement argument can be obtained without importing a quantitative
+fixed-dimension sieve theorem. Treat primes up to a fixed $L>2b$
+exactly. Group the remaining primes $\ell\le s$ in the bands
+$s^{2^{-j-1}}<\ell\le s^{2^{-j}}$, $j=0,1,\ldots$,
+discarding empty bands. Keep the original band indices. Under the
+independent model a prime is bad with probability $\nu(\ell)/\ell$.
+The sum of the probabilities in one band is at most a constant $C_b$
+by Mertens' estimate, uniformly at the last truncated band as well.
+Its no-hit probability $V_j$ is at least $v_b=\exp(-2C_b)>0$.
+
+Set $k_j=2(m+j)$ for a fixed integer $m$. For a translation hitting
+$N_j$ bad primes in band $j$ write $I_j=1_{N_j=0}$ and
+\[
+ U_j=\sum_{r=0}^{k_j}(-1)^r{N_j\choose r},\qquad
+ E_j={N_j\choose k_j+1}.
+\]
+The two consecutive Bonferroni inequalities give
+$0\le I_j\le U_j$ and $U_j-I_j\le E_j$. Telescoping products gives
+the pointwise minorant
+\[
+   \prod_j I_j\ \ge\ \prod_j U_j-\sum_j E_j\prod_{h\ne j}U_h .
+\]
+Independence across bands factors the expectation of each term. Within
+a band $\mathbb E U_j\ge V_j$ and
+$\mathbb E E_j\le C_b^{k_j+1}/(k_j+1)!$ by the distinct-prime expansion.
+Choose $m$ so the sum of the latter bounds for $j\ge0$ is at most
+$v_b/2$. The independent expectation of the minorant is then at least
+$\frac12\prod_j V_j$. Multiply by the exact no-hit indicator at the
+small primes before taking either the independent expectation or the
+actual count; its independent expectation is bounded below by a
+positive constant depending only on $L$.
+
+On expanding the minorant, a squarefree intersection modulus occurs
+in at most one term: all bands have at most $k_j$ selected primes in
+the product term, while correction term $j$ has exactly $k_j+1$
+there and at most $k_h$ elsewhere. Its coefficient therefore has
+absolute value at most one, including the expansion at the small
+primes. Its modulus is at most
+\[
+ \Big(\prod_{\ell\le L}\ell\Big)
+       s^{\sum_{j\ge0}2^{-j}(2m+2j+1)}
+ =\Big(\prod_{\ell\le L}\ell\Big)s^{4m+6}.
+\]
+Take $\alpha_b=1/(4(4m+6))$. For sufficiently large $x$ the displayed
+level is below $x^{1/3}$. For each modulus $d$ the CRT count in any
+$x$ consecutive translations differs from its independent expectation
+times $x$ by at most $\nu(d)\le b^{\omega(d)}$. The summed error is
+$O_b(x^{1/3}(1+\log x)^{b-1})$, while the main term is
+$\gg_b x/(\log x)^b$ by Mertens. This proves the uniform supply of
+translations used above. The product minorant and the relative-error
+composition are in \texttt{CribleParBlocs687}; the elementary
+single-block inequalities are in \texttt{BonferroniListes687}
+and \texttt{BonferroniTranslations687}.
+
+\paragraph{Exact sensitivity at $1583$.}
+For given survivors $T$ and a terminal prime set $P$, temporarily allow
+each prime only an unused option or a residue containing at least two
+points of $T$. For such a partial assignment let $U$ be its covered
+union and $k$ its number of used labels. If $G$ is the maximum of
+$|U|-k$, the minimum number of uncovered sites after full completion
+is $(|T|-|P|-G)_+$. For the upper bound put unused primes on separate
+uncovered sites. Conversely prune single-site or empty chosen rows from
+any completion on $T$; each pruned row loses at most one covered site,
+so its total coverage is at most $|P|+G$. For computation write the
+gain as the sum of a covered-site indicator for each site and a cost
+$-1$ for each active label. Eliminate one prime at a time by maximizing
+the sum of all factors involving it for each assignment of their
+other labels. All other factors are constant conditional on those
+labels. Keeping maximizing choices recovers a concrete assignment.
+
+For the $6271$-site witness and target $6272$, leaving the final $27$
+primes free gives $|T|=52,G=24$ and deficit one. Releasing the next
+prime $1409$ gives $|T|=53,G=25$ and deficit zero. The largest local
+table under the indicated elimination order has just $27$ states in
+both runs. The resulting assignment covers $6275$ consecutive sites.
+Relative to the original assignment the changed residues are
+$454\mapsto630$ at $1409$, $478\mapsto378$ at $1447$, and
+$630\mapsto4$ at $1567$.
+
+Even when all $250$ primes are free to change, at least three residue
+changes are necessary to reach site $6272$ from this specific witness.
+Select the first two private sites $u_p,v_p$ of every old prime,
+repeating the site if only one is private. If exactly two labels
+$p,q$ change and $p$ hits the new endpoint $t$, both $q$-private
+sites must be hit by $p$, and both $p$-private sites must be hit by
+$q$. This requires $u_q\equiv v_q\equiv t\bmod p$ and
+$u_p\equiv v_p\bmod q$. The explicit table rules out every ordered
+pair. A single changed label cannot reclaim even its own private
+site. These are requirements for extending a specific old assignment.
