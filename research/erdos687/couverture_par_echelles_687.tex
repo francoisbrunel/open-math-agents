@@ -6607,3 +6607,96 @@ prefix length admitting any such separating weight. Below this
 threshold a proof of impossibility would need joint information
 about two or more choices. These certificates concern only this
 particular seed, alignment and extension length.
+
+At $m=130$, integrality itself precludes a completion. Split the row
+choice by whether it equals one specified residue at a time. A tree
+with eight leaves suffices. At each leaf, a nonnegative integer weight
+has total strictly larger than the sum of maxima over the remaining
+allowed rows. The two children partition every possible choice of the
+tested prime. It suffices to consider residues hitting at least one
+residual site, since any empty row can be replaced by a nonempty one
+without losing a covered site. The tree and its arithmetic verifier
+are archived with the rational mixture. Thus for exactly the same
+prefix and the same 139 sites, the fractional problem permits strict
+coverage at every site while the integral problem misses a site.
+
+\paragraph{Packing a growing number of mutually separated translates after an arbitrary sieve.}
+Let $K\ge1$, $B>0$ and $C>0$ be fixed. There is $\eta=\eta(K)>0$
+with the following property. Let $S$ have $K$ integer sites of diameter
+at most $Cx$, admissible modulo every prime through $z=x^\eta$
+(it omits a residue at each prime). Prescribe any one class at each
+prime through $z$. Among translates $t+S$ with $1\le t\le x$ there are
+\[
+       \gg_{K,B,C}\frac{\log x}{\log\log x}
+\]
+whose sites all avoid the prescribed classes and for which no prime
+$x/(\log x)^B<p\le x$ has a residue in common between two different
+translates. Here the selected translates also have disjoint sites.
+
+For a prime $\ell\le z$ let $A_\ell$ be its allowed center residues,
+$m_\ell=|A_\ell|=\ell-\nu_\ell$, where $0\le\nu_\ell\le K$
+and $m_\ell>0$. Write $\delta=\prod_{\ell\le z}m_\ell/\ell$.
+The fixed-dimensional fundamental lemma, at level $D=x^{1/4}$ with
+$\eta$ sufficiently small, gives $N\gg_K x\delta$ good centers.
+Indeed the squarefree remainder is $O(K^{\omega(d)})$ and
+$\delta\gg_K(\log x)^{-K}$. Join two good centers by an edge when
+their translates intersect or are congruent at a terminal prime.
+Intersections contribute $O_K(x)$ pairs. In every remaining collision
+$t'=t+c+kp$ for one of $K^2$ differences $|c|\le Cx$ and
+$1\le|k|\le (1+C)(\log x)^B$. For fixed $c,k$ count integer pairs
+$(t,u)$ in $[1,x]\times[1,X_k]$, where
+$X_k=\min(x,(1+C)x/|k|)$. Replacing the prime by $u$ gives an
+upper bound if we require simultaneously, for every $\ell\le z$,
+\[
+ u\ne0,\quad t\in A_\ell,\quad t+c+ku\in A_\ell\pmod\ell .
+\]
+For $\ell\nmid k$ the number of allowed pairs modulo $\ell$ is
+$m_\ell^2-|A_\ell\cap(A_\ell-c)|$. The intersection is at least
+$2m_\ell-\ell$. Consequently this count is at most
+$(1-1/\ell)m_\ell^2+\nu_\ell^2/\ell$.
+Compared with $(1-1/\ell)m_\ell^2$ the product of all the correction
+factors is $O_K(1)$, since $m_\ell\ge\ell-K$. At $\ell\mid k$
+the number of pairs is at most $(\ell-1)m_\ell$, costing a relative
+factor $\ell/m_\ell$. Thus the product of local densities is at most
+\[
+   O_K\left(\frac{\delta^2}{\log z}\,J(k)\right),
+   \qquad J(k)=\prod_{\ell\mid k,\ \ell\le z}\ell/m_\ell .
+\]
+If a local density is zero there are no pairs for this $k$.
+Otherwise the dimension bound is uniform: the forbidden sets are unions
+of at most $2K+1$ lines at each prime (when $\ell\mid k$, parallel
+or repeated lines are allowed). At the finitely many small primes use
+the lower bound $1/\ell^2$ for a positive density. For a squarefree
+$d$ the set bad at every factor has at most $(2K+1)^{\omega(d)}d$
+residue pairs. Counting the corresponding lattice cells in the
+rectangle has remainder $O((2K+1)^{\omega(d)}(x+X_k+d))$.
+The upper fundamental lemma at the same level therefore bounds the
+count by $O_K(xX_k\delta^2 J(k)/\log z)$ plus
+$O_K(x^{5/4}(\log x)^{O_K(1)})$. The errors stay negligible after
+summing over $O_{B,C}((\log x)^B)$ parameters.
+
+Expanding $J(k)=\prod_{\ell\mid k}(1+(\ell/m_\ell-1))$, with missing
+factors equal to one, shows $\sum_{k\le T}J(k)/k\ll_K\log(2T)$:
+the Euler product $\prod_\ell(1+(\ell/m_\ell-1)/\ell)$ is bounded
+uniformly in $z$. The graph has
+$O_{K,B,C}((x\delta)^2\log\log x/\log x)$ edges. The graph
+independence bound $N^2/(N+2E)$ proves the assertion. The analytic
+input is the fixed-dimensional fundamental lemma, for example
+Theorem 6.9 of Friedlander and Iwaniec, \emph{Opera de cribro}.
+
+Apply this argument to one terminal-band prime-product pattern above
+with $r$ vertices and $K=\binom r2$. Its sites are admissible through
+$z$, since before the common translation all products are nonzero at
+these primes. For $h\gg\log x/\log\log x$ in the sense of the lower
+bound just proved, the only terminal rows hitting two selected sites
+are stars within one copy. Each of the $r$ shared vertex primes can
+star in at most one copy. Thus $k$ chosen terminal classes cover at
+most $k+r(r-2)$ of the $hK$ sites. When $h\ge r$ this gives the
+exact least number $hK-r(r-2)$ to cover them all using the entire
+terminal pool: choose one star in each of $r$ distinct copies, then
+a fresh prime per remaining edge. For this last assertion take a
+subfamily with $h\asymp_{K,B,C}\log x/\log\log x$, so there are
+enough unused primes. Intermediate primes $z<p\le x/(\log x)^B$
+are unconstrained, and the terminal pool itself has order $x/\log x$.
+This quantifies a growing obstruction to reusing rows within the
+family; it leaves the unrestricted extremal interval unresolved.

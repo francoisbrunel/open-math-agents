@@ -1542,3 +1542,22 @@ Shared prime labels and the one-site extension at 1223
   [2,3,5], [3,5,7], initial residues one, every prefix length, and
   right endpoints 2 through 11 agreed with full residue enumeration
   (23 feasible and 87 infeasible). Only a verified cover writes NEW.json.
+
+  TroisTriangles687 verifies the maximum of eight and exhibits a
+  maximizing assignment. PairesResidus687 verifies the local translated
+  diagonal count used by the growing-pattern packing argument. The
+  sieve estimates and global packing theorem are written proofs in the
+  manuscript, rather than Lean theorems. Build ChargePonderee687,
+  CapaciteTrie687, then PoidsExtension131 with Enumeration1223 available.
+  PoidsExtension131.obstruction excludes every arbitrary late assignment
+  on the full interval with the first 131 specified rows. The sparse
+  histogram computes each maximum using the ordinary kernel.
+
+  python -B arbre_poids_687.py ArbreExtension130_5262.json checks
+  the stronger integral obstruction with only 130 prescribed rows.
+  Its eight leaves each carry an integer separating weight after a
+  binary split on one residue. This check requires no optimization package.
+  Each pair of children exhausts the remaining choices. An open leaf
+  is reported separately; only zero open leaves and zero covers give
+  an impossibility proof. --nodes N uses HiGHS for at most N further
+  LPs and writes the expanded tree. Existing completed leaves are reused.
