@@ -6893,8 +6893,10 @@ uniformly; taking all other lists full gives volume tending to
 $e^{-1}$. This is a sharp obstruction for transporting a given
 profile. Other source profiles may still attain a long interval
 inside the same box. The range includes $H\asymp Y(x)$ by the
-known superlinear lower bound and Iwaniec's $O(x^2/\log^2 x)$
-upper bound.
+known superlinear lower bound and the $O(x^2/\log^2 x)$ upper
+bound from the $O(k^2)$ Jacobsthal theorem in OpenAI,
+\emph{A quadratic bound for Jacobsthal's function} (2026),
+applied with $k=\pi(x)$. Iwaniec's earlier result gives $O(x^2)$.
 
 For fixed $D$ the same sharp limit extends to $x=o(H)$,
 $H=o(x^2)$. For fixed $r,\epsilon>0$ (with $r$ integral) take
@@ -7078,6 +7080,17 @@ by $2\delta<\alpha$. Each has at least $N/2$ legal terminal labels,
 so assigning distinct ones greedily fills all of them. Complete
 unused labels arbitrarily within their lists. This proves (*).
 
+In particular the lower bound of Ford, Green, Konyagin, Maynard
+and Tao, \emph{Long gaps between primes} (2018), transfers with
+its order intact:
+\[
+ Y_D(x)\gg_c x\log x\,\frac{\log\log\log x}{\log\log x}.
+\]
+Indeed this scale at $x/2$ is asymptotic to half its value at $x$,
+dominates $\sqrt x$, and is $o(x^{1+\delta})$ for every fixed
+$\delta>0$. This corollary holds for adversarial lists changing
+with $x$, as long as their product volume stays at least $c$.
+
 Consequently for any positive nondecreasing explicit candidate
 $f=x^{1+o(1)}$ with $x=O(f)$ and $f(2x)=O(f(x))$, proving
 $Y_D(x)=\Theta(f(x))$ for any one such uniformly positive-volume
@@ -7109,3 +7122,235 @@ at least $c$ one has
 This statement retains the polynomial cap; a same-cutoff
 equivalence without that cap would follow from the subpower
 upper conjecture, which is open.
+
+One can recover the shift loss and also extend the source interval.
+For every fixed $0<\lambda<1/2$, in each of the three terminal
+reserves above, the two-reserve argument yields
+\[
+ Y_D(x)\ \ge\ \min\{Y(y)+\lfloor\lambda N\log N\rfloor,\
+                             \lfloor x^{1+\delta}\rfloor\}.
+\]
+Use this minimum for $H$. Among sites past the end $Y(y)-t$
+of the shifted guaranteed interval, the sites still uncovered by
+the unmodified source rows are in an interval of length at most
+$E=\lfloor\lambda N\log N\rfloor+K$. In any such interval, a set
+omitting one class at every prime up to $y$ has at most
+$(2+o(1))E/\log E$ elements. Indeed the large-sieve bound is
+$(E+Q^2)/\sum_{d\le Q}\mu^2(d)/\phi(d)$ with
+$Q=\lfloor\sqrt E/\log E\rfloor\le y$, and its denominator is
+asymptotic to $\log Q$. See Montgomery and Vaughan,
+\emph{The large sieve}, Mathematika 20 (1973).
+Choose a fixed $\xi>0$ with $2\lambda+2\xi<1$ and call a site
+difficult if it has fewer than $(1-\xi)N$ terminal labels.
+There are at most $C(H+x)/(\xi N)$ such sites. Original extension
+holes are at most $(2\lambda+o(1))N$, and all other damage from
+deleted and reassigned rows costs $o(N)$ just as above. Every
+remaining ordinary hole can therefore be given a distinct
+permitted terminal label. With elementary counting alone, one
+may replace the extension length by $(1-\xi)N$ for any fixed
+$0<\xi<1$ and charge all new sites to the reserve.
+
+All the preceding positive-volume lower transfers tolerate
+additional prescribed rows on any set of primes of product
+$W\le x^\kappa$ for fixed $0\le\kappa<1$, with $\delta$ now
+depending also on $\kappa$. Require volume at least $c$ only
+on the other primes. Obtain $t_0<W$ satisfying the prescribed
+rows by the Chinese remainder theorem. Use shifts
+$t=t_0+Wj\le x^{(1+\kappa)/2}$; their number is
+$\gg x^{(1-\kappa)/2}$. On every squarefree product of
+unprescribed primes, the progression step is invertible and the
+same intersection remainder holds with this number of shifts.
+Choose $k\alpha<(1-\kappa)/2$, and in the tail damage estimate
+replace $K+1$ by the number of shifts. The charge is still $o(N)$
+for $2\delta<\alpha$. The medium harmonic supply loses only
+$O_\alpha(x^{-\alpha})$, as at most $\kappa/\alpha$ prescribed
+primes can exceed $x^\alpha$. No terminal prime is prescribed
+for sufficiently large $x$. When extending, the shift length
+$O(x^{(1+\kappa)/2})=o(N)$ also fits the extension argument.
+In (*) itself the clipping loss in this version is
+$\lceil x^{(1+\kappa)/2}\rceil$; the positive extension absorbs it.
+
+\paragraph{Recovery even at vanishing volume.}
+Put $L=\log x$ and $\ell=\log L$. In the three terminal reserves
+above one can allow boxes of volume as small as
+\[
+ c_x=256\,\ell/L
+\]
+and retain the two-reserve comparison with the cap
+$\lfloor x L^4\rfloor$ in place of $\lfloor x^{1+\delta}\rfloor$.
+This includes the full published long-gap lower bound and all
+fixed candidate orders $o(xL^4)$ satisfying the earlier doubling
+and lower growth conditions. The asserted comparison is uniform;
+the independence approximation must now be checked with a
+growing truncation order.
+
+Set $C=-\log c_x$, $z=L^{32}$, $K=\lfloor\sqrt x\rfloor$ and
+take the least odd $k\ge6(C+1)$. Then
+$C^{k+1}/(k+1)!\le(e/6)^{k+1}=o(c_x)$.
+The summed CRT discrepancy in the odd partial sum is at most
+$(1+Cz)^k/(K+1)=x^{-1/2+o(1)}=o(c_x)$, since its numerator
+has logarithm $O(\ell^2)$. Thus at least a $c_x/2$ fraction of
+shifts passes the small tests. Retaining one of these shifts costs
+\[
+ O\big((C/c_x)(1+H/z+(H+x)/(K+1))\big)=o(x/L^6)
+\]
+for every $H\le xL^4$, as $C/c_x=O(L)$. At every site the
+allowed medium harmonic mass is at least
+\[
+ \log\frac{L/2}{32\ell}-C+o(1)=\log 4+o(1).
+\]
+There are consequently at least $z$ legal medium labels there
+for all sufficiently large $x$. For any fixed terminal degree
+margin $\xi>0$ the number of difficult sites is at most
+$s=O_\xi(\ell L^{10})$. There are enough distinct medium labels,
+and spending them takes out at most
+$s(1+H/z)=O_\xi(\ell L^{10}+x\ell L^{-18})=o(x/L^6)$ old hits.
+All three terminal reserves have $N\gg x/L^6$. The ordinary
+matching and the extension by $\lfloor\lambda N\log N\rfloor$
+therefore go through without changing their proofs.
+
+A single missing site shows that some lower volume condition is
+essential: deleting residue $1\bmod p$ at every prime yields
+$Y_D(x)=0$ at volume $V(x)\sim e^{-\gamma}/L$. The following
+refinement reaches this obstruction exactly.
+
+\paragraph{Sharp box threshold for recovering a genuine long interval.}
+Keep $0<\lambda<1/2$, let $y=\lfloor x/2\rfloor$ (or either of
+the larger cutoffs above) and let
+\[
+ H_*=\min\{Y(y)+\lfloor\lambda N\log N\rfloor,\,
+                                    \lfloor x(\log x)^4\rfloor\}.
+\]
+For all sufficiently large $x$, among boxes that fail to cover the
+whole interval $[1,H_*]$ the largest volume is \emph{exactly}
+$V(x)=\prod_{p\le x}(1-1/p)$. The one-site construction gives
+the lower bound. Here is the upper bound, using an exceptional
+site that may need an especially small prime.
+
+Suppose $\mu>V(x)$. Every site has a legal label: banning its
+residue at every prime would give volume at most $V(x)$. Set
+$C=-\log V(x)=\ell+O(1)$, $z=L^{32}$, and let $T$ consist of
+the terminally difficult sites, with $s=|T|=O_\xi(\ell L^{10})$,
+as before. Call $n\in T$ exceptional if fewer than $2s+2$ medium
+primes in $(z,\sqrt x]$ allow it. Each exceptional site incurs
+forbidden harmonic mass at least
+\[
+   \log(L/(64\ell))-o(1),
+\]
+since its permitted medium harmonic mass is at most $(2s+2)/z$.
+For distinct sites $m,n$, equal residues at a medium prime imply
+$p\mid m-n$; their total common-prime reciprocal sum is at most
+$\log H_*/(z\log z)=o(1)$. Consequently two exceptional sites
+would cost at least $2\log(L/(64\ell))-o(1)>C$ in total
+$\sum b_p/p$. There is at most one.
+
+If such a site exists, designate one legal prime $q$ to cover it.
+If $q\le z$ condition the original shifts to a progression
+$t\equiv a_q-n\bmod q$, $0\le t\le\lfloor\sqrt x\rfloor$.
+It has $\gg\sqrt x/z$ members and is invertible modulo all
+products of other primes. The truncated Bonferroni calculation
+on this progression loses at most $O(z(1+Cz)^k/\sqrt x)$ with
+the same $k\ge6(C+1)$; this is $o(V(x))$. If $q>z$ simply
+reserve it, overwriting at most $1+H_*/z$ source hits or consuming
+one terminal label. The conditioned mean charge for all illegal
+source rows is
+$O((C/V(x))(1+H_*/z+(H_*+x)z/\sqrt x))=o(N)$.
+Spend distinct medium labels other than $q$ on the remaining
+difficult sites, each of which has at least $2s+2$ choices.
+The medium damage is still $o(N)$. The same ordinary matching
+finishes, even after reserving one terminal label. This is an
+integral cover with one permitted residue per prime.
+
+The same proof at equality $\mu=V(x)$ works whenever every site
+has some legal label. Thus every extremizing failing box is obtained
+by selecting a site $n$ and deleting precisely $n\bmod p$ at every
+prime. Equality in the elementary product bound forces every one
+of these lists to have size $p-1$. Different sites give different
+boxes because their difference is smaller than the primorial.
+There are exactly $H$ extremizing boxes at every $1\le H\le H_*$
+for sufficiently large $x$, with the same uniform cutoff in $x$.
+
+More generally fix $j\ge1$. If all sets of at most $j$ sites
+in the interval admit an integral cover, and
+$\mu>A_j(\ell/L)^{j+1}$ for a sufficiently large constant
+$A_j$, the same conclusion holds. Use $z=L^{40+2j}$,
+$C=-\log\mu=O_j(\ell)$ and $k\ge6(C+1)$ odd (for $C$ bounded
+use a sufficiently large absolute minimum for $k$).
+Call a site exceptional when it has fewer than $2s+2j+2$ medium
+choices. For any $j+1$ exceptional sites, subtract the pairwise
+collision costs just as above to bound their total forbidden cost
+below by
+$(j+1)\log(L/(2(40+2j)\ell))-o(1)$. Taking, for instance,
+$A_j=(4(40+2j))^{j+1}$ makes this exceed $-\log\mu$.
+Cover the at most $j$ exceptional sites using a local solution,
+retaining at most one witness label per site and its consistent
+residue. Small retained labels have product at most $z^j$.
+The conditioned shift progression thus has $\gg\sqrt x/z^j$
+members. All mean-charge, CRT-truncation and medium-reassignment
+errors remain $o(N)$, since $1/\mu=O_j(L^{j+1})$ and $H_*\le xL^4$.
+Exclude all retained labels when assigning the other sites.
+
+In particular, on intervals of length $H\le H_*$ with
+$\log H\asymp\log x$, the preceding four sharp leading constants
+for fractionally impossible boxes with integrally feasible tests
+of size $<k$ also apply to \emph{integrally} impossible boxes.
+If all $k$-site tests pass, the result for $j=k$ gives the
+negligible upper bound $O_k((\ell/L)^{k+1})$. Otherwise the same
+minimal integral witness of size $k$ gives the original sharp
+upper bound, and the fractional lower examples are integrally
+impossible. For $k=1$ the sharp value is the exact finite product
+above. The cutoff $H_*$ contains an unknown source maximum, so
+this exact volume law still does not determine the order of $Y$.
+
+For a version free of unknown functions, take
+$H=\lfloor x\log x/\log\log x\rfloor$. The published lower bound
+at $y=\lfloor x/2\rfloor$ exceeds $H$ eventually, since its ratio
+to $H$ grows at least as a positive multiple of $\log\log\log x$.
+Thus the exact largest failing volume at this explicit superlinear
+height is $V(x)$ for all sufficiently large $x$.
+The finite check \texttt{seuil\_boites\_687.py} computes the
+largest failing volume for every height through $Y(x)+1$ at each
+of the first five prime cutoffs. It uses subset unions over all
+prefix assignments and takes the complement of all successful
+last residues. At $x=11$ the first volume strictly above $V(x)$
+occurs at height four ($18/77$ versus $16/77$). The asymptotic
+statement supplies no small numerical cutoff.
+
+There is a second exact formula if every singleton is required
+to have a legal label. Take the same explicit height $H$ as above,
+or $H\le H_*$ with $\log H\asymp\log x$. For all sufficiently
+large $x$, let $I$ be the longest initial segment of the odd
+primes through $x$ whose product is at most $H-1$. The maximum
+failing volume under this singleton condition is exactly
+\[
+ \prod_{q\in I}(1-1/q)
+ \prod_{\substack{3\le q\le x\\q\ {\rm prime},\,q\notin I}}
+                   (1-2/q).
+\]
+Indeed the two-site lower construction attains the leading
+constant $2$, while the local-to-global theorem with $j=2$
+makes larger minimal witnesses lower order. A two-site
+obstruction with both singletons feasible has precisely one
+usable common label, by the minimal Hall theorem. Unless it
+is $2$, the upper-bound argument for the leading constant has
+boost at most $3/2$, a uniform strict gap. Thus eventually a
+maximizer must use label $2$ alone at a pair of opposite parities.
+Make $2$ full and at each odd prime exclude exactly the residues
+of the pair. For their odd difference $d\le H-1$, a factor is
+$(1-1/q)$ if $q\mid d$ and $(1-2/q)$ otherwise. Replace the
+odd prime divisors through $x$ by the initial segment of the same
+size, then extend that segment as long as possible. The earlier
+two-prime exchange increases the product at each out-of-order
+swap and never increases the required difference. Conversely
+sites $1$ and $1+\prod_{q\in I}q$ realize the displayed formula;
+the complete parity row makes every singleton feasible.
+
+For the upper-bound direction this isolates a concrete obstacle.
+At any fixed polynomial height $H=\lfloor x^A\rfloor$, a box with
+$\mu>V(x)$ passes every singleton test. The fractional bound at
+$k=2$ then precludes fractional infeasibility for large $x$,
+since $(\log\log H)/(\log x)^2=o(V(x))$. Thus an impossible box
+of this volume, suitable for the upper-bound transfer, must
+exhibit a genuine failure of integral rounding. Increasing the
+accuracy of the single-site fractional weights alone cannot
+produce such a certificate.

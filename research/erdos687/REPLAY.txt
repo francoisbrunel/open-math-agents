@@ -1609,3 +1609,25 @@ Shared prime labels and the one-site extension at 1223
   distinct-prime matching threshold and positive-volume two-reserve
   comparison are written proofs. The full general estimate for
   Erdős 687(i) remains open in this archive.
+
+  ListesCoherentes687 verifies the progression count and simultaneous
+  normalization of a given cover with prescribed rows and tail
+  forbidden mass at most one half. DoubleReserveListes687 verifies
+  sparse reassignment and the integral two-reserve repair under
+  explicit row capacity and list-degree conditions. CoutDeuxSites687
+  verifies the forbidden cost for a pair, isolating the prime divisors
+  of their difference. SeuilSingleton687 verifies both the sharp
+  one-site obstruction and its construction. Each produced an olean
+  object, with the printed declarations passing the three-axiom audit.
+  The manuscript derives on paper the exact maximal failing volume
+  V(x) for height floor(x log(x)/log(log(x))) at large x, identifies
+  every maximizing box, and gives the second exact formula under
+  singleton feasibility. The full asymptotic proof uses the indicated
+  CRT, sieve and Mertens estimates. It is not yet a Lean declaration.
+  Run python seuil_boites_687.py for exhaustive maximum failing
+  volumes through x=11. For x=2,3,5, independent direct enumeration
+  over every nonempty list and profile agrees at all twelve heights.
+  BonferroniListes687 verifies the finite double count by intersection
+  size and the odd-order Bonferroni lower bound for any finite sample
+  of shifts or residue vectors. Both declarations passed the same
+  Lean kernel and axiom check.
