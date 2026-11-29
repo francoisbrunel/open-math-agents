@@ -44,5 +44,40 @@ theorem count_middle (x w y A : ℕ) (a : ℕ → ℕ) (f : ℕ → ℝ) (d c : 
   change d - ∑ p ∈ T, f p ≤ M.card * c
   linarith
 
+/-- Start with the holes of a comparison cover in which all rows above w
+pass through A, then restore the actual terminal rows. Every possible
+actual owner of a surviving site is a changed intermediate prime. -/
+theorem exclusive_sites (x w y A : ℕ) (a : ℕ → ℕ) (S : Finset ℕ)
+    (avoid : ∀ n ∈ S, ∀ p ∈ x.primesLE,
+      ¬ n ≡ (if p ≤ w then a p else A) [MOD p]) :
+    ∃ E ⊆ S, (∀ n ∈ E, ∀ p ∈ x.primesLE, n ≡ a p [MOD p] →
+        p ∈ moved x w y A a) ∧
+      S.card ≤ E.card + ∑ p ∈ x.primesLE.filter (fun p => y < p),
+        (S.filter fun n => n ≡ a p [MOD p]).card := by
+  classical
+  let T := x.primesLE.filter fun p => y < p
+  let F (p : ℕ) := S.filter fun n => n ≡ a p [MOD p]
+  let E := S \ T.biUnion F
+  refine ⟨E, sdiff_subset, ?_, ?_⟩
+  · intro n hn p hp hit
+    obtain ⟨hS,out⟩ := mem_sdiff.mp hn
+    have comp := avoid n hS p hp
+    by_cases low : p ≤ w
+    · exact (comp (by simpa [low] using hit)).elim
+    have upper : p ≤ y := by
+      by_contra! hi
+      exact out (mem_biUnion.mpr ⟨p,mem_filter.mpr ⟨hp,hi⟩,mem_filter.mpr ⟨hS,hit⟩⟩)
+    refine mem_filter.mpr ⟨hp, Nat.lt_of_not_ge low, upper, ?_⟩
+    intro same
+    exact comp (by simpa [low] using hit.trans same)
+  · have sub : S ⊆ E ∪ T.biUnion F := by
+      intro n hn
+      by_cases covered : n ∈ T.biUnion F
+      · exact mem_union_right _ covered
+      · exact mem_union_left _ (mem_sdiff.mpr ⟨hn,covered⟩)
+    exact (card_le_card sub).trans ((card_union_le ..).trans
+      (Nat.add_le_add_left card_biUnion_le _))
+
 end LocalisationIntermediaire687
 #print axioms LocalisationIntermediaire687.count_middle
+#print axioms LocalisationIntermediaire687.exclusive_sites

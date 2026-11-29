@@ -6100,6 +6100,51 @@ capacity is stated in \texttt{LocalisationIntermediaire687}.
 It gives a restriction on residue assignments. A bound that rules
 out such assignments for large $H$ is still needed.
 
+One can retain the actual sites underlying this discrepancy. Start
+with the same rows through $w$, align every later row at $A$, and call
+the holes of this comparison profile $S$. Delete from $S$ all sites
+hit by actual terminal rows $p>y$, leaving $E$. Every possible owner
+of every site of $E$ in the actual cover is a changed intermediate
+prime. Even after replacing any collection of intermediate rows by
+the residue of $A$, none of those replacement classes hits $E$.
+For a terminal prime the old holes in its proposed class number
+at most $(2+o(1))H/((p-1)\log(H/p))$, by the one-row bound above.
+The relative estimate (LR) and the same terminal sum therefore give
+\[
+ |E|\ \ge\ (e^{-\gamma}/\kappa-2-o(1))
+              \frac{H}{\log H}\frac{L}{t}
+\]
+with the moving cutoffs above. With fixed $\beta>0$ take instead
+$w=R^\beta$, $y=xR^{-h}$, $h>0$ fixed. The prime-layer lower bound
+before (LR) gives $|S|\ge(F_D(1/\beta)-o(1))H/\log H$. The full
+tail now has weight $\log(1+h)+o(1)$, by the same partial summation
+with $t' = t$. Thus $|E|\ge(F_D(1/\beta)-2\log(1+h)-o(1))H/\log H$.
+For instance $\beta=1$ gives $F_D(1)=e^{-\gamma}$, so for
+$0<h<\exp(e^{-\gamma}/2)-1$ every center of every maximum forces
+$\gg_h x/\log_2 x$ distinct such sites with owners only in
+$(R,xR^{-h}]$, taking the maximizing subwindow specified above.
+These analytic consequences use the paper estimates. The finite
+construction of $E$, its size inequality and the assertion about
+\emph{all} its owners are formalized in
+\texttt{LocalisationIntermediaire687.exclusive\_sites}.
+
+If no immunity to realignment at $A$ is required, the total number
+of sites whose actual owners are exclusively intermediate has an
+especially simple asymptotic. Uniformly for arbitrary row choices,
+the dimension-one fundamental lemma leaves
+$(e^{-\gamma}+o(1))H/\log w$ sites after the primes through $w$,
+when $w\to\infty$ and $\log w=o(\log H)$. Indeed for every squarefree
+$d$ the intersection of prescribed classes consists of one class
+modulo $d$; the interval count is $H/d+O(1)$. Take sieve level
+$H^{1/2}$, with total remainder $O(H^{1/2})$. Terminal rows remove
+at most $H\sum_{y<p\le x}1/p+\pi(x)$. In the above near-linear
+regime with $y=xe^{-L}$, $1\le L=o(\log x)$, this is
+$O(H(L+1)/\log x)$. Thus whenever $(L+1)\log w=o(\log x)$
+the same asymptotic survives deletion of both ends. In a complete
+cover every one of these sites has at least one owner, all in
+$(w,y]$. This count permits an intermediate owner at the residue
+of $A$; the earlier smaller set avoids every such realignment.
+
 \paragraph{Prime-distance sites that middle rows have to cover.}
 There is also a count of distinct sites, independent of (LR). Write
 $v=\log_2 x$, $w_0=v/4$, and choose $M=2^j\prod_{p\le w_0}p$

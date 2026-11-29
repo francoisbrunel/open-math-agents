@@ -1472,3 +1472,8 @@ Multiple hits in the same reserve prime
   layers of powers of 19. The maximum occupancy for 6859<p<=20000 is two.
   It also completely factors all 28 pair differences of an eight-site
   CRT grid and checks that no terminal prime in (2000000,4000000] recurs.
+  LocalisationIntermediaire687.exclusive_sites counts comparison holes
+  that survive every actual terminal row and constrains every actual
+  owner of each such site. The script directly enumerates these sites
+  for 19<p<=600. The totals are 211, 180 and 242 with centers 1, 2631
+  and 5261, respectively. All refer to the same 5261-site cover.

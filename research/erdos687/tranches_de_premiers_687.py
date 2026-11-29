@@ -58,6 +58,24 @@ def check_close_layers():
     print(f"close layers: cofactors={cofactors}, {cutoff}<p<={x}, maximum={maximum}")
 
 
+def check_exclusive_sites(primes, rows, height, center, low, high):
+    assigned = list(zip(primes, rows))
+    holes = [n for n in range(1, height+1)
+             if all(n % p != (a if p <= low else center % p) for p, a in assigned)]
+    exclusive = 0
+    incidences = 0
+    for n in holes:
+        owners = [p for p, a in assigned if n % p == a]
+        tail_hits = sum(p > high for p in owners)
+        if not tail_hits:
+            assert owners and all(low < p <= high and n % p != center % p for p in owners)
+            exclusive += 1
+        incidences += tail_hits
+    assert len(holes) <= exclusive + incidences
+    print(f"b={center}, band=({low},{high}], comparison holes={len(holes)}, "
+          f"terminal incidences={incidences}, exclusively middle={exclusive}")
+
+
 def prime_divisors(n):
     for p in range(2, isqrt(n)+1):
         if n % p == 0:
@@ -102,3 +120,5 @@ if __name__ == "__main__":
                   f"class={residue}, actual={actual}")
     check_close_layers()
     check_separated_layers()
+    for b in (1, 2631, 5261):
+        check_exclusive_sites(ps, rec["residues"], H, b, 19, 600)
