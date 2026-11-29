@@ -7947,3 +7947,422 @@ smaller than a quarter of the conditional lower mean. The
 surviving margin is still larger than the entire terminal
 capacity. This gives a quantitative limit for local edits from
 random middle rows. It leaves structured exceptional profiles open.
+
+\paragraph{A middle block alone can exclude every completion at both ends.}
+Write $H=xL=x^{1+o(1)}$ with $L\to\infty$. Fix $2<s\le4$,
+$w=H^{1/s}$ and $z=x/L^\eta$, where
+\[
+           0<\eta<(s-1)^{1/s}-1 .
+\]
+On each prime in $(w,z]$ choose a uniform independent residue.
+With probability at least $1-\exp(-c_{s,\eta}w\log H)$,
+\emph{no choices of the rows through $w$ or above $z$} complete
+the interval. Both ends may be chosen after seeing the full
+middle assignment. Some $\delta=\delta(s,\eta)>0$ permits even
+$\lfloor w^{1+\delta}/\log w\rfloor$ arbitrary edits of that
+assignment, with the same form of failure probability.
+
+Here are the constants giving the cutoff. The linear sieve at the
+fixed early profile, level $H/(\log H)^3$, gives
+$U_w\ge(f(s)-o(1))HV(w)$, where
+$f(s)=2e^\gamma\log(s-1)/s$. The convention here is $V(u)=
+\prod_{p\le u}(1-1/p)$. Under the random middle choices the mean
+of $U_z$ is at least $(2\log(s-1)/s-o(1))H/\log x$.
+For a terminal prime $p$, one progression has length
+$M=H/p+O(1)$ in its index. Use the upper linear sieve at level
+$M/(\log M)^3$, cutoff $M^{1/2}$ (or the equivalent interval
+Selberg upper bound). Every sieving prime is well below $w$,
+since $L\le M+O(1)\le L^{1+\eta}+O(1)=x^{o(1)}$. The
+capacity is at most $(2+o(1))M/\log M$, uniformly for all the
+early residues. Partial summation with the prime number theorem
+gives total terminal capacity at most
+\[
+ (2+o(1))\frac{H}{\log x}
+       \int_{\log L}^{(1+\eta)\log L}\frac{dv}{v}
+       =(2\log(1+\eta)+o(1))H/\log x .
+\]
+Here $\log p=(1+o(1))\log x$ throughout and the endpoints
+contribute $o(H/\log x)$. The strict parameter inequality leaves
+a fixed positive margin. The squared differences of the middle
+variables remain $O(H^2/(w(\log H)^3))$ by the preceding
+progression argument. Apply bounded differences at one third of
+the margin. The previously proved edit bound costs another third
+when $\delta$ is sufficiently small. Finally the number of
+possible early profiles is $\prod_{p\le w}p=\exp((1+o(1))w)$.
+A union bound over \emph{every} such profile preserves the
+$\exp(-c_{s,\eta}w\log H)$ exceptional proportion.
+For example $s=3,\eta=1/4$ is allowed because $(5/4)^3<2$.
+All covers, if they exist, therefore project into this exceptional
+set on the middle primes alone. Exclusion of the entire set is open.
+
+There is a deterministic witness of the required deviation.
+For a profile that completes, let $h_p$ count the sites newly hit
+at the middle prime $p$, and let $U_{p^-}$ be the number just
+before it. Telescoping $U_pV(z)/V(p)$ gives exactly
+\[
+ \sum_{w<p\le z}\frac{V(z)}{V(p)}
+    \left(h_p-\frac{U_{p^-}}p\right)
+   =U_w\frac{V(z)}{V(w)}-U_z
+   \ge \left(\frac{2\log(s-1)}s-2\log(1+\eta)-o(1)\right)
+          \frac H{\log x}.
+\]
+This signed inequality concerns the actual successive losses
+along any successful profile. Replacing each loss by the
+independent expected hit count would miss the whole margin.
+
+\paragraph{Compression of a terminal completion.}
+Let $S$ be any residual site set, $P$ a reserve of $N$ primes.
+For $|S|=N+e$, $0\le e\le N$, completion is equivalent to
+the existence of $e$ distinct reserve rows hitting $2e$ distinct
+sites. More generally, for any fixed $e\le j\le N$, the equivalent
+requirement is $j$ rows hitting $j+e$ sites. Necessity has an
+integer-load strengthening: if a legal full assignment hits at
+least $bN+v$ sites, some $j$ of its rows hit at least
+$bj+\min(v,j)$ distinct sites. Assign each hit site to just one
+owner. If at least $j$ owners have load above $b$, keep $j$ of
+them. Otherwise keep them all and pad to $j$ rows; the other
+$N-j$ rows own at most $b(N-j)$ sites. For the converse with
+$b=1$, every leftover site can receive its own unused row.
+\texttt{CompressionPaquets687} and \texttt{ReserveComprimee687}
+verify the extraction, exact completion criterion and catalogue bridge.
+
+The compressed decision has a deterministic algorithm with running
+time exponential only in $e$ times a polynomial in the input size.
+Use dimension $d=2e$, a prime field of characteristic greater than
+$|S|$, and distinct moment-curve vectors $(1,i,\ldots,i^{d-1})$
+indexed by the ranks $i$ of the sites. For each number of used rows
+and each degree keep a basis of the span of the feasible exterior
+products, retaining the original site witnesses for the basis
+vectors. When processing a prime, start an independent copy for
+each residue class. Sweep its sites and retain or append their
+vectors, then merge the resulting spans. Each exterior multiplication
+is linear, so basis pruning preserves all subsequent spans by
+induction. The Vandermonde determinant detects exactly $d$
+distinct sites. The exterior dimensions are at most $2^d$, and the
+row sweeps have polynomial total input size. The standard-library
+replay \texttt{paquets\_comprimes\_687.py} checks the decisions
+against exhaustive residue choices on 175 finite inputs.
+
+When the excess equals two and all products of two reserve primes
+exceed twice the diameter, the obstructions have a short description.
+A triple in one residue completes the instance, as do two disjoint
+pairs of different primes. In their absence draw the candidate pairs
+as edges labelled by their prime. No edge has two labels, and each
+label is a matching. If any two edges meet, either all share one
+site or the graph is a triangle (also allow no edges). Otherwise
+take two disjoint edges: they have the same label $p$. If there is
+another label, all its edges meet both and lie on those four sites.
+No third $p$-edge is possible since an edge of another label would
+have to meet it as well. The graph on the four sites has at most
+five edges. Indeed six would force three opposite matching pairs
+of labels $p,q,r$. After subtracting the minimum site, the first
+two give $a+d=b+c$ by congruence modulo $pq$ and the size bound;
+the first and third give $a+c=b+d$ by congruence modulo $pr$.
+Distinctness fails. The example $S=\{1,7,187,259,445\}$,
+$P=\{31,37,43\}$ has five edges and no completion; $S$ omits a
+class for every prime (check $2,3,5$, then use cardinality).
+The arithmetic exclusion is verified in \texttt{DiagonalesPaquets687}.
+For excess $e>2$, remove any disjoint available pair and its
+label until no pair remains or the excess reaches two. A solution
+of the smaller instance extends to the original one. Thus an
+infeasible instance admits, after deletion of at most $2(e-2)$
+sites and $e-2$ labels, a collision graph which is empty, has one
+label, is a star, is a triangle, or lies on four sites with at most
+five edges. This is a necessary structural condition for failure.
+
+\paragraph{Matched extensions at both ends of the 5261 seed.}
+If the residual sites are split between two sets on each of which
+every prime residue map is injective, completion is equivalent
+to pairing $|S|-|P|$ left sites with distinct right sites, using
+distinct primes dividing each pair difference (zero needed if
+$|S|\le|P|$). Indeed the owners are injective on each side;
+their two images in $P$ must have the required overlap. Conversely
+realize the designated pairs and fill the rest with singletons.
+In an anchored interval extension each side satisfies the
+injectivity condition whenever the first $N+1$ holes there span
+less than the least fresh prime. These $N+1$ holes also bound all
+possible endpoints for anchored extensions, since only $N$ fresh
+rows are available. The finite search enumerates all endpoint
+pairs inside these bounds and tests the pairing by exact recursion.
+
+Keeping every old row of the existing length-5261 cover through
+1223, the exact anchored maximum with the next 16 primes is 5413
+on $[-97,5315]$. The holes $-12,5272$ share prime 1321 and
+$-14,5262$ share prime 1319. Restricting fresh primes to one
+site each gives only 5389. With the next 50 primes the exact
+anchored maximum is 5795 on $[-409,5385]$, using thirteen
+paired primes; the singleton maximum is 5725. Shifting the
+intervals back to one gives unconditional bounds
+$Y(1321)\ge5413$ and $Y(1583)\ge5795$. The maxima here refer
+only to extensions retaining the stated seed. Their optimality
+uses the finite pairing search; the two catalogue lower bounds
+have independent full interval certificates in Lean.
+
+\paragraph{Randomizing only primes up to a fixed power, with both ends adaptive.}
+Fix $A>1$, $1/e<\beta<1$, and write $T=\log x$, $\ell=\log T$,
+$H=\lfloor xT^A\rfloor$, $w=\exp(T/\ell^2)$, $z=x^\beta$.
+Randomize one residue independently at each prime in $(w,z]$.
+For every fixed $\epsilon>0$, except for a fraction
+$O(\exp(-c_{A,\beta,\epsilon}T^A/\ell^3))$ of these assignments,
+\emph{every} completion with primes through $w$ and above $z$ leaves
+at least
+\[
+       (1-\log(1/\beta)-\epsilon)\,H V(z)
+\]
+sites uncovered. In particular at $H=\lfloor x(\log x)^2\rfloor$
+the middle choices only up to $\sqrt x$ can already prevent every
+completion, even when both ends may adapt to these choices. This
+compares with the preceding argument, where the cutoff was
+$x/L^\eta=x^{1-o(1)}$. The proof uses randomness inside the
+terminal progressions as well as in the global survivor count.
+
+Fix a small constant $\delta>0$ depending on the desired final
+error. First, simultaneously for every initial profile,
+$U_z\ge(1-O(\delta))HV(z)$ with exceptional probability
+$O(\exp(-c_\delta wT/\ell^6))$. Indeed the lower linear sieve
+at level $w^{K_0}$ gives $U_w\ge(1-\delta)HV(w)$ by taking
+$K_0$ sufficiently large and fixed, using $f(K_0)\to1$.
+Every squarefree intersection has counting error at most one, and
+$w^{K_0}=x^{o(1)}$. For each fixed initial profile the mean is
+$U_wV(z)/V(w)$. Changing a single middle residue at $q$
+changes $U_z$ by at most the capacity of one old progression.
+For $q\le\sqrt{Hw}$ its length is at least $\gg\sqrt{H/w}$, and
+the upper sieve through $w$ gives $O(H/(q\log w))$. For larger
+$q$ the trivial $O(H/q)$ suffices. The sum of squared differences
+is $O(H^2/(w(\log w)^3))$. Apply bounded differences to a
+deviation $\delta HV(z)$, then union over $\exp(O(w))$ initial
+profiles. This proves the global assertion.
+
+For a terminal prime $p>z$ and class $r$, the progression in the
+interval has $M=H/p+O(1)$ indices. The induced residue map for
+every $q\le z$ is invertible in the index variable. In particular
+the random rows remain independent uniform residues in these
+coordinates. Whenever all remaining random moduli $q$ exceed
+$M$, a specified $j$-subset survives those rows with probability
+$\prod_q(1-j/q)\le\rho^j$, where $\rho=\prod_q(1-1/q)$.
+For a fixed candidate set of size $m$ its survivor count $X$
+therefore satisfies
+$\mathbb E(1+t)^X\le(1+\rho t)^m$ for $t\ge0$, by expansion in
+subsets. Consequently the usual exponential upper tail at any
+fixed relative excess over a deterministic bound $m_0\rho$,
+$m_0\ge m$, has exponent $\gg_\delta m_0\rho$.
+\texttt{SurvieLocaleUniforme687.moment} checks the finite moment step.
+
+Choose a fixed large $K$ with $K>(1-\beta)/\beta+2$ and with
+upper linear sieve function $F(K)<1+\delta$. Take $C>2K$ fixed.
+For $M\le w^C$, presieve by the rows up to $\sqrt M$. Regardless
+of choices, at most $(2+o(1))M/\log M$ indices remain. Keep only
+the additional random rows $q>\max(w,M)$ through $z$. Their
+survival factor is $\asymp_\beta \log(\max(w,M))/T$.
+Union the exponential tail over all $\exp(O(\sqrt M))$
+presieve configurations and all $p,r$ (at most $x^2$ pairs).
+The reference mean is $\gg_\beta M/(\ell^2\log M)$, which
+dominates $\sqrt M+\log x$ uniformly since $M\gg T^A$ and $A>1$.
+The total failure probability is $O(\exp(-c T^A/\ell^3))$.
+The resulting total capacity of these primes is $o(HV(z))$.
+In detail, after division by $H/\log z$, it is bounded, up to a
+constant, by
+\[
+ \sum_{\substack{z<p\le x\\ H/p\le 2w^C}}
+        \frac{\log(\max(w,H/p))}{p\log(H/p)}
+ \ll \frac{\log w}{T}\bigl(1+\log\log w\bigr)=o(1).
+\]
+This follows by partial summation, splitting at $H/p=w$ and
+using $\log p\sim T$ throughout this range.
+
+For $M>w^C$, presieve at $v=M^{1/K}$, so $w<v<z$ for large
+$x$. Even for an arbitrarily prescribed profile through $v$ the
+number $m_v$ of candidates is at most $(1+2\delta)M V(v)$ by
+the upper linear sieve at level $M/(\log M)^3$. Expose the
+independent rows $v<q\le y=\min(M,z)$. Their expected stock is
+$m_vV(y)/V(v)$. The sum of squared differences is
+$O_K(M^2/(v(\log M)^3))$. For $q\le\sqrt{Mv}$ use the one-row
+progression bound $O_K(M/(q\log M))$, sieving the index in that
+row up to $\min(v,(M/q)^{1/64})$; both logarithms are comparable
+to $\log M$ with constants depending on $K$. For the other rows
+use $O(M/q)$ since $q\le M$. At a deviation $\delta M V(y)$
+the exponent is $\gg_{K,\delta}v\log M$. This dominates the
+$O(v)$ entropy of all local presieve choices through $v$ and
+the $O(T)$ entropy of $p,r$. If $M<z$, the remaining rows
+have modulus above $M$; invoke the preceding subset moment
+bound conditionally on the exposed stock. The exponent at
+deviation $O(\delta)MV(z)$ is $\gg_\delta M/\log z$, again
+dominating $v+T$. These unions allow the early profile to be
+chosen after all the random rows are seen. No independence
+between progressions of different terminal primes is assumed.
+
+Thus simultaneously every large-$M$ terminal row has capacity
+at most $(1+O(\delta))M V(z)$, measured after the early and
+middle rows. Summing over primes $z<p\le x$ uses
+$\sum 1/p=\log(1/\beta)+o(1)$ and $\sum O(1)=O(x/\log x)=o(H)$.
+Subtract the terminal capacity from the global stock and take
+$\delta$ sufficiently small. The constants in the probability
+bound may depend on the fixed parameters.
+
+At the reciprocal threshold there is a precise limitation of a
+pointwise sieve based only on single and pair marginals.
+The sharp pairwise-independent union bound of A.~Ramachandra
+and K.~Natarajan, \url{https://arxiv.org/abs/2006.00516}, gives
+maximum union probability $\min(1,\lambda-b(\lambda-b))$ for
+$u_p=1/p$, $b=\max u_p$ and $\lambda=\sum u_p$. One direct
+construction makes the obstruction explicit. Put mass $b^2$
+times the product law of hit probabilities $u_p/b$ on subsets,
+plus mass $(1-b)u_p$ at each singleton. The product component
+always hits a prime attaining $b$. This measure lives on nonempty
+sets, has the specified first and pair moments, and has total
+mass $b^2+(1-b)\lambda$. The ordinary product law with its empty
+atom removed also has these moments and mass below one. If the
+first mass exceeds one, mix the two to mass exactly one. Conversely
+on any nonempty set its size less the number of hit pairs incident
+to the distinguished prime is at least one, giving the matching
+upper bound. If the first mass is below one, the remaining mass
+may be placed at the empty set.
+In particular, for $1/3<\beta<1/e$ and $P=(x^\beta,x]$ a model
+with \emph{no uncovered atom} realizes every independent single
+and pair marginal, since $\lambda\to\log(1/\beta)>1$ and $b=o(1)$.
+Every squarefree divisor built from these primes up to $H=x^{1+o(1)}$
+has at most two prime factors. So ideal one-site divisibility
+data even for all pairs cannot, by itself, push the preceding
+positive universal moment criterion below $1/e$. This model
+does not assert realizability by consecutive integers.
+
+For $1/2\le\beta<1$ the lower bound in fact gives the typical
+\emph{optimal} number of holes to leading order, even at the
+polylogarithmic heights above. To get the reverse inequality,
+choose all initial and terminal rows equal to zero. Before exposing
+the random middle, the initial stock is $(1+o(1))HV(w)$ by the
+fundamental lemma. On the zero row of a terminal $p$ it is the
+number of $w$-rough indices at most $H/p$. At $H/p\ge w^K$,
+the lower sieve gives at least $(1-\delta)(H/p)V(w)$ by choosing
+$K$ large and fixed. The omitted terminal primes have harmonic
+mass $O_K(\log w/T)=o(1)$. For $\beta>1/2$ these rows are
+disjoint on $[1,H]$. For $\beta=1/2$, any intersection requires
+both primes in $(\sqrt x,\sqrt x\,T^A]$, whose harmonic mass
+is $O_A(\ell/T)$ by dyadic summation. The total pair intersections
+are bounded by $H$ times the square of that mass, hence are
+$o(HV(w))$. The remaining stock after the fixed ends is thus at
+most $(1-(1-\delta)\log(1/\beta)+o(1))HV(w)$. Random middle
+thinning multiplies its mean by $V(z)/V(w)$. The global bounded
+differences estimate still applies because these candidates are
+a subset of the $w$-sifted sites. Together with the uniform
+lower estimate, this proves that the minimum divided by $HV(z)$
+converges in probability to $1-\log(1/\beta)$. At $\beta=1/2$
+the constant is $1-\log2$. The statement concerns the minimum
+over both exposed ends with the sampled middle held fixed.
+
+The positive-stock result and, for $\beta\ge1/2$, the optimal
+constant extend to $H=x(\log x)^{1+o(1)}$. In particular this
+includes $x\log x$ and the scale $x\log x\,\log_3x/\log_2x$
+of the known lower construction. To see this, first discard the
+terminal contribution at progression lengths $M\le T^{1+\xi}$
+using the deterministic upper bound $(2+o(1))M/\log M$, with
+$\xi>0$ fixed and small. The total capacity here is at most
+\[
+ (2+o(1))H T^{-1}
+   \max\{0,\log((1+\xi)\log T/\log(H/x))\}
+   +o(H/T).
+\]
+Indeed the same partial summation applies with $\log p\sim T$,
+and the end error is $o(H/T)$ since $\log(H/x)\to\infty$.
+This is at most $(2\log(1+\xi)+o(1))H/T$. The simultaneous
+local concentration for the remaining progressions now uses
+$M\ge T^{1+\xi}$, so the previous entropy estimates apply. Take
+$\xi$ small in terms of the prescribed accuracy. The reverse
+inequality for aligned terminal rows needs no lower bound on
+these short progressions. For fixed accuracy the probability
+of failure is $O(\exp(-cT^{1+\xi}/\ell^3))$ for such a choice
+of $\xi$. At smaller heights $H=xT^A$, $0<A<1$, the same method
+gives the lower constant $1-\log(1/\beta)-
+2e^\gamma\beta\log(1/A)-\epsilon$ in units of $HV(z)$,
+whenever it is positive. For the lower-construction scale see
+K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao,
+\emph{Long gaps between primes}, \url{https://arxiv.org/abs/1412.5029}.
+
+The exclusion is stable under adaptive edits of the random middle.
+For every fixed $\epsilon>0$ in the positive-constant cases $A>1$
+or $\log(H/x)\sim\log\log x$, the same typical assignment resists
+every edit set $D\subset(w,z]$ satisfying
+\[
+           \sum_{q\in D}1/q \le 1-\log(1/\beta)-\epsilon .
+\]
+To justify this stronger metric, apply the large-$M$ local estimate
+also on each residue of every middle prime $q$. Omit that prime
+from the local sieve to keep the progression step invertible.
+All $M=H/q+O(1)$ are at least $x^{1-\beta+o(1)}$, so these tests
+are in the large-$M$ regime and their extra union costs $O(T)$
+in entropy. Omitting $q$ from a product or a presieve changes
+the reference density by at most $(1-1/q)^{-1}=1+o(1)$.
+Thus each new residue can catch at most
+$(1+O(\delta))H V(z)/q$ of the sites that survived the
+\emph{original} middle and the chosen early profile. Compare
+with the original configuration using exactly the early and
+terminal choices made after the edits. Any lost hole must be
+hit by at least one of the new rows. A union bound on sites
+and the positive margin prove the claim; the edit set may
+depend on all sampled residues. In particular, for any fixed
+$1<d<e\beta$, changing any $\lfloor w^d/\log w\rfloor$
+middle rows is insufficient with high probability: by Mertens
+and the prime number theorem the most expensive such set has
+reciprocal mass at most $\log d+o(1)$. One may enlarge the fully
+free early cutoff to any fixed power of $w$ throughout, because
+its logarithm is still $O(T/\ell^2)$.
+
+\paragraph{A deterministic constraint on every exceptional cover.}
+Let $H=x^{1+o(1)}$ with $H/x\to\infty$. Write $a=x^{1/3}$,
+$b=\sqrt x$. In any actual cover, let $h_p$ count the sites
+newly hit at a prime $a<p\le b$ in increasing order, and $U_{p^-}$
+the stock just before it. For $p>b$, let $j_p$ count the sites
+left at $b$ that are hit by the \emph{actual} row chosen at $p$.
+There are absolute $\tau,\kappa>0$ such that at least one of
+the following holds for all large $x$:
+\[
+\begin{aligned}
+ &\sum_{\substack{a<p\le b\\ h_p>(1+\tau)U_{p^-}/p}}\frac1p
+       \ge\kappa,\\
+ &\sum_{\substack{b<p\le x\\ j_p>(1+\tau)HV(b)/p}}
+        \frac{\log x}{p\log(2+H/p)}\ge\kappa .
+\end{aligned}
+\]
+In particular some absolute $\delta>0$ forces at least
+$x^{1/3+\delta}$ exceptional middle rows in the first case or
+$x^{1/2+\delta}$ exceptional terminal rows in the second. This is
+a condition on disjoint new hits in the middle or on actual
+progression occupancies at the end, without any random sampling.
+
+Indeed the deterministic lower sieve gives
+$U_aV(b)/V(a)\ge(f(3)-o(1))HV(b)$, and
+$f(3)=2e^\gamma\log2/3>\log2$. Choose $c$ strictly between
+$\log 2$ and $f(3)$. If $U_b<cHV(b)$, the telescope at the
+middle primes has a fixed positive deficit in units $HV(b)$.
+Uniformly $U_{p^-}\ll H/\log x$ by the upper sieve at $a$.
+Primes below the indicated excess threshold contribute at most
+$O(\tau)H/\log x$ to the signed telescope since
+$\sum_{a<p\le b}1/p=O(1)$. The remaining rows individually
+contribute at most $O(H/(p\log x))$ by the progression upper sieve
+(the index length is at least $H/b$ and the earlier rows through
+$a$ are available). This gives the first line. Otherwise
+$U_b\ge cHV(b)$ and the sum of all terminal hits is at least
+$U_b$. Primes below the terminal threshold account for at most
+$(1+\tau)(\log2+o(1))HV(b)$. The other rows individually cost
+$O(H/(p\log(2+H/p)))$ by the same upper sieve, giving the
+second line for sufficiently small $\tau$. In either band the
+weight decreases with $p$. The first $x^{u+\delta}$ available
+primes above $x^u$, $u=1/3$ or $1/2$, lie below $x^{u+2\delta}$
+eventually. The total weight there is $O(\delta)+o(1)$ by
+Mertens, since $\log(H/p)\gg\log x$ there. Taking $\delta$
+small proves the claimed cardinalities. Ruling out both
+alternatives simultaneously would give an actual upper bound.
+
+For a numerical check independent of the exact Dickman mass identity,
+the degree-six Stieltjes test in \texttt{MomentDickmanFin687} proves
+$\int_0^\infty\rho\le1.781093$. With $D=10^9$ its polynomial has
+coefficients, in ascending order,
+$(990934462,-884701380,585920846,-245827671,59267269,-7360308,360562)$.
+Integrate the minorant $2DP-(1+t)P^2\le D^2/(1+t)$ against
+$\rho(t)$ and use the exact moment recurrence through degree 13.
+Using the harmonic sum through 4096 and the exponential Taylor
+bound gives $e^\gamma<1.7813$. The resulting cost is at most
+$11413609609/2500000000$, giving the numerical specialization
+$Y(x)\ll x^2/(\log x)^{2.157419}$. The earlier closed-form
+threshold already implies this exponent; the present calculation
+gives an alternative rational certificate below that threshold.

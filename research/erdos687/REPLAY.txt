@@ -1666,3 +1666,43 @@ Shared prime labels and the one-site extension at 1223
   the code checks the variance independently using character energies.
   A uniform positive bound at a candidate height for all translations
   is open. No proof of the catalogue target is asserted.
+
+  For the packet criterion compile CompressionPaquets687, then
+  ReserveComprimee687 after MaximumAmorti687, then AppariementDeuxBords687.
+  The last theorem gives the exact matching criterion for sites split
+  into two parts with injective prime residues on each part.
+  DiagonalesPaquets687 verifies the arithmetic obstruction to six
+  differently paired edges on four sites. Run python -B paquets_comprimes_687.py
+  for exhaustive small comparisons and the sharp five-edge obstruction.
+
+  Run python -B extremites_appariees_687.py for the complete anchored
+  search with 16 and 50 fresh primes. Adding --lean OUTPUT.lean
+  regenerates CertificatExtremites687.lean. Compile that file after
+  TemoinIntervalle687 and compile BorneExtremites687 after DiviseurTemoin687
+  and InverseNatif687. The catalogue bounds are Y(1321) >= 5413 and
+  Y(1583) >= 5795. The Python search certifies the matching upper limit
+  for this fixed anchor. The Lean files certify the two unconditional
+  lower bounds.
+
+  ExclusionBlocCentral687 verifies the simultaneous union over every
+  early profile, the signed deficit telescope, and the actual hole
+  lower bound with both ends adaptive. SurvieLocaleUniforme687 verifies
+  the local joint survival and binomial moment inequalities.
+  MargesPaires687 and LoiSansTrou687 implement the concentrated law and
+  its normalization to an empty-free probability law with all the
+  independent first and pair marginals at the indicated threshold.
+  Run python -B projection_bloc_687.py for exact projections by two
+  independent enumerations at x=11 and x=13 and the pair-law replay.
+  The manuscript proves the asymptotic middle-block statement with
+  the linear sieve and concentration, including the case of length
+  x(log x)^(1+o(1)). For beta >= 1/2 the optimal residual fraction
+  converges in probability to 1-log(1/beta) in units of H V(x^beta).
+  These asymptotic steps are on paper. The finite Lean declarations
+  do not certify their complete analytic assembly.
+
+  Compile the numerical checks in ConstanteHarmoniqueFine687 and
+  MomentDickmanFin687 (after
+  MomentsDickman687), then BorneMomentFine687 (after BorneMasse687).
+  The numerical exponent 2.157419 is inside the earlier closed-form
+  range certified by CoutFerme687. The new proof of this specialization
+  uses a degree-six polynomial and the harmonic sum through 4096.
