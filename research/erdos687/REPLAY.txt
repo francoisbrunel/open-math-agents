@@ -1506,3 +1506,39 @@ Multiple hits in the same reserve prime
   1220 input sites with exact binary propagation and a two-exception
   budget. Its decisions were cross-checked against exhaustive enumeration
   on 160 small deterministic test instances (92 feasible, 68 infeasible).
+  The full independent replay finished with cover=False on 665618 nodes:
+  3127 exception-capacity cuts, 605290 binary holes and 45408 unit
+  conflicts. This excludes the 5262 extension in the archived binary
+  palette with at most two arbitrary exceptions, for that palette only.
+
+Shared prime labels and the one-site extension at 1223
+
+  Build ProduitsSansClasse687 after ProduitsDePaires687 and
+  TranslationsIndependantes687 after TrancheRiche687. Their five
+  audited statements cover arbitrary degrees and simultaneous translates.
+  python -B groupes_de_produits_687.py enumerates every nonempty
+  residue class of both shared-vertex examples and exhibits assignments
+  attaining exactly 8/9 and 44/45 sites on the indicated prime pools.
+  The paper gives the general exact allocation formula and the
+  terminal-band construction invoking Maynard's Theorem 3.4 on paper.
+
+  python -B poids_extension_687.py --check PoidsExtension131_5262.json
+  checks the weighted obstruction with integer arithmetic and no solver.
+  It uses the first 131 residues of Couverture1223_5261.json, ending at
+  739, and allows arbitrary classes for the remaining 69 primes. On
+  136 sites of total weight 9024 the sum of all maximal row weights is
+  9019. The analogous files for prefixes 132 and 133 give smaller
+  coefficients. python -B poids_extension_687.py --check
+  MelangeExtension130_5262.json checks an exact fractional cover of all
+  139 holes for the first 130 rows fixed: 208 positive prime/residue
+  masses, denominator 10000, least numerator 10028. These two certificates
+  establish the exact prefix transition for separating site weights.
+  The fractional certificate alone gives no integral completion.
+
+  With python-sat, paquets_sat_687.py --early 133 --budget 40000
+  --extra 2 --output NEW.json reports UNSAT after 12677 conflicts
+  (a run with CaDiCaL 1.9.5). The 140-, 150- and 170-row prefixes
+  also gave UNSAT. All 110 test intervals with prime lists [2,3],
+  [2,3,5], [3,5,7], initial residues one, every prefix length, and
+  right endpoints 2 through 11 agreed with full residue enumeration
+  (23 feasible and 87 infeasible). Only a verified cover writes NEW.json.

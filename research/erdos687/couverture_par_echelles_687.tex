@@ -6470,3 +6470,140 @@ representatives, the interval count $c_p\ge(M_p-m_p)/p-1$ shows
 that this test has slack uniformly once $\sum I_j\gg x/
 (\log x\,\log_2 x)$ with sufficiently large constant. This
 identifies the information lost by counting whole hyperplane levels.
+
+\paragraph{How many prime products escape arbitrary selected classes.}
+Let $V$ consist of $r$ distinct primes and choose one residue for each
+of $k$ distinct primes in $P$. Suppose that $V$ is injective modulo
+every $p\in P$. Test the translates by $b$ of all products of $d$
+distinct factors from $V$, $d\ge1$. If $U$ sites escape, then
+\[
+ dU\ \ge\ { |V\setminus P|\choose d-1}(r-k-d+1)_+,\qquad
+ U\ \ge\ {\max(0,r-k)\choose d}.
+\]
+Indeed, fix a $(d-1)$-subset $B$ of $V\setminus P$. Its product
+is a unit modulo all the chosen primes. Each prime therefore hits at
+most one extension by a vertex in $V\setminus B$. Count the escaping
+extensions over $B$ and divide by the at most $d$ faces per product.
+Unique factorization distinguishes the sites. Equality in the binomial
+bound is attained when $P$ consists of $k\le r$ vertex primes with
+all residues equal to $b$. This counts partial coverage even when
+every single chosen row is allowed to depend on the entire pattern.
+
+\paragraph{Replicating the products with a shared set of vertex primes.}
+Take $h$ translated copies of the edges of the complete graph on the
+same $r\ge3$ prime factors. Suppose that all sites are distinct and that
+the only congruence classes meeting more than one site, for our pool of
+candidate primes, are the full stars of a vertex prime in one copy.
+Assume the pool contains the $r$ vertex primes. If $k$ labels may be
+chosen freely from this pool (of size at least $k$), the exact minimum
+number of uncovered sites is
+\[
+ \min_{0\le s_g\le r,\ \sum_g s_g\le\min(r,k)}
+ \left(\sum_{g=1}^h {r-s_g\choose 2}-(k-\sum_g s_g)\right)_+ .
+\]
+Each vertex prime can act as a star in at most one copy. Removing the
+stars leaves the edges on the unused vertices in each copy. Every
+remaining chosen class then covers at most one edge. Conversely, realize
+any permissible counts by using disjoint vertex sets for the stars and
+assign unused primes to the remaining edges one by one. Any accidental
+additional hits only decrease the number missed. Together with the
+lower bound this gives equality at a minimizing allocation.
+
+For instance take $V=\{1193,1201,1217\}$ and the five primes
+$1187<p\le1223$. The sites $(q_iq_j-1193\cdot1201)/8+t$ for
+$t=1,2,3$ are the three triples of consecutive integers starting at
+$1,2387,3604$. The maximum is exactly eight out of nine. For the
+23 primes $1059<p\le1223$ use $V=\{1223,1217,1213,1201,1193,1097\}$
+and sites $(q_iq_j-1097^2)/2+t$ with $t=0,65,830$. Direct
+enumeration of all nonempty rows checks the star hypothesis. With
+six stars divided evenly between the three copies, 18 edges remain
+for 17 further labels. This is optimal since
+$\binom{6-s}{2}+3s\ge12$ for $0\le s\le6$. Thus the exact maximum
+is 44 out of 45, although each copy alone needs at most five labels.
+These conclusions use only the indicated pools.
+
+\paragraph{Realizing shared stars throughout a terminal band.}
+Fix $h,r\ge 1$ with $r\ge3$ and $B>0$. For all sufficiently large
+$x$, the star hypothesis above can be realized simultaneously for all
+primes $x/(\log x)^B<p\le x$ on a pattern of diameter $O_{h,r}(x)$.
+Here is an argument using Maynard's Theorem 3.4 in
+\emph{Dense clusters of primes in subsets}. Choose $K$ sufficiently
+large for $r$ primes in that theorem. Choose fixed distinct shifts
+$d_i$, all positive multiples of the primorial through $K$.
+For an edge $e=ij$ put $s_e=d_i+d_j$, $v_e=d_id_j$. Choose the
+shifts so all edge sums are distinct and, for disjoint edges $e,f$,
+\[
+ v_e-v_f-d_c(s_e-s_f)\ne0\qquad(1\le c\le K).
+\]
+These are finitely many nonzero polynomial conditions: the left side is
+the difference of $(d_i-d_c)(d_j-d_c)$ for the two edges. They can
+therefore be imposed on an infinite grid of primorial multiples.
+Next choose fixed distinct translations $t_g$ so for $g\ne g'$ and
+all distinct edges and every $c$ one has
+$v_e-v_f+t_g-t_{g'}\ne d_c(s_e-s_f)$. Each stage excludes only
+finitely many integers. The translations may all be multiples of the
+primorial through $h\binom K2$.
+
+For candidate sites $(Q+d_i)(Q+d_j)+t_g$, the difference for two
+distinct edges is $wQ+c'$ with $w=s_e-s_f$ and
+$c'=v_e-v_f+t_g-t_{g'}$. Treat all pairs except incident edges
+within one copy. For each such difference with $w\ne0$, choose a
+different auxiliary prime $\ell$ between $C(\log x)^B$ and
+$2C(\log x)^B$, with $C$ larger than $2\max|w|+2$.
+For sufficiently large $x$ there are enough such primes and they
+divide none of the finitely many nonzero $w$ or $c'-wd_i$.
+Impose $Q\equiv-c'/w\pmod\ell$ by CRT. Writing $Q=Mn+b$,
+$0\le b<M$, gives $M\ll_{h,r,B}(\log x)^{O_{h,r,B}(1)}$.
+The $K$ forms $Mn+b+d_i$ remain admissible: a divisor $\ell$ of
+$M$ divides none of the constant terms, and at other primes the change
+of variable is invertible. Set $N=\lfloor x/(3M)\rfloor$. Maynard's
+theorem with a sufficiently small fixed $\epsilon>0$ applies to
+$N\le n\le 2N$: the slope is at most $(\log N)^{1/\epsilon}$ and
+the intercepts are $O(N)$. Its proof chooses $K=\exp(O(r))$
+independently of sufficiently small $\epsilon$. It gives $r$ prime
+vertices $Q+d_i$ in the terminal band.
+
+For the selected $n$, the absolute value of each treated difference
+divided by its auxiliary prime is less than $x/(\log x)^B$. The
+auxiliary prime is itself below that threshold. Thus no terminal
+prime divides the difference. Copies of the same edge have fixed
+nonzero difference. For incident edges in one copy the difference
+is $(Q+d_i)(d_j-d_k)$, so the shared vertex prime is the only
+terminal prime dividing it. This proves the asserted row structure
+and distinctness for large $x$. Subtracting the least site puts all
+the sites in an interval of length $O_{h,r}(x)$.
+
+For arbitrary prescribed classes up to $z=c\log x$, $0<c<1$,
+the pattern can also be translated clear of all those classes
+simultaneously. Indeed for $p\le h\binom K2$ its untranslated
+products plus $t_g$ are nonzero modulo $p$, and for larger primes
+there are fewer sites than residues. Choose an allowed shift at each
+prime and combine them by CRT. The product of the primes up to $z$
+is $x^{c+o(1)}$, so this costs only $o(x)$ additional length.
+Primes between $z$ and the terminal band remain free. Moreover the
+number of terminal primes tends to infinity for a fixed-size pattern.
+An obstruction to covering the whole interval would require a bound
+on their allocation across a growing set of sites.
+
+\paragraph{Exact boundary of the vertex-weight obstruction for a fixed prefix.}
+Consider the certified $5261$-site assignment at $x=1223$ and try to
+cover $[1,5262]$. Hold its first $m$ classes fixed. For nonnegative
+weights on the sites missed by those classes, a necessary condition is
+\[
+ \sum_n w_n\ \le\ \sum_{p>p_m,\ p\le1223}\max_a
+                    \sum_{n\equiv a\bmod p}w_n .
+\]
+For $m=131$, an integer certificate supported on 136 sites gives
+9024 on the left and 9019 on the right. Thus every completion must
+change a prescribed class at some prime at most 739. For $m=130$,
+a complementary rational certificate distributes mass $10000$ among
+the classes of each remaining prime. Every one of the 139 residual
+sites receives at least $10028$. Multiplying by $w_n$ and summing
+shows that no choice of nonnegative weights can violate the displayed
+condition. Fixing further classes only restricts completions, and
+releasing a previously fixed class permits its former deterministic
+choice as a probability distribution. Consequently 131 is the first
+prefix length admitting any such separating weight. Below this
+threshold a proof of impossibility would need joint information
+about two or more choices. These certificates concern only this
+particular seed, alignment and extension length.
