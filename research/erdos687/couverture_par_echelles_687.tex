@@ -6065,3 +6065,152 @@ the set, since its reduced denominator divides the squarefree $r_*$
 and is at least 2. All remaining gaps are at most $W/r_*$.
 For $z=13$, the 30030-site period has 41 contributing centers, 47
 offset incidences and largest gap 4620, for every early assignment.
+
+\paragraph{Which intermediate primes must change?}
+In (LR) take a covered window of length $H$, $R=H/x\to\infty$,
+$t=\log R=o(\log x)$, and any integral anchor $A$ within distance
+$O(H)$ of the window. Put $\lambda(p)=\log H/((p-1)\log(H/p))$.
+The entire terminal band $xe^{-L}<p\le x$, for $1\ll L=o(t)$,
+has weight $(1+o(1))L/t$. Indeed $\log(H/p)=t+O(L)$ there and
+partial summation of $\pi(v)\sim v/\log v$ gives
+$\sum_{xe^{-L}<p\le x}1/p=(1+o(1))L/\log x$. The endpoint terms
+are $O(1/\log x)$ and the counting-function error in the integral
+is uniform. Replacing $p$ by $p-1$ has negligible cost.
+Fix $0<\kappa<e^{-\gamma}/2$ and suppose $t^2/L=o(\log x)$.
+Take $w=\exp(\kappa t^2/L)$ and $y=xe^{-L}$. Removing the whole
+terminal band from the changed-row bound following (LR) yields
+\[
+ \sum_{\substack{w<p\le y\\a_p\not\equiv A\bmod p}}\lambda(p)
+ \ \ge\ \left(\frac{e^{-\gamma}}{2\kappa}-1-o(1)\right)L/t .
+\]
+On this band $\lambda(p)\le(1+o(1))/w$. In fact the derivative of
+$(v-1)\log(H/v)$ is $\log(H/v)-1+1/v>0$, and $\log w=o(\log x)$.
+Consequently the number of distinct changed primes in this band is
+at least $(e^{-\gamma}/(2\kappa)-1-o(1))wL/t$.
+For an actual maximum, put $H=\lfloor x\log x/\log_2 x\rfloor$.
+The lower bound of Ford, Green, Konyagin, Maynard and Tao supplies
+a covered subwindow of this length containing any prescribed site
+of the maximum. With $v=\log_2 x$ and $L=\sqrt v$, one can use
+$w=\exp(\kappa v^{3/2})$ directly in (LR), since $t/v\to1$.
+Thus more than any fixed power of $\log x$ distinct primes change
+at every such site even after both outer bands are discarded.
+This consequence uses the analytic estimates of the preceding sections.
+The finite extraction with abstract nonnegative weights and a pointwise
+capacity is stated in \texttt{LocalisationIntermediaire687}.
+It gives a restriction on residue assignments. A bound that rules
+out such assignments for large $H$ is still needed.
+
+\paragraph{Prime-distance sites that middle rows have to cover.}
+There is also a count of distinct sites, independent of (LR). Write
+$v=\log_2 x$, $w_0=v/4$, and choose $M=2^j\prod_{p\le w_0}p$
+between $\sqrt{\log x}$ and $2\sqrt{\log x}$ (possible by the
+prime number theorem). Thus $M/\varphi(M)\sim e^\gamma\log_3 x$.
+From any site $b$ of a covered interval of length $H\ge17x\sqrt{\log x}$,
+go to its longer side with sign $\sigma$. Take $g=1$ if
+$a_2\equiv b\bmod 2$ and $g=2$ otherwise. Sites $b+\sigma gq$
+with $Mx<q\le2Mx$ lie in the interval. Choose a unit class $c\bmod M$
+so that these sites for $q\equiv c\bmod M$ miss all rows dividing $M$.
+Parity already works and each odd prime divisor forbids at most one unit.
+Siegel--Walfisz gives $(e^\gamma+o(1))x\log_3x/\log x$ prime values
+of $q$ in this class, uniformly in $c$. On the progression the index
+width is at most $x$. Each $p>y=x/(\log_2 x)^h$ can cover at most
+$\lfloor x/p\rfloor+1$ sites, since $p\nmid gM$. By partial summation
+the total such capacity is at most $(h+o(1))x\log_3 x/\log x$
+for fixed $h>0$. For $h<e^\gamma$, at least
+$(e^\gamma-h-o(1))x\log_3 x/\log x$ of the selected sites must
+therefore meet rows $w_0<p\le y$ changed from $b$: aligned rows
+cannot divide $gq$ in this range. The finite progression bound and
+subtraction are proved in \texttt{TrancheRiche687}.
+
+Using the primality of the selected sites' distances strengthens this
+site count. Set $H=\lfloor x\log x/\log_2 x\rfloor$, $t=\log(H/x)$,
+$z=\delta t$ with fixed $0<\delta<1$, and $M=\prod_{p\le z}p$.
+Use the same $b,\sigma,g$ and take $H/10<q\le H/5$, with
+$D=H/10$. The set of allowed units modulo $M$ has size
+$P\varphi(M)$, where $P$ is the product of $1-1/(p-1)$ over odd
+$p\le z$ for which $a_p\not\equiv b\bmod p$. Thus $P\gg1/\log z$
+by Mertens and convergence of $\prod_{p>2}(1-1/(p-1)^2)$.
+Siegel--Walfisz in each allowed class gives stock
+$(1+o(1))P D/\log x$, uniformly, since $M=(\log x)^{\delta+o(1)}$.
+For each $p>y=x\exp(-ht)$, $h>0$ fixed, an aligned row costs zero.
+A changed row specifies one unit modulo $p$. For every allowed class
+modulo $M$ use Brun--Titchmarsh in its joint class modulo $Mp$.
+The cost divided by $P D/\log x$ is at most
+$2\log x/((p-1)\log(D/(Mp)))$. Here $Mp<D$ uniformly.
+For completeness, writing $t'=\log(D/(Mx))\sim(1-\delta)t$, partial
+summation and the prime number theorem give
+\[
+ \sum_{y<p\le x}\frac{\log x}{(p-1)(t'+\log(x/p))}
+  =\log(1+h/(1-\delta))+o(1).
+\]
+Indeed the PNT integral has $\log p\sim\log x$ throughout and
+substitution $u=\log(x/p)$ gives $\int_0^{ht}du/(t'+u)$.
+The kernel decreases in $p$ for $t'>1$, so the uniform relative
+PNT error in partial summation is $o(1)$, the two boundary weights
+being $O(1/t')$. Hence if $0<h<(\sqrt e-1)(1-\delta)$,
+at least $(1-2\log(1+h/(1-\delta))-o(1))P D/\log x$ distinct
+selected sites avoid both all $p\le z$ and all $y<p\le x$.
+Every one must meet a changed middle row in any full cover.
+For each fixed such pair $(h,\delta)$ this forces
+$\gg_{h,\delta} x/(\log_2 x\,\log_3 x)$ actual sites at every
+center of a maximizing interval, within a terminal cutoff smaller
+than the progression-only estimate. The small and terminal primes
+are unrestricted throughout. The estimate still permits the middle
+primes to cover all the remaining sites.
+
+\paragraph{Short cofactor clusters and separate terminal labels.}
+For $s\ge2$, $L\ge1$, take sites $s^j(Q+i)$, $1\le j\le t$,
+$0\le i\le L$. For a prime $p>\max(s^t,L,(s^{t-1}-1)L)$ omit
+cofactors divisible by $p$. A residue has at most one hit per layer
+and at most one hit per cofactor. For three hits in increasing layers
+$a<b<c$ put $u=s^{b-a}$ and $v=s^{c-b}$. Cancellation and elimination of
+$Q$ give $(v-1)i+v(u-1)k\equiv(uv-1)j'\bmod p$, with $i,j',k$
+the three shifts. Both sides belong to $[0,(uv-1)L]$ and hence
+are equal. In particular $v\mid i-j'$. Among $r\ge3$ hits use
+the first two and the last to obtain $s^{r-2}\le |i-j'|\le L$.
+Every row has at most $2+\lfloor\log_s L\rfloor$ hits, and at most
+two when $s>L$. The three-hit congruence and the exclusion when
+$v>L$ are kernel-checked in \texttt{CofacteursVoisins687}.
+For any fixed desired number of prime cofactors, Maynard's dense
+clusters theorem applied to a fixed admissible tuple supplies a
+bounded $L$ in a dyadic range. One may subsequently fix $s>L$.
+
+There is a different construction in which every terminal prime
+can hit at most one site. Fix $s,t\ge2$, let $y=x/(\log x)^B$
+with $B>0$ fixed, and prescribe $k\ge2$ distinct prime cofactors
+$2x<q_i<3x$, with fixed $k$. Encode the indices by binary words.
+For each bit position and signed difference $|d|\le t-1$ choose
+a distinct prime $3s^{t-1}x/y<r<y$ of order $(\log x)^B$,
+coprime to $s$. At that prime prescribe $q_i\equiv1$ for bit zero
+and $q_i\equiv s^d$ for bit one, interpreting negative powers as
+inverses. The common modulus is polylogarithmic; Siegel--Walfisz
+supplies distinct primes in the prescribed unit classes.
+For different cofactors pick a differing bit and take $d$ equal
+to the exponent on the zero bit minus the exponent on the one bit.
+The difference of their two sites, after removing the common power
+of $s$, is divisible by the corresponding $r$ and has absolute
+value below $3s^{t-1}x<ry$. It is nonzero by unique factorization.
+Hence no $y<p\le x$ divides it. For a single cofactor the reduced
+difference is $q_i(s^{|a-b|}-1)$, also safe. The same argument works
+for $y=x/(\log_2 x)^B$ and
+$k=\lfloor\exp(c\log_2 x/\log_3 x)\rfloor$ with fixed $c>0$:
+choose the auxiliary primes between $(\log_2 x)^{B+2}$ and twice
+that value. There are enough primes there, and the logarithm of
+their product is $O(\log_2 x)$. The classes contain uniformly
+more than $k$ primes each. The resulting protected grid addresses
+terminal reuse, while an arbitrary assignment still has intermediate
+primes available. \texttt{DiviseursDesEcarts687} formalizes the
+pairwise divisibility criterion and the resulting count of distinct labels.
+
+For comparison, the exact-support offsets from the primorial-period count
+can be exhausted in a full period. In the unit coordinate $u=n-A\bmod W$
+the family for offset $d$ is $u\equiv d\bmod W/\operatorname{rad}d$.
+For $r=\operatorname{rad}d$, $s=\operatorname{rad}e$, two families
+intersect precisely if $W/\operatorname{lcm}(r,s)\mid d-e$. Then the
+intersection has $\varphi(\gcd(r,s))$ unit classes by CRT. Thus for
+$W>z^3$ all families for distinct positive $d,e\le z$ are disjoint.
+In a window of length $H$ the count is at most
+$(1+H/W)\sum_{2\le d\le z}\varphi(\operatorname{rad}d)$ even without
+disjointness. If this is at most $\pi(x)-\pi(z)$, arbitrary distinct
+late labels can cover all these sites, one per site. For example this
+happens at $H=x^2$, $z\sim(1+\delta)\log x$ for fixed $\delta>0$.

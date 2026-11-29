@@ -1456,3 +1456,19 @@ Multiple hits in the same reserve prime
   centers is twice the primorial divided by the largest squarefree r <= z.
   At z=13 the exact period statistics are 41 centers, 47 incidences and
   a largest gap of 4620.
+  The separate Glucose 4 one-hot check on the 1220 positions exhausted
+  350000 conflicts with status None. It gave no independent verdict.
+  CofacteursVoisins687 checks the congruence from a triple of geometric
+  cofactor layers. DiviseursDesEcarts687 checks the auxiliary-divisor
+  separation and the count of distinct owners. TrancheRiche687 checks
+  the progression capacity and the middle-site demand.
+  LocalisationIntermediaire687 checks finite extraction of a middle
+  prime count with nonnegative weights and a uniform per-prime bound.
+  The analytic inputs and their asymptotic consequences are in the paper.
+  python -B tranches_de_premiers_687.py replays the middle-site counts
+  on the verified 5261-site cover. For b=1, y=600, 497 sites are
+  tested, at least 244 require a changed middle row, and 471 meet one.
+  The same script checks four prime cofactors in [20101,20117] on three
+  layers of powers of 19. The maximum occupancy for 6859<p<=20000 is two.
+  It also completely factors all 28 pair differences of an eight-site
+  CRT grid and checks that no terminal prime in (2000000,4000000] recurs.
