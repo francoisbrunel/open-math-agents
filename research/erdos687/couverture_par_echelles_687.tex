@@ -10297,3 +10297,424 @@ $q$. This requires $u_q\equiv v_q\equiv t\bmod p$ and
 $u_p\equiv v_p\bmod q$. The explicit table rules out every ordered
 pair. A single changed label cannot reclaim even its own private
 site. These are requirements for extending a specific old assignment.
+
+\paragraph{Dense grids at the actual extremal height.}
+Fix $\delta>0$, put $u=\lfloor x/(1+\delta)\rfloor$ and write
+$L=\log x$, $L_2=\log L$. Let $H=Y(u)$ and $g=\lfloor L^2\rfloor$.
+At cutoff $x$ there is an assignment of the primes before the last
+$2g$ for which the \emph{entire} uncovered stock on $[1,H]$ consists
+of $g$ disjoint rectangles. Consecutive final primes are paired.
+Their two residue directions form the rows and columns of their
+designated rectangle; every row of a terminal prime on the remaining
+rectangles is a singleton or empty and shares no residue with its
+designated rectangle. Thus the exact terminal integral deficit is
+$g$ and the half-integral assignment covers all $4g$ sites fractionally.
+This is at the unknown extremal height through $u$.
+
+For $H\le x^{1+\eta}$, with the small absolute $\eta>0$ of the
+preceding planting argument, use its four-point construction. Its
+initial cutoff $x/2$ can be replaced by $u$: choose a fresh interval
+strictly between $u$ and $x$, with endpoints fixed fractions of $x$,
+then use all remaining primes up to the terminal labels to avoid
+the marked points. This supplies $\gg_\delta x/L$ fresh primes.
+For fixed $\delta$, superlinear growth gives $H\ge13x$ eventually.
+
+For the other range take any full assignment through $u$ at a trial
+height $x^{1+\eta}\le H\ll_\delta x^2/L^2$. The upper end includes
+the true maximum by the published Jacobsthal estimate cited in
+\texttt{borne\_687.tex}. Set $z=\lfloor\sqrt H\log H/4\rfloor$.
+Theorem 1.2 of OpenAI, \emph{A quadratic bound for Jacobsthal's
+function} (September 2026), with its Mertens normalization, leaves
+$|U|\gg H L_2/L^2$ sites through $z$. Indeed the source length
+$\lfloor z^2/(\log z)^2\rfloor$ is asymptotic to $H/4$.
+If $z\ge u$, extending the full assignment through $z$ would
+contradict that theorem. For $z<p\le u$ let $R_p$ be the original
+selected row restricted to $U$. Its index progression avoids one
+class at each prime through $z$. Its length is of order $H/p$,
+between a fixed positive power of $x$ and $z$, giving
+$|R_p|\ll_\eta H/(pL)$ by the uniform interval upper sieve.
+Give each $n\in U$ cost $c(n)=\sum_{p:n\in R_p}|R_p|$. Then
+\[
+  \frac{1}{|U|}\sum_{n\in U}c(n)
+   =\frac{\sum_{z<p\le u}|R_p|^2}{|U|}
+   \ll_\eta \frac{H}{z L L_2}
+   \ll_\eta \frac{\sqrt H}{L^2 L_2}.
+\]
+Here $\sum_{p>z}p^{-2}\ll1/(z\log z)$. At least half the sites
+have cost at most twice this bound (enlarge its constant if needed).
+Use only this cheaper half $S$. Erasing the original rows meeting
+$4g$ selected sites exposes at most the sum of their costs, hence
+$o_\delta(x/L)$ sites. All smaller rows through $z$ stay fixed.
+
+\emph{Finding the rectangles inside the cheap stock.}
+For each new pair $p,q$ remove from $S$ all sites congruent to any
+previously selected site at any of the $2g$ terminal labels.
+This removes $O(g^2(1+H/x))=o(H L_2/L^2)$ sites at each stage.
+Write $S'$ for the remaining set, $\rho=|S'|/H\gg L_2/L^2$.
+Set $K=\lfloor H/(10x)\rfloor$. For $0\le i,j<K$ count incidences
+\[
+                  t=n+ip+jq,\qquad n\in S'.
+\]
+The $t$ range has at most $2H+1$ elements, and there are
+$|S'|K^2$ incidences. Some $t$ therefore gives a $K$-by-$K$
+grid with $E\gg \rho K^2$ marked cells. For two distinct rows let
+their codegree be the number of columns marked in both. If every
+ordered pair has codegree at most $B$, double counting ordered pairs
+in each column and applying Cauchy--Schwarz gives
+\[
+             E^2\ \le\ K\big(E+K(K-1)B\big).
+\]
+As $\rho^2K\gg g$, take two rows of codegree larger than $4g+1$.
+Fix one common column. At each foreign terminal prime $s$, either
+of the two diagonal equalities modulo $s$ forbids at most one
+additional column, since $q$ is invertible and $K<s$. Choose a
+second common column different from the first and avoiding all the
+forbidden values. The four cells give distinct sites: an equality
+of two cell offsets would force $q$ to divide the difference of
+the row indices and $p$ the difference of the column indices; both
+differences have magnitude less than the corresponding prime. The
+side differences are nonzero multiples $\alpha p,\beta q$ with
+$|\alpha|,|\beta|<K$, so no foreign terminal prime divides a side.
+No foreign prime divides a diagonal by construction. Modulo $p$
+the column index distinguishes the two columns and modulo $q$ the
+row index distinguishes the two rows. This proves the claimed grid
+structure on marked sites, uniformly in the original assignment.
+It is the only step requiring freedom in the two side lengths.
+
+Every erased prime above $z$ can take a new residue avoiding the
+$4g$ sites. Repair the unmarked exposed sites with distinct primes
+in the fresh interval, as in the preceding planting proof. Each
+nonzero difference from a protected site rules out at most one
+fresh prime eventually, since $H=o(x^2)$. All other primes before
+the terminal labels avoid the protected stock. In the high-height
+argument the sufficient quantitative conditions are
+\[
+  g=o\!\left(\min\left\{
+       \frac{H L_2^2}{xL^4},\quad
+       \frac{\sqrt{xL_2}}{L},\quad
+       \frac{xL L_2}{\sqrt H}\right\}\right).
+\]
+In particular if $H=x^{\theta+o(1)}$ for a fixed $1<\theta<2$,
+any fixed $\gamma<\min(\theta-1,1-\theta/2)$ permits
+$g=\lfloor x^\gamma\rfloor$.
+
+\paragraph{A structured extremum equivalent in order to $Y$.}
+Let $B_g(x)$ be the supremum of heights with precisely the rectangle
+stock and the terminal incidence pattern just described; use zero
+if no height exists. The predicate is expressed without $Y$ in
+\texttt{HauteurCarres687.Frame}. Given any such stock, select the two
+terminal rows through one corner of each rectangle. This leaves
+at most one site per rectangle, and $g$ fresh primes cover all of them.
+Writing $q(x,g)$ for the $g$-th prime after $x$ (set $q(x,0)=x$),
+we have
+\[
+   Y(\lfloor x/(1+\delta)\rfloor)
+     \le B_{g(x)}(x) \le Y(q(x,g(x))),
+       \qquad g(x)=\lfloor(\log x)^2\rfloor ,
+\]
+for all sufficiently large $x$ for each fixed $\delta>0$.
+The right inequality holds for every $g$ and $x$ and is checked in
+Lean. By the prime number theorem $q(x,g(x))/x\to1$. For an explicit
+positive nondecreasing doubling-comparable candidate $f$, this gives
+$Y(x)\asymp f(x)$ if and only if $B_{g(x)}(x)\asymp f(x)$.
+For the reverse lower bound evaluate the right inequality at
+$\lfloor x/2\rfloor$; for the reverse upper bound use the left
+one at a fixed suitable multiple of $x$. A regularly varying
+candidate also transfers a limiting ratio of one in either direction
+by squeezing with fixed $1+\delta$ and then taking $\delta\downarrow0$.
+The comparator is an auxiliary extremum. Its explicit order of growth
+is required to resolve part (i).
+
+More generally any previously established bound
+$Y(u)\ll_\delta x^2/L^{2+\sigma}$ with a fixed $\sigma\ge0$
+permits $g=\lfloor L^{2+\sigma/2}\rfloor$ in the comparison:
+in the high range the last budget threshold is then
+$\gg_\delta L^{2+\sigma/2} L_2$, the first two dominate every
+fixed logarithmic power, and in the low range polynomial planting applies.
+For example the earlier native bound with $\sigma=1/200$ permits
+$g=\lfloor L^{2+1/400}\rfloor$ at the actual extremal height.
+
+\paragraph{Locating the four-point configurations along a maximizing interval.}
+Write $L_3=\log L_2$, $g=\lfloor L\sqrt{L_3}/L_2\rfloor$ and
+$\lambda=L_3^{1/4}$. For height $H$ take $g$ windows of
+$T=\lfloor H/((g+1)\lambda)\rfloor$ consecutive sites centered
+(up to integer rounding) at $jH/(g+1)$, $1\le j\le g$.
+For sufficiently large $x$, at $H=Y(u)$ each of the $g$ rectangles
+above can be required to lie in its corresponding window. Consequently
+the two-sided comparison holds also for the supremum with these
+location constraints, with this choice of $g$. Each window contains
+exactly four early survivors, everywhere else there are none, and
+the window width is a vanishing fraction of their spacing.
+
+Indeed the Ford--Green--Konyagin--Maynard--Tao lower construction
+gives $H/x\gg_\delta L L_3/L_2$, so that $T/x\gg_\delta L_3^{1/4}$.
+For $H\le x^{1+\eta}$ each window admits an interval of $x$
+translations for its original fixed square of diameter at most $12x$.
+The preceding polynomial placement argument is uniform in the origins
+of these translation intervals; it applies one window at a time.
+
+For $H\ge x^{1+\eta}$ set $z=\lfloor\sqrt T\log T/4\rfloor$.
+The September 2026 sieve lower bound on each translated window gives
+$\gg TL_2/L^2$ sites surviving through $z$. Here $z<u$, since
+otherwise preserving the full assignment through $u$ would contradict
+the window lower bound. We have $z^2/H\gg L^2/((g+1)\lambda)\to\infty$,
+and $T/p\gg x^{\eta/2}$ for $p\le u$. Thus the original row at
+each $z<p\le u$ on all early survivors has size $O_\eta(H/(pL))$,
+and its restriction to the current window has size $O_\eta(T/(pL))$.
+The sum, over this window, of the previously defined global erasure
+costs is at most the sum of the products of these two bounds.
+Dividing by the window survivor count shows that at least half of
+them have cost $O_\eta(H/(z L L_2))$. The total cost for $4g$ such
+sites is
+\[
+   O_\eta\!\left(\frac{g^{3/2}\sqrt{\lambda H}}{L^2L_2}\right)
+       =o_\delta(x/L).
+\]
+In the current window the cross-component exclusions cost at most
+$O(g^2(1+T/x))=o(TL_2/L^2)$. The translate-grid and codegree argument
+applies there with $K=\lfloor T/(10x)\rfloor$, since
+$(L_2/L^2)^2K/g\to\infty$ in this height range. The initial point
+of the window changes only the range of the translating parameter,
+whose cardinality remains at most $2T+1$. All subsequent repairs are
+global and still fit the fresh-prime budget. Disjoint windows and
+the exact survivor stock give the count of four per window, as
+expressed by \texttt{FenetresCarres687.four}.
+Using the stronger lower construction $Y(u)\gg_\delta xL/L_3$
+cited in \texttt{borne\_687.tex}, the same proof permits
+$g=\lfloor L/L_3^2\rfloor$, $\lambda=\sqrt{L_3}$. Here
+$T/x\gg_\delta\sqrt{L_3}\to\infty$, $g\lambda=o(L^2)$ and
+$g^{3/2}\sqrt{\lambda}=o(L^2L_2)$, which are the window width,
+index-sieve and erasure-cost conditions, respectively.
+
+\paragraph{How many individual sites can certify impossibility?}
+Let $z\to\infty$, $z\le H\le z^C$ for fixed $C$, and let
+$D\subset[1,H]$ have $1\le k=|D|\le(\log z)^A$ for fixed $A$.
+Assume that $D$ omits a residue at every prime $p\le z$.
+For each fixed $\epsilon>0$ and all sufficiently large $z$,
+every set $T\subset[1,H]\setminus D$ with
+\[
+           |T|\le(1-\epsilon)\frac{z}{\log(k\log H)}
+\]
+can be covered with one residue per prime through $z$ while
+simultaneously sparing every point of $D$. In particular, for
+$k=4\lfloor(\log z)^2\rfloor$, any certificate asserting that a
+specified list of sites cannot all be covered subject to protecting
+$D$ needs at least $(1-o(1))z/(3\log\log z)$ sites. This is a
+lower bound for this specific class of certificates.
+
+Take $y=z/\log z$. At every prime $p\le y$ choose independently a
+uniform residue among those avoiding $D$. For $n\in T$ let
+$\Delta_n=\prod_{d\in D}|n-d|$, a positive integer of logarithm
+at most $k\log H$. Whenever $p\nmid\Delta_n$, the chance of hitting
+$n$ is at least $1/p$. Put $v=k\log H$ and $w=v(\log v)^2$.
+Uniformly in the specified range $w<y$, $w\to\infty$, and
+$\sum_{p>w,\,p\mid\Delta_n}1/p\le v/(w\log w)=o(1)$.
+Mertens' product theorem, with the factors for divisors above $w$
+restored at multiplicative cost $1+o(1)$, gives
+\[
+  {\mathbb P}(n\text{ missed})
+  \le \prod_{w<p\le y,\,p\nmid\Delta_n}(1-1/p)
+  \le (1+o(1))\,\frac{\log w}{\log y}
+  =(1+o(1))\,\frac{\log(k\log H)}{\log z}.
+\]
+Some early assignment leaves at most $(1-\epsilon/2)z/\log z$
+test sites. By the prime number theorem there are $(1+o(1))z/\log z$
+fresh primes in $(y,z]$. For each missed $n$, at most
+$v/\log y=O_C(k)$ of them divide $\Delta_n$. Greedily use a
+different eligible prime for each missed site; all remaining primes
+can avoid $D$ by hypothesis.
+
+The exact finite counting criterion uses
+$M_P(D)=\prod_{p\in P}(p-|D\bmod p|)$, the number of admissible
+assignments on $P$. Their mean number of missed tests is
+$\sum_{n\in T} M_P(D\cup\{n\})/M_P(D)$. For a positive denominator,
+cross multiplication gives a criterion entirely in natural numbers.
+Together with at least that many eligible reserve primes at each site
+(round the mean down), it certifies simultaneous coverage of $T$ and
+avoidance of $D$. The finite statement is in
+\texttt{TestsProteges687}; the analytic estimates above are on paper.
+
+\paragraph{Sparse obstruction, short interval, and a compression barrier.}
+Fix $\eta>0$ and $H=\lceil z^{2+\eta}\rceil$. In $[1,H]$ there exists
+an unconditionally infeasible list $T$ of $O_\eta(z\log z)$ tests,
+even with no protected points. The unrestricted CRT version is related
+to total domination of the unitary Cayley graph; see
+\texttt{arXiv:1708.01305} (Defant--Iyer) and
+\texttt{arXiv:1908.02445} (Vemuri). Here the source interval and its
+possible compression matter. For every one-residue assignment the
+dimension-one lower linear sieve leaves $\gg_\eta H/\log z$ sites:
+use level $z^{2+\eta/2}$, the positive lower sieve function above
+$2$, Mertens, and remainder $O(1)$ per squarefree modulus by CRT.
+See Iwaniec, \emph{On the error term in the linear sieve}, Acta
+Arithmetica 19. Thus for $m=\lceil C_\eta z\log z\rceil$ independent
+uniform samples the probability of a fully covering assignment is at
+most $\exp(O(z)-c_\eta m/\log z)$, using
+$\log\prod_{p\le z}p=O(z)$. Choose $C_\eta$ sufficiently large.
+Removing duplicate samples preserves infeasibility. Conversely
+every set of size at most $(e^\gamma-\epsilon)z$ is coverable for
+large $z$: uniform residues through $y=z/\log z$ leave at most
+$(e^{-\gamma}+o(1))|T|/\log y$ sites for the remaining primes.
+
+For the nonempty protected $D$ above the list size upper bound
+improves to $O_\eta(z\log z/\log\log z)$. Choose $d\in D$, take
+$w=c_\eta\log z$ with $c_\eta$ sufficiently small and
+$Q=\prod_{p\le w}p\le z^{\eta/4}$. One direction of the progression
+$d\pm jQ$ has at least $J=\lfloor H/(3Q)\rfloor$ positive-index
+sites in the interval. Every prime through $w$ must miss this entire
+progression. For $p>w$ the induced row on $j$ is a single residue.
+Adjoin uniform independent auxiliary rows at primes through $w$ on
+the indices. The lower sieve at level $z^{2+\eta/4}$ leaves
+$\gg_\eta J/\log z$ for every outcome. Averaging the adjoined rows
+multiplies the original survivor count by
+$\prod_{p\le w}(1-1/p)\asymp1/\log w$. Thus the survivor
+fraction before adjoining them is $\gg_\eta\log\log z/\log z$.
+Discard the at most $|D|$ protected indices before sampling; this
+preserves the order of the density. The same union bound proves the
+claim. With $1\le |D|\le(\log z)^A$ the least possible size of an
+infeasible list in this polynomial interval is therefore $z^{1+o(1)}$.
+
+To turn an unprotected obstruction into an actual upper bound
+$Y(z)<h$ it suffices to find a map $e:T\longrightarrow[1,h]$ with
+\[
+       e(n)\equiv e(n')\pmod p\ \Longrightarrow\
+         n\equiv n'\pmod p \qquad (p\le z\text{ prime}).
+\]
+For each chosen residue in the image take the common preimage residue
+of the points hit by it, or any residue if none are hit. A full
+cover of the shortened interval would cover $T$.
+\texttt{TransportTests687.upper} gives the finite implication.
+
+There is a counting obstruction to doing this for random lists.
+Take the primes $p\le w'=2\log H$; eventually their product is at
+least $H$ by the prime number theorem. Each admissible map supplies
+for each $p$ a function from compressed residues to source residues,
+defined arbitrarily at unused inputs. There are at most
+$\prod_{p\le w'}p^p=\exp(O((\log H)^2))$ joint choices. For each
+choice the residue vector decoded from one compressed site determines
+at most one integer in $[1,H]$, by CRT. All source sites must therefore
+belong to a set of size at most $h$. For $m$ independent uniform
+samples the probability of any such compression is bounded by
+\[
+         \exp(O((\log H)^2))(h/H)^m .
+\]
+For any fixed $0<c<1$ the random unprotected lists just constructed
+are consequently, with probability tending to one, both infeasible
+and impossible to compress even to $h=\lfloor cH\rfloor$ in this way.
+Their near-linear cardinality alone does not produce a near-linear
+upper bound for the length of a covered interval.
+
+This barrier persists if the compression is allowed to discard test
+sites and ignore almost all prime labels. Suppose the retained labels
+can be chosen after seeing the sample, with their product at least $H$.
+Take a subfamily whose product first crosses $H$ in any fixed order.
+Its product is at most $Hz$, so the number of residue decoders on it
+is at most
+\[
+       \exp\!\left(\sum_{p\ {\rm retained}}p\log p\right)
+                         \le \exp\!\big(z\log(Hz)\big)
+\]
+where the sum uses only the crossing subfamily. The number of
+subfamilies is at most $2^{\pi(z)}$. If at most $b$ of the $m$
+sample indices are exempt, select the $m-b$ indices to which CRT
+decoding applies. With independent sampling the probability bound is
+\[
+     2^{\pi(z)}(Hz)^z {m\choose b}(h/H)^{m-b}.
+\]
+For each fixed $c<1$, $h=\lfloor cH\rfloor$ and any $b=o(m)$
+this probability tends to zero for $m=C_{\eta,c}z\log z$ with
+the constant sufficiently large; the samples remain infeasible with
+probability tending to one. At $H=\lceil z^{2+\eta}\rceil$ even
+retaining just a fixed number of primes near $z$ suffices for the
+barrier if their product exceeds $H$. Here exemptions count sample
+indices. For uniform sampling at this height all sites are distinct
+with probability $1-O(m^2/H)=1-o(1)$, so the same conclusion holds
+for exceptions counted as distinct sites.
+
+\paragraph{A density-sensitive bound for protected tests near the conjectural scale.}
+The worst single test can substantially overestimate the mean risk of
+a whole list. Write $m=|T|\ge1$, $k=|D|\ge1$, and
+$s=k(1+\log(2H/m))$, under the same polynomial height and
+polylogarithmic protection assumptions. The proportion of tests
+missed in expectation by uniform admissible residues through
+$y=z/\log z$ is
+\[
+     \ll \frac{\log(2s)}{\log z},\qquad
+     \le(1+o(1))\frac{\log s}{\log z}\quad\hbox{if }s\to\infty .
+\]
+Thus $m\log s\le(1-\epsilon)z$ suffices for protected completion in
+the latter regime. This uses the density $m/H$, beyond the earlier
+bound for an isolated site.
+
+To see this, put $r=\lceil(1+\log(2H/m))\log(2s)\rceil$,
+$v=4kr\log(2s)$ and
+$F_v(t)=\prod_{p\mid t,\,p>v}(1-1/p)^{-1}$ for $t\ge1$.
+Uniformly in $k,r$, for $a=kr$,
+\[
+  \frac1H\sum_{t=1}^H F_v(t)^a
+  \le \prod_{v<p\le H}\left(1+
+         \frac{(1-1/p)^{-a}-1}{p}\right)
+  \le \exp(O(a/v)).
+\]
+Indeed expand the product into nonnegative squarefree-divisor
+weights and use $\lfloor H/d\rfloor\le H/d$. For $p>v$ the numerator
+is $O(a/p)$, and $\sum_{n>v}n^{-2}\ll1/v$.
+Put $G_D(n)=\prod_{p\mid\prod_{d\in D}|n-d|}(1-1/p)^{-1}$.
+Its primes through $v$ contribute at most
+$V(v)^{-1}$, where $V(t)=\prod_{p\le t}(1-1/p)$. Its other factors
+are at most $\prod_{d\in D}F_v(|n-d|)$. By Hölder on the finite
+uniform space $T$, followed by the at-most-two preimages of every
+positive distance from each fixed $d$,
+\[
+ \frac1m\sum_{n\in T}G_D(n)
+ \le V(v)^{-1}
+     \left(\frac{2H}{m}\exp(O(kr/v))\right)^{1/r}.
+\]
+Here one may first take the $r$-th moment and apply Hölder with $k$
+equal exponents to its product. The mean miss probability is at most
+$V(y)$ times this last expression. When $s\to\infty$ we have
+$\log v\sim\log s$ and the factor raised to $1/r$ tends to one.
+Mertens proves the two assertions, and the reserve argument above
+finishes the remaining tests.
+
+For any fixed $B>0$ and $z\le H\le z(\log z)^B$, protecting just one
+point allows every list of at most $(1-\epsilon)z/\log_3 z$ sites
+for all sufficiently large $z$. It suffices to extend the list to
+that threshold: there $\log(2H/m)\ll_B\log_2 z$ and
+$\log s\le\log_3 z+O_B(1)$. Similarly with
+$k=4\lfloor(\log z)^2\rfloor$ the sufficient list size on this
+height range improves to $(1-\epsilon)z/(2\log_2 z)$, since
+$\log s\le2\log_2 z+O_B(\log_3 z)$. The singleton case includes
+the protected left endpoint of a maximizing interval by using
+$D=\{0\}$ and distances at most $H$; the same proof applies.
+
+\paragraph{Exact prescription with no restriction on the number of protected sites.}
+For every fixed $0<\epsilon<1/2$, for all large $z$, every admissible
+$D\subset[1,\lfloor(1/2-\epsilon)z\rfloor]$ occurs as the entire
+uncovered set in that interval for some choice of one residue at
+every prime through $z$. Here admissibility only requires that $D$
+omit at least one residue for each prime through $z$.
+Indeed take $y=z/\log z$ and choose any residues through $y$ avoiding
+$D$. If $H=\lfloor(1/2-\epsilon)z\rfloor$, the upper linear sieve
+gives a total survivor count $|U|\le(2+o(1))H/\log H$.
+For instance use sieve level $H/(\log H)^3$ and sifting primes
+through its square root, all below $y$; the upper linear sieve
+coefficient at $s=2$ gives $2$ after Mertens normalization.
+The CRT counting remainders total $O(H/(\log H)^3)$.
+Consequently $|U|\le\pi(z)-\pi(y)$. To repair each $n\in U\setminus D$
+with a fresh prime, each $d\in D$ excludes at most one fresh prime
+because $0<|n-d|<y^2$. There are at least $|U|-|D|$ eligible primes
+for each of the $|U|-|D|$ sites. Distinct representatives finish.
+In this argument $D\subset U$, so the loss of $|D|$ candidates per
+site cancels exactly. This bookkeeping is \texttt{PrescriptionDense687}.
+Subintervals inherit the conclusion by putting the same $D$ in the
+full interval and restricting the resulting assignment.
+
+The same cancellation applies to a union of disjoint integer windows
+of total length $V$, each of length at least $z^\alpha$ for fixed
+$0<\alpha\le1$, with joint diameter $<y^2$. If
+$V\le(\alpha/2-\epsilon)z$, the upper sieve in each window gives
+at most $(2+o_\alpha(1))V/(\alpha\log z)$ survivors in total,
+uniformly in the translations. Thus any admissible pattern in their
+union can be prescribed there, irrespective of its cardinality or
+the spacings between windows. This rules out geometric obstruction
+certificates confined to such a union.

@@ -1892,3 +1892,36 @@ Shared prime labels and the one-site extension at 1223
   CribleParBlocs687 verifies the telescoping lower weight and the
   composition of local relative errors used in the elementary block
   proof of the fixed-dimensional sifting estimate.
+
+  Dense rectangle extraction at an arbitrary height: replay GrilleDense687,
+  DiagonalesPropres687 and ExtractionQuatre687 in that order. The last
+  theorem extracts four marked sites and checks the foreign diagonals.
+  After InverseNatif687, replay HauteurCarres687 and DeficitCarres687.
+  HauteurCarres687.upper bounds the structured extremum by the catalogue Y
+  after g fresh primes. DeficitCarres687.deficit proves that every terminal
+  assignment leaves at least g of the indexed vertices uncovered.
+  The converse comparison at the actual extremal height uses published
+  sieve estimates and a paper proof in couverture_par_echelles_687.tex.
+
+  ChoixProteges687 contains the shared Distribution687 definitions and
+  product count for assignments sparing D; compile it before Distribution687.
+  For the separate finite test criterion, use ChoixProteges687 and
+  ReparationProtegee687 before TestsProteges687. The asymptotic lower bound
+  on the size of a site-list certificate is proved in the paper.
+  FenetresCarres687 (after HauteurCarres687) proves the exact window
+  counts for prescribed disjoint windows and the upper comparison.
+  TransportTests687 (after InverseNatif687) transfers a cover back
+  along a map that reflects residue equalities. Its upper theorem
+  applies directly to the catalogue Y. The paper bounds the probability
+  of such a compression for random sparse obstructions.
+  EchantillonsCourts687 counts finite samples outside both families.
+  Its decoder and cloud lemmas convert a proposed compression into a
+  set of at most h possible source sites. The distinguish lemma supplies
+  the required CRT uniqueness on an interval of length at most a primorial.
+  MomentDistances687 verifies the nonnegative squarefree divisor expansion
+  majorant used in the density-sensitive protected test bound. Compile
+  PrescriptionDense687 after ReparationProtegee687 for the cancellation
+  of the protected cardinality in the reserve budget. The new moment
+  asymptotics and linear-sieve applications are in the paper. For the
+  native compatibility replay of Distribution687 use the same source
+  except for substituting InverseNatif687 for the catalogue import.
