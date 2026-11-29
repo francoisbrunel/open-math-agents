@@ -6259,3 +6259,135 @@ $(1+H/W)\sum_{2\le d\le z}\varphi(\operatorname{rad}d)$ even without
 disjointness. If this is at most $\pi(x)-\pi(z)$, arbitrary distinct
 late labels can cover all these sites, one per site. For example this
 happens at $H=x^2$, $z\sim(1+\delta)\log x$ for fixed $\delta>0$.
+
+\paragraph{Testing all completions on a common subset.}
+Let $S$ be the sites left by a fixed exterior assignment. With $k$
+specified free moduli $p_j$ put $z_j(n)=n\bmod p_j$ in $\mathbb Q$.
+Retain a basis drawn from the $S$-indexed rows of the $2^k$-column
+matrix $(\prod_{j\in J}z_j(n))_{n,J}$. For every assignment $a$ the
+condition for covering $n$ is $\prod_j(z_j(n)-z_j(a_j))=0$.
+Expansion makes this a linear test on the feature row. Thus one
+subset of at most $2^k$ actual sites preserves all assignments.
+If any $\ell$ sites may subsequently be exempted, take $\ell+1$
+successive disjoint bases of the remaining sites. Any assignment
+missing an untested site must miss at least one point of each basis.
+The resulting bound $(\ell+1)2^k$ is sharp for arbitrary targets:
+use $\ell+1$ CRT representatives for every word in $\{0,1\}^k$.
+Opposite residues miss precisely the copies of the chosen word,
+so deleting even one of them changes the test after the other
+$\ell$ copies are exempted. This is a statement about exact loss
+at small thresholds and needs no integrality hypothesis on a relaxation.
+The rational linear-algebra argument and exemption result are
+kernel-checked in \texttt{BaseDeResidus687}.
+
+There is a different bound when the moduli themselves may be selected
+from any candidate pool. Suppose that any $t$ distinct available
+rows have at most $B$ common sites on $S$. For at most $k$ selected
+rows and $\ell$ exempt sites, one common test set suffices with size
+\[
+ Bk^t+(\ell+1)\sum_{j=0}^{t-1}k^j .
+\]
+Indeed take an inclusion-minimal representative set $T$. For each
+$n\in T$ some choice of rows and exemptions misses $n$ but covers
+$T\setminus\{n\}$ up to those exemptions. For $C$ a set of rows
+let $T_C$ be their common sites in $T$. If it is nonempty choose
+$n\in T_C$ and its witness. Every row of the witness lies outside
+$C$. Apart from $n$ and the $\ell$ exemptions, $T_C$ lies in the
+union of at most $k$ sets $T_{C\cup\{q\}}$. Downward induction on
+$|C|$ from $t$ proves the estimate. This also gives an online
+construction: retain a site unless one of its row subsets $C$ with
+$|C|<t$ already has the requisite number of retained common sites.
+A profile missing the skipped site while exempting at most $\ell$
+would contradict that threshold on the previously retained sites.
+
+On an interval of $H$ consecutive integers, take all normalized
+prime rows of moduli $p$ with $p^2\ge H$. Different rows at one
+prime are disjoint; different moduli have product at least $H$.
+Thus $t=2$, $B=1$, giving $k^2+(k+1)(\ell+1)$ sites regardless of
+the number of available primes, even if multiple rows of the same
+prime may be used. Restricting to legitimate distinct prime labels
+preserves the implication. The minimality argument, recurrence and
+prime application are kernel-checked in \texttt{IncidencesRares687}.
+For orientation, this incidence mechanism is related to kernel
+bounds for covering planar point sets by lines; the CRT intersection
+bound supplies its hypothesis directly for prime rows.
+
+\paragraph{A quadratic obstruction already occurs on short arithmetic windows.}
+Let $r=k+2$ distinct primes $q_i$ lie in an interval of diameter $D$.
+Use as sites the $\binom r2$ distinct pair products, translated by
+a common integer. Allow any prime rows of moduli $p>D$, provided the
+pool includes the vertex primes. Any $k$ selected rows omit at
+least one vertex prime $q_i$. On the $r-1$ products incident to
+this vertex, each selected prime is a unit on $q_i$ and the other
+vertices have distinct residues. Each row can cover at most one,
+so $k$ cannot suffice. Deleting any one edge allows the $k$ other
+vertex primes to cover every remaining edge, using the common
+translation as their residue. Thus every one of $\binom{k+2}2$
+sites is indispensable, even when the candidate pool also includes
+arbitrarily many other large primes. The general lower bound and
+cancellation are checked in \texttt{ProduitsDePaires687}.
+For fixed $k$, Maynard's dense clusters theorem gives arbitrarily
+large $X$ with $r$ primes near $X$ in bounded diameter $D(k)$.
+The product window has length $O_k(X)$, its square root exceeds $D$
+and is below the vertex primes. The example therefore applies to
+the genuine square-root pool above. Ordinary averaging of the prime
+number theorem over intervals of length $(\log X)^b$, $b>1$,
+also gives growing $r\gg(\log X)^{b-1}$ somewhere in $[X,2X]$,
+with product window length $O(X(\log X)^b)$.
+
+\paragraph{When a prime can own three pair products.}
+Take cofactors $Q+d_i$, $0\le d_i\le D$. The product on edge $ij$ is
+$Q^2+Q s_{ij}+v_{ij}$, where $s_{ij}=d_i+d_j$, $v_{ij}=d_id_j$.
+For three edges in the same row eliminate $Q$ to obtain
+\[
+ s_1v_2+s_2v_3+s_3v_1\equiv s_1v_3+s_2v_1+s_3v_2\pmod p .
+\]
+Both sides are at most $6D^3$. Above that threshold the three
+points $(s_i,v_i)$ are collinear over the rationals. If the
+cofactors are primes exceeding $x$, rows with $6D^3<p\le x$ are
+matchings, so only disjoint edge triples need checking. Without
+collinear disjoint triples every such row covers at most two sites.
+This determinant lifting step is kernel-checked in
+\texttt{ProduitsDePaires687.three\_edges}.
+One can choose admissible offsets avoiding the triples. When
+inserting a new offset paired with $d$, its point moves on
+$v=d s-d^2$. Neither of the other disjoint edges lies on this
+line since $(d_i-d)(d_j-d)\ne0$. Hence a fixed choice of five
+old offsets forbids at most one new value for each ordering.
+In $[D/2,D]$ greedily take distinct primes as offsets, obtaining
+$N\gg(D/\log D)^{1/5}$ shifts (or truncate at this size).
+They are admissible since the shifts exceed $N$ and avoid zero
+modulo every prime at most $N$.
+
+For an application set $D=\lfloor(\log x)^{1/10}\rfloor$.
+Maynard's Theorem 3.1 gives a translate $Q$ in $[2x,4x]$ with
+$\gg\log N\gg\log_2x$ prime cofactors. More explicitly, the
+distribution verification in his proof of Theorem 3.2, with the
+exceptional prime omitted there, works uniformly for these admissible
+shifts: the estimates are uniform in the reduced class, moving
+interval endpoints by $O(D)$ costs $O(D)$ per modulus, and
+$100 N^2\log_2 x=o(\sqrt{\log x})$. The prime-density hypothesis
+holds by the prime number theorem. See J. Maynard, \emph{Dense clusters
+of primes in subsets}, \url{https://arxiv.org/abs/1405.2593}.
+Make the actual residues through $6D^3$ equal to a single CRT
+representative $b$. The representative may be shifted by the
+primorial at $6D^3$, which is $x^{o(1)}$, to place the translated
+products inside any covered window of length $C xD$ for a sufficiently
+large absolute $C$: their span is $O(xD)$, independently of
+the location of the window. All products miss the early rows and any
+later row aligned at $b$. The $\gg(\log_2x)^2$ remaining sites
+require at least half as many distinct changed prime rows on that
+grid. This controls shared owners of a specific family inside every
+sufficiently long complete cover; enough intermediate labels remain
+available at the scales of interest for $Y$.
+
+For the six prime cofactors $500231,500233,500237,500239,500249,500257$,
+the fifteen products have maximum occupancy at most two throughout
+$162000<p\le500000$. Only two primes allow any double hit and their
+two-site choices cannot save two labels simultaneously. Exactly
+fourteen distinct rows are necessary and sufficient on these sites
+in this band. To check the minimum, form one list of available
+pairs per prime and maximize the number of disjoint pairs with
+distinct prime labels. Unused primes cover the remaining singletons.
+The script \texttt{base\_de\_residus\_687.py} checks this and the
+representative-set examples against direct residue enumeration.

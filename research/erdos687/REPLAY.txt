@@ -1477,3 +1477,17 @@ Multiple hits in the same reserve prime
   owner of each such site. The script directly enumerates these sites
   for 19<p<=600. The totals are 211, 180 and 242 with centers 1, 2631
   and 5261, respectively. All refer to the same 5261-site cover.
+  BaseDeResidus687 tests all completions with fixed free labels and up
+  to r arbitrary exempt sites. IncidencesRares687 treats unknown labels
+  from a pool with bounded t-fold intersections, including prime classes
+  of modulus at least the square root of the interval length.
+  ProduitsDePaires687 proves the pair-product label budget, the distinct
+  neighbours and the exact three-edge determinant when the modulus lifts it.
+  python -B base_de_residus_687.py checks rational bases and compares
+  all 1729 assignments of 7,13,19. With all other archived rows fixed,
+  the minimum miss count is one at 5262 and twenty at 5400. Their test
+  sets have eight and 160 sites for exemption budgets zero and nineteen.
+  A 21-site subset of the 624 small-prefix holes at 5262 leaves at least
+  16 of those 21 uncovered under any three rows from 180 candidate primes.
+  The script also exhausts row sharing on the 15 prime-product sites
+  and computes a minimum of 14 labels for 162000<p<=500000.
