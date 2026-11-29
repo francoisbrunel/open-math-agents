@@ -1824,3 +1824,24 @@ Shared prime labels and the one-site extension at 1223
   earlier empty window. The estimates using Mertens and Bertrand at
   logarithmic sieve depth are derived in couverture_par_echelles_687.tex.
   Run python -B fenetres_correlation_687.py for four constructive examples.
+
+  Compile RigiditeSignes687 and Rigidite1583 for the 248 checked joins
+  forcing all orientations of the original protected palette. Replay its
+  construction with python -B reorientation_centre_687.py --rounds 0
+  --rigidity Rigidite1583.lean. Compile Rayon1583_3131, Plein1583_6265
+  and Bornes1583Reorientees687 for the exact catalogue lower bounds.
+  These last certificates use only the archived witnesses during checks.
+  With highspy available, reorientation_centre_687.py also searches
+  alternative prime classes via --prefix 797 521 359 251 --seconds 6
+  --lean. To target a complete interval, pass --fill Rayon1583_3131.lean
+  --prefix 797 521 359 251 --seconds 15 --lean. Timed optimization can
+  return different witnesses.
+
+  For the collective energy estimate compile GramCrible687,
+  CapaciteGram687, MasseLigneCrible687, EnergieArithmetique687,
+  and BandeOrthogonale687. The last theorem supplies an explicit
+  relative error at H >= B^2 for an earlier sieve of known depth.
+  Compile BiaisCollectif687 and DemandeSignee687 for the dual bound
+  on signed demand for arbitrary real site weights and actual prime rows.
+  The sharper estimate with growing depth and its range obstruction are
+  proved in the collective-energy paragraph of couverture_par_echelles_687.tex.

@@ -9782,3 +9782,136 @@ $\sqrt{H/\log H}$ and with all old odd primes through $z$.
 This rules out any constant bound on each individual pair even on
 such a restricted prime scale. An upper bound for the extremal radius
 would still have to control how these errors combine across rows.
+
+\paragraph{Collective signed energy up to the square-root scale.}
+Let $w\ge3$, $B\ge\sqrt H$, let the old odd primes through $w$ exclude
+arbitrary nonzero opposite classes, and let $W(n)$ be the indicator of
+avoiding all these classes. Put $V=\prod_{3\le\ell\le w}(1-2/\ell)$
+(products and sums over $\ell,p,q$ here are over primes). Assume
+\[
+ V\log H\longrightarrow\infty,\qquad B^2=o(HV\log H).
+\]
+For any set $P$ of primes in $(w,B]$, any nonzero residues $a_p$ and
+any real coefficients $v_p$, uniformly in all choices,
+\[
+ \sum_{n\le H,\ n\ge1}W(n)\left(\sum_{p\in P}v_p e_{p,a_p}(n)\right)^2
+ =(1+o(1))\,2HV\sum_{p\in P}v_p^2/p.
+\]
+In particular the full range through $\sqrt H$ is allowed for
+$\log w=o(\sqrt{\log H})$. Individual large correlations in the
+preceding window construction coexist with this collective bound.
+
+Here are details of the uniformity. In any one progression of step
+coprime to the old moduli and length $T+O(1)$, the count is
+$VT+O(\delta VT+E)$ with $\delta=(\log H)^{-3}$ and
+$E=(4w+4)^{K+2}$, $K=\lceil C\log\log H\rceil$ for an absolute
+sufficiently large $C$. To see this, take consecutive odd and even
+Bonferroni orders near $K$. Each prescribed intersection of $i$
+opposite-residue exclusions contributes $2^i$ CRT progressions of
+the expected density with error at most one each. All endpoint errors
+are bounded by $E$. On the independent product measure the gap between
+the two truncations is bounded by $(\sum_{\ell\le w}2/\ell)^i/i!$ at
+the first omitted order (the sum excludes $2$). Mertens gives
+$V\asymp1/(\log(2w))^2$, so $V\log H\to\infty$ implies
+$\log w=o(\sqrt{\log H})$. The displayed factorial bound is
+$O(\delta V)$ by $i!\ge(i/e)^i$, upon increasing $C$.
+In particular $\log E=o(\log H)$.
+
+For short progressions we use the separate upper bound
+\[
+ \ll (T+1)\bigl(V+(1+\log(1+T))^{-3/2}\bigr).
+\]
+For bounded $T$ use the length. Otherwise retain only the primes
+through $u=\min(w,\exp((\log T)^{3/4}))$ and apply the same upper
+Bonferroni argument with $C\log\log T$ terms. Its endpoint cost
+is $\exp(O((\log T)^{3/4}\log\log T))=T^{o(1)}$, its factorial
+error is $O((\log T)^{-3})$ in density, and the retained density
+is $O(V+(\log T)^{-3/2})$. This argument uses only that the progression
+step is invertible at each earlier prime.
+
+Write $G_{pq}=\sum_{n=1}^H W(n)e_{p,a_p}(n)e_{q,a_q}(n)$ and
+$d_p=2HV/p$. The diagonal is $d_p+O(\delta d_p+E)$ by the two single
+classes. For $p\ne q$, the main terms of the four CRT progressions
+cancel, giving $|G_{pq}|\ll\delta VH/(pq)+E$.
+Set $Q_0=H/(BE)$; one may enlarge $E$ by a fixed power of $\log H$
+so $Q_0<B$. Then $\log Q_0\sim\frac12\log H$ since
+$\sqrt H\le B\ll\sqrt{H\log H}$. Summing these errors over $q\le Q_0$
+and dividing by $d_p$ costs
+$O(\delta\log\log H+1/(V\log H))$, by the prime counting upper bound.
+For $q>Q_0$ put $T=H/(pq)$. Terms with $T<1$ contribute
+$O(B/\log H)$ in absolute row sum. For $T\ge1$ apply the short
+progression estimate separately to the four classes. In any block
+$2^m\le T<2^{m+1}$ within $q>Q_0$, one has
+$\sum 1/q\ll1/\log H$ by the same prime counting upper bound.
+Thus the part weighted by $(1+\log(1+T))^{-3/2}$ costs
+$O(H/(p\log H))$ after summing the convergent series. The part
+weighted by $V$ costs $O(VH(1+\log(B/Q_0))/(p\log H))$ by dyadic
+summation over $Q_0<q\le B$. Altogether
+\[
+ \max_{p\in P}\frac{1}{d_p}\sum_{q\in P}|G_{pq}-1_{p=q}d_p|
+ \ll \delta\log\log H+\frac{1+B^2/H}{V\log H}
+      +\frac{1+\log E+\log(B^2/H)}{\log H}+\frac{EB}{VH}=o(1).
+\]
+The symmetric row-sum estimate follows by
+$2|v_pv_q|\le v_p^2+v_q^2$ and gives the asserted energy estimate
+for all coefficients simultaneously.
+
+The scale restriction on $B^2/(HV\log H)$ reflects a real obstruction.
+For $B=H^{1/2+o(1)}$, $w<B/2$, take old residues $\pm1$ and all test
+primes in $(B/2,B]$ with $a_p=3$. The single site $n=3$ survives
+every old odd prime, and each test row has sign $+1$ there.
+With all $v_p=1$, this one site contributes $\gg B^2/(\log H)^2$,
+whereas $\sum_p d_p\asymp HV/\log H$. Their ratio diverges if
+$B^2/(HV\log H)\to\infty$. In particular at $B=\sqrt H$ this
+excludes the uniform near-diagonal law if $V\log H\to0$.
+The argument leaves the transition with bounded nonzero ratio open.
+The later primes up to the official cutoff can extend far beyond
+this collective bound when $H$ is near-linear in that cutoff.
+
+There is a dual bound directly on residual demands. For any real weights
+$b_n$ supported on the earlier survivors define
+$F_p(a)=\sum_{n=1}^H W(n)b_n e_{p,a}(n)$. Under the same hypotheses,
+\[
+ \sum_{p\in P}p\max_{a\ne0\bmod p}|F_p(a)|^2
+ \le (2+o(1))HV\sum_{n=1}^H W(n)b_n^2 .
+\]
+Take the maximizing residue at each prime simultaneously. In the
+upper energy inequality substitute $v_p=F_p(a_p)/d_p$. Cauchy--Schwarz
+with weight $W$ gives the result after dividing by
+$\sum_p F_p(a_p)^2/d_p$ when that sum is positive. Thus the bound
+also applies to sites picked after examining every available orientation.
+If $b_n$ records which one of $\pm n$ is still needed at $n\in S$
+and is zero elsewhere, the excess of aligned over opposed hits supplied
+by the band is at most
+$((2+o(1))HV|S|\sum_{p\in P}1/p)^{1/2}$.
+This controls the possible gain from choosing directions on a given
+residual demand. It does not estimate the unsigned multiplicities there.
+
+The explicit kernel theorem \texttt{BandeOrthogonale687.bound} gives
+relative error at most $8\cdot3^k/(V\log B)$ whenever $B^2\le H$,
+with $k$ the number of old rows. In particular it tends to zero for
+every fixed earlier sieve. \texttt{MasseLigneCrible687.estimate} and
+\texttt{CorrelationCrible687.sifted} supply its diagonal and
+off-diagonal estimates. The short-progression Bonferroni argument
+above gives the sharper growing-depth range on paper.
+
+\paragraph{A rigid sign pattern and an improved complete interval.}
+For the radius-$3057$ certificate at $1583$, the first $1522$ normalized
+pairs force the orientations of all $249$ odd primes up to simultaneous
+reflection. Each of the $248$ joins is justified by a site whose positive
+eligible rows occupy one previously established class of flips and whose
+negative eligible rows occupy another. Covering both signs forces the
+two classes to agree. The kernel replays the complete tree against the
+residues. At $1521$ pairs, flipping just $1223$ still works (direct
+finite replay). At the next uncovered normalized pair $j=1529$ neither
+global orientation covers both sites. This is a sharp obstruction for
+the specified magnitudes only.
+
+Changing magnitudes produces $R(1583)\ge3131$. Releasing a further set
+of rows and filling the center gives $Y(1583)\ge6265$. Both statements
+use independent explicit CRT witnesses and unchanged cutoff $1583$.
+Each preserved row is fixed first. Among the uncovered sites, select
+multi-site residue classes at cost one per prime, then match remaining
+single sites with unused labels. For the protected version all chosen
+classes avoid the central residue. A verified witness is sufficient
+regardless of the optimizer's stopping condition.
