@@ -9915,3 +9915,109 @@ multi-site residue classes at cost one per prime, then match remaining
 single sites with unused labels. For the protected version all chosen
 classes avoid the central residue. A verified witness is sufficient
 regardless of the optimizer's stopping condition.
+
+\paragraph{Pair collisions and the capacity of terminal primes.}
+Let $T\subset[0,H]$, let $P$ be a finite set of primes with $pq>H$ for
+distinct $p,q\in P$, and give $n\in T$ a weight $0\le w_n\le b$.
+Write $E$ for the ordered pairs of distinct elements of $T$ whose
+difference has a prime factor in $P$. For any simultaneous choice of
+one residue row $R_p$ per prime, put $s_p=\sum_{n\in R_p} w_n$. Then
+\[
+   \sum_{p\in P}(s_p-b)_+^2 \le \sum_{(m,n)\in E} w_m w_n .
+\]
+Indeed $s_p^2-\sum_{n\in R_p}w_n^2\ge s_p(s_p-b)$, and each
+ordered pair contributes to at most one selected row by divisibility.
+The kernel proof is \texttt{EnergiePairesTardives687.trimmed}.
+In particular, covering $T$ requires
+$(\sum_{n\in T}w_n-|P|b)_+^2\le |P|\sum_E w_m w_n$
+by Cauchy--Schwarz. All residues may depend on the complete stock $T$.
+
+\paragraph{Exact planar representation of a short terminal band.}
+Take $0<X$, $0\le D$, $T\subset[0,H]$, with integer parameters.
+Set $K=1+\lfloor H/X\rfloor$ and suppose $KD<X$.
+For a common translation $0\le t<X$ write
+$n+t=uX+v$ with $0\le u\le K$ and $0\le v<X$. Averaging over $t$
+puts at most $\lfloor |T|KD/X\rfloor$ sites in $v<KD$, since each
+site spends exactly $KD$ of the $X$ translations in that strip.
+On all other sites and for \emph{every} integer $0\le d\le D$,
+$0\le v-ud<X+d$ and $n+t\equiv v-ud\bmod(X+d)$. Thus choosing
+one residue for each prime $X+d$ is exactly choosing one integer line
+$v=du+c_d$ of each corresponding slope on the retained sites.
+Lines missing the sites may always be represented by empty residue
+classes if the original row was empty on those sites. When comparing
+an unrestricted choice of empty geometric lines to residue classes,
+one may instead use any residue, which can only increase coverage.
+The two maxima of covered weight on the retained sites are equal.
+For unit weights the maximum for the full stock differs by at most
+$\lfloor |T|KD/X\rfloor$ from the retained planar optimum.
+If $|T|KD<X$ every site is retained. The same translation is used for
+all primes, and no assumption about how $T$ arose is needed.
+
+Choose $X$ strictly below the smallest terminal prime so that all
+slopes are positive. On any retained subset where increasing $u$
+never increases $v$, each chosen residue then covers at most one
+point. Indeed, a shared intercept forces $v'-v=d(u'-u)$, which is
+strictly positive for $u'>u$. At equal $u$, it forces $v'=v$.
+Consequently a staircase longer than the number of terminal primes
+certifies failure of all completions of that prefix. For example,
+on a retained Cartesian product $A\times B$, the points on the
+left edge together with those on the bottom edge require at least
+$|A|+|B|-1$ rows when both factors are nonempty. A remaining task
+for an upper bound on $Y$ is to force an obstruction for every
+early choice at the same trial height.
+
+\paragraph{Fractional and integral completion of a prescribed stock.}
+For each fixed $g\ge1$ there are arbitrarily large cutoffs at which
+some fixed choices of the early residues leave a stock of $6g$ sites.
+Fractional choices of the final $3g$ consecutive primes give coverage
+one at every site. The maximum number covered by integral choices is
+exactly $5g$. Here fractional means a distribution on residues for
+each prime, with the marginal masses summed across primes at each site.
+
+To construct the stock, Maynard's bounded-cluster theorem gives
+infinitely many runs of $3g$ consecutive primes in $[X,X+D_g]$
+with fixed $D_g$ and first prime $X$. See J.~Maynard,
+\emph{Small gaps between primes}, Annals of Mathematics 181 (2015),
+383--413, DOI 10.4007/annals.2015.181.1.7.
+In each successive triple $p<q<r$, put $h=\gcd(r-q,q-p)$ and take
+two translated copies of the set
+\[
+  \{0,\ 6(r-q)p/h,\ 6(r-p)q/h\}.
+\]
+The three edge differences are the displayed positive sites and
+$6(q-p)r/h$. For $X>\max(6,D_g)$, each difference is divisible by
+exactly its indicated prime among the terminal labels. To separate
+different copies, put $W=\prod_{\ell\le6g,\ \ell\ {\rm prime}}\ell$.
+For each triangle choose a translation $0\le t_0<W$ so that the three
+sites avoid zero at every $\ell\mid W$. At 2 and 3 the sites agree,
+and at each larger prime at most three classes are forbidden. For
+each copy, translations $t_0+jW$, $0\le j\le54g^2$, then give one
+which creates no inter-copy congruence at any terminal prime:
+there are fewer than $3(6g)(3g)$ forbidden comparisons and each
+excludes at most one $j$ when $X>54g^2+1$. All $6g$ sites are then
+distinct. They are jointly admissible since primes above $6g$ have
+more residues than sites. All sites lie in $[1,C_gX]$ for a constant
+$C_g$ independent of $X$.
+
+Give each of the two designated edge residues at each prime mass
+$1/2$. Every site lies on two such edges. For integral choices,
+every nonempty row meets only one triangle and covers at most two
+sites. Spending $j$ rows on a triangle covers at most
+$\min(3,2j)\le1+j$ sites, giving a total at most $2g+3g$.
+This is attained by taking the $p,q$ edges in the first copy and
+the $r$ edge in the second for each triple.
+
+Finally put $x_0=\lfloor X/2\rfloor$ and take an integer
+$H\ge C_gX$ with $H=O_g(x_0)$. Since $Y(x_0)/x_0\to\infty$, the
+full-cover hypothesis of the earlier prescribed-pattern theorem at
+$H+\lceil\sqrt{x_0}\rceil$ holds eventually. Its sparsity condition
+holds for fixed $6g$. With $\delta=1/2$ it realizes exactly these
+sites as survivors through $(1+\delta)x_0<X$. Each further prime
+below $X$ can be assigned a residue avoiding the sites by admissibility.
+There are no other primes between the terminal labels. The resulting
+integral optimum on $[1,H]$ with this prefix fixed is exactly $H-g$.
+Allowing the early residues to change restores a different optimization
+problem. In particular this deficit gives no upper bound on $Y$.
+The prescribed-pattern and prime-cluster steps here use the paper
+arguments. The finite row bound, admissibility criterion, and transfer
+from an exact stock to a deficit on the interval have separate Lean proofs.

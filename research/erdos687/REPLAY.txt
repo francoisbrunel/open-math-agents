@@ -1845,3 +1845,16 @@ Shared prime labels and the one-site extension at 1223
   on signed demand for arbitrary real site weights and actual prime rows.
   The sharper estimate with growing depth and its range obstruction are
   proved in the collective-energy paragraph of couverture_par_echelles_687.tex.
+
+  Compile GrillesBande687, EnergiePairesTardives687, ComposantesTardives687,
+  StockTriangles687 and Triangles1549_1579. Recreate the last module with
+  python -B triangles_tardifs_687.py --lean. It checks the twelve marked
+  sites, the six consecutive primes, admissibility at all primes, both
+  fractional half-rows per prime, the universal integral upper bound ten
+  and a specific integral choice attaining ten. Realization as the exact
+  survivor stock along unbounded cutoffs uses the paper argument.
+  DroitesTerminales687, TranslationDroites687 and EscalierTerminal687
+  respectively check the planar row identity, common-strip averaging
+  and the obstruction from a decreasing staircase.
+  Plein1583_6271 replays the improved bound at cutoff 1583. The residue
+  at 1447 becomes 478 and the other residues of Plein1583_6265 are retained.
