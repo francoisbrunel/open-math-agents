@@ -1722,3 +1722,27 @@ Shared prime labels and the one-site extension at 1223
   exchange inequality and iterative forcing test. Run
   python -B fermeture_proprietaires_687.py for 440 small exhaustive
   comparisons, the 5261-site seed and its exact five batch multipliers.
+
+  The third-hit correction, the sharp weighted parity example, the
+  fractional divisor obstruction at H=floor(x^sqrt(2)), its locally
+  realizable windows, and the obstruction to independent gluing are
+  in the final sections of couverture_par_echelles_687.tex.
+  TroisiemeDiviseur687 and ParitePointsPrives687 verify the finite
+  ordered count and squarefree parity classification. Compile
+  MargesGraduees687 after LoiSansTrou687 and MasquesTronques687 after
+  MargesPaires687. They verify the conditional moment lift with its
+  pair cap and the bounded-size positive truncation. SeuilMargesGraduees687
+  verifies the strict margin at sqrt(2). ContraintesDiviseurs687
+  checks interval rounding and the finite 7/10 masking counterexample.
+  CouplageFenetres687 checks exact matching between rational samples.
+  MotifsDiviseurs687 verifies that divisor inclusion moments determine
+  all exact patterns on that divisor.
+  The paper extends the same local law to arbitrary short arithmetic
+  progressions, uniformly over their step, by conditioning on the
+  primes dividing that step. DeuxPositions687 gives the exact
+  two-site residue criterion for an individual prime at least three.
+  RecollementMasques687 (after ReserveComprimee687) gives a sufficient
+  disagreement budget concluding a lower bound for the actual catalogue Y.
+  Run python -B modele_marges_graduees_687.py for the independent
+  exact finite replays. The asymptotic construction and the gluing
+  probability estimates are given on paper.

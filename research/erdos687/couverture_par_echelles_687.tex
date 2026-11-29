@@ -8589,3 +8589,400 @@ union bound for independent events. These thresholds concern this
 specific full profile. The private-point inequality and the rigidity
 theorem above apply without prescribing a profile. Neither statement
 determines the extremal order of $Y(x)$.
+
+\paragraph{A strictly positive third-hit correction and a sharp parity comparison.}
+At each site surviving the cutoff $a$, order its tail hits. The exact
+remainder in $2Z+B\ge 2|U|-\sum h_p$ is the number of hits after
+the first two, summed over the sites. This is checked in
+\texttt{TroisiemeDiviseur687}. There is a positive, nonalternating
+way to count it. Charge a triple $p<q<r$ whenever all three hit and
+every prime through $q$ other than $p,q$ misses. The first two owners
+at that site are then exactly $p,q$; each later $r$ is counted once.
+This identity holds without taking absolute values at a fourfold hit.
+
+For example at $a=H^{1/6}$ in the private-point argument, restrict
+$\log p/\log H,\log q/\log H,\log r/\log H$ to the successive
+intervals with endpoints $1/6,7/40,11/60,9/40$. The CRT progression
+has length $H/(pqr)+O(1)$. Sieve its index by primes through $q$,
+omitting $p,q$. Its lower sieve parameter
+$v=(1-\log(pqr)/\log H)/(\log q/\log H)$ belongs to $[9/4,3]$.
+Taking level $(H/(pqr))/(\log H)^4$ costs $o(H/\log H)$ after
+summing, since the three reciprocal prime sums are bounded.
+The local product is $(1+o(1))V(q)$ uniformly. Since
+$e^{-\gamma}f(v)=2\log(v-1)/v>2/15$, and $\log H/\log q>5$,
+the correction in units $H/\log H$ is at least
+\[
+ \tfrac23\log(21/20)\log(22/21)\log(27/22)+o(1).
+\]
+
+There is also a sharp limit on certain one-site arguments. Take
+$H=\lfloor x^\theta\rfloor$, $1<\theta<2$, $a=H^{1/s}$,
+$s>2$, and the zero residue rows. On $2\le n\le H$ use the two
+nonnegative weights $1\pm\lambda(n)$, where $\lambda$ is Liouville's
+function. This is the classical parity example; for its quantitative
+input see \href{https://ford126.web.illinois.edu/sieve2023.pdf}{K. Ford,
+Sieve methods}. For each fixed $A$ both weights satisfy
+\[
+ \sum_{d\le D}\ \max_{I\subseteq[1,H]\ {\rm interval}}
+ \left|\sum_{n\in I,\ d\mid n}w(n)-|I|/d\right|
+       \ll_A H/(\log H)^A,\qquad D=H\exp(-(\log\log H)^3).
+\]
+Indeed complete multiplicativity reduces each signed error to two
+partial sums of $\lambda$ up to $H/d$. Their maximum is
+$O((H/d)\exp(-c\sqrt{\log(H/d)}))$ by the classical prime number
+theorem error term. Summing, including $O(1)$ rounding per divisor
+and the omitted unit, proves the assertion. The even model has no
+uncovered atom; every composite up to $H<x^2$ has a prime factor
+below $x$. The odd model has uncovered mass $2(\pi(H)-\pi(x))$.
+
+In the even model the mass of private points with owner above $a$
+has coefficient $2\max(0,\log((s-1)(\theta-1)))$ in units
+$H/\log H$, up to $o(1)$ in the coefficient. A squarefree private
+point must be $pq$ with $a<p\le H/x$, $q>x$ prime, since two
+factors above $x$ already exceed $H$. Nonsquarefree survivors cost
+$O(H\sum_{p>a}p^{-2})=o(H/\log H)$. Summing $\pi(H/p)-\pi(x)$
+over eligible $p$ and partial summation give the formula.
+\texttt{ParitePointsPrives687.split} verifies the finite squarefree
+classification. In particular for $2<s\le4$ the preceding positive
+coefficient is sharp among weighted arguments using those averaged
+divisor bounds. These weights do not give congruences covering every
+integer of the original interval.
+
+\paragraph{An exact fractional obstruction at the exponent $\sqrt2$.}
+For $H=\lfloor x^{\sqrt2}\rfloor$ and all sufficiently large $x$,
+there exists a rational probability law on \emph{nonempty} subsets
+of the primes through $x$ with the following property. Write $M_d$
+for the probability that all prime factors of a squarefree divisor
+$d$ of the primorial occur. With $D=H\log H$,
+\[
+       M_d=1/d\quad(d\le D),\qquad M_d\le1/H\quad(d>D).
+\]
+Thus for \emph{every} interval length $0\le h\le H$ simultaneously,
+$\lfloor h/d\rfloor\le hM_d\le\lceil h/d\rceil$ for all $d$.
+Placing the same law at every site yields zero hole mass at each
+site. This rules out proving a hole at this exponent by the linear
+relaxation consisting of nonnegative one-site mask masses and every
+subinterval divisor rounding inequality, even with all orders of
+intersection. It is a fractional feasibility statement. It supplies
+no global assignment of the residues to actual consecutive sites.
+
+Here are the details. Put $\omega=1/\sqrt2$, choose a fixed
+$0<\alpha<(1-\omega)/3$, and set
+$S=(D^\alpha,\sqrt D]$, $L=(\sqrt D,x]$ (prime intervals).
+Use $u_p=1/p$ and denote the independent product law on any
+subfamily by $P_0$. All harmonic sums on $S\cup L$ are bounded by
+constants depending only on $\alpha$. Use Mertens' product formula
+uniformly on endpoints with logarithms comparable to $\log D$.
+Primes through $D^\alpha$ will be adjoined independently at the end.
+
+We use three elementary finite constructions.
+\begin{enumerate}
+\item On a block with $\sum u_p\le1$, a law supported on masks of
+size at most two can match all singleton and pair probabilities.
+Give $\{p,q\}$ mass $u_pu_q$, give $\{p\}$ mass
+$u_p(1-\sum_{q\ne p}u_q)$, and put the remaining mass at the
+empty set. Its empty mass is $1-\sum u_p+\sum_{p<q}u_pu_q$.
+To realize just the singles with empty mass at least $1-\delta$,
+use empty mass $1-\delta$ and an active component of mass $\delta$.
+Partition the block into a bounded number of groups of reciprocal
+sum at most $\delta$; in each active group independently choose at
+most one prime with probabilities $u_p/\delta$. Such a partition
+has bounded size since $\max u_p=o(1)$ and the total sum is bounded.
+This law has density bounded by a constant relative to $P_0$:
+its masks have bounded cardinality, each nonempty atom has mass
+$O(\prod_{p\in A}u_p)$, and the product empty probability is
+bounded below. The constant may depend on the fixed $\delta$.
+\item There is also a pairwise independent law with empty mass
+at most $1-(1-1/K)\sum u_p$ when $\sum u_p\le0.5$ and $K$ is a
+fixed large integer. Form a burst of mass $K^{-2}$ whose targets
+are $Ku_p$, using independent groups each with target sum at most
+one and the pair law just described. Add singleton masses
+$(1-1/K)u_p$ and put the balance at the empty set. The resulting
+marginals are exactly $u_p,u_pu_q$. The unallocated balance is
+nonnegative and the burst has bounded support size, hence the law
+again has density bounded relative to $P_0$, uniformly in $x$.
+\item If conditional marginals $r_i<1$ have sum at least one,
+couple them with no empty atom and joint probabilities for every
+set of size at least two at most $\prod r_i$. The product law
+with its empty atom deleted has total below one and the correct
+singletons. The measure supported on singleton masks of masses
+$r_i$ has total at least one. Mix them to total one. This is
+\texttt{MargesGraduees687.first\_only}.
+\end{enumerate}
+
+Let $B=(D^{1/3},\sqrt D]$. Choose the law $\mu$ on $S$ as the
+product outside $B$ of independent coordinates with construction
+2 on $B$, then mix in a small fixed fraction $\eta$ of $P_0$ on
+all of $S$. This matches all moments indexed by products up to
+$D$, since such tests contain at most two primes of $B$.
+Its density is bounded above and below relative to $P_0$.
+Writing $\ell=\log(3/2)$, its empty mass, divided by $P_0(\varnothing)$
+on $S$, is at most
+\[
+       c_-+O(1/K+\eta)+o(1),\qquad c_-=\tfrac32(1-\ell).
+\]
+
+For each $p\in L$ construct an auxiliary law $\nu_p$ on $S$.
+Writing $t_p=\log p/\log D$, use construction 1 with enlarged
+empty mass on $Q_1=((D/p)^{1/2},\sqrt D]$, use the two-moment
+law on $Q_2=((D/p)^{1/3},(D/p)^{1/2}]$, and keep all other
+coordinates independent. Take these three parts independently.
+For a tested product at most $D/p$ there can be at most one
+$Q_1$ prime and at most two $Q_2$ primes. All required mixed
+moments therefore factor exactly. All $\nu_p$ have uniformly
+bounded density relative to $P_0$, and
+\[
+ \frac{\nu_p(\varnothing)}{P_0(\varnothing)}
+ \ge\frac{(1-\delta)c_++o(1)}{1-t_p},\qquad
+        c_+=\tfrac32(1-\ell+\ell^2/2).
+\]
+The errors are uniform: $\prod_{Q_1}(1-u_q)\sim1-t_p$,
+$\sum_{Q_2}u_q=\ell+o(1)$, and $\sum_{Q_2}u_q^2=o(1)$.
+Consequently the budget for covering the small empty mask is
+sufficient, since
+\[
+ \sum_{p\in L}\frac{1}{p(1-t_p)}
+       \longrightarrow\int_{1/2}^{\omega}\frac{dt}{t(1-t)}
+       =\log(1+\sqrt2),\qquad
+       c_+\log(1+\sqrt2)-c_->1/1000 .
+\]
+Choose $K$ large and $\delta,\eta>0$ small and rational, then $x$
+large. The strict numerical margin is the one tested in
+\texttt{SeuilMargesGraduees687}.
+
+Upon observing the small mask $A$, prescribe the large prime $p$
+conditional probability $r_p(A)=u_p\nu_p(A)/\mu(A)$. These are
+uniformly at most $C/p<1$. Their sum on the empty mask is at least
+one by the budget. Use construction 3 there and conditionally
+independent events on other masks. The resulting law is nonempty;
+its moments with one large prime and a further test $T\subseteq S$
+are $u_p\nu_p(T\subseteq A)$. With zero large primes the marginal
+is $\mu$. No tested product through $D$ contains two large primes.
+\texttt{MargesGraduees687.lift} checks this finite change of measure
+and the higher-order conditional cap. Joining all smaller primes
+independently preserves the assertions.
+
+For the remaining divisors with zero or one large prime the bounded
+density gives $M_d\le C'/d$. With at least two large primes $p,q$,
+the conditional pair cap gives $M_d\le C^2/(pq)< C^2/D$.
+Since $D/H\to\infty$, both bounds are at most $1/H$ for $d>D$.
+This use of slack in the level enforces \emph{all} the high-order
+CRT caps as well as the exact moments. All constructions may use
+rational probabilities; only the argument for existence as $x$
+increases uses real estimates. The same proof works whenever
+$1<\theta<2$ and $c_+\log(1/(\theta-1))>c_-$.
+
+There is a stronger one-site interpretation using every residue, not
+only the nominated residue. Given a mask, give coordinate $p$ the
+value zero when $p$ is present, and otherwise choose an independent
+uniform nonzero residue modulo $p$. By CRT these coordinates define
+a random residue $\xi$ modulo the primorial, always a nonunit.
+For every squarefree primorial divisor $d\le D$ the marginal of
+$\xi\bmod d$ is \emph{exactly uniform}: all subproducts of $d$
+are tested, so inclusion-exclusion gives independent hit bits on
+its prime factors. The independent nonzero decorations complete
+the uniform distribution on all $d$ residue vectors.
+Also for every $d>D$ and every residue $b$ modulo $d$ one has
+$\Pr(\xi\equiv b\bmod d)\le1/H$. For zero large primes this is
+bounded by $C/d$ by domination of $\mu$ by the product on $S$.
+For one large prime $p$ required to be zero, the corresponding
+small law is $u_p\nu_p$; if its value is a specified nonzero
+residue, the restricted small law is bounded by $\mu/(p-1)$.
+Both give $O(1/d)$, including the independent small decorations.
+For two or more large primes consider two of them $p,q$.
+If both specified residues are zero, use the preceding pair cap.
+If just one is zero use at most $1/(p(q-1))$ with indices ordered
+appropriately; if neither is zero use at most $1/((p-1)(q-1))$.
+Each is $O(1/D)$. Thus even rounding bounds for \emph{all} CRT
+classes on every subinterval length are compatible with this
+stationary one-site fractional model. In particular a sum of tests,
+each depending on the residue modulo a divisor at most $D$, has
+the same mean under this nonunit law and full uniform measure.
+A real sum of such tests that is nonpositive at every nonunit cannot
+have positive uniform mean. The subsequent local realizability result
+concerns the hit-mask marginals.
+The finite inclusion--exclusion step recovering exact patterns of
+hits and misses is verified in \texttt{MotifsDiviseurs687.determined}.
+
+A small integer example separates the whole-interval tests from
+the original question. At $x=7,H=10$ assign to $n$ its divisors
+from $2,3,5,7$ and additionally assign $7$ to $n=1$. All ten
+masks are nonempty and every squarefree divisor count lies between
+its floor and ceiling. The two sites labelled $7$ here are $1$
+and $7$ and cannot share a residue modulo $7$. Exhausting the
+actual residue choices shows no true cover of length ten.
+Indeed, the row modulo two leaves five terms in an arithmetic
+progression of step two. The rows modulo three, five and seven
+can cover at most two, one and one of those terms, respectively.
+\texttt{ContraintesDiviseurs687} verifies both statements and the
+general rounding lemma for the stationary fractional law. The
+integer example asserts only whole-interval counts.
+
+In fact the stationary obstruction can be made locally consistent with
+\emph{genuine residue assignments}. For each fixed
+$0<\alpha<(1-1/\sqrt2)/3$ there is a constant $c_\alpha>0$ such that
+the same one-site law can be realized at all the positions of any
+one window of length $\lfloor c_\alpha D^\alpha\rfloor$, with no
+holes and with one actual residue per prime in that window. This
+asserts local realizability with the stated marginals. Each window
+may use a different joint law.
+
+First ensure a fixed bound $K_*$ on the number of primes in a mask
+above $D^\alpha$. The following replacement for a product law keeps
+the exact tested moments. On a block with $\sum u_i\le1/4$ choose
+a fixed integer $m$. Assign mass zero above size $m$, then in decreasing
+cardinality assign to $A$ of size at most $m$ the mass
+$u_A-\sum_{B\supsetneq A} w(B)$, where $u_A=\prod_{i\in A}u_i$.
+The resulting inclusion moments are exactly $u_T$ through order $m$
+and zero beyond. By descending induction all masses on $|A|\le m$
+lie between $(1-\sum u_i)u_A$ and $u_A$: each strict superset counted
+in the subtracted mass contains an extra $i$, and the total in that
+immediate upper family is at most $u_Au_i$. For $\varnothing$ this
+construction gives the inclusion-exclusion polynomial through degree
+$m$, differing from the product by at most
+$\sum_{j>m}(1/4)^j/j!$. Use independent blocks; the required number
+of blocks is bounded since the whole harmonic sum is bounded.
+
+In the preceding construction replace ordinary product coordinates
+on $S$ by these laws with a fixed order $m>1/\alpha$ as large as
+needed to preserve the strict empty budget. The first- and two-moment
+concentrations on $Q_1,Q_2,B$ already have a bounded number of hits.
+Thus the auxiliary laws $\nu_p$ have support size bounded by some
+common $M$. In the smoothing component of $\mu$ use the block laws
+with order at least $\max(M,m)$. On every mask that can occur under
+any $\nu_p$ this smoothing component bounds its mass below by a
+fixed positive constant times $u_A$; all these laws bound individual
+atom masses above by a fixed constant times $u_A$. In particular
+the conditional $r_p(A)$ are still $O(1/p)$; masks with zero $\mu$
+have zero $\nu_p$ for all $p$ and may be dropped. The increase or
+decrease of product empty probabilities tends uniformly to zero as
+$m\to\infty$, before taking $x\to\infty$. Uniform bounds on
+inclusion moments above the tested level follow by comparison with
+the product law, whose empty probability on $S$ is bounded below.
+
+Conditionally on $A$, split the large primes into a bounded number
+of blocks of total $r_p(A)$ at most $1/4$ each. Use the order-two
+block laws there; this preserves all singleton and pair probabilities,
+which suffices for every tested moment and the pair cap. For the
+empty $A$ replace the product in construction 3 by this block law:
+its empty atom is positive and deleting the atom leaves the singleton
+and pair moments unchanged. Its mixture with singletons still has
+pair moments at most $r_pr_q$. The bounded support assertion follows
+also on $L$. The auxiliary numerical script
+\texttt{modele\_marges\_graduees\_687.py} checks every inclusion
+moment for six truncation orders and verifies a rational two-band
+coupling with 511 candidate atoms.
+
+For local realizability, suppose $j$ masks of this bounded single-site
+law have already been coupled disjointly, with each marginal correct.
+For any previous history, an independently proposed new mask conflicts
+with probability at most $jK_*D^{-\alpha}$. Conversely, for any fixed
+new mask the history conflicts with probability at most the same
+bound by the union bound and the already correct single marginals.
+As long as this number is at most $1/2$, an exact conflict-free
+coupling exists by Hall's theorem. Indeed replicate the rational
+atoms on two finite index sets of the same size $N$. Every row
+and column of the compatibility graph has degree at least $N/2$;
+a nonempty set of at most $N/2$ rows has enough neighbours already
+from one row, and a larger set meets every column. Use a uniform
+matched pair as the next joint law. Iteration proves the assertion
+with $c_\alpha$ small. The labels above $D^\alpha$ are distinct
+between different sites; since the window is shorter than these
+moduli, each used label determines a residue hitting only its own
+site. An unused prime in this range can choose a residue missing
+the entire window. Finally choose the primes through $D^\alpha$
+by independent uniform residues shared throughout the window,
+independently of the large masks. Every position then has the
+prescribed complete marginal. The finite matching step is
+\texttt{CouplageFenetres687.couple}.
+
+There is also an exact compatibility statement for two sites at
+\emph{any} separation $1\le h\le H$. Let $F$ consist of the primes
+above $D^\alpha$ dividing $h$. Their product divides $h\le D$,
+and $|F|\le 1/\alpha$. Thus the common hit pattern on $F$ has
+the independent Bernoulli law. Draw it once for the two sites.
+For any outcome $J\subseteq F$ its probability is at least
+$(1-o(1))/\prod_{p\in J}p$, uniformly. For any $q>D^\alpha$
+outside $F$, the conditional probability of a $q$-hit is $O_\alpha(1/q)$.
+Indeed the unconditional moment on $J\cup\{q\}$ is at most
+$C_\alpha/\bigl(q\prod_{p\in J}p\bigr)$: the law on $S$ has
+bounded density relative to independent coordinates, and on $L$
+each conditional block law has all inclusion moments at most the
+product of its parameters (exact through degree two in each block,
+zero above). Deleting the empty atom and mixing with singleton
+masses preserves this upper bound for orders at least two; singleton
+parameters are retained. There are at most $1+1/\alpha$ factors.
+
+Conditionally on $J$, couple the two remaining masks disjointly.
+For each fixed mask its independent partner conflicts with probability
+at most $K_* C_\alpha D^{-\alpha}<1/2$ in either direction, so
+the same finite Hall lemma applies. A prime in $F$ hits both sites
+or neither; one outside $F$ hits at most one. These are precisely
+realizable hit patterns for two sites at difference $h$ for each
+prime above $D^\alpha$ (at least three for large $x$). Restore
+the small primes by independent common residues as before. Both
+site marginals are the original law and both sites are covered.
+This excludes a gluing obstruction visible just by checking existence
+of a two-site coupling at each possible displacement separately.
+This argument does not establish that the chosen pair laws extend
+to a common law on triples. The single-prime arithmetic criterion
+for two positions is formalized in \texttt{DeuxPositions687.realizable}.
+
+More generally let $n_j=n_0+jh$ ($0\le j<k$) lie in the target
+interval, with $h\ge1$ and $k\le c'_\alpha D^\alpha$. Keep the
+same common pattern on $F$ and conditional laws just used for the
+two sites. Uniformly in that pattern, a proposed mask conflicts
+with the union of $j$ earlier masks outside $F$ with probability
+at most $jK_*C_\alpha D^{-\alpha}$. The reverse bound for a fixed
+new mask follows from the same conditional single-site marginals
+at every earlier site. Taking $c'_\alpha$ sufficiently small,
+Hall iteration couples all $k$ masks disjointly outside $F$.
+For $p>D^\alpha$ outside $F$, multiplication by $h$ is invertible
+modulo $p$ and the $k<p$ positions have distinct residues. A single
+hit or no hit can therefore be realized exactly on the progression.
+Primes in $F$ have one common position residue, and smaller primes
+are restored with independent common row choices. This proves that
+the same one-site law is realizable on \emph{every short arithmetic
+progression, with arbitrary step}, with the joint law allowed to
+depend on the progression. A contradiction to this relaxation must
+use information beyond realizability of these progressions separately.
+
+Independent gluing of these locally realizable windows fails
+quantitatively. Partition $[1,H]$ into windows of length at most
+$c_\alpha D^\alpha$ and draw their large-prime masks independently
+between windows, using the above joint law in each window. For each
+fixed $p>D^\alpha$ and residue $r$, the candidate sites congruent
+to $r$ are in distinct windows since the window length is below $p$.
+Hence the number $X_{p,r}$ of nominated hits there is binomial with
+parameters at most $H/p+1$ and $1/p$. Its moment
+$\mathbb E2^{X_{p,r}}\le\exp((H/p+1)/p)$. Markov's inequality and
+a union over at most $x^2$ pairs show that, with probability
+$1-O_A(H^{-A})$, \emph{all} rows satisfy
+$X_{p,r}\ll_A H/p^2+\log H$. Thus even after seeing all windows,
+any one global residue per large prime can respect nominations at
+at most
+\[
+ \sum_{D^\alpha<p\le x}\max_r X_{p,r}
+ \ll_{A,\alpha} H/(D^\alpha\log D)+x=o(H/\log H)
+\]
+distinct sites. The lower dimension-one sieve through $D^\alpha$
+leaves $\gg_\alpha H/\log H$ sites for every choice of the smaller
+rows. Therefore these independently sampled genuine local covers
+cannot be glued into a global cover using their nominated large-prime
+hits, even with freely reoptimized smaller rows. This is a restriction
+on that gluing procedure, not an upper bound on $Y$.
+
+Conversely there is a checkable sufficient condition for global
+gluing. Let $W_p$ be the nominated sites of each used prime $p$,
+covering the target as a union, and reserve $e$ further primes.
+Count ordered pairs $(u,v)\in W_p^2$ with $u\not\equiv v\bmod p$
+as $C_p$. If $\sum_{p:|W_p|>0}C_p/|W_p|<e+1$, a genuine covering
+assignment exists. At $p$, use the residue of a site in $W_p$
+minimizing the number of its incompatible nominations; it loses
+at most the displayed average. The uncovered sites number at most
+$e$ and can each use a fresh prime. This works also for overlapping
+nominations. In particular it suffices to produce a jointly coupled
+random sample whose \emph{expected} sum is strictly below $e+1$.
+\texttt{RecollementMasques687.catalogue} concludes $H\le Y(x)$
+for the deterministic sample. Constructing such a global coupling
+at a matching asymptotic scale remains open.
