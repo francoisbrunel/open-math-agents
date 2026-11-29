@@ -5767,3 +5767,248 @@ rounding loss at $K_w\le\sqrt T$ is at most $T^{-1/2}$, and the
 remaining probability is $O(1/\log T)$ by the bounded log moment.
 Here $R\le H/s\le RZ\le w$. Integrating $P_w H/s$ proves the
 formula; the assumed band ratio makes the additive error negligible.
+
+
+\paragraph{Forced sharing under simultaneous changes at a true maximum.}
+Fix a cover of $[1,H]$ with $H=Y(x)$, let $O(n)$ be its set of covering
+primes and let $h=H+1$. Both $0$ and $h$ escape: otherwise the original
+interval, with a translation if needed, extends by one. For any set $Q$
+of released primes put $L_Q=\{1\le n\le h:O(n)\subseteq Q\}$.
+Take any subset $R\subseteq Q$ and give its primes arbitrary replacement
+classes. The number of points of $L_Q$ missed by these replacements is at
+least $|Q\setminus R|+1$, since otherwise the remaining primes finish
+the interval. In particular every prime has a private point: deleting
+a redundant row would let it cover $h$ instead.
+
+The same inequality also handles primes with many private points.
+Write $k_p$ for the number private to $p$ and $D(Q)$ for the sites
+with at least two owners all in $Q$. For any replacement classes on
+$R\subseteq Q$ let $U$ be the union of the exposed sites they hit.
+Then
+\[
+    |U|-|R|\ \le\ \sum_{p\in Q}(k_p-1)+|D(Q)|.
+\]
+Indeed $|L_Q|=1+\sum_{p\in Q}k_p+|D(Q)|$, and subtracting $|U|$
+leaves more than $|Q|-|R|$ sites. Only the size of the union occurs;
+overlaps of replacement classes are automatically subtracted.
+
+Suppose every $p\in Q$ has exactly one private point $u_p$ and put
+$D(Q)=\{n\le H:1\le n,\ O(n)\subseteq Q,\ |O(n)|\ge2\}$. Then
+$|L_Q|=1+|Q|+|D(Q)|$. If $t$ disjoint pairs in $L_Q$ can be given
+distinct labels $p\in Q$, each dividing the difference of its assigned
+pair, necessarily $t\le |D(Q)|$. Indeed the pairs together save $t$
+primes, and all other vertices could be covered by distinct unused
+primes if $t>|D(Q)|$. This holds for every $Q$ simultaneously, and for
+the left endpoint after reflection. The corresponding statements about
+the catalogue's actual $Y$ are in \texttt{EchangesMaximaux687}.
+
+Here is a quantitative consequence without a matching hypothesis.
+Let $P_1$ be the primes with unique private points. Count all triples
+$(i,\{j,k\})$ of different labels in $P_1$ such that $u_j\equiv u_k\bmod i$.
+Write $E$ for their number, $D_3$ for the number of interior sites with
+exactly three owners all in $P_1$, $b_i(j)$ for the number of private
+points of $P_1$ congruent to $u_j\bmod i$, and $d(v)$ for the number of
+primes in $P_1$ dividing $v>0$. Then
+\[
+ E\le 3D_3+
+ \sum_{\substack{1\le n\le H\\ O(n)=\{i,j\}\subseteq P_1,\ i\ne j}}
+ \big(b_i(j)-1+b_j(i)-1+d(|u_i-u_j|)\big),
+\]
+where each unordered owner pair at each site contributes once.
+Release precisely the three labels of a collision. A shared witness
+must have either two or three owners, all among those labels.
+Each exact triple supports at most three choices of the divisibility
+label. For a given exact double $\{i,j\}$, the divisibility label is
+$i$, $j$, or a divisor of $|u_i-u_j|$; this gives the three displayed
+counts. A collision with the endpoint instead has just two labels
+and requires an exact double of those labels. The triple contribution
+is real for general configurations: for primes through 13 and classes
+$-1583\bmod p$ on $[1,7]$, the private points of $2,3,5$ are $5,4,2$.
+Their owners give two pair collisions, with common shared witness 7
+owned by exactly $\{2,3,5\}$ and no exact double among these labels.
+This length-seven cover is not a maximizer. In the 5261 certificate
+the four singleton primes have no such pair or endpoint collision.
+This test alone supplies no asymptotic count of singleton primes.
+
+\paragraph{Splicing independently chosen witnesses by translation.}
+Fix choices $f_n,g_n\in O(n)$ independently for each $1\le n\le H$.
+Put a directed edge $f_n\to g_{n-1}$ for $2\le n\le H$. If $f_1$
+is not reachable from $g_H$ (paths of zero edges included), shift exactly
+the reachable primes by $+1$. The first position stays covered, the
+last shifted witness covers $H+1$, and every interior position whose
+old witness was shifted receives the shifted witness of its predecessor.
+This proves a mandatory reachability condition for every pair of
+selections at $H=Y(x)$; see \texttt{CheminDeTranslation687}.
+If both endpoints of the extended comparison escape on their respective
+sides ($0,H+1$ in the old profile), the converse holds as an existence
+criterion: given a successful shifted subset, choose each $f_n$ from
+the unshifted owners if possible and each $g_n$ from the shifted owners
+if possible. Every edge leaving a shifted label then ends at a shifted
+label, while $g_H$ is shifted and $f_1$ is not. The choices are independent
+even when a position has several owners.
+
+More generally take two covers of $[1,H]$ and $[d+1,d+J]$ with
+$1\le d\le H<d+J$. Draw an edge from the old witness to the new
+witness at each common position, seed the new witnesses on the right
+tail and protect the old witnesses on the left tail. If the reachable
+set misses the protected set, choosing the new class on it and the old
+class elsewhere covers the union. This is a sufficient condition; an
+assignment can incidentally cover a tail using the other profile.
+
+In the 5261 example eight positions already obstruct every unit-shift
+mixture. A plus sign means that the prime is shifted, a minus sign that
+it stays. The clauses, in a unit-propagation order, are
+\[
+\begin{array}{r|l}
+1&-2\\
+2&+2,-3\\
+102&+2,+3,-7\\
+234&+2,+3,-5\\
+276&+2,+3,-31\\
+246&+2,+3,+31,-17\\
+300&+2,+3,+5,-41\\
+5262&+2,+3,+7,+17,+41 .
+\end{array}
+\]
+The first seven force all seven primes to stay, contradicting the
+last clause. For one fully unrestricted prime $p$ with all other rows
+binary, its chosen residue must hit one of the eight sites. For each
+of those distinct residues modulo $p$, remove the positions it hits
+and solve the binary clauses with the two old literals of $p$ removed.
+All 1564 cases across all 200 choices of $p$ are unsatisfiable.
+Thus any cover of $[1,5262]$ must use at least two primes outside this
+particular two-class menu. This local constraint allows arbitrary
+changes at the other primes between their two classes.
+Allowing two arbitrary exceptions still gives an unsatisfiable instance:
+1220 of the 5262 sites suffice, saved in
+\texttt{PositionsDeuxDerogations5262.json}. CaDiCaL finds this by
+adding sites missed by a satisfying assignment of a smaller formula.
+Each row either keeps its class, takes its unit shift, or selects at
+most one other residue, and at most two rows may take that third
+option. Unsatisfiability on the selected sites rules out a full cover
+with that menu. This strengthens the necessary number of exceptions
+for the specific 5261 certificate to at least three.
+
+
+In the binary model a deletion-minimal unsatisfiable set of sites $C$
+contains both boundary sites for the unit shift of a maximal interval:
+the all-old selection covers all sites except the right boundary and
+the all-shifted selection covers all except the left. Every active
+prime occurs with both signs on $C$. More precisely, for every nonempty
+set $W$ of active primes its incident sites $N_C(W)$ satisfy
+$|N_C(W)|>|W|$. This is the matching-autarky property for minimal
+unsatisfiability (see O. Kullmann, \emph{Constraint satisfaction
+problems in clausal form I: Autarkies and deficiency}, 2011,
+doi:10.3233/FI-2011-428). Here it constrains a set of arithmetic
+progressions: every active prime hits $C$ in both $a_p$ and $a_p+1$.
+An elementary proof is as follows. If the inequality fails, take an
+inclusion-minimal such $W$. Hall's condition for matching $N_C(W)$
+into $W$ holds: a deficient subset $S$ of sites would leave the
+nonempty proper set $W'=W\setminus N_W(S)$ with
+$|N_C(W')|\le |N_C(W)|-|S|<|W'|$. Assign each matched prime to
+satisfy its incident site. This satisfies all touched sites, and
+minimality allows all untouched sites to be satisfied independently,
+a contradiction. A pure prime would yield the same contradiction by
+itself. The eight-site example attains the full-set bound with equality
+$|C|=|W|+1$. This incidence restriction does not bound how small an
+arithmetic obstruction must be for general $x$.
+
+\paragraph{Exact length around two adjacent prescribed anchors.}
+Assume the two anchors are 0 and 1 and that both are used. Let $s$
+be the least prime assigned to 1 and $t$ the least prime assigned
+to 0. The entire maximal interval containing both anchors is
+\[
+        [\,2-t,\ s-1\,],\qquad \text{length }s+t-2 .
+\]
+In fact 1 is covered, and every $2\le n<s$ has a prime divisor
+less than $s$, assigned to 0. At $s$ the sole possible prime for
+the class 0 is $s$ itself, assigned to 1. Every prime divisor
+of $s-1$ is smaller than $s$, assigned to 0, so the class 1
+also misses $s$. Reflecting $n\mapsto1-n$ proves the left end.
+One of $s,t$ is 2; for $x\ge3$ the largest such anchored length
+is therefore precisely the largest prime up to $x$, attained by
+assigning just that prime the opposite colour to all others.
+For $x=13$ the anchored maximum is 13 and the unrestricted maximum
+is 21. The formula controls only the interval containing the anchors;
+other intervals in the same period can be longer. In particular it
+does not bound arbitrary binary translations tested far from the
+CRT representative of their base profile.
+
+There is a related restriction with completely arbitrary normalized
+residues. If $s$ is the first prime with nonzero residue and the
+position $s$ is covered, then some larger prime must be assigned
+exactly the normalized residue $s$. A smaller assigned prime divides
+$s$ if it covers it; the prime $s$ itself misses. The remaining
+larger primes give the assertion by reduction modulo $p>s$.
+The argument applies after any integral translation.
+\texttt{AncresConsecutives687} verifies the first-hole rule and the
+unrestricted larger-prime assertion.
+
+There is a simultaneous restriction on deviations from both anchors,
+not just one. Orient them so that 2 is assigned to 0. Suppose the
+interval contains $-1$ and all signed primes $\pm u$ through $x$.
+The prime $q$ covering $-1$ has normalized residue $q-1$, and $q$
+is odd. Thus the first nonzero prime $s$ exists, is odd, and
+$s\le q$. The two positions $\pm s$ require primes $p,r>s$ with
+residues $s,r-s$, respectively. No smaller prime can cover either
+and $s$ itself misses both. The three primes $q,p,r$ are distinct.
+For $q=p$ one would need $q=s+1$, for $q=r$ one would need $s=1$,
+and $p=r$ would require the odd prime $p=2s$. Thus three different
+residues lie outside $\{0,1\}$. In fact it suffices for the interval
+to contain $-1,s,-s$ with the stated first-moved-prime condition.
+The Lean lemma \texttt{three\_at\_first\_change} allows arbitrary
+choices of all other residues.
+
+If both $\pm s^2$ are covered as well, at least four rows deviate
+from the two anchors. Otherwise the three named above are all the
+exceptions. A zero row cannot hit either square because $s$ is
+nonzero. A one row cannot hit $s^2$: every prime factor of
+$(s-1)(s+1)$ is smaller than $s$. Neither $p$ nor $r$ hits $s^2$
+or $-s^2$, since the corresponding differences are, up to sign,
+$s(s\pm1)$, with no prime factor larger than $s$. Hence $q$
+must hit $s^2$, so $q\mid s^2+1$ and $q>s$. It is the only
+prime factor larger than $s$ of $s^2+1$, as $(s+1)^2>s^2+1$.
+It has residue $-1$, so it cannot hit $-s^2\equiv1\bmod q$.
+All smaller primes through $s-1$ have residue zero and $s$ does
+not divide $s^2+1$. Thus no one row hits $-s^2$ either.
+For $s=3$ this four-exception test uses only the five sites
+$-9,-3,-1,3,9$. These are local restrictions on general maximizers;
+the number of forced exceptions here is bounded independently of $x$.
+
+\paragraph{A growing supply of distinct labels at prescribed translations.}
+At any origin $b$, normalize the residue of a row modulo $p$ by
+subtracting $b$. Let $S$ be exactly the primes through $z$ whose
+normalized residue is nonzero. Every $2\le d\le z$ whose set of prime
+divisors is exactly $S$ survives those rows at $b+d$. A prime in $S$
+divides $d$ and does not use zero; any other small prime does not
+divide $d$ and does use zero. If these points are covered, they require
+pairwise distinct primes $p>z$, with normalized residues exactly $d$.
+This is the unrestricted finite statement in \texttt{SupportExclusif687}.
+
+For any given assignment we can prescribe the same $S$ on a full
+class of origins modulo $W=\prod_{p\le z}p$, using normalized residue
+1 for $p\in S$ and zero otherwise. If $H\ge W+z$, a center in that
+class and all its indicated offsets occur inside the covered window
+(the center may be zero). The maximum size of an exact-support family is
+\[
+ \max_S\#\{2\le d\le z:\{p:p\mid d,\ p\text{ prime}\}=S\}
+ =\exp\!\left((\log 2+o(1))\frac{\log z}{\log\log z}\right).
+\]
+For a lower bound take $m=\lfloor\log z/\log\log z\rfloor$,
+$k=\lceil m/2\rceil$, and the first $k$ odd primes. The prime number
+theorem puts all of them below $\log z$ for large $z$. The
+$\binom{m-1}{k-1}$ ordered compositions of $m$ into $k$ positive parts
+give distinct exponent vectors and products $\le z$. For the reverse
+bound let $y=\log z/(\log\log z)^3$. The primes in $S$ below $y$ have
+at most $(1+\log z/\log 2)^{\pi(y)}=\exp(o(m))$ exponent choices
+even if the size constraint is ignored there. The remaining exponents
+are positive with sum $\le M=\lfloor\log z/\log y\rfloor=(1+o(1))m$;
+for any fixed number $j$ of them this gives $\binom Mj\le2^M$ choices.
+Thus the leading constant is sharp for this family of offsets.
+
+For example one may take $z\sim c\log H$ with fixed $0<c<1$ and
+$z\le x$. Every unrestricted cover then has these explicitly located
+clusters of survivors for the early primes. Multiple centers are spaced
+by $W$; the same late prime can cover different offsets at different
+centers. Merely summing the number of required labels across centers
+therefore does not give a bound of the desired order on $H$.

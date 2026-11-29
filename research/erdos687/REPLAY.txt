@@ -1407,3 +1407,44 @@ Multiple hits in the same reserve prime
   --ceiling 2 --limit 70000 tested 70000 states from each end without
   finding a cover or exhausting either search. Its moves must fill at
   least one current hole. Neither search excludes a general extension.
+
+  With Lean 4.34.1, EchangesMaximaux687 imports PaquetsFinaux687. Its
+  residual_deficit allows arbitrary replacement residues and every
+  subset of rows. Its pairs_force_shared bounds the size of any labelled
+  matching by the number of shared interior points for singleton rows.
+  CheminDeTranslation687 imports InverseNatif687 and proves a directed
+  path is necessary at a maximum for every two witness selections.
+  ObstacleTranslation5262 uses the same CRT integer as the published
+  5261-site certificate and checks eight site constraints for arbitrary
+  binary choices on all 200 primes.
+
+  python -B collisions_privees_687.py enumerates the exact maxima up
+  through x=19, checks both endpoints, and exhibits collisions with a
+  triple witness at x=13 on a shorter interval.
+  With python-sat, run
+  python -B melanges_certificats_687.py --one-free --output NEW.json
+  to recover the eight-site core and exhaust its 1564 single-exception
+  possibilities at x=1223. Without --one-free the script pools all eight
+  archived 200-prime certificates by prime. At height 5262, with
+  --budget 300000, three of the four palettes were unsatisfiable.
+  The reflected right-aligned palette reached the conflict limit.
+  A status of None always means undecided.
+  python -B derogations_translation_687.py --exceptions 2 --output NEW.json
+  adds uncovered sites to a partial formula. At most two primes receive
+  residues outside the binary choices. Every SAT witness is checked
+  directly on the full interval before being written.
+  AncresConsecutives687 verifies the first missed positive site for a
+  two-anchor assignment and the required larger prime at the first
+  nonzero residue of an arbitrary assignment. See the paper for the
+  reflected endpoint and the exact length around the two anchors.
+  The full two-exception search returned UNSAT on 1220 constrained
+  positions. Replaying with --core-out NEW-CORE.json records them.
+  PositionsDeuxDerogations5262.json is the saved instance. Rebuild a
+  separate one-hot encoding using --check-core PositionsDeuxDerogations5262.json
+  --solver glucose4 --budget 350000 --output NEW.json.
+  QuatreExceptions687 checks four distinct exceptional primes on the
+  five signed offsets for s=3 without a cutoff on the possible primes.
+  SupportExclusif687 verifies the distinct late owners for an arbitrary
+  number of offsets with common prime support. The sharp leading
+  constant for the largest such family and the CRT spacing of the
+  centers are derived in the final section of the paper.
