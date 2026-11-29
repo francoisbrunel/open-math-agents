@@ -1746,3 +1746,31 @@ Shared prime labels and the one-site extension at 1223
   Run python -B modele_marges_graduees_687.py for the independent
   exact finite replays. The asymptotic construction and the gluing
   probability estimates are given on paper.
+
+  The final sections of couverture_par_echelles_687.tex derive a
+  uniform prescribed-survivor version of the Ford--Green--Konyagin--
+  Maynard--Tao lower construction. The proof uses their Theorem 2
+  and the specific zero rows in Section 3 of arXiv:1412.5029. The
+  analytic transfer and the sharp cut example are given on paper.
+  ReparationProtegee687 checks finite protected matching and exclusions,
+  and CribleProtege687 checks the smoothness implication and loss count.
+  TranslationsProtegees687 checks the CRT progression frequency and
+  the existence of a shift under the summed repair budget. The final
+  assembly with the asymptotic prime and smooth-number estimates is
+  on paper. CoupureAtteinte687 checks the exact combinatorial cut
+  and the factorization used to realize the ordered pair-sites.
+  Compile MouvementUnTrou687 and CoupureReparation687 for the one-hole
+  state identities, cut capacity, and its arithmetic specialization.
+  Run python -B reconfiguration_un_trou_687.py and python -B rayon_trois_687.py
+  for the exact finite components and the complete three-row repair test.
+  These two finite enumerations are independent of the catalogue lower proofs.
+  Starting at the 5261 seed, prolonger_orbite_687.py 50 5795 --margin 550
+  --output Orbite1583_687.json gives 5801. reparer_prives_687.py with that
+  file, 250 Reparation1583_687.json --rounds 250 gives 6065. Repeat with
+  the latter file, 250 ReparationLongue1583_687.json --rounds 2500 --seed 29
+  for 6125. Each script runs with python -B. The corresponding complete
+  interval certificates CertificatOrbite687 and CertificatPrives687 import
+  TemoinIntervalle687. BorneOrbite687 and BornePrives687 import the catalogue
+  transfer from BorneExtremites687. The exploratory script
+  excursions_reparation_687.py allows temporarily uncovered sites and an
+  optional SAT search through choices from sampled near-covers.

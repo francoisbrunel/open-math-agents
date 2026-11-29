@@ -8986,3 +8986,173 @@ random sample whose \emph{expected} sum is strictly below $e+1$.
 \texttt{RecollementMasques687.catalogue} concludes $H\le Y(x)$
 for the deterministic sample. Constructing such a global coupling
 at a matching asymptotic scale remains open.
+
+\paragraph{Prescribing the exact uncovered set at the large-gap scale.}
+Write $L=\log x$, $L_2=\log L$, $L_3=\log L_2$ and
+$g(x)=xL L_3/L_2$. There is an absolute $c>0$ such that for all
+sufficiently large $X$, for $H=\lfloor c g(X)\rfloor$, and for
+\emph{every} admissible $D\subseteq[1,H]$ with $|D|\le(\log X)^{17}$,
+one can choose one residue at each prime through $X$ so that the
+uncovered sites in $[1,H]$ are exactly $D$. Admissibility means that
+$D$ misses at least one residue modulo each prime, a necessary condition.
+The dependence on $D$ is uniform. The case $D=\varnothing$ recovers
+the scale of the known lower bound for $Y$.
+
+Use Ford--Green--Konyagin--Maynard--Tao,
+\href{https://arxiv.org/abs/1412.5029}{\emph{Long gaps between primes}},
+Theorem 2 and its deduction of (1.2) in Section 3. Their parameter is
+$x$, with $y=c_0g(x)$ and $z=x^{L_3/(4L_2)}$. They give an absolute
+$C>1$ and a cover of $(x,y]$ using primes through $Cx$. The rows are
+zero at every prime $p\le s=L^{20}$ and $z<p\le x/2$.
+The same section gives $\Psi(y,z)=o(x/L)$ for the number of
+$z$-smooth positive integers through $y$. These precise properties of
+the seed are used below.
+
+Take $1\le H\le y/3$, $|D|\le L^{18}$, and $w=L/5$. Choose
+$t$ so that $t+D$ avoids zero at every prime through $w$.
+Admissibility and CRT allow a progression modulo
+$W=\prod_{p\le w}p=x^{1/5+o(1)}$. Sample $t$ uniformly on that
+progression in $[\lceil x\rceil,\lfloor 2y/3\rfloor]$. It has
+$N\asymp y/W$ elements, all with $t+[1,H]\subset(x,y]$.
+Erase each old row meeting $t+D$. For $p>s$ its chance of erasure
+is at most $|D|(1/p+1/N)$: $p$ is coprime to $W$, so each class
+appears at most $N/p+1$ times. The row contains at most $H/p+1$
+target positions. Thus the expected total number counted in these
+erased rows, even with repetitions, is
+\[
+ \ll |D|\left(H/s+\log\log(Cx)+
+             \frac{H\log\log(Cx)+Cx}{N}\right)=o(x/L).
+\]
+Here $H\le y/3=o(xL)$, $|D|\le L^{18}$ and
+$\sum_{n>s}n^{-2}\ll1/s$. Fix a shift with no more than this cost.
+
+No row through $w$ was erased. If a newly uncovered site outside
+the above count lost a row $w<p\le s$, the original integer
+$m=t+n$ is divisible by $p$. If it is not $z$-smooth, take a prime
+factor $q>z$. For $q\le x/2$ the old zero row at $q$ covers $m$,
+and its erasure was already counted. For $q>x/2$ the cofactor
+$m/q\le 2y/x=o(L)<w$ cannot be divisible by $p$. These two
+alternatives exhaust all nonsmooth integers. At most
+$\Psi(y,z)+o(x/L)=o(x/L)$ outside sites now need repair.
+
+Use fresh primes in $(Cx,2Cx]$. For a site $n\notin D$, assigning
+it a prime $q$ would hit $D$ only if $q\mid n-d$ for some $d\in D$.
+Each nonzero difference has magnitude below $(Cx)^2$, hence forbids
+at most one fresh prime. The reserve has $\asymp x/L$ primes;
+greedy distinct assignment therefore works, since the number of
+repairs plus $|D|$ is $o(x/L)$. Refill every remaining or erased
+row with any class avoiding $D$, and translate the old coordinates
+back by $t$. Set $x=X/(2C)$ and take $c$ small enough for
+$H\le y/3$; eventually $(\log X)^{17}\le L^{18}$. This proves
+the assertion. This argument transfers a published lower-bound
+construction. It supplies no matching upper bound for $Y$.
+By CRT the same assertion prescribes exactly the integers coprime
+to the primorial in a translated interval. In particular every
+even $2\le g<H$ occurs as the exact distance between consecutive
+integers coprime to that primorial: take $D=\{1,1+g\}$, which
+is admissible by parity and cardinality. Longer lists of consecutive
+gaps are realized whenever their cumulative positions are admissible
+and obey the same size and span bounds.
+The same proof can leave any fixed number of specified primes
+$p\gg x/(\log x)^B$ entirely unused, for fixed $B$. Simply erase
+these rows also: their total cost is $O_B((\log x)^{B+1})$ per
+row. Omit them from the reserve if necessary. In related work,
+Banks--Freiberg--Maynard, \emph{Limit points of the sequence of
+normalized prime gaps}, construct selected admissible survivor tuples
+in a modified Erd\H{o}s--Rankin sieve. Our argument takes the sites
+as input and uses the zero rows of the Ford et al. construction.
+
+\paragraph{One-hole reconfiguration and a finite lower bound.}
+When a row changes from $O$ to a disjoint class $R$, let $F$ contain
+the sites in unchanged rows. The new holes are the disjoint union of
+the previous holes outside $R$ and the old sites covered privately
+by $O$. From a one-hole state with every row essential a change that
+stays within one hole must exchange that hole with the single private
+site of the row moved. These moves are reversible.
+\texttt{MouvementUnTrou687} verifies the set identities and closure
+under arbitrarily many moves. At the two one-position extensions
+of the 5261 seed, the exact accessible components have respectively
+120 and 852 states, 240 and 1812 undirected edges, and five and
+eleven possible hole positions (left endpoint first). Full enumeration
+uses \texttt{reconfiguration\_un\_trou\_687.py}.
+
+If a full target differs in $m$ rows, first switch one hitting the
+old hole. Across any subsequent cut into $k$ switched and $m-k$
+unswitched rows, any hole belongs to an old class of a switched row
+and a new class of an unswitched one. If every cross product of moduli
+is at least the interval length and the moduli are pairwise coprime,
+there is at most one such site per ordered pair. The number of holes
+is thus at most $k(m-k)$. The initial state has one hole.
+\texttt{CoupureReparation687} checks the general intersection-sum
+bound, the capacity-one specialization and the arithmetic justification.
+In particular a two-row full repair of this kind stays within one hole.
+
+The cut bound is sharp for actual prime rows at this same asymptotic
+interval length, for paths switching the prescribed rows directly from
+their old to their new residues. Fix $m\ge2$, set $e=\binom{m+1}{2}$,
+$M=X/(\log X)^{e+3}$, and choose $m+1$ primes $p_0,\ldots,p_m$
+from a common interval of length $O_m(\log M)$ in $[M,2M]$.
+Such a cluster exists by the prime number theorem and partition into
+intervals of a sufficiently large constant times $\log M$.
+Put $W_0=\prod_{p\le m^2+1}p$ and
+$K=W_0\prod_{0\le i<j\le m}|p_i-p_j|$. At the signed integer
+$v_{ij}=p_i K/(p_i-p_j)$ the only prime among these $m+1$ dividing
+$v_{ij}$ is $p_i$, and the only one dividing $v_{ij}-K$ is $p_j$.
+Indeed $v_{ij}-K=p_j K/(p_i-p_j)$ and the absolute value of the
+nonzero cofactor is less than $M$ for large $X$. The points are
+therefore distinct. Their absolute values are $O_m(M(\log M)^e)$.
+
+Translate into $[1,H]$ all $m(m-1)$ points with $1\le i\ne j\le m$
+and the special point $u=v_{01}$ by the same middle offset. This set
+$D$ is admissible: before translation it lies in $W_0\mathbb Z$,
+and primes above $m^2+1$ exceed its cardinality. Use the prescribed
+survivor theorem, reserving $p_1,\ldots,p_m$ and covering precisely
+the complement of $D$ with the other primes. Give these $m$ primes
+old residues $0$ and new residues $K$, translated by the same offset.
+Initially only $u$ is missing; finally every site is covered. After
+switching a subset $J$ of the rows, exactly $|J|(m-|J|)$ of the
+ordered-pair sites are holes, as is $u$ precisely when $1\notin J$.
+In particular if the first switch hits $u$ the bound at every cut is
+attained. All switched prime products exceed $H$. This sharpness
+concerns the specified two choices per row with the background fixed.
+It gives no exclusion of alternative covers after changing background
+rows.
+
+One can take $m=\lfloor a\sqrt{\log X/\log_2 X}\rfloor$ for a
+sufficiently small absolute $a>0$. Use $M=X^{2/3}$; partitioning
+$[M,2M]$ into intervals of length $C(m+1)\log M$ still supplies
+$m+1$ primes in one of them, by the prime number theorem with an
+absolute constant $C$. Chebyshev's estimate and the definition of
+$K$ give $\log K\ll m^2+m^2\log(C(m+1)\log M)\le(\log X)/12$
+after decreasing $a$. Thus $K<M$, $|v_{ij}|=O(X^{3/4})$, and
+$p_i p_j>H$. Omitting all $m$ planted rows from the background
+costs at most $m(1+H/M)=X^{1/3+o(1)}$ further sites, well within
+the same reserve budget. The protected set has $O(\log X)$ elements.
+Consequently the peak number of holes on even the best direct switch
+order is $\lfloor m^2/4\rfloor\gg\log X/\log_2 X$ at the large-gap
+scale. With the background held fixed, even a first nontrivial change
+to a third residue loses the original row's $m-1$ private pair-sites.
+
+
+We also tested all three-row repairs from both finite components.
+For each prime through 71 protect a set of its permanently private
+sites, using all residue choices in the component to exclude any other
+owner. Test whether two of the still available primes could cover
+them: the first must hit a chosen site, then the second must divide
+all differences of the remaining sites. In ascending order this
+locks every prime through 71. For the rest the product of two distinct
+primes exceeds 5262. A target row entering the unique hole can lose
+at most two private sites; after it is switched, each of the remaining
+two changed rows can have at most one private site. Enumerating the
+resulting candidates and testing both possible owners of a selected
+exposed site excludes every such repair. The two searches check
+63696 and 521354 row pairs, respectively. The finite orbit counts
+and this exhaustiveness computation are Python replays.
+
+Using the one-hole components as possible starting profiles and
+matching the remaining sites using 50 fresh primes yields a cover of
+length 5801 at $x=1583$. Subsequently releasing rows with at most one
+private site and small groups of two-private rows, then recompleting
+the interval by multi-site classes and fresh singleton choices, gives
+the checked lower bound $Y(1583)\ge6125$. Both heights have complete
+catalogue certificates. No maximality of the finite witnesses is used.
