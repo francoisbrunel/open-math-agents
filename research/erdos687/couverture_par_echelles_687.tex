@@ -9156,3 +9156,338 @@ private site and small groups of two-private rows, then recompleting
 the interval by multi-site classes and fresh singleton choices, gives
 the checked lower bound $Y(1583)\ge6125$. Both heights have complete
 catalogue certificates. No maximality of the finite witnesses is used.
+
+\paragraph{Reducing the upper bound to two gaps adjacent to a unit.}
+Let $R(x)$ be the largest radius $r$ for which there is a residue
+assignment through $x$ covering $[-r,r]\setminus\{0\}$ and leaving
+zero uncovered. Equivalently, some integer coprime to the primorial
+has at least $r$ consecutive nonunits on each side. Always
+$R(x)\le Y(x)$. Conversely, for each fixed $\delta>0$,
+\[
+        Y(x)\le (2+o(1))R((1+\delta)x).
+\]
+Consequently, for any explicit positive doubling-comparable candidate
+$f$ ($f(2x)\asymp f(x)$, with the equivalent integer-rounding
+convention at $x/2$), determining $R(x)\asymp f(x)$ suffices for
+687(i). For monotonically increasing $f$ the converse holds as well.
+The reduction creates a mandatory unit in the middle of the interval.
+
+Take any full assignment on $[1,H]$ with $x-1\le H\ll x^2$;
+a maximizing assignment satisfies these inequalities. Put
+$L=\log x$, $L_2=\log L$, $T=\lfloor H/L\rfloor$. Use as candidate
+centres $T$ consecutive sites near $H/2$, so every candidate lies at
+distance at least $H/2-O(T)$ from both ends. Set
+$z=\sqrt T\log T/4$. The source survivor theorem cited in
+\texttt{borne\_687.tex} (OpenAI, \emph{A quadratic bound for
+Jacobsthal's function}, Theorem 1.2) applies in a subinterval here:
+$\lfloor z^2/(\log z)^2\rfloor\sim T/4$.
+The primes through $z$ leave at least $\gg T L_2/L^2$ candidates,
+by the Mertens normalization in \texttt{StockSource687}.
+If $z\ge x$, extend the residues arbitrarily through $z$ to obtain
+an immediate contradiction to full coverage. Otherwise write $S$
+for these surviving central sites and $U$ for all prefix survivors
+in $[1,H]$.
+
+Let $A_p$ be the original class at $p$. For $c\in S$ erase exactly
+the rows passing through $c$. The total number of exposed sites for
+the best $c$ is at most
+\[
+ |S|^{-1}\sum_{z<p\le x}|A_p\cap S|\,|A_p\cap U| .
+\]
+Indeed every exposed site belongs to an erased row, and the number
+of central candidates erasing that row is exactly $|A_p\cap S|$.
+The finite implication is \texttt{CentrePerce687.center}.
+
+For $z<p\le T^{3/4}$ the two populations are respectively
+$\ll T/(pL)$ and $\ll H/(pL)$. In a $p$-row, the consecutive
+progression indices avoid one class at each prime through $z$.
+Both index lengths $J$ satisfy $T^{1/4}-1\le J\le H/z+1\le z$
+eventually, and $\log J\asymp L$. The uniform interval sieve
+$O(1+J/\log J)$ from \texttt{CribleTransfert687.index\_upper}
+therefore applies, including translated intervals and subintervals.
+The first part of the normalized sum is
+\[
+       \ll \frac{H}{L_2}\sum_{p>z}p^{-2}
+       \ll \frac{H}{z\log z\,L_2}
+       \ll \frac{\sqrt H}{L^{3/2}L_2}.
+\]
+For $p>T^{3/4}$ use $(1+T/p)(1+H/p)$ before dividing by $|S|$.
+The resulting contribution is
+$\ll (L^2/L_2)[H T^{-3/4}+(1+H/T)\log\log x+x/T]$,
+which is $O(H^{1/4}L^3+L^4)$. These bounds are $o(x/L)$
+uniformly for $x-1\le H\ll x^2$.
+
+Cover each exposed site other than $c$ by a distinct prime in
+$(x,(1+\delta)x]$ while avoiding $c$. Each such site has at most
+two forbidden primes there: any three would have product larger
+than its nonzero difference from $c$. There are $\asymp_\delta x/L$
+available primes. Complete all remaining rows with residues avoiding
+$c$. Translating the centre to zero proves
+$R((1+\delta)x)\ge H/2-O(H/L)$ as asserted. Equivalently, one
+can take the next $o(x/L)$ primes, whose last member is $(1+o(1))x$
+by the prime number theorem. No special structure of the original
+maximizing assignment was assumed.
+
+There is a matching elementary comparison in the reverse direction.
+If $q$ is the next prime after $x$, retain the centered assignment
+and let the new $q$-row pass through the center. Thus
+$2R(x)+1\le Y(q)$. The finite results for translated centers, the
+repair, and the reverse comparison are recorded in
+\texttt{RayonUnite687}, \texttt{GreffeCentre687} and
+\texttt{RayonCatalogue687}. In particular the factor two is retained
+in the normalized extremal limits: for any positive increasing
+regularly varying $f$ of fixed index $\alpha\ge0$, the limsup of
+$Y(x)/f(x)$ equals that of $2R(x)/f(x)$, and the liminf also agrees,
+in the extended nonnegative reals. Indeed the prime number theorem
+gives $q\le(1+\delta)x$ eventually for each fixed $\delta>0$.
+The two inequalities now compare each sequence to the other at
+$\lfloor(1+\delta)x\rfloor$, with factor $1+o(1)$. By regular
+variation the denominator changes by $(1+\delta)^\alpha+o(1)$.
+The skipped indices have bounded gaps, so by monotonicity of the
+numerators and $f(t+O(1))/f(t)\to1$ they do not change either
+extremal limit. Let $\delta$ decrease to zero. Monotonicity of $R$
+follows by filling every newly admitted prime with a class avoiding
+the center. This gives a transfer of a leading constant if either
+normalized sequence has a limit; it does not assert such a limit.
+
+Even without a model for $Y$, one obtains $2R(x)/Y(x)\to1$ at
+the same cutoff outside exceptional sets of logarithmic density zero
+in the following precise sense: for each $\eta>0$, the set on which
+$|2R(x)/Y(x)-1|>\eta$ has logarithmic density zero. Extend both
+functions to real arguments by their values at the integer part.
+For each fixed $a>1$, the preceding comparisons and monotonicity
+give $(1-o(1))Y(x/a)\le 2R(x)\le Y(ax)$ as $x\to\infty$
+(one may use a fixed dilation strictly smaller than $a$ to absorb
+rounding). Set $F(t)=\log\max(1,Y(e^t))$. It is nonnegative,
+nondecreasing and $F(t)\le 2t+O(1)$ for $t\ge0$. With $h=\log a$
+and $T>2h$, translation and cancellation of the interior give
+\[
+   \int_h^T (F(t+h)-F(t-h))\,dt
+       \le 2h F(T+h).
+\]
+For $0<\eta<1$, at every sufficiently large exceptional point
+$x=e^t$ the increment in this integral exceeds a fixed
+$c_\eta>0$, independent of $a$: for example take
+$c_\eta=\tfrac12\min(\log(1+\eta),-\log(1-\eta))$.
+The upper logarithmic density is at most $4\log a/c_\eta$.
+Letting $a\downarrow1$ proves the claim. Integration on
+$[n,n+1)$ has mass $\log(1+1/n)=1/n+O(1/n^2)$, giving the
+same statement for integer cutoffs with the usual harmonic weights.
+
+In fact the exceptional sets have ordinary natural density zero.
+To see the extra uniformity, take $T=\lfloor H/L_2\rfloor$ in the
+center argument and keep $z=\sqrt T\log T/4$. The index-length
+conditions still hold since $z^2/H\gg L^2/L_2$. The contribution
+of rows through $T^{3/4}$ is now
+$O(\sqrt H/(L^2\sqrt{L_2}))$ by the same product estimate
+$O(H/(z\log z\,L_2))$. The tail bound displayed above remains
+$O(H^{1/4}L^3+L^4)$ since $T$ has only increased. The total
+number of fresh rows needed is $O(x/(L^2\sqrt{L_2}))$.
+Put $u(x)=1/(L L_2^{1/4})$. The interval $(x,(1+u(x))x]$
+has $\gg u(x)x/L$ primes: subtract
+$\vartheta(t)=t+O(t/\log^2t)$ at its endpoints and divide by
+$\log(2x)$ (Dusart, \emph{Estimates of some functions over primes
+without R.H.}, arXiv:1002.0442, Theorem 5.2).
+This covers the repair budget and proves
+$2R((1+u(x))x)\ge (1-O(1/L_2))Y(x)$.
+
+On $X\le x\le2X$, set $h_X=3u(X)$ and use monotonicity and
+$u(t)/u(X)=1+o(1)$ uniformly on $[X/2,3X]$. The last inequality
+and the one-prime closing bound give
+\[
+ (1-o(1))Y(xe^{-h_X})\le 2R(x)\le Y(xe^{h_X})
+\]
+uniformly there, with integer rounding absorbed by the factor three.
+For fixed $\eta$, the logarithmic measure of exceptional points
+in this dyadic interval is at most
+$2h_X F(\log(2X)+h_X)/c_\eta=O_\eta((\log_2X)^{-1/4})$ by the
+same integral inequality (its integrand is nonnegative, so the larger
+integration interval bounds the smaller one). Hence their ordinary
+measure is $o(X)$ by $dx\le2X\,d\log x$. Both quantities are
+constant on integer cells, giving $o(X)$ exceptional integer
+cutoffs on each dyadic interval and, by dyadic summation, natural
+density zero. The argument gives no control over every individual
+exceptional cutoff and gives no explicit order of $Y$.
+
+\paragraph{Forcing growing chains of adjacent gaps at the unknown extremal scale.}
+More generally, let $1\le k=k(x)\le L^{2/3}$ and fix $\delta>0$.
+Starting from a maximizing cover of length $H=Y(x)$, one can
+leave exactly $k$ sites uncovered through $(1+\delta)x$ on this
+same interval, with the $i$th site at
+\[
+       iH/(k+1)+O\big(H/((k+1)L_2)\big),\qquad 1\le i\le k.
+\]
+In particular all $k+1$ intervening or end runs have length
+$(1+O(1/L_2))H/(k+1)$. Equivalently, in the primorial period there
+is a chain of $k+1$ consecutive gaps between units each of length
+at least $(1-O(1/L_2))H/(k+1)$ (the first and last gaps may extend
+beyond the chosen interval). This conclusion applies at the unknown
+true extremal height, with no polylogarithmic hypothesis on $H$.
+
+Take disjoint windows of $T=\lfloor H/((k+1)L_2)\rfloor$ sites
+around the indicated targets and $z=\sqrt T\log T/4$. Each window
+has at least $cTL_2/L^2$ prefix survivors. Uniformly in $k$,
+$\log T\asymp L$ and $z^2/H\gg L^2/((k+1)L_2)\to\infty$.
+Use the same global prefix survivor set $U$ and choose one center
+per window to minimize the sum of the $|U\cap A_p|$ over its erased
+rows. Even sites lying on several erased rows and on no retained
+row are included in this full charge. Thus the total exposure is
+bounded by the sum of the $k$ charges, with no independence
+assumption. The finite selection lemma is
+\texttt{CentresMultiples687.choose\_centers}. The contribution of
+the rows through $T^{3/4}$ is at most
+\[
+ O\!\left(\frac{kH}{z\log z\,L_2}\right)
+ =O\!\left(\frac{k\sqrt{k+1}\sqrt H}{L^2\sqrt{L_2}}\right)
+ =o(x/L).
+\]
+For the tail the earlier unsimplified per-window estimate, summed
+$k$ times, is $O(H^{1/4}L^5+L^6)=o(x/L)$ throughout this range.
+For example $H T^{-3/4}\ll H^{1/4}((k+1)L_2)^{3/4}$ and
+$x/T\ll(k+1)L_2$. Every old prime through $z$ retains its class,
+and every erased or unused prime above $z$ has more than $k$ classes
+so can avoid all $k$ centers. For each exposed noncenter at most
+$2k$ reserve primes are forbidden, by applying the difference
+bound to each center separately. Greedy distinct matching and
+completion give precisely the claimed uncovered set. This reduction
+allows a putative upper bound to test for an entire chain of
+nearly equal long gaps, even if an individual long gap is possible.
+
+For comparison, the prescribed-set result above uses the 2018
+Ford et al. scale. The tilted covering theorem quoted earlier gives
+the stronger unrestricted lower bound $Y(x)\gg x\log x/\log_3 x$.
+The centre reduction transfers this stronger scale to $R$ as well.
+It does not transfer a bound for prime gaps obtained using auxiliary
+prime factors exceeding the permitted cutoff.
+
+\paragraph{A single impossible prescribed pattern suffices at a trial polylogarithmic scale.}
+Fix $A>0$ and $\delta>0$. There exists $b_A>0$ such that uniformly
+for $x\le H\le x(\log x)^A$, a full cover of $[1,H+\lceil
+\sqrt{x}\rceil]$ through $x$ implies the following: every admissible
+$D\subset[1,H]$ of size $k\le b_A\log x/\log_2 x$ is the exact
+uncovered set of a cover through $(1+\delta)x$. Hence one
+nonrealizable admissible pattern at this latter cutoff would imply
+$Y(x)<H+\lceil\sqrt x\rceil$. This uses only the hypothesized
+cover at the trial height, even if the unknown maximum is much larger.
+Applied instead to the published tilted lower construction, it
+prescribes this many arbitrary sites at length
+$\gg x\log x/\log_3 x$, with a sufficiently small implied constant.
+
+Here are the uniform sieve details. Let $L=\log x$, $w=L/10$,
+$s=L^B$ with $B>A+4$ fixed. Choose shifts $0\le h\le\sqrt x$
+so that none of $h+D$ belongs to the original class at a prime
+through $w$. CRT and admissibility give a progression of such
+shifts with step $W=\prod_{p\le w}p=x^{1/10+o(1)}$ and
+$N=x^{2/5+o(1)}$ terms. For every prime $w<q\le s$ remove
+the $\nu_q\le k$ shift residues producing a hit on $h+D$.
+On progression indices these remain $\nu_q$ residue classes.
+Write $v=\prod(1-\nu_q/q)$ and $\lambda=\sum\nu_q/q$.
+By Mertens $\lambda\le C_B k$. Eventually $k/w<1/2$, so
+$v\ge\exp(-2C_B k)=x^{-o(1)}$.
+
+In the original $N$ indices and in each subsequence defined by a
+single residue modulo any $s<p\le x^{1/10}$, the proportion of
+surviving shifts is between $v/2$ and $2v$, uniformly. Indeed these
+subsequences have lengths $M\gg x^{1/4}$ and steps coprime to
+every $q$ in the sieve. For an intersection on $j$ distinct primes
+the exact CRT count differs from its product-density prediction
+times $M$ by at most the product of their $\nu_q$. Use the lower
+and upper Bonferroni sums of consecutive orders near $m=C'_B(k+1)$.
+Take $C'_B$ large enough that $\lambda^j/j!<v/8$ at both
+orders. The independent-law truncations enclose $v$ within that
+error. All rounding errors together are at most
+$(m+2)(1+ks)^{m+1}$. Choosing $b_A$ sufficiently small (depending
+on $B,C'_B$) makes this less than $x^{1/10}=o(Mv)$. The empty
+pattern needs no sieving. This proves the proportion estimates without
+an asymptotic sieve theorem of growing dimension.
+
+Sample uniformly among the surviving shifts. For $s<p\le x^{1/10}$
+the chance of erasing the old $p$-row is $O(k/p)$ by the preceding
+subsequence estimate. For $p>x^{1/10}$ the trivial conditional
+bound is $O(k v^{-1}(1/p+1/N))$. No row through $s$ is erased.
+Consequently the expected number of exposed sites is at most
+\[
+ O\left(k(H/s+\log\log x)
+ +k v^{-1}\left(H x^{-1/10}+\log\log x+
+              (H\log\log x+x)/N\right)\right)=o(x/L).
+\]
+The estimates hold for arbitrary original classes. For a shift
+attaining this budget, the fresh-prime matching preserving $D$
+works as in the preceding construction. The argument concerns
+the existence of an exact prescribed pattern. An actual impossible
+pattern at the desired upper scale remains to be found.
+
+\paragraph{Orientation constraints at a protected central unit.}
+The row modulo two is forced to be odd. Divide the two even
+positions $\pm2j$ by two, which just permutes the nonzero classes
+at odd primes. At each odd $p$ fix a magnitude
+$1\le b_p\le(p-1)/2$ and an orientation $s_p\in\{+1,-1\}$.
+A modulus is available at $j$ if $j\equiv e_{jp}b_p\pmod p$ for
+$e_{jp}\in\{+1,-1\}$. Both signs $\pm j$ are covered precisely
+when the available values $s_pe_{jp}$ include both signs. With
+exactly two moduli this forces
+$s_ps_q=-e_{jp}e_{jq}$. The product of edge signs around every
+cycle of such pairs must therefore be $+1$.
+\texttt{ClauseSigne687} checks the pair equation and the obstruction
+on walks of arbitrary length. Checking only the number of available
+rows loses this condition.
+
+For a consistent pair graph choose one satisfying orientation in
+each connected component and flip components independently. If a
+longer clause contains opposite literals in the same component,
+both signs are certain. Otherwise, if it meets $d$ distinct components
+($d\ge1$), its failure probability is exactly $2^{1-d}$ and a failure
+leaves a single signed site uncovered. Thus the sum of these
+probabilities bounds the number needing a fresh row in a suitable
+orientation. Any clause with two remaining component literals can
+instead be imposed as another signed edge and contracted before
+randomizing. This supplies a sufficient repair test following the
+necessary cycle test.
+
+The exact finite replay \texttt{centre\_signe\_687.py} gives at
+$x=17,19,23$ respectively the radii $19,25,29$ from requiring just
+two available moduli, $15,17,23$ after the pair equations, and
+$15,17,21$ after imposing all signs. Through 19 the last figures
+are independently checked by consecutive unit gaps in the whole
+primorial period. At 23 a concrete admissible magnitude palette
+in increasing odd-prime order is $(1,1,3,2,6,3,5,8)$. Its pair
+equations through $j=11$ are consistent. The four clauses at
+$j=4,6,7,11$ have respective signed lists
+$(+3,-5,-7),(+5,+13),(+3,-13),(-3,+5,-7)$.
+The two middle pairs force $s_3=s_{13}=-s_5$; the other two
+then require opposite choices for $s_7$.
+
+\paragraph{A limitation of unsigned capacity inequalities with protected sites.}
+For a nonempty admissible $D$ allow at each $p$ only residues outside
+$D\bmod p$. Independently assigning uniform mass to each of its
+allowed classes gives total mass at an unprotected site $n$ at least
+\[
+ \sum_{p\le x,\ p\nmid \Delta_n}\frac1p,\qquad
+ \Delta_n=\prod_{d\in D}|n-d|.
+\]
+For $z<x$ this is at least
+$\sum_{z<p\le x}1/p-|D|\log H/(z\log z)$, since at most
+$\log\Delta_n/\log z$ distinct larger primes divide the product.
+Uniformly for $x\le H\le x^{O(1)}$ and $|D|\le (\log x)^B$,
+the mass is therefore at least
+$\log_2 x-\log_3 x-O_B(1)$ by taking $z=(\log x)^{B+2}$.
+Consequently every nonnegative site weighting has the sum of its
+maximum allowed single-row capacities at least this multiple of its
+total weight. Average each row's load under the indicated uniform
+law, then sum by sites. This rules out a separating single-row weight
+even for the protected patterns in the trial-scale reduction.
+\texttt{FractionProtegee687} checks normalization and the pointwise
+mass bound; \texttt{PoidsFractionnaires687.no_weight} is the finite
+weighted summation.
+
+For bounded nonzero $|D|$ and $x^{1+\epsilon}\le H\le x^{C}$,
+the optimal ratio (infimum over nonzero nonnegative site weights)
+is actually $\log_2 x-\log_3 x+o(1)$ uniformly. For the lower
+bound take $z=\Theta(\log x)$ in the preceding calculation.
+For the upper bound put $w=\epsilon\log x/4$, choose $d_0\in D$
+and take unit weights on the progression $n\equiv d_0\pmod{P(w)}$
+in $[1,H]$ after deleting the bounded set $D$. Its size is
+$\gg H/P(w)\gg x^{1+\epsilon/2}$ for large $x$. No prime through
+$w$ has an allowed hit, and each later prime has per-row capacity
+at most $(H/P(w)+1)/p+1$. Dividing by the number of weighted sites
+and summing gives $\sum_{w<p\le x}1/p+o(1)$, as required.

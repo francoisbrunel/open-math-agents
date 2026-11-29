@@ -1774,3 +1774,16 @@ Shared prime labels and the one-site extension at 1223
   transfer from BorneExtremites687. The exploratory script
   excursions_reparation_687.py allows temporarily uncovered sites and an
   optional SAT search through choices from sampled near-covers.
+
+  For the protected-center comparison compile CentrePerce687 followed
+  by GreffeCentre687. Build RayonUnite687 then RayonCatalogue687 with
+  InverseNatif687 on the module path. The latter module proves both
+  R(x) <= Y(x) and 2 R(x)+1 <= Y(q) for every prime q > x.
+  BonferroniTranslations687, ClauseSigne687, QuatreClauses687 and
+  FractionProtegee687 check the finite conditioning, orientation and
+  row-weight statements. Run python -B centre_signe_687.py to replay
+  the exhaustive finite comparison through 23. The analytic transfer
+  in couverture_par_echelles_687.tex also uses the cited sieve bounds.
+  DensiteRayon687 bounds the integral of a moving increment of a
+  monotone real function. CentresMultiples687 checks the finite union
+  budget for selecting one protected center per window.
