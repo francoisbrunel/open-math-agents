@@ -8366,3 +8366,226 @@ $11413609609/2500000000$, giving the numerical specialization
 $Y(x)\ll x^2/(\log x)^{2.157419}$. The earlier closed-form
 threshold already implies this exponent; the present calculation
 gives an alternative rational certificate below that threshold.
+
+\paragraph{Private points in every long cover, and deterministic rigidity.}
+Write $H=\lfloor x^{37/30}\rfloor$ and $a=H^{1/6}$. In any interval of
+$H$ integers give each prime $p\le x$ a single arbitrary residue.
+If $Z$ counts the uncovered points and $B$ counts points hit by exactly
+one prime, with that prime exceeding $a$, then for all sufficiently large $x$,
+\[
+             2Z+B\ \ge\ \frac{H}{1000\log H}.
+\]
+This applies to an arbitrary fixed assignment and to each translated
+interval separately. In particular, in a full cover there are that many
+genuinely private points. Later rows cannot also cover these witnesses.
+
+Here is the sieve calculation. Use the dimension-one linear sieve
+functions $F,f$; for the delay equations and the sieve bounds see
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa44/aa4427.pdf}{The linear sieve, revisited}.
+Let $U$ be the stock after sieving by all $p\le a$, and $h_p$ the
+number of its points in the chosen row at $p>a$. The pointwise
+inequality $2\le d+2[ d=0]+[d=1]$ for the actual number $d$ of
+tail hits gives $2Z+B\ge 2|U|-\sum h_p$.
+Uniformly $|U|\ge(f(6)-o(1))HV(a)$. On a row at $p>a$, the index
+variable runs over $H/p+O(1)$ consecutive integers and each smaller
+prime still excludes exactly one residue. Put $\omega=\log x/\log H$.
+The upper sieve and partial summation give
+\[
+ \sum_{a<p\le x} h_p
+ \le HV(a)\left(\int_{1/6}^{\omega}
+           F(6(1-t))\,\frac{dt}{t}+o(1)\right).
+\]
+The levels $H/(\log H)^4$ and $(H/p)/(\log H)^4$ suffice: each
+squarefree progression remainder is at most one and the summed
+remainder is $O(H/(\log H)^4)$. The local sieve parameters are in
+a compact subset of $(1,\infty)$ because $6(1-30/37)=42/37>1$.
+All errors are uniform in the assigned residues and in the interval origin.
+
+Normalize $D(v)=vF(v)/(2e^\gamma)$, and put
+$W(t)=\int_0^t \log(1+y)/(2+y)\,dy$. The delay equations give
+$D(v)=1$ up to $3$, $D(3+t)=1+W(t)$ for $0\le t\le2$, and
+$6f(6)/(2e^\gamma)=\log 5+\int_3^5(D(v)-1)\,dv/v$.
+In the upper integral substitute $v=6(1-t)$. After subtracting,
+the coefficient of $H/\log H$ in the lower bound is
+\[
+ 2\left(\log(5(1-\omega)/\omega)-J\right),\qquad
+ J=\int_0^2 W(t)\,\frac{2t}{9-t^2}\,dt .
+\]
+For clarity, the extra upper integral has weight $6/(v(6-v))$;
+subtracting the two lower-sieve corrections changes this to
+$6/(v(6-v))-2/v=2(v-3)/(v(6-v))$.
+
+Here are rational bounds for the only numerical integral. With
+$r=t/(2+t)\le1/2$, the series for $2\operatorname{artanh}r$ gives
+$\log(1+t)\le2r+8r^3/9$. Thus $W'(t)$ is at most
+$g(t)=2t/(2+t)^2+(8/9)t^3/(2+t)^4$. Both summands are increasing
+on $[0,2]$, as is $2t/(9-t^2)$. Use right rectangles with
+$m=128$ steps per unit and $D_0=10^7$. Starting at $I_0=J_0=0$, set
+\[
+ I_i=I_{i-1}+\lceil D_0g(i/m)\rceil,\quad
+ J_i=J_{i-1}+\left\lceil D_0\frac{I_i}{mD_0}
+                   \frac{2i/m}{9-(i/m)^2}\right\rceil .
+\]
+Then $J\le J_{256}/(mD_0)<153/1000$. Also $\log(7/6)\ge2/13$
+by the first term of the same series. Since $\omega\to30/37$,
+$2(2/13-153/1000)>1/1000$ leaves room for the sieve errors.
+\texttt{PointsPrivesCrible687} checks the finite multiplicity step
+and both exact rectangle sums. \texttt{LogarithmePrive687} proves
+the logarithm bounds and \texttt{IntegralePrivee687} checks the
+two actual nested real integrals, including the positive coefficient.
+The application of the linear sieve to all interval profiles remains
+an analytic argument here.
+
+In any complete assignment there are constants $\eta,\delta>0$
+and at least $x^{37/180+\delta}$ distinct primes $p>a$ having
+$b_p\ge\eta H/(p\log H)$ private points apiece. Indeed,
+$h_p\ll H/(p\log H)$ uniformly by the same upper sieve.
+Rows with smaller $b_p$ cost at most $O(\eta H/\log H)$ altogether,
+as $\sum_{a<p\le x}1/p=O(1)$. The remaining rows therefore carry
+positive reciprocal mass. For $u=37/180$ the first $x^{u+\delta}$
+primes above $a$ lie below $x^{u+2\delta}$ for large $x$ and their
+total reciprocal mass is $O(\delta)+o(1)$. This proves the count.
+
+Call those primes heavy. If two complete assignments differ on $D$
+and a heavy $p$ of the first one belongs to $D$, all its private
+points must be recaptured by other changed rows. By the Chinese
+remainder theorem an old $p$-row and one new $q$-row meet in at most
+$1+H/(pq)$ sites. Consequently
+\[
+  \eta/\log H\ \le\ \sum_{q\in D,\ q\ne p}
+                  (1/q+p/H)
+       \ \le\ \sum_{q\in D}(1/q+x/H).
+\]
+This conclusion uses the heavy labels of either cover separately.
+When all changes have $q>a$, each costs at most $2/a$ for large $x$
+because $ax/H=o(1)$. Thus even between complete assignments every
+heavy row is fixed by any change of fewer than $c a/\log H$ tail
+coordinates. This is a statement about every cover, including the
+exceptional assignments from the earlier probabilistic argument.
+
+One application is an upper bound on the fraction of tail assignments
+that admit a completion. Fix all rows through $a$. Allow an arbitrary
+prescribed set $E$ of later primes to adapt at the end, subject to
+$\sum_{q\in E}(1/q+x/H)\le\eta/(4\log H)$. Among assignments of
+the remaining primes, the fraction admitting a complete cover is
+at most $\exp(-c' a)$ for some absolute $c'>0$. To prove this,
+select one completion for each successful assignment. Outside $E$
+its heavy primes still have positive reciprocal mass, hence at least
+$x^{37/180+\delta'}$ such primes. Choose
+$d=\lfloor\eta a/(16\log H)\rfloor$ of them and vary all their
+residues arbitrarily. The resulting sets of observed assignments
+are disjoint for different successful centres. Indeed a collision
+makes the two full centres differ on at most $2d$ observed coordinates
+and on $E$, below the preceding rigidity threshold in weighted cost.
+They agree on the union of their two selected sets and already agree
+on every other observed coordinate. Each perturbation set has at
+least $a^d$ elements. Division by the size of the ambient product
+space gives the claimed exponential bound. The empty $E$ case already
+allows arbitrary fixed early rows. The finite recapture and disjoint
+packing arguments are in \texttt{RigiditePrivee687}.
+
+For comparison, probability alone admits a stronger direct estimate
+at polynomial heights. For fixed $1<\theta<2$, $H=\lfloor x^\theta\rfloor$,
+and any fixed $0<\sigma<1/2$ write $z=H^\sigma$. Randomize the
+rows above $z$. Except with probability $\exp(-c z\log H)$, all
+early choices leave at least $c' H/\log H$ holes, even after adaptive
+changes to any tail rows of total reciprocal mass at most $c''$.
+Indeed the lower sieve at $z$ gives $\gg H/\log H$ early survivors.
+For fixed early rows the random thinning multiplies their mean by
+$V(x)/V(z)\asymp1$. Each possible tail row at $p$ meets at most
+$C H/(p\log H)$ early survivors, by sieving its index progression
+through $\min(z,(H/p)^{1/4})$, whose logarithm is $\gg\log H$.
+Thus the sum of squared bounded differences is
+$O(H^2/(z(\log H)^3))$. The exponential tail for this one early
+assignment dominates the $\exp(O(z))$ choices below $z$. Newly
+chosen rows can remove at most $C H/\log H$ times their reciprocal
+mass from the original holes. Constants here depend on $\theta,\sigma$.
+This direct argument estimates the size of the exceptional set.
+The private-site argument additionally constrains every individual
+member of that set and identifies rows that cannot be cheaply changed.
+For a related result at linear heights, the public
+\href{https://lefttosolve.com/api/desk/board?problem=Erdos687.erdos_687.parts.i}{687(i) desk},
+note 145308 by \texttt{officialhelsing}, reports matching linear
+order when the random band is $(x^\alpha,\lambda x]$ for fixed
+$0<\alpha<1/2$ and $0<\lambda<1$. That result concerns a partially
+randomized quantity; the present private-point conclusion concerns the
+individual residue assignments of an arbitrary full cover.
+
+There is room in this estimate for further adaptive choices. If the
+rows up to $a/\log x$ may be set after seeing the random rows, union
+over their $\exp(O(a/\log x))$ assignments. The intermediate rows
+up to $a$ can be conditioned on before this union. Even allowing
+an additional $d'$ arbitrary edits of sampled coordinates multiplies
+the count by at most $(1+x^2)^{d'}$: sum over choices of coordinates
+and replacements, or pad a shorter edit list with empty operations.
+Taking $d'\le c''a/\log x$ for sufficiently small $c''>0$ preserves
+an exponential saving in $a$. These early choices and edits can be
+combined with the free set $E$ above.
+
+For $H=\lfloor x^\theta\rfloor$, $4/3<\theta<2$, the power in this
+argument can be chosen arbitrarily close to $\theta-1$. Choose
+$\theta/(\theta-1)<s\le4$ and set $a=H^{1/s}$. The lower sieve gives
+$sf(s)/(2e^\gamma)=\log(s-1)$; all upper arguments
+$s(1-t)$ lie in $[1+o(1),3]$ or a compact subinterval of $(1,3]$.
+In fact the lower endpoint tends to $s(1-1/\theta)>1$.
+The identical incidence subtraction now gives
+\[
+ 2Z+B\ \ge\ \big(2\log((s-1)(\theta-1))+o(1)\big)\,H/\log H .
+\]
+Here $a=o(H/x)$ and the coefficient is positive. The same counting
+proof gives a saving $\exp(-c_{\theta,s}x^{\theta/s})$ with fixed
+early rows. In particular for each $0<\epsilon<\theta-1$ it gives
+at most $\exp(-x^{\theta-1-\epsilon})$ for large $x$ by choosing
+$s$ close enough to $\theta/(\theta-1)$. Constants and cutoffs
+depend on the fixed exponents. An exponentially small fraction can
+still contain a covering assignment.
+
+\paragraph{A computable obstruction from both sides of a partial cover.}
+Let $U$ be a finite stock and $I(n)$ the actual remaining primes
+covering site $n$. For $X\subseteq U$ put $C(X)=\bigcup_{n\in X}I(n)$.
+Choose $0<v_p\le1$ and maximize $|S|\prod_{p\in C(S)}v_p$ over
+$S\subseteq U$. For every $Q\subseteq U$ cancellation gives
+\[
+ |Q|\prod_{p\in C(Q)\setminus C(S)}v_p
+ \le |S|\prod_{p\in C(S)\setminus C(Q)}v_p .
+\]
+Thus every point with all its owners in $C(S)$ belongs to $S$.
+For $Q=S\cup Z$ with $Z$ disjoint from $S$, the outer bound reads
+$(|S|+|Z|)\prod_{p\in C(Z)\setminus C(S)}v_p\le |S|$.
+The inner bound for $Q$ consisting of the sites of $S$ missing a batch
+$T\subseteq C(S)$ is $|Q|\le |S|\prod_{p\in T}v_p$.
+In particular independent deletion with separate probabilities $t_p$
+gives
+\[
+ \sum_{n\in S}\prod_{p\in I(n)}t_p
+ \le |S|\prod_{p\in C(S)}(t_p+(1-t_p)v_p).
+\]
+This follows by averaging the inner bound over all independently
+deleted sets. For $t_p=t\in(0,1]$ it bounds $t^k$ times the number
+of sites with at most $k$ owners. \texttt{MultipliciteNoyau687}
+checks both forms.
+
+The outer bound yields a deterministic iteration. Suppose $|S|\le M$
+and $F\subseteq C(S)$ is already forced. Group all sites by their
+identical residual signature $I(n)\setminus F=D$. Such a group of
+size $b$ lies entirely inside or entirely outside $S$. If
+$(M+b)\prod_{p\in D}v_p>M$, it must be inside by the outer bound;
+adjoin all its owners to $F$ and regroup. A forced count above $M$
+rules out $M$ for every maximizer. \texttt{EchangeNoyau687.force}
+checks this strict test, including the transfer from $M$ to $|S|$.
+
+The script \texttt{fermeture\_proprietaires\_687.py} checks the bound
+against exhaustive row enumeration in 440 small instances. On the
+archived length-5261 cover, taking $v_p=1-2/p$ after the first 100
+primes forces every maximizer to contain all 214 surviving sites.
+For the entire remaining stock and cutoffs after 20, 50, 100, 150
+or 175 primes, the sharp factors $K$ in the batch bound
+$|\bigcup_{p\in T}E_p|\ge |U|(1-\prod_{p\in T}(1-K/p))$ are
+$764/623,771/395,821/214,941/97,1117/49$, respectively.
+One singleton row attains the upper limit in each case. The script
+assigns disjoint sites with quotas $\lceil K|U|/p\rceil$ to every
+row. Their sums justify all subfamily inequalities by the ordinary
+union bound for independent events. These thresholds concern this
+specific full profile. The private-point inequality and the rigidity
+theorem above apply without prescribing a profile. Neither statement
+determines the extremal order of $Y(x)$.

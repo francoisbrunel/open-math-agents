@@ -1706,3 +1706,19 @@ Shared prime labels and the one-site extension at 1223
   The numerical exponent 2.157419 is inside the earlier closed-form
   range certified by CoutFerme687. The new proof of this specialization
   uses a degree-six polynomial and the harmonic sum through 4096.
+
+  The private-site sieve argument for intervals of length floor(x^(37/30))
+  and the disjoint perturbation count are in couverture_par_echelles_687.tex.
+  PointsPrivesCrible687 checks the finite owner count and both integer
+  rectangle sums, 525971585 and 195314139. LogarithmePrive687 proves the
+  logarithmic bounds used in the integrand. Compile IntegralePrivee687
+  after these two files to verify the actual real double integral and
+  its strictly positive margin. RigiditePrivee687 proves
+  the finite recapture bound and packing with centre-dependent coordinates.
+  The limiting passage with the dimension-one linear sieve is on paper.
+
+  Compile MultipliciteNoyau687 after MargesPaires687 for the multivariate
+  hit transform and its lower tail, and EchangeNoyau687 for the two-sided
+  exchange inequality and iterative forcing test. Run
+  python -B fermeture_proprietaires_687.py for 440 small exhaustive
+  comparisons, the 5261-site seed and its exact five batch multipliers.
