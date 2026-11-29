@@ -6012,3 +6012,56 @@ clusters of survivors for the early primes. Multiple centers are spaced
 by $W$; the same late prime can cover different offsets at different
 centers. Merely summing the number of required labels across centers
 therefore does not give a bound of the desired order on $H$.
+
+Allowing every possible support still imposes a sharp density loss.
+Suppose centers $b<c$ have nonempty families with offsets $d,e\le z$.
+Then $W\mid de(c-b)$: each small prime either divides one of the
+offsets or sees both centers in its original class and divides $c-b$.
+In particular $c-b\ge W/z^2$. The formal divisibility lemma
+\texttt{SupportExclusif687.spacing} only assumes that each offset is
+divisible by every small prime moved from its respective center.
+
+In a full period the exact number of centers with at least one such
+offset is $\sum_{2\le r\le z}\mu^2(r)\varphi(r)$. Indeed the moved
+set is the prime support of the squarefree $r$, and precisely
+$\prod_{p\mid r}(p-1)=\varphi(r)$ residue profiles give that set.
+The number of center-offset incidences is
+$\sum_{2\le d\le z}\varphi(\operatorname{rad}d)$, by the same count
+with the offset fixed. These two sums are, respectively,
+\[
+  (K+o(1))z^2/2,\qquad (J+o(1))z^2/2,\qquad
+  K=\prod_p(1-2/p^2+1/p^3),\quad J=\prod_p(1-2/(p(p+1))).
+\]
+For the first mean take $f(n)=\mu^2(n)\varphi(n)/n$, for the second
+$f(n)=\varphi(\operatorname{rad}n)/n$. In both cases $h=f*\mu$ has
+$h(p)=-1/p$ and $\sum_{k\ge2}|h(p^k)|/p^k=O(1/p^2)$, since $0\le f\le1$.
+Hence $\sum |h(d)|/d$ converges and the mean of $f$ is $\sum h(d)/d$
+by dominated convergence in the divisor sum. Partial summation gives
+the quadratic estimate. The respective local factors are
+$(1-1/p)(1+(p-1)/p^2)$ and $(1-1/p)(1+(p-1)/(p^2-1))$.
+Thus the average group at a contributing center has bounded size,
+tending to $J/K$ (about $1.10$), despite the growing maximum.
+An improvement through these groups requires more than counting them
+over an entire small-prime period.
+
+There is also an exact gap law for these centers. Take a common
+CRT representative $A$ of the early rows. Modulo $W$, the moved
+support at $b$ has product $r=W/\gcd(W,b-A)$. Thus its centers
+are precisely $b=A+(W/r)j$ with $\gcd(j,r)=1$. In particular the
+cyclic gaps for a fixed support are $W/r$ times the gaps between
+reduced residues modulo $r$. Rich families with many offsets attached
+to that support are guaranteed in windows of center length
+$(W/r)j(r)$, where $j(r)$ is the maximum gap between consecutive
+reduced residues. This improves the full-period guarantee when
+$j(r)<r$; the spread of the offsets must be added for a covering window.
+
+For the union of all contributing supports, write $r_*$ for the
+largest squarefree integer at most $z$, with $z\ge2$. The largest
+cyclic gap is exactly $2W/r_*$. Normalize by $W$ around $A$: the
+centers are the fractions modulo 1 with reduced squarefree denominator
+between 2 and $z$. None lies strictly between $-1/r_*$ and $1/r_*$
+across zero. Conversely every nonzero grid point $j/r_*$ belongs to
+the set, since its reduced denominator divides the squarefree $r_*$
+and is at least 2. All remaining gaps are at most $W/r_*$.
+For $z=13$, the 30030-site period has 41 contributing centers, 47
+offset incidences and largest gap 4620, for every early assignment.

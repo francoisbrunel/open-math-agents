@@ -83,6 +83,32 @@ def exact_support_windows(primes, rows, height, z):
     return checked, maximum
 
 
+def period_counts(primes, rows):
+    z = primes[-1]
+    radical = [1] * (z + 1)
+    phi_radical = [1] * (z + 1)
+    for p in primes:
+        for d in range(p, z + 1, p):
+            radical[d] *= p
+            phi_radical[d] *= p - 1
+    periods = {r: phi_radical[r] for r in radical[2:]}
+    multiplicity = Counter(radical[2:])
+    seen = Counter()
+    locations = []
+    period = prod(primes)
+    for center in range(period):
+        support = prod(p for p, a in zip(primes, rows) if center % p != a)
+        if support in periods:
+            seen[support] += 1
+            locations.append(center)
+    assert seen == periods
+    incidences = sum(count * multiplicity[r] for r, count in seen.items())
+    assert incidences == sum(phi_radical[2:])
+    gaps = [b - a for a, b in zip(locations, locations[1:] + [period + locations[0]])]
+    assert max(gaps) == 2 * (period // max(periods))
+    return sum(seen.values()), incidences, max(gaps)
+
+
 if __name__ == "__main__":
     for k in range(2, 9):
         primes = first_primes(k)
@@ -113,3 +139,7 @@ if __name__ == "__main__":
     for z in (3, 5, 7, 11, 17, 31, 47):
         count, largest = exact_support_windows(first_primes(200), data["residues"], data["Y"], z)
         print(f"z={z}: {count} exact-support offsets, largest group={largest}")
+    for k in range(2, 7):
+        ps = first_primes(k)
+        centers, offsets, gap = period_counts(ps, data["residues"][:k])
+        print(f"z={ps[-1]}: {centers} contributing centers, {offsets} incidences, largest gap {gap}")

@@ -1,6 +1,9 @@
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Data.Finset.Card
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Algebra.BigOperators.Associated
+import Mathlib.NumberTheory.Primorial
 
 namespace SupportExclusif687
 open Finset
@@ -36,5 +39,23 @@ theorem distinct_late_rows {x z : ℕ} (a : ℕ → ℕ) (S D : Finset ℕ)
     exact mem_image.mpr ⟨p,mem_filter.mpr ⟨mem_sdiff.mpr ⟨hp,out⟩,by omega⟩,eq⟩
   exact (card_le_card sub).trans card_image_le
 
+/-- Even when the supports at two origins differ, their separation
+times the two offsets is a multiple of the whole small primorial. -/
+theorem spacing {z b c d e : ℕ} (a : ℕ → ℕ) (order : b ≤ c)
+    (left : ∀ p ∈ z.primesLE, ¬ b ≡ a p [MOD p] → p ∣ d)
+    (right : ∀ p ∈ z.primesLE, ¬ c ≡ a p [MOD p] → p ∣ e) :
+    primorial z ∣ d * e * (c-b) := by
+  rw [primorial_eq_prod_primesLE]
+  apply Finset.prod_primes_dvd
+  · intro p hp
+    exact (Nat.mem_primesLE.mp hp).2.prime
+  · intro p hp
+    by_cases lb : b ≡ a p [MOD p]
+    · by_cases rc : c ≡ a p [MOD p]
+      · exact dvd_mul_of_dvd_right ((Nat.modEq_iff_dvd' order).mp (lb.trans rc.symm)) _
+      · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (right p hp rc) _) _
+    · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (left p hp lb) _) _
+
 end SupportExclusif687
 #print axioms SupportExclusif687.distinct_late_rows
+#print axioms SupportExclusif687.spacing

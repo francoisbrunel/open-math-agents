@@ -1448,3 +1448,11 @@ Multiple hits in the same reserve prime
   number of offsets with common prime support. The sharp leading
   constant for the largest such family and the CRT spacing of the
   centers are derived in the final section of the paper.
+  Its spacing theorem gives primorial z dividing the product of two
+  offsets and the distance between their centers. collisions_privees_687.py
+  also exhausts full periods through z=13 and checks the sums of phi(r)
+  over squarefree supports and phi(rad(d)) over all eligible offsets.
+  The same check verifies that the largest cyclic gap between contributing
+  centers is twice the primorial divided by the largest squarefree r <= z.
+  At z=13 the exact period statistics are 41 centers, 47 incidences and
+  a largest gap of 4620.
