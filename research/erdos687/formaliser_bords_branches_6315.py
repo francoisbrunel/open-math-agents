@@ -79,15 +79,18 @@ def emit(first, cutoff, module, binary=False):
             lines.extend([f"private def {name} : Table := " + table(caps[start:start+size]),
                           f"private theorem {check} : {name}.all ({checker} D{i} S{i}) = true := by decide +kernel"])
         if binary:
-            apply = (f"  apply BordsPoidsBinaires6315.leaf {bounds} {origin} D{i} S{i} E Q{i} "
-                     "sites names splitLabels _ points")
+            apply = (f"  exact BordsPoidsBinaires6315.leaf {bounds} {origin} D{i} S{i} E Q{i} "
+                     "sites names splitLabels (by decide +kernel) points")
         else:
             apply = f"  apply leaf {bounds} {origin} D{i} S{i} E Q{i}"
+        simp = f"simp only [Q{i},List.all_append," + ",".join(checks) + ",Bool.and_self]"
         lines.extend([f"private def Q{i} : Table := " + " ++ ".join(packets),
-                      target + " by", apply,
-                      "  · decide +kernel", "  · decide +kernel",
-                      f"  · simp only [Q{i},List.all_append," + ",".join(checks) + ",Bool.and_self]",
-                      "  · decide +kernel"])
+                      target + " by", apply])
+        if binary:
+            lines.extend(["    (by decide +kernel)", "    (by "+simp+")", "    (by decide +kernel)"])
+        else:
+            lines.extend(["  · decide +kernel", "  · decide +kernel",
+                          "  · "+simp, "  · decide +kernel"])
 
     if binary and first == 1 and cutoff == 1039:
         tight = json.loads(Path("Egalite6315_1039_1.json").read_text())

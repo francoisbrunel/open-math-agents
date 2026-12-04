@@ -2064,6 +2064,11 @@ Shared prime labels and the one-site extension at 1223
   fraction retained once the sieve estimates are supplied. The
   proof of the short-interval distribution input to (SL) and (SA)
   is cited in the manuscript.
+  SondesSousSeuil687 proves that a terminal prime cannot divide a
+  product of the two test primes below the terminal cutoff, and
+  checks the comparison of the two survivor counts. The estimates
+  for primes in short intervals and for modular hyperbolas are
+  mathematical inputs in the manuscript.
 
   Run python -B formaliser_bords_branches_6315.py in this directory to
   replay the two exact integer trees, enumerate all surviving sites,
@@ -2087,3 +2092,10 @@ Shared prime labels and the one-site extension at 1223
   The analogous file ending in _0.json is the left tree. With
   --nodes N and the optional HiGHS dependency the script can extend
   any partial tree for the specified endpoint and cutoff.
+  Run python -B appariement_1039.py to reconstruct the forced row,
+  the two sets of 74 representatives and primes, and the 331
+  allowed triples for the 71 remaining sites. AppariementStock1039
+  gives the general bijection and matching equivalence.
+  OptimaliteAncree1039 combines the two endpoint theorems with
+  Plein1583_6315 to characterize every attainable initial interval
+  length for this prefix and to identify both missed endpoints.
