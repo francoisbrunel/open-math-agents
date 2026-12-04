@@ -11145,3 +11145,323 @@ leaves at least twelve sites, and assigning the primes to twelve
 different sites attains equality. Before the piecewise translation
 all 6275 sites could be covered. This example concerns this specific
 prefix and this specific translation.
+
+\paragraph{Deterministic obstructions from rational centers in each window.}
+Fix $1<\theta<2$, $B>0$, and choose $\eta,\sigma>0$ with
+$\eta<\theta-1$ and $\sigma+9\eta<\theta$. Put
+$H=\lfloor x^\theta\rfloor$, $z=\lfloor x^\eta\rfloor$,
+$L=\log x$. For every $A,K>0$, every $1\le Q\le x^\sigma$,
+all but $O_{A,K,B,\theta,\eta,\sigma}(Q/L^K)$ integers $D\in[Q,2Q]$
+have the following property. For every integer interval $I$ of
+length $H$ and every reduced $b/D$ at distance at most $BH$ from
+$I$, every cover with rows $a_p$ on $I$ satisfies
+\[
+ \sum_{\substack{z<p\le x\\Da_p\not\equiv b\bmod p}}\frac1p
+   \gg_{B,\theta,\eta,\sigma} 1 .
+\]
+In particular this holds for every $D\le L^A$ (use $K>A+2$).
+The exceptional denominators are independent of the interval, the
+numerator and the rows. Translating the interval simply translates
+the numerator by $D$ times the same integer. The proof yields
+$\gg H/L$ uncovered sites if the displayed sum is sufficiently small.
+
+Keep the early rows arbitrary. Choose a subinterval of length
+$\gg H$ on one side of $b/D$ at distances between $H/8$ and
+$(B+2)H$. Seek sites $n$ there with
+$Dn-b=\pm m q$, with $q>x$ prime, $m\le z$ supported on
+$E=\{p\le z:p\nmid D,\ Da_p\not\equiv b\bmod p\}$.
+For fixed $m$ the base progression for $q$ is a reduced residue
+modulo $D$, of interval length $\gg DH/m$. Its lower endpoint
+is $\gg DH/m\gg x$. These layers are disjoint because $m\le z<x<q$.
+At $p\in E$ not dividing $m$, avoiding the early row removes one
+reduced residue of $q\bmod p$; at $p\mid m$ it costs nothing.
+At $p\le z$ dividing $D$, precisely one of the $p$ lifts of the
+base prime progression from $D$ to $Dp$ is forbidden, and all are
+reduced at $p$. Other early primes cost nothing. If the factor
+at 2 vanishes, omit that layer altogether.
+
+Apply the lower dimension-one linear sieve at level $z^4$ to
+the primes in the base progression. The condition on products of
+local densities is uniform: the largest factors for $p>2$ are
+$(1-1/(p-1))^{-1}$ and their ratios to $(1-1/p)^{-1}$
+have convergent product. The sieve parameter is four and its lower
+function is positive. For squarefree $d$ supported on the active
+primes, the intersection of forbidden conditions is one reduced
+residue modulo $Dd$, including primes shared by $d,D$: one needs
+the extra digit in the modulus for each such prime. The ratio
+$\varphi(D)/\varphi(Dd)$ gives exactly the stated local densities.
+Thus the main lower bound in this layer is a constant times
+\[
+ {DH\over m\varphi(D)L}
+ \prod_{p\mid D,\ p\le z}(1-1/p)
+ V_m,\qquad V_m=\prod_{\substack{p\in E\\p\nmid m}}
+                         (1-1/(p-1)).
+\]
+The factor involving $D$ is at least one after cancellation.
+The sum of $V_m/m$ over the indicated multipliers is bounded
+below by an absolute constant: this is the multiplier distribution
+in the earlier common-anchor argument, stochastically smallest
+in mass below $z$ when $E$ contains every prime through $z$.
+In that case the harmonic identity gives
+$\prod_{p\le z}(1-1/p)(\log z+O(1))$.
+
+Here is the uniform error audit. Group $M\le m<2M$ dyadically,
+put $X=C_BQH/M$, and let $\mathcal E(X;v)$ be the largest
+prime-counting error with logarithmic-integral main term over all
+reduced classes and all endpoints up to $X$. Summing the absolute
+sieve remainders over all $D\in[Q,2Q]$ and multipliers in the block
+costs at most
+\[
+ O\!\left(M\sum_{v\le 2Qz^4}\tau(v)\mathcal E(X;v)\right)
+       \ll_T QH/L^T .
+\]
+The strict inequality $\sigma+9\eta<\theta$ puts $2Qz^4$
+below $X^{1/2}$ by a fixed power even at $M=z$. The weighted
+Bombieri--Vinogradov bound follows by Cauchy--Schwarz from its
+maximal form with an arbitrarily large log saving, and
+$\sum_{v\le\sqrt X}\tau(v)^2\mathcal E(X;v)\ll X(\log X)^{O(1)}$
+by the trivial progression bound and divisor moments.
+This argument takes the maximum in the residue and endpoints
+before summing; it works for all early choices at each good $D$.
+After the $O(L)$ blocks, discard at most $O(Q/L^K)$ denominators
+whose total error exceeds $H/L^2$. The resulting protected stock
+has size $\gg H/L$.
+
+Every protected site misses every aligned late row: a prime in
+$(z,x]$ cannot divide $mq$. A discordant row at $p$ contains
+$O(H/(pL))$ protected sites, since its progression of length
+$H/p+O(1)\gg x^{\theta-1}$ must still avoid all early classes
+through a small fixed power of this length. Summation proves the
+claim. The argument may be applied in every length-$H$ window of
+a longer cover, with different locally chosen rational centers
+and denominators from the same good set. It rules out near-alignment
+with any one such center. It does not imply that an arbitrary
+exceptional covering assignment must admit such an alignment.
+
+\paragraph{A deterministic linear bound with both ends adaptive.}
+An extra factor $D$ in the size of the prime layer makes a
+linear-length result possible for polynomial denominators.
+Fix $0<\eta<s$, $s+9\eta<1$, $0<a<1$ and $B>0$; for instance
+$\eta=1/20$ and $s=1/4$ work. Put $Q=x^s$ and $z=x^\eta$.
+For all but $O_K(Q/(\log x)^K)$ of the $D\in[Q,2Q]$, simultaneously
+for every reduced numerator $|b|\le BDx$, prescribe
+$Da_p\equiv b\bmod p$ only for $z<p\le ax$ with $p\nmid D$.
+All other rows are freely chosen. The maximum covered length
+starting at 1 in this family is $\asymp_{\eta,s,a,B} x$.
+
+For the upper bound test $H=\lfloor Cx\rfloor$ with $C$ a sufficiently
+large fixed constant. The preceding protected-stock argument remains
+valid: at $m\le z$ its prime has size $\gg DH/z\gg x$ because
+$s>\eta$, and $s+9\eta<1$ gives the required fixed-power margin
+in the distribution theorem. The stock lower bound $cH/\log x$
+has $c>0$ independent of the fixed $C\ge1$ once $x$ is sufficiently
+large in terms of $C$. This follows from the fixed relative length
+of the subinterval and $\log(DH)\le(1+s+o(1))\log x$.
+The middle primes dividing $D$ need no alignment: there are
+$O_{s,\eta}(1)$ of them and each removes at most $H/z+1$ sites.
+At each $p> ax$ the row of length $J=H/p+O(1)$ avoids one index
+residue at every small prime up to its length, since $J=O_a(C)$
+and $z\to\infty$. Its capacity is $O(H/(p\log C))$ by the
+finite interval upper sieve. Their total capacity is
+$O((1+\log(1/a))H/(\log x\log C))$. Choose $C$ so that this and
+the negligible denominator-prime loss leave half the guaranteed
+stock. For the lower bound take a uniform initial prefix: at
+$H=\lfloor h x\rfloor$ its expected residual after the prescribed
+middle is at most $(e^{-\gamma}/\eta+o(1))h x/\log x$. For a
+fixed positive $h<e^\gamma\eta(1-a)$ some prefix can therefore be
+completed one site per prime above $ax$. This proves both sides.
+The upper estimate also tolerates arbitrary replacements of middle
+rows whose total capacity on the protected stock is $o(H/\log x)$.
+The constants and exceptional set are uniform over the numerators.
+The unrestricted $Y(x)$ still permits unrelated residues at every
+one of the middle primes. In fact the linear conclusion holds for
+every fixed $s>0$ with $s+8\eta<1$. Truncate the multipliers at
+$x^\mu$, with $0<\mu<\min(\eta,s,1-s-8\eta)$. Then the sieve
+level still satisfies the required inequality, the prime factor
+is still larger than $x$, and the multiplier mass is at least
+$(e^{-\gamma}+o(1))\mu/\eta$ by the same harmonic identity.
+
+\paragraph{Subpower denominators permit superlinear covers.}
+In the same model with fixed $\eta,a,B$, for \emph{every}
+$D=x^{o(1)}$ and every reduced $|b|\le BDx$ the optimized length
+$G$ satisfies $G/x\to\infty$. More quantitatively, put $L=\log x$,
+$T=\log(2DL)$ and $U=L/T$. Uniformly as $U\to\infty$,
+\[
+                  G\gg_{\eta,a,B} x\,U/\log U .
+\]
+Thus the deterministic linear estimate for typical polynomial
+denominators cannot hold with the same constants throughout the
+subpower range. Both statements allow exactly the same freely
+optimized early and terminal bands.
+
+Take $u=8\log U$, $w=x^{1/u}$ and $H=\lfloor c xU/\log U\rfloor$,
+with $c>0$ a small fixed constant. Eventually $D\le w\le x^\eta$,
+$x\le H\le xL$. Prescribe the rational-center rows from $w$ to $ax$
+and choose each earlier row independently and uniformly. The
+expected fraction surviving these earlier rows at each site is
+exactly $\prod_{p\le w}(1-1/p)\ll1/\log w$. For a site surviving
+the fixed middle, $t=|Dn-b|\ll_B DH=x^{1+o(1)}$ has no prime
+factor in $(w,ax]$; $(t,D)=1$. Discard $t\le\sqrt x$ at a cost
+of $O(\sqrt x+1)$ sites in the expectation bound. Each remaining
+$t$ is either $w$-smooth or $t=mq$, $q>ax$ prime and
+$m\le W=C_{a,B}DH/x$. In the latter case $q$ is in one of two
+reduced residue classes modulo $D$ because $(m,D)=1$. Using
+Brun--Titchmarsh up to $O_B(DH/m)$ costs
+$O_{a,B}(DH/(m\varphi(D)L))$ since $m\le W=x^{o(1)}$.
+Take $C_{a,B}$ large enough that $W\ge D$. The truncated Euler
+product bounds $\sum_{m\le W,(m,D)=1}1/m$ by
+$O((\varphi(D)/D)\log(2W))$. The prime layer therefore contributes
+at most $O(H\log(2W)/(L\log w))$ expected survivors.
+
+For the smooth layer let $\operatorname{rad}(t)=\prod_{p\mid t}p$.
+If $\operatorname{rad}(t)<x^{1/4}$ and $t>\sqrt x$, the square
+factor with root $\prod_{p^k\parallel t}p^{\lfloor k/2\rfloor}$
+has root $>x^{1/8}$, since its square is at least
+$t/\operatorname{rad}(t)$. There are $O(DH/x^{1/8})=x^{7/8+o(1)}$
+such values, counting both signs. Otherwise use the nonnegative
+multiplicative function
+\[
+ f_w(t)={\bf1}_{P^+(t)\le w}\operatorname{rad}(t)^{1/\log w}.
+\]
+On the retained smooth values $f_w(t)\ge e^{u/4}$. Shiu's
+Brun--Titchmarsh theorem for multiplicative functions applies
+uniformly: $f_w(p^k)\le e$, $f_w(t)\le e^{\omega(t)}
+\ll_\epsilon t^\epsilon$, and the modulus $D=x^{o(1)}$ is
+below a fixed power of the summation length. Use the two reduced
+residues $\pm b\bmod D$ up to $X=C_BDH$ (the two signs cost at
+most a factor two). Since
+$\sum_{p\le w}(p^{1/\log w}-1)/p=O(1)$ and $D\le w$,
+\[
+ \exp\!\left(\sum_{\substack{p\le X\\p\nmid D}}f_w(p)/p\right)
+       \ll (\varphi(D)/D)\log w .
+\]
+Shiu's estimate $O(X/(\varphi(D)\log X))$ times this last factor
+bounds the sum of $f_w$. Multiplying by $e^{-u/4}$ and the early
+survival probability gives $O(H e^{-u/4}/L)$ expected survivors.
+See P.~Shiu, Theorem~1,
+\url{https://doi.org/10.1515/crll.1980.313.161}.
+
+In total the expected number to repair is
+\[
+ \ll_{a,B} x^{7/8+o(1)}
+       +{H\over L}\left(e^{-u/4}+{u\log(2W)\over L}\right).
+\]
+Here $\log(2W)=O_{a,B}(T)$ and $e^{-u/4}=U^{-2}$. Choosing $c$
+small enough makes the result less than $\pi(x)-\pi(ax)$. One
+realization is completed by giving each remaining site its own
+terminal prime. This is an actual lower bound for covers satisfying
+the rational prescription and hence for $Y$, without improving
+the strongest unrestricted lower bound. It also explains why
+replacing a polynomial denominator by a small one can change the
+order in this experiment.
+
+\paragraph{An upper interpolation and a test on unrestricted covers.}
+Fix $\eta,s>0$ with $8\eta+s<1$, and fix $0<a<1$, $B>0$.
+For $1\le Q\le x^s$, apart from $O_K(Q/L^K)$ denominators in
+$[Q,2Q]$, the same optimized rational-middle length satisfies
+\[
+    G\ \le\ x\exp\!\left(C_{\eta,s,a,B}
+           (1+\min\{\sqrt L,L/\log(2Q)\})\right).
+\]
+In particular, for \emph{every} $D\le L^A$ this gives an
+$x\exp(O(\sqrt{\log x}))$ upper bound while the preceding
+construction gives a superlinear lower bound. These statements
+optimize both the initial rows and every row above $ax$.
+
+To prove the interpolation, fix $0<\mu<\min(\eta,1-s-8\eta)$,
+set $H=\lfloor xR\rfloor$, $r=\log R$, and retain multipliers
+only up to $W=\lfloor\min(x^\mu,QR/32)\rfloor$ in the rational
+protected-stock argument. Take $r\ge C_0$ and $r=O(\sqrt L)$.
+On the chosen subinterval the large prime exceeds $x$ even when
+$D=Q$. The strict level margin $s+8\eta+\mu<1$ still applies.
+The harmonic identity now leaves mass
+$\gg \log W/\log z\gg_{\eta,s}\min(1,(\log(2Q)+r)/L)$.
+The absolute error $H/L^2$ can be reduced to $H/L^3$ by choosing
+the log saving in Bombieri--Vinogradov one power larger. Thus the
+guaranteed stock is at least a fixed multiple of this mass times
+$H/L$. Primes dividing $D$ above $z$ remove $O_{s,\eta}(H/z+1)$.
+In each remaining terminal row $p>ax$, the length is $\asymp_a R$.
+The early sieve gives capacity $O(H/(p\log R))$ since $R=x^{o(1)}$
+and every small sieving prime is available. The total is
+$O_a(H/(Lr))$. Choose $r=C(1+\min(\sqrt L,L/\log(2Q)))$.
+Then $r$ and $r(\log(2Q)+r)/L$ both exceed the required fixed
+constants for sufficiently large $C$. Consequently at least half
+the stock remains. The argument tolerates any additional middle
+changes whose combined capacities are less than this remaining
+stock, so every actual full cover must violate the rational
+prescription by at least that much in each such window.
+
+\paragraph{A stronger lower bound for every subpower denominator.}
+Keep $T=\log(2D\log x)$, $U=(\log x)/T\to\infty$ and all the
+prescriptions above. Uniformly in the allowed reduced numerators,
+\[
+            G\gg_{\eta,a,B} xU\,{\log\log U\over\log U}.
+\]
+Choose $u=4\log U/\log\log U$, $w=x^{1/u}$ and
+$H=\lfloor c x U/u\rfloor$. For $X=C_BDH$ let $v=\log X/\log w$.
+One has $v\ge u$, $v/u\to1$, $\log D/\log w\le u/U=o(1)$ and
+$u=O(\log\log x)$. In particular $w\le x^\eta$ eventually and
+$D\le w$. Apply Balog and Pomerance, Theorem (1.9)--(1.10), with
+$(X,w,D,\pm b)$ and $\epsilon=1/10$.
+Their lower threshold $\exp((\log\log X)^2)\le w$ holds since
+$\log w\gg (\log x)/\log\log x$. Their upper threshold holds
+since $v\to\infty$; $D\le w$ and $w^2\le X$ imply both modulus
+restrictions in (1.9). See
+\url{https://math.dartmouth.edu/~carlp/PDF/paper84.pdf}.
+In each reduced class the number of smooth values is therefore at
+most $O((X/D)\exp(-v(\log v+\log\log v+O(1))))$.
+Here $u\log u=(4+o(1))\log U$. This gives
+$O(HU^{-3})$ even before sampling the early rows. A zero
+displacement contributes at most one further site. The same
+Brun--Titchmarsh estimate for the large-prime layer as above gives
+$O((H/L)u\log(2W)/L)$ expected survivors with
+$W=C_{a,B}DH/x$ and $L=\log x$. The smooth contribution after
+the early rows is $O((H/L)uU^{-3})$. Since $\log(2W)=O(T)$, the
+total fits in the terminal prime budget for a sufficiently small
+fixed $c$. The gain $\log\log U$ tends to infinity in this
+prescribed family. At $D=1$ the resulting order is the classical
+Rankin scale.
+
+\paragraph{A necessary approximation test for the unrestricted interval.}
+Let $M=\prod_{x^\eta<p\le ax}p$. If every integer in
+$(t,t+H]$ has a prime divisor at most $x$, take the rows on
+$[1,H]$ to be $a_p=-t\bmod p$. For every fixed $A,B>0$, with
+$8\eta<1$, there is $C$ such that at
+$H=\lfloor x\exp(C\sqrt{\log x})\rfloor$ one must have
+\[
+       \min_{k\in\mathbb Z}|Dt-kM| > BDH
+       \qquad(1\le D\le(\log x)^A).
+\]
+Indeed a failure gives $b=kM-Dt$ with $Da_p=b\bmod p$ for
+all the middle primes. Reducing the fraction $b/D$ is harmless:
+eventually each middle prime exceeds $D$ and so is coprime to
+the canceled factor. The reduced center is within $BH$ of the
+interval. Apply the protected-stock proof of the interpolation
+at this $H$, keeping its constant uniform for centers at distance
+at most $BH$. The exceptional-denominator bound with exponent
+$K>A+2$ on the dyadic ranges in question leaves no exceptions.
+This tests genuine extremal intervals even when no rational center
+was assumed in their definition. To deduce a universal upper bound
+from this test alone one would have to prove that a covered interval
+forces at least one such approximation; arbitrary residues have
+no such elementary approximation guarantee on a primorial this large.
+
+On the certified $6299$-site interval at $x=1583$, consider the
+128 primes $31<p\le797$. Weight agreement by $1/p$. An exhaustive
+integer scan of reduced $0\le b/D\le6299$, $1\le D\le32$ finds
+maximum normalized agreement $18.352404718024\%$ (rounded), at
+$b/D=4138/11$. The agreeing primes there are
+$37,41,43,53,103,179,787$. The scan uses integer weights
+$(\prod_{p}p)/p$ over the stated band. This compares one actual
+cover against the specified family of small rational centers.
+Allowing a prime to use either of two centers gives exact maximum
+union weight $30.554352828766\%$ (rounded), attained at
+$37145/31$ and $39217/24$. For an exhaustive two-center test, start
+with the best individual center and optimize the uncovered weight
+to get a lower bound $B_2$. If the best single weight is $B_1$,
+each member of a strictly better pair has individual weight
+greater than $B_2-B_1$. Scanning all such pairs with the exact
+intersection weight proves the assertion. Grouping any six centers
+in three pairs now bounds their union by $91.664\%$. Hence even
+allowing a different choice for each prime takes at least seven
+centers from this box to reproduce all these residues.
