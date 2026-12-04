@@ -12266,3 +12266,51 @@ tends to zero. Then \emph{every} continuation of that prefix
 leaves $\gg H/\log H$ integers uncovered. An unrestricted cover
 may instead cover that row's other multipliers or let other primes
 cover its sites. Bounding that possibility is still required.
+
+\paragraph{High terminal loads coexist with the individual-row obstruction.}
+Here is an explicit test of the last implication in the other direction.
+Keep $\alpha=19/10$, $z=\lfloor ax\rfloor$ with fixed $0<a<1$,
+$f=H/x$, $D=(\log x)^2$ and $T=\lfloor DH\rfloor$. Use residue
+$T$ at every early prime except those in
+$M=(Df/2,2Df/a]\cap\mathbb P$, where the residue is $T+1$.
+Use $T$ at all terminal primes. Eventually $M$ lies below $z$
+and above $H^{6/25}$. For every fixed $C$, every $|b|\le CH$
+has $T-b\ne0$ of size $O(DH)$. Only $O_\delta(1)$ primes
+above $H^\delta$ divide it. Thus the middle discrepancy includes
+all but $o(1)$ reciprocal mass of the band for every such $b$.
+Take $\delta$ small as permitted in (PM). All the stated prime
+loss and intact-pattern tests from positive discrepancy hold,
+including on every individually chosen terminal residue.
+
+Yet the chosen terminal rows cover at least
+$(1-o(1))\log(1/a)H/(\log x\log f)$ distinct early survivors.
+Count the sites $T-p\ell\in[1,H]$, $z<p\le x$, $\ell$ prime.
+Here $\ell\asymp_a Df$ belongs to $M$, $\ell<z$ and the
+factorization is unique. For each $p$ the multiplier interval has
+length $H/p+O(1)$ and endpoints $\asymp_a Df$. The prime number
+theorem with error $O_K(u/\log^K u)$ counts
+$(1+o(1))H/(p\log f)$ primes there uniformly, since the ratio of
+the upper endpoint to the length is $O(D)$. Outside $M$ the sites
+survive every early prime. At $q=\ell$ the row $T+1$ misses them.
+For fixed $\ell$, each other $q\in M$ removes one reduced class
+on $p$ in an interval of length at most $O_a(x/D)$. For an upper
+bound enlarge to an interval of this length even for a short
+endpoint slice. Since $q\ll_a D x^{0.9}$, Brun--Titchmarsh costs
+$O_a(x/(D(q-1)\log x))$. The band has reciprocal mass
+$O_a(1/\log f)$ and contains $O_a(Df/\log f)$ choices of $\ell$.
+All losses combined are $O_a(H/(\log x\,(\log f)^2))$.
+The same estimate and Markov's inequality show that all but
+$o(x/\log x)$ terminal primes retain $(1-o(1))H/(p\log f)$ of
+these sites, with the $o(1)$ in the last assertion understood as
+a suitable uniform vanishing tolerance.
+
+At the same time the prime displacements $T-r\in[1,H]$, $r$ prime,
+number $(1+o(1))H/\log T$ by the same prime number theorem.
+Only $M$ can remove them early, at total cost
+$O_a(H/(\log x\log f))$ by Brun--Titchmarsh. Even arbitrary
+terminal reassignments can remove only this order of further sites,
+by the unrestricted upper sieve. Thus $\gg H/\log H$ holes persist.
+The example shows specifically why the local probe losses cannot
+simply be subtracted from the leading constant one in a terminal
+load estimate: the high load can come from different sites in the
+very same row.
