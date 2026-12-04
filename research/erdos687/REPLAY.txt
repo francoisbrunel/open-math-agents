@@ -2074,6 +2074,11 @@ Shared prime labels and the one-site extension at 1223
   ExcesRectangles687 gives the finite enrichment budget and the
   averaging implication for one recurring prime. The distribution
   and linear-sieve estimates are supplied in the manuscript.
+  ExcesRectangles687.explicit_margin bounds the logarithmic excess
+  below by 244977/1000000 using the rational exponential series.
+  CritereExces687.upper connects a low-excess test for every
+  assignment to a strict upper bound for Erdos687.Y. It uses
+  InverseNatif687 with the verbatim catalog definition of Y.
 
   Run python -B formaliser_bords_branches_6315.py in this directory to
   replay the two exact integer trees, enumerate all surviving sites,

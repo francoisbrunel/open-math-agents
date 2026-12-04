@@ -1,9 +1,21 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 namespace ExcesRectangles687
 open Finset
+
+theorem explicit_margin :
+    (244977:ℝ)/1000000 < 1-Real.log (100/47) ∧
+      (5/4:ℝ)*Real.log (100/47) < 189/200 := by
+  have h : Real.log (100/47) < (755023:ℝ)/1000000 := by
+    apply (Real.log_lt_iff_lt_exp (by norm_num)).mpr
+    apply lt_of_lt_of_le _ (Real.sum_le_exp_of_nonneg
+      (show 0 ≤ (755023:ℝ)/1000000 by norm_num) 11)
+    norm_num [Finset.sum_range_succ,Nat.factorial_succ]
+  constructor <;> linarith
 
 /-- Baseline row densities and a uniform cap turn a covering budget
 into a lower bound for the reciprocal mass of enriched rows. -/
@@ -45,5 +57,6 @@ theorem recurring {ι κ : Type*} (shifts : Finset ι) (primes : Finset κ)
   nlinarith
 
 end ExcesRectangles687
+#print axioms ExcesRectangles687.explicit_margin
 #print axioms ExcesRectangles687.enriched
 #print axioms ExcesRectangles687.recurring
