@@ -11902,7 +11902,9 @@ using the earlier uniform Selberg bound per row. It follows that
 if $S\ge(1+\delta)L$ for fixed $\delta>0$, then every such approximation
 to the terminal assignment disagrees on at least a
 $(\delta/2-o(1))$ fraction of the terminal reciprocal-prime mass,
-hence on $\gg_{a,\delta}x/\log x$ primes. This is a necessary
+hence on $\gg_{a,\delta}x/\log x$ primes. The finite charge transfer
+to the entire survivor set is \texttt{CapaciteMenu687.stock}.
+This is a necessary
 condition involving the actual prefix and actual terminal choices
 of a full cover. It leaves open both small stocks and irregular tails.
 
@@ -11932,7 +11934,8 @@ $k\log W_0/\log W=o(1)$. In the auxiliary primes
 $W_0<q\le W$ discard all divisors of nonzero cross differences
 $b_iD_j-b_jD_i$, $i<j$. Each difference has logarithmic size
 $O(\log x)$, so the discarded reciprocal mass is
-$O(k^2\log x/(W_0\log W_0))=o(1)$. Call the remaining set $Q$.
+$O(k^2\log x/(W_0\log W_0))=o(1)$. The exact divisibility implication
+is \texttt{CapaciteMenu687.collision}. Call the remaining set $Q$.
 At each $q\in Q$ at most one center agrees with the actual early
 row. For center $i$ and every multiplier $m\le B_i$, each disagreement
 forbids one reduced residue on the terminal prime, independently
@@ -11960,7 +11963,8 @@ $V=(1+o(1))\log W_0/\log W$, whence $\sum_i v_i\le1+o(1)$.
 The multiplicative error and the integrated (LI) error for center
 $i$ are uniform relative to its upper bound and carry the same
 factor $v_i$. Summing the upper estimates over all centers therefore
-proves (MC). The lower construction simply uses a center with
+proves (MC), including at most $k$ sites with zero displacement.
+The lower construction simply uses a center with
 denominator $D_{\min}$ for the entire terminal band.
 
 Consequently, if an unrestricted complete cover has

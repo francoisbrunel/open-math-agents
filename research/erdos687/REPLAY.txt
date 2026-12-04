@@ -2036,3 +2036,6 @@ Shared prime labels and the one-site extension at 1223
   CentresConcurrents687.lean independently checks the finite density
   inequality used when each terminal prime freely chooses its own center
   from a common menu. See (MC) in the same manuscript for its application.
+  CapaciteMenu687.lean checks the integer cross-difference identity
+  and transfers the joint menu capacity and the remaining row charges
+  to the cardinality of the entire survivor set in a complete cover.
