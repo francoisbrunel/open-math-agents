@@ -12346,6 +12346,13 @@ There are $O_a(1+H/x)$ squares. In the latter case both $p-ax$
 and $k-x$ are $O_a(1+H/x)$, giving $O_a((1+H/x)^2)$ possible
 ordered pairs. Both errors are $o(M)$ for fixed $\beta<1$.
 Each other covered site has two distinct owners by unique factorization.
+For example $x=10^6$, $a=1/2$, $H=\lfloor x^{9/5}\rfloor
+=63095734448$ gives $L=239435377$ and $U=130210809$.
+These integers follow by summing
+$\pi(\lfloor(C+H)/p\rfloor)-\pi(\lfloor C/p\rfloor)$ over the
+terminal primes for $L$, and counting the squares and the cofactors
+greater than $x$ in the same intervals for the $20986241$ single
+owners. Then $2U=L+20986241$.
 
 The intersection of any two rows has at most one site since
 $H<(z+1)^2$. Subtracting intersections only along a forest of
@@ -12622,6 +12629,28 @@ both coordinates through a fixed small power of $x$ and imposes
 the product-row restrictions only through $y$. Thus the two
 prime-density logarithms in its bound are unchanged.
 
+The upper end of the intermediate band can be located more precisely.
+Uniformly for $0\le\tau\le(1-\beta)/2$, put $w=x^{1-\tau}$ and
+consider medium primes $w<r\le ax$ (an empty set is allowed).
+They exceed the box side lengths by a power of $x$. An aligned row
+at such an $r$ hits no test products because both prime factors exceed
+$ax$. For every nonaligned row the same box proof gives
+$O_{a,\beta}(V_C(y)H/(r(\log x)^2))$: the error $r^{1/2+o(1)}$
+only decreases and the permitted main-term bound grows as the
+modulus decreases. The total reciprocal mass in this range is
+$O_\beta(\tau+1/\log x)$ by partial summation of the prime number
+theorem. Thus, for $k\ge\log x$ shifts under a full cover, the
+fraction of initial weighted tests still present after the primes
+through $\min(w,ax)$ is $O_{a,\beta}(\tau+1/\log x)$.
+For example $w=x\exp(-\sqrt{\log x})$ already forces this fraction
+down to $O_{a,\beta}(1/\sqrt{\log x})$.
+
+The linear lower sieve used in (SL) cannot simply be run to $ax$
+at the length level. Even a level $D=H^{1+o(1)}$ for a dimension-one
+test sequence would give $\log D/\log(ax)=1+\beta+o(1)<2$,
+where the lower linear-sieve function vanishes. The argument above
+stops before this step.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
@@ -12632,3 +12661,11 @@ the early survivors on each branch. The sum of the maximal allowed
 row loads falls strictly below the total weight at all two left
 leaves and all five right leaves. The proofs use the same anchored
 residues, so neither exclusion is an upper bound on $Y(1583)$.
+The stronger common cutoff $1039$ leaves $75$ primes free.
+The complete integer certificates at that cutoff have five leaves
+on the left and $65$ on the right. At the root on the right there
+is also a tight unit stock of $76$ sites. The row $855\bmod1291$
+hits $2146$ and $4728$ and is the unique double row on this stock.
+All the other primes have capacity one.
+Any completion must use this double row and cover every tight site
+exactly once. The tightness alone leaves further choices to check.
