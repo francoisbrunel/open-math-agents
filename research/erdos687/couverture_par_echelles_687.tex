@@ -11580,3 +11580,192 @@ $|S|\le J/L+e^4J/L^2\le J/(L-e^4)$. This reproduces the preceding
 uniform gain with an explicit admissible asymptotic constant
 $C=2e^4+\log 2+3$. The optimized divisor-mass estimate here is
 proved on paper.
+
+The explicit bound improves by retaining the first primes in the
+product. In fact $\prod_{p\le R}(1+2/(p(p-1)))\le4$ for every $R$.
+For $R\ge10$ the stronger bound $4(R-1)/(R+1)$ holds. Direct
+evaluation gives the base at 10. From $n$ to $n+1$ the multiplier
+is at most $1+2/(n(n+1))\le n(n+1)/((n-1)(n+2))$, which proves
+the induction. This is the product used in
+\texttt{MoyenneSelberg687.average}. Thus the constant $e^2$ in
+the divisor mass above can be replaced by 4. Choose now
+$R=\lfloor\sqrt{J/32}\rfloor$, with $R\le z$ and $J>32e$.
+Writing $L=\tfrac12\log(J/32)>1/2$, we have $G(R)\ge L$ and
+$16R^2\le J/2$, hence
+\[
+ |S|\le J/L+J/(2L^2)\le
+             \frac{2J}{\log(J/32)-1}.
+\]
+The last comparison follows on multiplying by $L^2(2L-1)$.
+In the unrestricted increment argument, use this radius and pay
+at most $R$ new primes. For every fixed $C>1+\log64$, the gain
+$J=\lfloor r(\log r+\log\log r-C)/2\rfloor$ then holds eventually:
+$R\log r=o(r)$ and $\log J=\log r+\log\log r-\log2+o(1)$.
+
+\paragraph{Distinct terminal hits at the scale of the upper sieve.}
+For $z<x$ write $U(z,x;H)$ for the greatest number of distinct
+sites of $[1,H]$ which miss every class through $z$ and are hit
+by at least one class at $z<p\le x$, optimizing one common set
+of residues. This counts actual hits, including all intersections.
+Fix $0<a<1$, put $z=\lfloor ax\rfloor$, $H=\lfloor xf\rfloor$,
+and assume $f=f(x)\to\infty$ and $f=o(x)$. Then
+\[
+ (1-o(1))\log(1/a)\frac{H}{\log x\log f}
+ \le U(z,x;H)\le
+ (2+o(1))\log(1/a)\frac{H}{\log x\log f}.
+\]
+For the upper estimate each row embeds in a translated, sifted
+interval with $J=\lfloor H/p\rfloor+1$ indices. At
+$R=\lfloor\sqrt J\rfloor\le z$ the preceding Selberg bound gives
+$2J/\log J+O(J/\log^2 J)$. Summing over $p$ gives the result
+by partial summation of the prime number theorem. The Lean
+criterion \texttt{ChargeSelberg687.exclude} compares the summed
+finite capacities directly with the stock in an arbitrary prefix.
+
+For the lower estimate put $B=\lfloor H/z\rfloor$ and
+$t=\lfloor (H/x)/\log^2(H/x)\rfloor$. Eventually $2\le t<B<z$.
+Set every terminal residue to zero. Consider all products $p\ell$
+with $z<p\le x$ prime and $t<\ell\le H/p$ prime. Factorization
+is unique since $\ell<z<p$. Their number is
+\[
+  \sum_{z<p\le x}\big(\pi(H/p)-\pi(t)\big)
+  \sim \frac{H}{\log f}\sum_{z<p\le x}1/p .
+\]
+Uniformity follows from $H/p\asymp_a f\to\infty$ and
+$\pi(t)=o(f/\log f)$. Put zero at the early primes outside
+$M=\{q:t<q\le B\}$, which protects every product there. At $M$
+choose residues uniformly and independently. The expected number
+of distinct products retained is their count times
+$\prod_{q\in M}(1-1/q)=1-o(1)$ as a fraction of that count,
+by Mertens since $\log t/\log B\to1$. Some common prescription
+retains at least this mean, and each retained product has its
+own terminal prime divisor. The finite construction is
+\texttt{SemipremiersCommuns687.joint}.
+
+In fact these profiles can leave almost all primes in $(x,H]$
+uncovered while realizing the lower estimate. Outside $M$ all
+the rows are zero. Inside $M$ the expected fraction lost from
+either the product set or the primes in $(x,H]$ is $o(1)$.
+The sum of the two relative losses therefore has expectation
+$o(1)$, so there is one profile for which both are $o(1)$.
+After fixing this early prefix, even an arbitrary reassignment of
+every terminal class covers only $O_a(H/(\log x\log f))$ of its
+survivors by the upper estimate. Since $\pi(H)-\pi(x)\sim H/\log H$
+and $\log H\le2\log x+O(1)$, this is $o(H/\log H)$. Hence the
+same prefix admits an order-optimal number of distinct terminal
+hits and nevertheless leaves at least $(1-o(1))H/\log H$ primes
+uncovered under every terminal reassignment.
+
+There is a sharp first-order answer for the expected number of hits
+within this construction, even when the randomized band is replaced
+by any finite set $M$ of early primes. Keep zero at all other
+early primes and at every terminal prime. Let $A_M(y)$ count the
+positive integers through $y$ all of whose prime factors belong to
+$M$ (including 1), and $V_M=\prod_{q\in M}(1-1/q)$. Since
+$H/z<z$, the exact expected distinct-hit count is
+\[
+        V_M\sum_{z<p\le x} A_M(\lfloor H/p\rfloor).
+\]
+Each eligible $pm$ is counted once, and survives independently
+chosen middle residues with probability $V_M$. The unnormalized
+finite identity is \texttt{EsperanceMultiplicative687.exact\_mean}.
+The supremum over
+$M$ of this expectation is asymptotic to
+$\log(1/a)H/(\log x\log f)$ for fixed $a$ as above.
+The preceding prime-product construction supplies the lower bound.
+
+For the upper bound we give the uniform estimate
+$V_M A_M(y)\le(1+o(1))y/\log y$ as $y\to\infty$.
+Write $b(n)$ for the indicator of the semigroup and
+$\psi_M(u)=\sum_{q^j\le u,\ q\in M,\ j\ge1}\log q$.
+The identities
+\[
+ V_M\sum_{m\ge1} b(m)/m=1,\qquad
+ \sum_{n\le y} b(n)\log n=\sum_{m\le y} b(m)\psi_M(y/m)
+\]
+follow by geometric series and by expanding $\log n$ over
+prime-power divisors. Chebyshev's bound $\psi_M(u)\le C u$ gives
+$V_M A_M(y)\le\sqrt y+2Cy/\log y$ by splitting at $\sqrt y$.
+Take $K=\exp(\sqrt{\log y})$. Partial summation of this crude bound
+now yields
+\[
+ V_M\sum_{y/K<m\le y} b(m)/m
+ \ll (1+\log K)/\log(y/K)=o(1).
+\]
+In the complementary range $\psi_M(y/m)\le\psi(y/m)
+\le(1+o(1))y/m$ uniformly by the prime number theorem.
+Inserting both bounds in the second identity yields
+$V_M\sum_{n\le y}b(n)\log n\le(1+o(1))y$. Discard the
+$n\le y/K$ at cost at most $y/K=o(y/\log y)$ and use
+$\log n\ge\log(y/K)=(1-o(1))\log y$ for the rest. All errors
+are independent of $M$. Applying the resulting bound to each
+$y=\lfloor H/p\rfloor$ proves the assertion. This identifies the
+constant for the optimized expectation. A specially selected
+deterministic assignment may exceed its expectation.
+
+The same construction settles the order of the joint-hit benchmark
+in the fixed-power comparison above. For fixed $1/2<\theta<1$ put
+$z=\lfloor x^\theta\rfloor$, $H=\lfloor z^2/\log^2 z\rfloor$,
+$B=\lfloor H/z\rfloor$, and $t=\lfloor (H/x)/\log^2 x\rfloor$.
+The retained fraction now tends to $(2\theta-1)/\theta>0$.
+Uniformly for $p\in(z,x]$, $\pi(t)=o((H/p)/\log(H/p))$.
+Consequently, writing $I_\theta=\int_\theta^1 du/[u(2\theta-u)]$,
+\[
+ \left(\frac{2\theta-1}{\theta}-o(1)\right)I_\theta
+ \frac{H}{\log x}\le U(z,x;H)
+ \le (2+o(1))I_\theta\frac{H}{\log x}.
+\]
+In particular no uniform $o(H/\log x)$ estimate for the actual
+terminal union can hold at this scale. Improving the global upper
+bound by this comparison requires information that ties the size
+or the shape of the early stock to the terminal hits.
+
+Even stepping by just one prime does not fix a simpler induction.
+Let $p$ be the first prime above $z$, let $H=\lfloor z(\log z)^A\rfloor$
+for fixed $A>0$, and $J=\lfloor H/p\rfloor$. The old gap length alone
+guarantees $\lfloor H/(Y(z)+1)\rfloor$ survivors by partitioning
+into blocks. For some common early prescription the single new
+prime can hit $(1-o(1))J/\log J$ distinct survivors: use the same
+prime products with $P=\{p\}$, $B=J$ and $t=\lfloor J/\log^2 J\rfloor$.
+Since $p\sim z$, the ratio of this attainable capacity to the
+unrounded spacing guarantee is asymptotic to
+$(Y(z)+1)/(p\log J)$ for this lower estimate. It tends to infinity:
+the classical Rankin lower bound gives $Y(z)/(z\log\log z)\to\infty$.
+Thus even an exact bound on the worst load at a single new prime
+cannot close the induction by comparison with the block-count
+guarantee alone. The two uniform extrema may use different prefixes.
+
+\paragraph{A weighted obstruction on both ends of the 6315 witness.}
+On $[1,6315]$ exactly 236 sites survive its rows through 791. Its
+112 terminal rows partition them into 4 singletons, 92 pairs and
+16 triples. Their independent maximum loads on this same stock
+sum to 246. With the rows through 1061 fixed on $[0,6315]$, an
+integer weight on the early survivors has total weight exceeding
+the sum of the maximum row weights of all remaining primes by 10.
+On $[1,6316]$ the corresponding separation with the rows through
+1063 fixed is 1336 (weight units depend on the certificate).
+For each prime the maximum ranges over every residue, so these
+strict inequalities exclude even arbitrary simultaneous
+reassignments of the remaining rows. The certificates and exact
+integer replay are \texttt{BordsFixes6315.json} and
+\texttt{inspecter\_bords\_6315.py}. These are restrictions on
+extensions of this witness in its coordinates.
+
+A simple prefix-dependent correction illustrates the information
+lost in the separate capacities. Write $m_p$ for the largest
+row on the prefix stock. For a prime with a unique largest row
+$A_p$, write $\delta_p$ for its lead over the next largest.
+Give site $n$ a discount $0\le h_n\le1$. In weights $1-h_n$,
+the maximum at this prime is at most
+$m_p-\min(\delta_p,\sum_{n\in A_p}h_n)$. Every competing row
+has weight at most $m_p-\delta_p$, and the displayed loss on
+$A_p$ is exact before taking the minimum. Summing and charging
+at most $\sum_n h_n$ to recover ordinary cardinality gives a
+valid bound on the actual union for that prefix. At $z=791$
+use unit discounts on sites 418 and 6282. The former lies on
+the unique three-site rows for 937 and 947, and the latter on
+those for 991 and 1031. The sum of the 112 capacities drops
+from 246 to 242, giving a union bound of 244 after restoring
+the two discounted sites. This still permits the observed
+236-site cover. The integer weights for the one-site extensions
+above give a strict separation.

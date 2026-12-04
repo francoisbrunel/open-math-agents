@@ -1999,3 +1999,25 @@ Shared prime labels and the one-site extension at 1223
   The positive secondary term (r log log r)/2 has two paper proofs
   in the manuscript, by the Montgomery--Vaughan weighted large
   sieve and by averaging the divisor sums in the Selberg weights.
+
+  SemipremiersCommuns687.joint uses QueueUniforme687.mean to retain
+  distinct products from many terminal rows with one common prefix.
+  The new manuscript section gives the order of the maximum number
+  of distinct terminal hits at two scales and the sharp constant
+  for the expected hits of the zero/uniform construction. These
+  asymptotic comparisons use the prime number theorem on paper.
+  EsperanceMultiplicative687.exact_mean checks the exact finite
+  expectation by grouping every eligible site by its terminal prime.
+  MoyenneSelberg687.average bounds the average local divisor factor
+  by four via a finite product over primes. ChargeSelberg687 keeps
+  the individual divisor masses and transfers the resulting bound
+  to the catalogue Y through the remaining progression charges.
+
+  To replay the two pinned-boundary exclusions for the 6315 witness
+  using integer arithmetic only, run
+    python -B inspecter_bords_6315.py --verify BordsFixes6315.json
+  The left interval starts at zero; the right interval ends at 6316.
+  Each witness assigns weights only to early survivors. The replay
+  computes the exact maximum weight of a residue at each fresh prime.
+  Adding --lean BordsCertifies6315.lean regenerates the two Lean
+  instances for ObstructionBords6315.reject.
