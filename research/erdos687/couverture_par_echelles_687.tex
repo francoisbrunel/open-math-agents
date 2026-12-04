@@ -12557,6 +12557,71 @@ At $k\ge\log x$ the first term is at most the second one. The
 weights make explicit how much ordinary sifting by the prescribed
 small rows is already allowed for on the right-hand side.
 
+\paragraph{A lower bound before the intermediate primes.}
+Let $S_y$ be the survivors through $y=x^\eta$. Shrinking the fixed
+$\eta>0$ if necessary, for every admissible shift ($V_C>0$) and
+every choice of the rows through $y$ one has
+\[
+        |S_y\cap T_C|\gg_{a,\beta} V_C H/(\log x)^2.           \tag{SL}
+\]
+Choose fixed $a<b<c<\sqrt a$, and take prime first factors
+$p\in[bx,cx]$. Throughout this band the full cofactor interval
+$(C/p,(C+H)/p]$ lies strictly between $p$ and $x$ for large $x$,
+so no products are counted twice. On the primes in that interval,
+each $r\le y$ with $C+a_r\ne0\bmod r$ forbids one reduced residue
+$(C+a_r)/p\bmod r$. For a squarefree product $d$ of such $r$ the
+forbidden conjunction is one reduced residue modulo $d$.
+Timofeev's short-interval Bombieri--Vinogradov theorem
+(\textit{Distribution in the mean of arithmetic functions in short
+intervals in progressions}, 1987) bounds the sum, over
+$d\le x^{1/40}$, of the maximal reduced-class errors by
+$O_A((H/p)/(\log x)^A)$ uniformly for this interval. Indeed its
+endpoints are comparable with $x$ and its length is comparable with
+$x^\beta$, with $\beta>3/4>7/12$ and $1/40<1/30$.
+The dimension-one lower linear sieve at fixed sufficiently large
+$\log(x^{1/40})/\log y$ now leaves
+$\gg V_C H/(p\log x)$ primes. Here the local density is $1/(r-1)$
+on the active primes, the linear sieve coefficients have modulus at
+most one, and the total distribution error is smaller than the main
+term since $V_C\gg1/\log x$. Summing over the interior band proves
+(SL).
+
+For $k\ge\log x$ compatible shifts in a window as in (SM), a full
+cover would therefore require
+\[
+ \frac{\sum_C |S\cap T_C|/V_C}
+      {\sum_C |S_y\cap T_C|/V_C}
+     \ll_{a,\beta}\frac1{\log x}.
+\]
+Thus between $x^\eta$ and $ax$ the prescribed rows alone must remove
+all but an $O(1/\log x)$ fraction of the weighted semiprime test
+incidences which provably survived the small rows. The assertion
+uses the original residue at each prime for every test simultaneously.
+It remains to exclude this level of simultaneous removal for unrestricted
+intermediate rows.
+
+There is an asymptotic starting count when $y\to\infty$ and
+$\log y=o(\log x)$. With $V_C(y)$ the same product truncated at
+$y$, uniformly in the residues through $y$ and the admissible shifts,
+\[
+ |S_y\cap T_C|=(1+o(1))\,\frac{\log(1/a)}2\,
+                       \frac{H}{(\log x)^2}V_C(y).             \tag{SA}
+\]
+Indeed the lower and upper linear sieves on the cofactor primes
+now have level ratio tending to infinity. The fundamental lemma
+gives relative error $o(1)$ uniformly, to which Timofeev's error
+adds $o(1)$ since $V_C(y)\gg1/\log y$. Count ordered products with
+the first prime anywhere in $(ax,x]$. The cofactor has the unrestricted
+interval $(C/p,(C+H)/p]$ for every such $p$, and the primes in that
+interval give $(1+o(1))V_C(y)H/(p\log x)$ after the small rows.
+Squares and cofactors outside $(ax,x]$ cost
+$O_a((1+H/x)^2)$ ordered products, negligible even after the
+factor $V_C(y)$. The remaining products have exactly two orders.
+The upper hyperbola sieve with this $V_C(y)$ continues to sieve
+both coordinates through a fixed small power of $x$ and imposes
+the product-row restrictions only through $y$. Thus the two
+prime-density logarithms in its bound are unchanged.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
