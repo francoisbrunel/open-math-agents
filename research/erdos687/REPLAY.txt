@@ -1952,3 +1952,39 @@ Shared prime labels and the one-site extension at 1223
   and the explicit limit with subpower cutoff are proved on paper in
   couverture_par_echelles_687.tex. The full analytic derivations in
   these new sections have not been replayed as Lean theorems.
+
+  CentresRationnels687 gives the affine prime-layer obstruction and
+  weighted charging across windows. PhasePrimorielle687 translates
+  it to an ordinary interval hit by the zero residues. In
+  CouvertureRationnelle687, complete preserves the prescribed middle
+  rows and catalogue transfers its integer budget directly to Y.
+  The asymptotic rational-center estimates in the paper use the
+  linear sieve, Bombieri--Vinogradov, and smooth numbers in arithmetic
+  progressions. Only their finite ingredients are formalized here.
+  The strengthened subpower-denominator lower estimate uses the
+  Balog--Pomerance distribution theorem (1.9)--(1.10).
+
+  Run python -B scanner_centres_rationnels_687.py Plein1583_6299.lean
+  6299 31 797 32 on one command line to replay the exact weighted scan.
+  The largest agreement is attained at 4138/11. Its reported percent
+  is rounded only for display. The finite packet certificate in
+  DesaccordRationnel1583 uses a separate obstruction for each of
+  forty disjoint groups of primes in that band.
+  Add --pair for the exhaustive two-center optimum. Its search
+  discards only centers whose best possible partner cannot improve
+  the incumbent. One attaining pair is 37145/31 and 39217/24.
+
+  With python-sat installed, recherche_classes_partagees_687.py
+  searches alternative full covers by modeling whole congruence
+  classes. Each unused site costs a singleton and each selected
+  modulus consumes one available prime. Overlapping classes are
+  allowed. The SAT decision agreed with exhaustive enumeration on
+  480 toy inputs using primes 2,3,5. Ninety-six bounded trials of
+  the private-site ranking at the 6299 witness found no extension.
+  Add --shuffle --trials 4000 at 6299 to search via random
+  permutations of exposed positions and exact completion of small
+  sets of freed primes. The successive inputs Plein1583_6299.lean,
+  Plein1583_6301.lean and Plein1583_6305.lean give 6301, 6305 and
+  6315 at trials 2234, 24 and 1. Compile each certificate in the
+  same Lean environment as Plein1583_6299. The 6315 extension has
+  a five-prime description at the end of the manuscript.
