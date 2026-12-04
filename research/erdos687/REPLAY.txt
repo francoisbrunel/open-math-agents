@@ -2069,6 +2069,11 @@ Shared prime labels and the one-site extension at 1223
   checks the comparison of the two survivor counts. The estimates
   for primes in short intervals and for modular hyperbolas are
   mathematical inputs in the manuscript.
+  RectangleProduits687 checks the geometry, uniqueness and weighted
+  bilinear inequality for the rectangular tests in (RL) and (RU).
+  ExcesRectangles687 gives the finite enrichment budget and the
+  averaging implication for one recurring prime. The distribution
+  and linear-sieve estimates are supplied in the manuscript.
 
   Run python -B formaliser_bords_branches_6315.py in this directory to
   replay the two exact integer trees, enumerate all surviving sites,

@@ -12685,6 +12685,131 @@ This formulation uses no averaging over shifts and no multiplicity
 weights on the sites. It still needs a lower bound beyond the
 intermediate rows to exclude a full cover.
 
+\paragraph{A rectangular family reaching the fourth-root sifting range.}
+Fix $1/2<\beta<1$, $0<\alpha<1/4$, $H=\lfloor x^{1+\beta}\rfloor$,
+$P=\sqrt H$ and $y=H^\alpha$. For every integer $|C|\le H/10$ consider
+\[
+ R_C=\{pq-C:\ P/3<p\le P/2,\quad P<q\le 5P/4,\quad p,q\ {\rm prime}\}.
+\]
+All these sites are in $[1,H]$, and unique factorization counts each
+once. Both prime factors are less than $x/2$ for large $x$.
+Uniformly for every assignment and every such $C$ of compatible parity,
+\[
+ |S_y\cap R_C|\gg_{\alpha,\beta} V_C(y) H/(\log x)^2.
+ \tag{RL}
+\]
+If a full cover exists then
+\[
+ |S_{x/2}\cap R_C|\ll_{\alpha,\beta} V_C(y) H/(\log x)^3.
+ \tag{RU}
+\]
+For example, at $H=\lfloor x^{1.9}\rfloor$ the initial cutoff can
+be $x^{0.47}$ (or any fixed power strictly below $x^{0.475}$).
+
+Here is the distribution input for (RL). Denote the two sets of
+primes by $I,J$ and put $M=|I||J|\asymp P^2/(\log x)^2$.
+For every $A$ there is $B$ such that, with $D=P/(\log x)^B$,
+\[
+ \sum_{d\le D}\ \max_{(b,d)=1}
+ \left|\#\{(p,q)\in I\times J:pq\equiv b\bmod d\}-M/\phi(d)\right|
+ \ll_A P^2/(\log x)^A .
+\]
+In fact every factor exceeds $D$. Character orthogonality therefore
+gives the stated principal term exactly. For a character induced from
+a primitive character of conductor $k$, each prime sum equals the one
+at conductor $k$. The total coefficient of any such character is at
+most $\sum_{k\mid d,\ d\le D}1/\phi(d)\ll(\log x)/\phi(k)$.
+For conductors $1<k\le(\log x)^E$, Siegel--Walfisz on either of the
+two fixed proportional intervals supplies any required logarithmic
+saving, including the cost of summing over these conductors.
+For a dyadic block $Q<k\le2Q$ above this range, apply Cauchy--Schwarz
+and the Bombieri--Davenport multiplicative large sieve to the two
+prime indicator functions. Before the extra $\log x$ from induction
+of characters, the block is at most
+\[
+ \frac{1}{Q}\,(P+4Q^2)\sqrt{|I||J|}
+ \ll (P/Q+Q)P
+\]
+up to an absolute constant. Taking $E,B>A+4$ and summing the blocks
+proves the input. See K.~Kedlaya, \emph{Notes on analytic number
+theory}, Theorem 16.2.1, for the primitive-character inequality.
+
+Each active prime $r\le y$ forbids one reduced residue for the product;
+at inactive primes the forbidden zero product is impossible. The CRT
+combines any squarefree choice of active primes into a single reduced
+class. The local density $1/(r-1)$ satisfies the dimension-one sieve
+hypothesis uniformly over the active set, by Mertens' theorem (the
+compatible parity makes $2$ inactive). Since $\log D/\log y$ tends
+to $1/(2\alpha)>2$, the lower linear sieve has a positive factor;
+its coefficients have absolute value at most one. Taking $A>5$
+absorbs the distribution error even at $V_C(y)\gg1/\log x$.
+This proves (RL).
+
+For (RU), an aligned terminal prime $\ell>x/2$ divides neither
+factor and hits no site. For any nonaligned row, apply the
+small-row hyperbola upper sieve above on the single rectangle
+of side lengths comparable with $P$. For clarity, at a squarefree
+modulus $d\le x^\theta$ its remainder is
+$O(3^{\omega(d)}(d x^{1/2+o(1)}+(P+d)/\ell))$.
+Choose $2\theta+1/2<\beta$; the total remainder, also with any
+fixed divisor weight, is then $o(H/(\ell(\log x)^4))$.
+Sieve both coordinates and the product rows to $x^\eta$ for a
+sufficiently small fixed $\eta>0$ with $x^\eta\le y$.
+The row contributes $O(V_C(x^\eta)H/(\ell(\log x)^2))$.
+Mertens' theorem gives $V_C(x^\eta)\ll_{\alpha,\beta}V_C(y)$ uniformly,
+by bounding the product of inverse local factors over all odd primes
+between the two cutoffs. Finally $\sum_{x/2<\ell\le x}1/\ell\ll1/\log x$
+over primes. This proves (RU) and the $O(1/\log x)$ fraction for
+each compatible shift. The argument still permits the middle rows to
+remove that fraction's complement.
+
+At $H=\lfloor x^{1.9}\rfloor$, put $y=x^{0.47}$ and
+$U_C=S_y\cap R_C$. There is an explicit necessary excess on the
+middle rows. All but $O(1/\log x)$ of the compatible shifts (as a
+fraction of them) avoid $C+a_r=0\bmod r$ for every factor prime
+$r\in I\cup J$: each excludes a proportion $1/r+O(1/H)$ of the
+shifts of the given parity and their total reciprocal mass is
+$O(1/\log x)$. For these shifts every aligned row above $y$ hits
+zero tests. For each nonaligned middle prime $y<r\le x/2$, set
+$b_r(C)=|U_C\cap[a_r]_r|/|U_C|$. A full cover would require
+\[
+ \sum_{\substack{y<r\le x/2\\r\ {\rm nonaligned}}}
+       \big(b_r(C)-1/(r-1)\big)
+ \ \ge\ 1-\log(100/47)-o(1)=0.2449774\ldots-o(1).
+\]
+Indeed the terminal rows together cost only $O(|U_C|/\log x)$
+even before removing the middle classes, by the row bound in (RU).
+The middle rows must account for the remainder. Mertens' theorem
+bounds their total reference mass by $\log(100/47)+o(1)$.
+
+In fact $b_r(C)\le K/(r-1)$ for an absolute constant $K$ at these
+fixed exponents. The rectangular upper sieve used for (RU) applies
+also when $y<r\le x/2$. For side lengths exceeding $r$, split each
+divided interval into full periods modulo $r$ and one remainder.
+Each full-period pair has its exact main term, a full period against
+a remainder has error $O(1)$, and the two remainders have error
+$O(r^{1/2+o(1)})$ by the same hyperbola estimate. Hence the earlier
+remainder with $r$ in place of $\ell$ remains valid, and its sum at
+level $x^\theta$ remains negligible compared with $H/r$ times any
+fixed negative log power (choose $\theta<0.47$ sufficiently small).
+Divide the resulting row bound by (RL).
+It follows that rows enriched by a factor at least $5/4$,
+i.e.\ $b_r(C)\ge 5/(4(r-1))$, have total reciprocal mass bounded
+below by a positive constant: the other rows can account for at
+most $(5/4)\log(100/47)+o(1)<0.945$ of the stock. This holds for
+all the preceding good shifts simultaneously. Averaging over them,
+some single middle prime must be enriched on a positive proportion
+of compatible shifts. Excluding this collective excess would give
+an upper bound at this power scale.
+There is a specific limitation to reusing (RL) for this step.
+After prescribing one middle row modulo $r$, its products with
+the early sieve moduli must lie below $D$ in the distribution input.
+Even at $r=x^{0.47+o(1)}$ the remaining level is only
+$D/r=x^{0.48+o(1)}$. Its logarithmic ratio to $y$ tends to
+$48/47<2$, where the dimension-one lower linear sieve gives zero.
+Consequently the weighted large-sieve calculation alone does not
+supply asymptotic independence of a middle row from the early sieve.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
