@@ -12651,6 +12651,40 @@ test sequence would give $\log D/\log(ax)=1+\beta+o(1)<2$,
 where the lower linear-sieve function vanishes. The argument above
 stops before this step.
 
+\paragraph{A single-shift test avoiding every aligned terminal row.}
+For an explicit version take $a=1/2$, $3/4<\beta<0.99$ and
+$C=\lfloor x^2/10\rfloor+O(x)$. Use the distinct test sites
+\[
+ T_C^-=\{pq-C\in[1,H]:\ x/4<p\le 3x/10,\quad
+                                  q\ {\rm prime},\ p\ {\rm prime}\}.
+\]
+Uniformly in this band $q$ lies between $x/3-O(1)$ and
+$2x/5+O(H/x+1)$. For large $x$ one has $p<q<x/2$, so the
+factorization counts each site once and no prime $\ell>x/2$
+divides $pq$. Every terminal row aligned to $C$ therefore hits
+zero of these sites, even when the choice of its residue is adaptive.
+All the nonaligned rows satisfy the small-row version of (SH) on
+these same factor boxes. Thus a full cover requires, for \emph{each}
+shift of compatible parity individually,
+\[
+ |S_{x/2}\cap T_C^-|\ll_\beta
+             V_C(y)H/(\log x)^3.
+\]
+For $y\to\infty$ with $\log y=o(\log x)$, applying the short-interval
+prime sieve of (SA) directly on this interior band gives
+\[
+ |S_y\cap T_C^-|=(\log(6/5)+o(1))V_C(y)H/(\log x)^2.
+\]
+Here $\log(6/5)$ is the reciprocal prime mass coefficient from the
+first-factor band, and the two factor ranges are disjoint. For a
+sufficiently small fixed power $y=x^\eta$, (SL) gives a positive
+constant lower bound in place of that asymptotic coefficient.
+In particular the intermediate rows must leave an $O_\beta(1/\log x)$
+fraction of this genuine set of sites for \emph{every} such shift.
+This formulation uses no averaging over shifts and no multiplicity
+weights on the sites. It still needs a lower bound beyond the
+intermediate rows to exclude a full cover.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
@@ -12669,3 +12703,14 @@ hits $2146$ and $4728$ and is the unique double row on this stock.
 All the other primes have capacity one.
 Any completion must use this double row and cover every tight site
 exactly once. The tightness alone leaves further choices to check.
+In fact there are $147$ survivors of the pinned prefix. The forced
+row hits only the two listed sites. The $74$ remaining primes must
+be paired bijectively with the $74$ other tight sites. For every
+pair $(p,t)$ its row $t\bmod p$ hits at most one of the $71$ sites
+outside the tight stock. There are exactly $331$ triples $(p,t,n)$
+with such a hit. A completion is equivalent to choosing $71$
+triples with no repeated coordinate. Necessity follows by taking
+one covering row for each outside site. Conversely the three unused
+primes and three unused representatives can be bijected arbitrarily.
+The finite instance can be reconstructed by
+\texttt{appariement\_1039.py}.

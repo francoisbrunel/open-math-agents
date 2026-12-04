@@ -2057,10 +2057,33 @@ Shared prime labels and the one-site extension at 1223
   factor of two" in couverture_par_echelles_687.tex give the short
   interval prime counts and the modular hyperbola and sieve estimates.
   (SH), (ST) and (SM) apply to unrestricted terminal assignments.
+  TemoinsDoubles687.lean checks the charge from distinct surviving
+  double hits after changing rows. TestsHyperbole687.lean verifies
+  the local product density on a finite group, the weighted sum
+  when at most one shift aligns per prime, and the bound on the
+  fraction retained once the sieve estimates are supplied. The
+  proof of the short-interval distribution input to (SL) and (SA)
+  is cited in the manuscript.
 
   Run python -B formaliser_bords_branches_6315.py in this directory to
   replay the two exact integer trees, enumerate all surviving sites,
-  check the choices at every branch and regenerate BrancheGauche6315
-  and BrancheDroite6315. This replay uses only the Python standard
+  check the choices at every branch and regenerate both endpoint
+  theorems in BordsBranchesCertifies6315.lean and the two stronger
+  endpoint trees at 1039. The residue
+  domains include unused classes as well: they hit zero of the
+  witness weight. This replay uses only the Python standard
   library. The intervals are inclusive and the pinned residues come
   from Plein1583_6315.At250.residue.
+  In a Lean 4.34.1 Mathlib environment compile ChoixConditionnels687
+  after CapaciteTrie687, then BranchesBords6315. Next compile
+  CapaciteChiffres687, BordsPoidsBinaires6315, AncreBinaire1039,
+  BrancheGauche1039 and BrancheDroite1039 in that order, followed by
+  BordsBranchesCertifies6315 for the weaker-cutoff corollaries. The generated
+  modules use the hexadecimal value
+  extracted from the original witness, enumerate primes through
+  1583 independently and print the axioms of each endpoint theorem.
+  reprendre_bords_6315.py 1039 1 Bifurcations6315_1039_1.json
+  verifies the complete right tree with exact integer arithmetic.
+  The analogous file ending in _0.json is the left tree. With
+  --nodes N and the optional HiGHS dependency the script can extend
+  any partial tree for the specified endpoint and cutoff.
