@@ -12810,6 +12810,19 @@ $D/r=x^{0.48+o(1)}$. Its logarithmic ratio to $y$ tends to
 $48/47<2$, where the dimension-one lower linear sieve gives zero.
 Consequently the weighted large-sieve calculation alone does not
 supply asymptotic independence of a middle row from the early sieve.
+One can check exactly what is lost by first averaging the unnormalized
+counts over shifts. Write $B=I\cdot J$ and let $\mathcal C$ be any set
+of compatible shifts. For $n\in S_y$ put
+$W(n)=|B\cap(n+\mathcal C)|$. For each middle row $A_r=[a_r]_r$,
+\[
+ \sum_{C\in\mathcal C}|U_C\cap A_r|
+   =\sum_{n\in S_y\cap A_r}W(n),\qquad
+ \sum_{C\in\mathcal C}|U_C|=\sum_{n\in S_y}W(n).
+\]
+Both equalities count the pairs $(n,C)$ with $n+C\in B$.
+Thus merely interchanging these two sums leaves a single weighted
+residue-distribution problem on the actual early survivors. Any gain
+from the individual shifts must use more than this first moment.
 
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through

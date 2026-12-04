@@ -29,12 +29,14 @@ theorem endpoints (a : ℕ → ℕ) (pinned : Fixed a)
   · intro zero
     apply BrancheGauche1039.obstruction a pinned
     intro n _ hi
+    change Hit a n
     by_cases h : n = 0
     · simpa only [h] using zero
     · exact cover n (by omega) hi
   · intro last
     apply BrancheDroite1039.obstruction a pinned
     intro n lo hi
+    change Hit a n
     by_cases h : n = 6316
     · simpa only [h] using last
     · exact cover n lo (by omega)

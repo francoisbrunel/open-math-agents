@@ -2109,3 +2109,8 @@ Shared prime labels and the one-site extension at 1223
   OptimaliteAncree1039 combines the two endpoint theorems with
   Plein1583_6315 to characterize every attainable initial interval
   length for this prefix and to identify both missed endpoints.
+  The December 4 kernel audit completed both 1039 trees, the forced
+  right row, the weaker-cutoff corollaries, and both theorems in
+  OptimaliteAncree1039. The printed dependencies of these results,
+  the two matching lemmas, and the formal rectangle and excess
+  lemmas consist only of propext, Classical.choice and Quot.sound.
