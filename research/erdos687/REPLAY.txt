@@ -2012,6 +2012,9 @@ Shared prime labels and the one-site extension at 1223
   by four via a finite product over primes. ChargeSelberg687 keeps
   the individual divisor masses and transfers the resulting bound
   to the catalogue Y through the remaining progression charges.
+  CapaciteUniforme687 combines the local divisor factors with
+  that average. Its interval theorem uses the squared error
+  (4R/G)^2, where G is the finite Selberg normalization.
 
   To replay the two pinned-boundary exclusions for the 6315 witness
   using integer arithmetic only, run
@@ -2020,4 +2023,5 @@ Shared prime labels and the one-site extension at 1223
   Each witness assigns weights only to early survivors. The replay
   computes the exact maximum weight of a residue at each fresh prime.
   Adding --lean BordsCertifies6315.lean regenerates the two Lean
-  instances for ObstructionBords6315.reject.
+  instances for ObstructionBords6315.reject. Compile that module
+  first, then BordsCertifies6315 for the left and right exclusions.

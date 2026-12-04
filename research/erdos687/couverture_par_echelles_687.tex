@@ -11648,6 +11648,11 @@ the rows are zero. Inside $M$ the expected fraction lost from
 either the product set or the primes in $(x,H]$ is $o(1)$.
 The sum of the two relative losses therefore has expectation
 $o(1)$, so there is one profile for which both are $o(1)$.
+The profile can also be chosen greedily. Give each set total
+weight one, distributed uniformly on its sites. At each $q\in M$
+take a residue of least remaining weight. It removes at most $1/q$
+of the remaining weight. The sum of the two relative losses is at
+most $2(1-V_M)$, where $V_M=\prod_{q\in M}(1-1/q)$.
 After fixing this early prefix, even an arbitrary reassignment of
 every terminal class covers only $O_a(H/(\log x\log f))$ of its
 survivors by the upper estimate. Since $\pi(H)-\pi(x)\sim H/\log H$
