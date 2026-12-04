@@ -11478,3 +11478,105 @@ $1091,1231,1381,1427$ to $6300,6302,410,662$ respectively.
 This adds ten sites to the left. Translation gives a cover of
 $[1,6315]$. The full certificate directly proves
 \texttt{Plein1583\_6315.bound} for the catalogue $Y$.
+
+\paragraph{Uniform gain from adding primes to an optimal interval.}
+Write $r=\pi(x)-\pi(z)$ for $x\ge z$. For every integer
+$1\le R\le z$, put $h_R=\sum_{j=1}^R1/j$. Every optimal
+covered interval at $z$ can be extended on the left by $J$ sites if
+\[
+   J/\log(R+1)+(Rh_R)^2\le r.
+\]
+Translate the old interval by $J$. On the new left end its rows
+form an arbitrary translated sieve of length $J$. The finite
+Selberg estimate in \texttt{ErreurSelberg687.cutoff\_bound}
+bounds its survivor count by the displayed expression. Assign one
+distinct fresh prime to each survivor. The resulting unrestricted
+inequality $Y(x)\ge Y(z)+J$ is \texttt{GainRayon687.gain}.
+
+In particular, for every $0\le z\le x$ with
+$r=\pi(x)-\pi(z)$ sufficiently large,
+\[
+ Y(x)-Y(z)\ge
+ \left\lfloor r\left(\tfrac12\log r
+              -\tfrac32\log\log r-\tfrac12\right)\right\rfloor .
+\]
+Put $s=\sqrt r/(\log r)^{3/2}$, $R=\lfloor s\rfloor$, and
+temporarily raise the old cutoff to $w=\max(z,R)$.
+This costs $q=\pi(w)-\pi(z)\le R$ of the $r$ new primes, and
+$Y(w)\ge Y(z)$. Here $1\le R\le r\le x$ when $r$ is large.
+Since $h_R\le1+\log R$, uniformly in $z$ we have
+\[
+ q+(Rh_R)^2\le s+s^2(1+\tfrac12\log r)^2\le r/\log r
+\]
+for all sufficiently large $r$. The ratio of the middle
+expression to $r/\log r$ tends to $1/4$. The finite estimate at
+$w$ therefore gives at least $\lfloor(r-r/\log r)\log(R+1)\rfloor$
+additional sites. Substituting $\log(R+1)\ge\log s=
+\tfrac12\log r-\tfrac32\log\log r$ gives the claimed bound.
+The finite inequality with the exact charge $q$ is
+\texttt{GainRayon687.gain\_any\_radius}.
+The asymptotic consequence $Y(x)\ge Y(z)+\lfloor c r\log r\rfloor$
+for each fixed $0<c<1/2$ is formalized directly in
+\texttt{GainDemi687.uniform} using $R=\lfloor r^t\rfloor$
+with $c<t<1/2$.
+This controls the gain uniformly even when the old optimal interval
+is unknown. A matching estimate for $Y(x)$ itself remains open.
+
+The weighted large sieve improves the secondary term on paper.
+There is an absolute $C$ such that, uniformly in the initial cutoff,
+\[
+ Y(x)-Y(z)\ \ge\
+ \left\lfloor \tfrac r2(\log r+\log\log r-C)\right\rfloor
+\]
+for all sufficiently large $r$. To verify this, take the right side
+as $J$, set $Q=\lfloor\sqrt J\rfloor$ and raise the old cutoff to
+$w=\max(z,Q)$, spending at most $Q$ fresh primes. Here $Q\le x$
+for large $r$. Denote by $S$ the survivors in the proposed extension.
+If $S$ is nonempty it omits at least one residue at every $p\le Q$.
+Montgomery and Vaughan, \emph{The large sieve}, Corollary 1,
+\url{https://doi.org/10.1112/S0025579300004708}, then give
+\[
+ |S|^{-1}\ \ge\ \sum_{d\le Q}\frac{\mu^2(d)}{\varphi(d)}
+                         \frac{1}{J+3dQ/2}
+ \ \ge\ \frac{\log(Q+1)-C_0}{J}
+\]
+with absolute $C_0$. For the last step use $1/(1+v)\ge1-v$,
+$\sum_{d\le Q}\mu^2(d)/\varphi(d)\ge\sum_{n\le Q}1/n$
+(group $n$ by its radical and sum the whole positive fiber), and
+\[
+ \sum_{d\le Q}\mu^2(d)d/\varphi(d)
+ \le Q\sum_{e\ge1}\mu^2(e)/(e\varphi(e))=O(Q).
+\]
+Indeed $d/\varphi(d)=\sum_{e\mid d}\mu^2(e)/\varphi(e)$ and the
+displayed infinite sum has convergent Euler product.
+Since $\log(Q+1)\ge\tfrac12\log J$ and
+$\log J=\log r+\log\log r-\log 2+o(1)$, choosing
+$C>2C_0+\log 2+2$ ensures
+$J\le(r-Q)(\log(Q+1)-C_0)$ eventually, as $Q\log r=o(r)$.
+The remaining $r-Q$ primes suffice to cover all survivors.
+
+The same secondary term also follows from the quadratic Selberg
+weights used in the native files. In the interval sieve with
+$R\le w$, write $G(R)=\sum_{l\le R}\mu^2(l)/\varphi(l)$.
+The inversion bound in the proof of \texttt{ErreurSelberg687.sum\_weights}
+gives, before taking the maximum over divisor sums,
+\[
+ \sum_d|\lambda_d|\le
+ \frac{1}{G(R)}\sum_{l\le R}\frac{\mu^2(l)\sigma(l)}{\varphi(l)}
+ \le\frac{e^2 R}{G(R)}.
+\]
+Indeed for squarefree $l$, $\sigma(l)/\varphi(l)
+=\prod_{p\mid l}(1+2/(p-1))$. Expanding and counting multiples
+of each squarefree divisor costs at most
+$R\prod_{p\le R}(1+2/(p(p-1)))\le R e^2$, since
+$\sum_{n\ge2}1/(n(n-1))=1$. The interval remainder for the
+squared weights is at most $(\sum_d|\lambda_d|)^2$, hence
+\[
+ |S|\le J/G(R)+e^4R^2/G(R)^2.
+\]
+For $R=\lfloor\sqrt J\rfloor$, $G(R)\ge\log(R+1)\ge\tfrac12\log J$.
+Writing $L=\tfrac12\log J>e^4$ gives
+$|S|\le J/L+e^4J/L^2\le J/(L-e^4)$. This reproduces the preceding
+uniform gain with an explicit admissible asymptotic constant
+$C=2e^4+\log 2+3$. The optimized divisor-mass estimate here is
+proved on paper.

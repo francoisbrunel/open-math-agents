@@ -1987,4 +1987,15 @@ Shared prime labels and the one-site extension at 1223
   Plein1583_6301.lean and Plein1583_6305.lean give 6301, 6305 and
   6315 at trials 2234, 24 and 1. Compile each certificate in the
   same Lean environment as Plein1583_6299. The 6315 extension has
-  a five-prime description at the end of the manuscript.
+  a five-prime description in the manuscript.
+  GainRayon687 imports the native catalogue and finite Selberg bound.
+  Its gain theorem extends any optimum using a free sieve radius.
+  The manuscript specializes the radius to obtain an explicit
+  lower bound with leading term (r log r)/2. Its gain_any_radius
+  theorem charges primes used to raise a small initial cutoff, giving
+  the same asymptotic consequence uniformly for every initial cutoff.
+  Compile GainDemi687 after GainRayon687 to replay the uniform
+  lower bound with any fixed positive coefficient below one half.
+  The positive secondary term (r log log r)/2 has two paper proofs
+  in the manuscript, by the Montgomery--Vaughan weighted large
+  sieve and by averaging the divisor sums in the Selberg weights.
