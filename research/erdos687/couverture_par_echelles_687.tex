@@ -11774,3 +11774,262 @@ from 246 to 242, giving a union bound of 244 after restoring
 the two discounted sites. This still permits the observed
 236-site cover. The integer weights for the one-site extensions
 above give a strict separation.
+
+\paragraph{The sharp capacity of aligned terminal classes with an unrestricted prefix.}
+Fix $0<a<1$, put $z=\lfloor ax\rfloor$, $H=\lfloor xf\rfloor$, and
+assume $f\to\infty$ and $\log f=o(\log x)$. Give the primes through
+$z$ arbitrary residues. Fix constants $C,A_0>0$, take any positive
+integer $D\le(\log x)^{A_0}$ and any reduced fraction $b/D$
+with $|b|\le CDH$. At each prime
+$z<p\le x$ prescribe $Dn\equiv b\bmod p$. Count the distinct
+sites in $[1,H]$ missed by the prefix and hit by a prescribed
+terminal row. Uniformly in $b,D$, the maximum over all prefixes is
+\[
+        (1+o(1))\log(1/a)\frac{H}{\log x\log(Df)}.               \tag{AC}
+\]
+In particular this is a deterministic maximum, including for the
+zero terminal rows. The prefactor in the earlier upper bound for
+arbitrary terminal rows was two. Any complete cover with these
+particular terminal rows must have prefix stock at most (AC).
+
+Write $Dn-b=\sigma mp$ with $m>0$ and $\sigma=\pm1$, and omit
+the at most one site with $Dn=b$. The terminal prime is unique
+since $|Dn-b|\le (C+1)DH<z^2$. Take
+$B=\lceil (C+1)DH/z\rceil$; then $m\le B\asymp_{a,C} Df$.
+The early primes $B<q\le z$ cannot divide $mp$. Therefore all
+their restrictions can be dropped for an upper bound and they can
+all be set to $Dn\equiv b\bmod q$ without removing any of these sites.
+For zero anchor \texttt{TerminalesAlignees687.truncate} verifies
+this exact reduction. Let $A$ be the primes $q\le B$, $q\nmid D$
+whose early row $a_q$ has $Da_q-b\not\equiv0\bmod q$.
+Only $A$-smooth $m$ can contribute, and such $m$ are coprime to $D$.
+For each fixed $m,\sigma$, the eligible terminal primes lie in
+an interval $J_{m,\sigma}$ cut out by $z<s\le x$ and
+$0<b+\sigma ms\le DH$. Integrality picks a reduced class
+modulo $D$. Each $q\mid D$ excludes one of the $q$ lifts at this
+prime in modulus $D\operatorname{rad}(D)$. Their combined density
+among primes, including integrality, is
+$\varphi(D)^{-1}\prod_{q\mid D}(1-1/q)=1/D$.
+Each $q\in A$ with $q\nmid m$ forbids one reduced residue on $p$;
+those dividing $m$ impose no condition. Thus put
+\[
+ w_A(m)={\bf1}_{m\ {\rm is}\ A{\rm -smooth}}
+          \prod_{\substack{q\in A\\q\nmid m}}(1-1/(q-1)).
+\]
+If the product vanishes, parity forbids the slice outright.
+Otherwise the upper and lower dimension-one sieve bounds give the
+count in this slice as its main term
+$D^{-1}w_A(m)\int_{J_{m,\sigma}} ds/\log s$, up to a uniform
+relative $o(1)$ and an additive $O_{A_0,K}(x/\log^K x)$ for any
+fixed $K$. Indeed apply the fundamental lemma at level $x^{1/3}$,
+with $B=x^{o(1)}$. The product condition in dimension one follows
+uniformly by comparing to all odd primes with density $1/(q-1)$.
+The sieve remainders for a fixed base class are bounded by the
+Bombieri--Vinogradov sum of maximal progression errors at moduli
+$D\operatorname{rad}(D)d$ for squarefree $d\le x^{1/3}$ coprime
+to $D$. All residue classes are reduced. The base modulus is at most
+$(\log x)^{2A_0}$, only $\le D$ base classes are used, and the two
+interval endpoints may vary. Increase the exponent in Bombieri--Vinogradov
+to absorb this factor and the $D$ in $B$. The additive errors summed
+over $O(B)$ slices are $O_{A_0,K}(H/\log^K x)$ for every fixed $K$.
+
+Here is the local estimate needed to integrate this expression,
+also for a center outside the interval. Uniformly for finite $A$
+and $0\le u\le v\le F$ as $F\to\infty$,
+\[
+        \sum_{u<m\le v} w_A(m)
+        \le \frac{v-u+o(F)}{\log F}.                           \tag{LI}
+\]
+First use instead $V_A{\bf1}_{m\ {\rm is}\ A{\rm -smooth}}$,
+where $V_A=\prod_{q\in A}(1-1/q)$. Subtract the log-additivity
+identities proved above at $v$ and $u$. In the sum on $j$ up to
+$F/T$, $T=\exp(\sqrt{\log F})$, the prime-power increment is at
+most $\psi(v/j)-\psi(u/j)\le (v-u)/j+o(F/j)$ uniformly. This
+follows from $\sup_{s\le h}|\psi(s)-s|=o(h)$ as $h\to\infty$.
+The complementary harmonic mass is $o(1)$ by the crude cumulative
+bound proved above, and $\psi(F/j)\ll F/j$. The whole normalized
+log sum is at most $v-u+o(F)$. Discarding $m\le F/T$ costs
+$o(F/\log F)$ in count; elsewhere $\log m=(1+o(1))\log F$.
+
+To pass to $w_A$, use the earlier geometric/Bernoulli factorization.
+For each $q\in A$, independently put $q$ in a random squarefree
+product $K_A$ with probability $(q-1)^{-2}$. The normalized
+harmonic law $w_A(m)/m$ is the product of $K_A$ and an independent
+integer of law $V_A{\bf1}_{j\ {\rm is}\ A{\rm -smooth}}/j$.
+Consequently the interval count is the expectation of $K_A$ times
+the preceding normalized count on $(u/K_A,v/K_A]$. Uniformly,
+$\mathbb E\sqrt{K_A}\le\prod_{q}(1+(\sqrt q-1)/(q-1)^2)<\infty$.
+On $K_A>T$ the contribution is $O(F/\sqrt T)$ by the trivial
+count up to $F/K_A$. On $K_A\le T$, the uniform interval estimate
+at $F/K_A$ proves (LI).
+
+Interchange the integral over $z<s\le x$ and the sum over $m$.
+At each $s$ the allowed positive real multipliers on the two signs
+form intervals of total length $DH/s$ in $[0,B]$; endpoint conventions
+affect at most two terms of weight at most one. Apply (LI) with $F=B$
+and integrate $ds/(D\log s)$. Since $\log B\sim\log(Df)$, this yields
+the upper bound in (AC). For the reverse inequality choose
+$A=\{q:B/\log^2 B<q\le B,\ q\nmid D\}$ with any non-anchor row
+there. On prime multipliers in this band $w_A(m)=1-o(1)$ uniformly
+by Mertens' theorem. The prime number theorem counts primes in the
+two multiplier intervals with uniform additive error $o(B/\log B)$
+by the same maximal-error argument used for $\psi$. Discarding
+multipliers below the band and the $O(\log(2D))$ prime divisors
+of $D$ costs $o(B/\log B)$. Integration gives
+the matching lower bound, including the factor $1/D$.
+
+There is a consequence for unrestricted assignments. Partition
+$(z,x]$ into at most $(\log x)^{A_1}$ intervals for fixed $A_1$,
+and on each interval choose
+a reduced center as above, allowing different numerators and
+denominators up to $(\log x)^{A_0}$. Write $E$ for the
+terminal primes disagreeing with their interval's center, and
+$L=\log(1/a)H/(\log x\log f)$. For any complete cover and its
+actual number $S$ of early survivors,
+\[
+ S\le (1+o(1))L+(2+o(1))\frac H{\log f}\sum_{p\in E}\frac1p .
+\]
+Indeed integrate the preceding upper estimate only over the
+corresponding $s$-interval for each center. The cumulative additive
+sieve error is $o(L)$ by taking $K>A_1+4$, even for intervals of
+very different lengths. The error in (LI) is integrated on disjoint
+intervals; its $o(1)$ is uniform since every $B\gg f\to\infty$.
+The main terms sum to at most $L$ since $\log(Df)\ge\log f$.
+In fact each interval $J$ contributes at most
+$(1+o(1))H\int_J ds/(s\log s\log(D_J f))$ apart from the
+summable additive errors. Put back arbitrary rows at $E$,
+using the earlier uniform Selberg bound per row. It follows that
+if $S\ge(1+\delta)L$ for fixed $\delta>0$, then every such approximation
+to the terminal assignment disagrees on at least a
+$(\delta/2-o(1))$ fraction of the terminal reciprocal-prime mass,
+hence on $\gg_{a,\delta}x/\log x$ primes. This is a necessary
+condition involving the actual prefix and actual terminal choices
+of a full cover. It leaves open both small stocks and irregular tails.
+
+\paragraph{Arbitrary switching between a growing number of rational centers.}
+Keep $a,C,A_0,H,f$ as in (AC). Give each terminal prime a free
+choice from the same nonempty menu of $k$ distinct reduced centers
+$b_i/D_i$, with $D_i\le(\log x)^{A_0}$ and $|b_i|\le CD_iH$.
+Allow the menu to depend on $x$. If
+\[
+          k(\log f+\log\log x)=o(\log x),
+\]
+then the maximum over every early assignment and every terminal
+choice from this menu is
+\[
+       (1+o(1))\log(1/a)\frac{H}{\log x\log(D_{\min} f)},
+       \qquad D_{\min}=\min_i D_i .                              \tag{MC}
+\]
+There is no condition on how frequently the choice changes or on
+which congruence classes of primes use which center. The estimates
+below bound the union of the hits of all the centers at once.
+
+Choose $W_0$ at least $(\log x)^4$ and at least every cofactor
+cutoff $B_i$, with $\log W_0\asymp_{a,C,A_0}\log f+\log\log x$;
+enlarge it to include every $D_i$ if necessary. Put
+$\log W=\sqrt{k\log W_0\log x}$. Then $W=x^{o(1)}$ and
+$k\log W_0/\log W=o(1)$. In the auxiliary primes
+$W_0<q\le W$ discard all divisors of nonzero cross differences
+$b_iD_j-b_jD_i$, $i<j$. Each difference has logarithmic size
+$O(\log x)$, so the discarded reciprocal mass is
+$O(k^2\log x/(W_0\log W_0))=o(1)$. Call the remaining set $Q$.
+At each $q\in Q$ at most one center agrees with the actual early
+row. For center $i$ and every multiplier $m\le B_i$, each disagreement
+forbids one reduced residue on the terminal prime, independently
+of the smaller-prime local densities under the sieve main term.
+Thus keep these extra restrictions in both steps of the upper
+sieve proving (AC). Its main term for center $i$ is multiplied by
+\[
+ v_i=\prod_{\substack{q\in Q\\D_i a_q\not\equiv b_i\bmod q}}
+             (1-1/(q-1)).
+\]
+Here one upper sieve acts on the combined set of small and auxiliary
+moduli; its largest sieving prime is $W=x^{o(1)}$. The same dimension
+bound, level and uniform additive error apply. After summing, the
+additive errors remain negligible since $k\le\log x$.
+
+Let $V=\prod_{q\in Q}(1-1/(q-1))$. Mark each $q$ independently
+with probability $1/(q-1)$. Center $i$ is still eligible if no
+disagreeing prime was marked, an event of probability $v_i$. As
+soon as one prime is marked at most one center is eligible. Hence
+$\sum_i v_i\le1+(k-1)V$. The finite product inequality is
+\texttt{CentresConcurrents687.sum\_kept}; giving an unaligned prime
+an arbitrary owner only increases the upper estimate. Mertens'
+theorem and the discarded mass give
+$V=(1+o(1))\log W_0/\log W$, whence $\sum_i v_i\le1+o(1)$.
+The multiplicative error and the integrated (LI) error for center
+$i$ are uniform relative to its upper bound and carry the same
+factor $v_i$. Summing the upper estimates over all centers therefore
+proves (MC). The lower construction simply uses a center with
+denominator $D_{\min}$ for the entire terminal band.
+
+Consequently, if an unrestricted complete cover has
+$S\ge(1+\delta)L$ early survivors, every menu of this size misses
+at least $(\delta/2-o(1))$ of its terminal reciprocal-prime mass
+as a fraction of the full band. Reassign unrepresented rows at
+their individual Selberg capacities, as in the interval argument.
+In particular any menu representing every terminal row in such
+examples has cardinality $\gg_{\delta,a,C,A_0}
+\log x/(\log f+\log\log x)$, by the subsequence criterion.
+These conclusions do not put a lower bound on $S$ for arbitrary prefixes.
+
+The small-stock alternative really occurs in the same range, even
+in complete covers with terminal rows that are poorly approximated
+by any small menu. For clarity take a fixed $0<c<1/2$ and let
+$r=\pi(x)-\pi(z)$. Start with an optimal early cover clipped to
+$H_0=\min(Y(z),\lfloor xg(x)\rfloor)$, for any $g\to\infty$
+with $\log g=o(\log x)$. Append $\lfloor c r\log r\rfloor$
+positions. At $H=H_0+\lfloor c r\log r\rfloor$ we have
+$H/x\to\infty$ by the published lower bound on $Y(z)$, and
+$H=x^{1+o(1)}$. All early survivors are in the appended interval,
+where the uniform upper sieve gives $S\le(2c+o(1))r=o(L)$.
+Choose a distinct terminal prime for each of the $S$ sites
+(\texttt{Bords687.finish\_singletons}); all other terminal rows are free.
+One completion sets these free rows to zero. A second cycles their
+residues through $0,\ldots,h-1$ in increasing prime order, with
+$h=\lfloor\sqrt r\rfloor$. For a given candidate $b/D$, agreement
+at a prime of residue $j$ requires $p\mid Dj-b$. Each nonzero
+$Dj-b$ has absolute value $<z^2$ eventually, hence accounts for
+at most one terminal prime. At most one $j$ gives $Dj-b=0$,
+accounting for at most $\lceil r/h\rceil$ additional free rows.
+Thus any menu of $k$ centers, even chosen after the assignment,
+matches at most $k(h+\lceil r/h\rceil)$ free rows. This is $o(r)$
+for $k=o(\sqrt r)$. These two completions have identical early
+stock and interval length. In particular full coverage alone
+cannot force the terminal residues to belong to a small menu.
+
+\paragraph{Deterministic attainment in a thin band beyond the subpower range.}
+For zero terminal rows the following construction works whenever
+$f\to\infty$, $f=o(x)$, even if $f$ is too large for the preceding
+fundamental-lemma limit. Take $B=\lfloor H/z\rfloor$,
+$d=\sqrt{\min(\log f,\log(x/B))}$, $t=\lfloor f e^{-d}\rfloor$,
+and $M=\{q:t<q\le B\}$. Set other early rows to zero and choose
+any residues in $M$. Write $A$ for the primes in $M$ assigned a
+nonzero class. The actual count of newly covered sites is
+\[
+  \sum_{z<p\le x}\#\{\ell\in A:\ell\le H/p\}
+           +o_a\!\left(H/(\log x\log f)\right)
+\]
+uniformly over all these assignments. Indeed, $t^2>B$ eventually.
+The eligible multiplier is either $1$ or a single prime $\ell\in A$.
+The first case costs $O(x/\log x)$, and for fixed $\ell$ its own
+row never hits $p\ell$. Each other active $q$ removes terminal
+primes in just one reduced class modulo $q$, as expressed in the
+finite slice bound \texttt{TerminalesAlignees687.slice}.
+Brun--Titchmarsh therefore gives an upper bound on the number lost
+for this $\ell$ of
+\[
+ \ll \frac{x}{\log(x/B)}\sum_{t<q\le B}\frac1{q-1}
+ \ll_a \frac{x(1+d)}{\log(x/B)\log f}=o(x/\log x).
+\]
+The second bound is Chebyshev and partial summation, and the last
+uses $\log x=\log(x/B)+\log f+O_a(1)$. Sum over $O_a(f/\log f)$
+multipliers. Taking every row in $M$ equal to one thus attains the
+lower constant without any randomization. Moreover every assignment
+in the band preserves $(1-o(1))H/\log H$ primes in $(x,H]$ through
+the early rows: the nonzero residues remove at most
+$O(H\sum_{q\in M}1/(q-1)/\log(H/B))=o(H/\log H)$ by the same
+inequality. Even arbitrary terminal reassignments remove only
+$O_a(H/(\log x\log f))$ further survivors by the general upper sieve.
+The uniform joint-hit maximum for unrelated terminal classes and the
+prefix stock for unrestricted full covers remain undetermined.

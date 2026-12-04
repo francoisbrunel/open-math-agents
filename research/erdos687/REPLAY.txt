@@ -2025,3 +2025,14 @@ Shared prime labels and the one-site extension at 1223
   Adding --lean BordsCertifies6315.lean regenerates the two Lean
   instances for ObstructionBords6315.reject. Compile that module
   first, then BordsCertifies6315 for the left and right exclusions.
+
+  Compile TerminalesAlignees687.lean after EsperanceMultiplicative687.
+  The truncate theorem removes early primes above the cofactor cutoff
+  for aligned zero terminal rows. The slice theorem bounds the loss
+  from arbitrary residues on one prime multiplier by progression counts.
+  The sharp asymptotic for rational terminal classes and the necessary
+  condition for unrelated terminal classes are proved in the manuscript
+  using the prime number theorem, Bombieri--Vinogradov and the linear sieve.
+  CentresConcurrents687.lean independently checks the finite density
+  inequality used when each terminal prime freely chooses its own center
+  from a common menu. See (MC) in the same manuscript for its application.
