@@ -12314,3 +12314,256 @@ The example shows specifically why the local probe losses cannot
 simply be subtracted from the leading constant one in a terminal
 load estimate: the high load can come from different sites in the
 very same row.
+
+\paragraph{A common shift with an asymptotically exact factor of two.}
+Fix $0<a<1$, $17/30<\beta<0.99$, and set $z=\lfloor ax\rfloor$,
+$C=\lfloor ax^2\rfloor$, $H=\lfloor x^{1+\beta}\rfloor$.
+Choose the residue $-C$ at every prime through $x$.
+Write $S$ for the early survivors in $[1,H]$, $R_p$ for the
+subset of $S$ hit by the row at $z<p\le x$, and put
+\[
+ L=\sum_{z<p\le x}|R_p|,\qquad
+ U=\Big|\bigcup_{z<p\le x}R_p\Big|,\qquad
+ M=\log(1/a)\frac{H}{(\log x)^2}.
+\]
+Then $L\sim M$, $U\sim M/2$ and $L-U\sim M/2$.
+Here and below the labels $p$ are prime. Indeed $n\in R_p$ exactly
+when $C+n=pk$, where $C/p<k\le(C+H)/p$ is prime. The cofactor
+exceeds $z$ since $C+n>ax^2$, and is $O_a(x)<(z+1)^2$.
+A composite cofactor would therefore have an early prime factor.
+The short-interval prime number theorem of Guth and Maynard,
+Corollary 1.3 of \textit{New large value estimates for Dirichlet
+polynomials} (arXiv:2405.20552), gives uniformly
+\[
+ |R_p|=(1+o(1))H/(p\log x).
+\]
+Indeed both $C/p$ and $p$ are comparable with $x$ and $H/p$ is
+comparable with $x^\beta$, strictly inside the range of the corollary.
+Partial summation of the prime number theorem gives
+$\sum_{ax<p\le x}1/p\sim\log(1/a)/\log x$.
+The only possibilities for a single owner are $k=p$ and $k>x$.
+There are $O_a(1+H/x)$ squares. In the latter case both $p-ax$
+and $k-x$ are $O_a(1+H/x)$, giving $O_a((1+H/x)^2)$ possible
+ordered pairs. Both errors are $o(M)$ for fixed $\beta<1$.
+Each other covered site has two distinct owners by unique factorization.
+
+The intersection of any two rows has at most one site since
+$H<(z+1)^2$. Subtracting intersections only along a forest of
+prime labels therefore recovers at most $\pi(x)=o(M)$ of the true
+excess $L-U$. The subtraction is valid for any forest by adding
+successive child rows and subtracting the overlap with their parent,
+which is already in the union. Even retaining $b$ forests can record
+at most $b\pi(x)$ distinct collisions. To record a fixed proportion
+requires $b\gg_a x^\beta/\log x$. This is an edge-count statement
+and does not require adding several forest inequalities together.
+
+\paragraph{How many residue changes destroy the pair certificate?}
+Keep the same $C,H,z$. Change terminal residues at any set $D$ of
+primes and early residues at any set $F$ of primes bounded by
+$x^{\beta-\delta}$ for fixed $0<\delta<\beta$. Let $L',U'$ denote
+the terminal load and union on the resulting early stock. Then
+\[
+ L'-U'\ \ge\
+ \frac{M}{2}-o(M)
+ -(1+o(1))\frac{H}{\log x}\sum_{p\in D}\frac1p
+ -O_{a,\delta}\left(\frac{H}{(\log x)^2}
+                        \sum_{r\in F}\frac1{r-1}\right).
+\]
+Start with the $(1+o(1))M/2$ original double sites. A changed
+terminal prime destroys at most its original degree $|R_p|$.
+For an early prime $r\in F$ with changed row $u$, count all products
+$pk=C+n$ with $n\equiv u\bmod r$. For each $p$ the cofactor lies
+in one residue class modulo $r$, which is reduced when
+$C+u\not\equiv0\bmod r$. In the zero class there are no such primes
+$k>z$. Brun--Titchmarsh on the cofactor interval gives
+$O_{a,\delta}(H/(p(r-1)\log x))$ since $H/(pr)\gg x^\delta$.
+Sum this over $p$ and $r$. Each intact product has two assigned
+terminal hits at a distinct surviving site and contributes at least
+one unit to $L'-U'$, regardless of the changed terminal choices.
+Thus if $\sum_{r\in F}1/(r-1)=o(1)$, destroying all but $o(M)$
+of the original collisions requires changing at least half the total
+terminal reciprocal mass, up to $o(1/\log x)$. The threshold for
+destroying these particular pairs is sharp: the primes at most
+$\sqrt C$ account for half the reciprocal mass to leading order,
+and any pair with both primes above $\sqrt C$ has both within
+$O_a(1+H/x)$ of it. Change every row below that threshold to a
+different residue to break its original pairs. Other collisions may
+form after the changes. A quantitative argument for unrestricted
+early assignments is still needed for a bound on $Y$.
+
+\paragraph{Averaging the shift down to logarithmic scales.}
+For any integer length $1\le H=o(x^2)$ there exists an integer
+$C=ax^2+o(x^2)$ with $L\ge(1-o(1))M$ and $U=(1/2+o(1))L$
+for the same common residue construction. This statement needs only
+the classical prime number theorem with logarithmic-power error.
+Take $\delta=\max(1/\log x,\sqrt{H/x^2})$, and partition a slab
+starting just above $C_0=\lfloor ax^2\rfloor$ into
+$J=\lfloor\delta x^2/H\rfloor$ full windows of length $H$.
+Its width $W=JH\sim\delta x^2$ since $H=o(\delta x^2)$.
+Compute all counts first in absolute coordinates $C_0<t\le C_0+W$.
+At each terminal prime $p$ the cofactor interval has length
+$W/p\gg_a x/\log x$ and endpoints comparable with $x$.
+Classical prime counting thus gives $(1+o(1))W/(p\log x)$
+incidences uniformly. Taking the left endpoint of each window as
+its own shift recovers exactly these incidences across the $J$
+instances. In particular $\sum_j L_j\sim JM$.
+
+Single owners in the slab come from squares or primes
+$p\in(ax,ax+O_a(\delta x)]$ with cofactor above $x$.
+There are $O_a(x)$ squares. The prime number theorem on an enlarged
+interval of length comparable with $\delta x$ bounds the number
+of these $p$ by $O_a(\delta x/\log x)$, and each contributes
+$O_a(W/(x\log x))$. The total number of single-owner sites
+$\sum_j B_j$ is therefore $o(JM)$. Choose $A\to\infty$ slowly
+enough that $A\sum_j B_j=o(JM)$. A window maximizing $L_j-A B_j$
+has $L_j\ge(1-o(1))M$ and $B_j/L_j\le1/A$. Since $2U_j=L_j+B_j$,
+it has the asserted properties. If $H/(x\log x)\to\infty$, every
+forest correction still accounts for $o(L_j-U_j)$, even at lengths
+below the fixed-power short-interval prime number theorem used above.
+
+\paragraph{Semiprime tests for unrestricted terminal assignments.}
+Assume $3/4<\beta<0.99$ and keep $a,H$ as above. Write $f=x^\beta$.
+For each shift $C=\lfloor ax^2\rfloor+O_a(x)$ consider the test set
+\[
+ T_C=\{pq-C\in[1,H]: ax<p<q\le x,\ p,q\text{ prime}\}.
+\]
+Uniformly for every terminal prime $\ell$ and every $u$ with
+$C+u\not\equiv0\bmod\ell$ one has
+\[
+ \#\{n\in T_C:n\equiv u\bmod\ell\}
+       \ll_{a,\beta} \frac{H}{\ell(\log x)^2}.                 \tag{SH}
+\]
+The extra logarithm relative to an aligned row comes from imposing
+primality on both factors after restricting their product modulo $\ell$.
+
+Partition the possible first factors into $O_a(x/f)$ intervals
+of length at most $\lceil f\rceil$. For each interval the allowed
+second factors lie in an interval of length $O_a(f)$: the width at
+a fixed first factor is $H/p$ and the derivative of $C/p$ is
+$O_a(1)$. Enlarge the two intervals to lengths comparable with $f$.
+On the resulting box $I\times J$, fix a nonzero product residue $b$.
+For $d,e$ coprime to $\ell$, substituting $v=ds,w=et$ gives
+\[
+ \#\{(v,w)\in I\times J:d\mid v,\ e\mid w,\ vw\equiv b\bmod\ell\}
+ =\frac{\ell-1}{\ell^2}N_I(d)N_J(e)+O(\ell^{1/2+o(1)}),
+\]
+where $N_I(d)$ counts multiples of $d$ in $I$. Indeed the divided
+intervals contain $N_I(d),N_J(e)$ consecutive integers and the
+product residue is $b(de)^{-1}$. Each interval is shorter than
+$\ell$ for large $x$ and may be split at a modular boundary.
+This is the rectangular modular hyperbola estimate, equation (10)
+of I. Shparlinski, \textit{Modular hyperbolas}, arXiv:1103.2879,
+from completion and the Weil bound for Kloosterman sums.
+
+Use the ordinary dimension-one Selberg upper weights
+$w(v)=(\sum_{d\mid v,\ d\le D}\lambda_d)^2$ in each variable,
+with $D=\lfloor x^\eta\rfloor$, $\lambda_1=1$, $|\lambda_d|\le1$,
+and $0<4\eta<2\beta-3/2$. These majorize the prime indicator
+for $v>D$. Selberg's interval estimate is
+$\sum_{v\in I}w(v)\ll |I|/\log D+D^2$: expanding gives the
+optimized quadratic form $\big(\sum_{d\le D}\mu^2(d)/\varphi(d)\big)^{-1}$
+as the coefficient of $|I|$ and at most $D^2$ rounding error.
+Expand $w(v)w(w')$ on the modular hyperbola. The main term
+factorizes exactly into the two interval weight sums times
+$(\ell-1)/\ell^2$. The four divisor sums cost at most
+$D^4 x^{1/2+o(1)}$ in total error, since all least common multiples
+used are coprime to $\ell$. By the choice of $\eta$ this is
+$o(f^2/(x(\log x)^2))$. Thus the box contributes
+$O_{a,\beta}(f^2/(\ell(\log x)^2))$. Summing the boxes proves (SH).
+
+Now allow \emph{all} early and terminal residues to be chosen
+arbitrarily. Let $S$ be the survivors through $z$, let
+$A_C=\{ax<p\le x:\ a_p+C\equiv0\bmod p\}$ among the prime
+labels, and let the full interval be covered. Then
+\[
+ |S\cap T_C|\le
+ (1+o(1))\frac{H}{\log x}\sum_{p\in A_C}\frac1p
+       +O_{a,\beta}\left(\frac{H}{(\log x)^3}\right).          \tag{ST}
+\]
+Each aligned row only hits products with that prime as a factor,
+so its charge follows from the uniform cofactor prime count.
+The nonaligned rows cost the sum of (SH) over all terminal primes.
+This also applies simultaneously to any $k$ distinct integer shifts
+in a window of width less than $ax$ at distance $O_a(x)$ from
+$ax^2$. No terminal prime can align with two shifts. Consequently
+\[
+ \frac1k\sum_C |S\cap T_C|\le
+ (1+o(1))\,\frac{M}{k}
+       + O_{a,\beta}\left(\frac{H}{(\log x)^3}\right).          \tag{SM}
+\]
+The same estimate holds for shifts chosen after the assignment.
+Uniformly $|T_C|\sim M/2$ by the double-owner count (changing
+$C$ by $O_a(x)$ affects only the negligible endpoint strips).
+A contradiction would follow at this scale from finding shifts
+with a larger average of \emph{actual early-surviving} test sites.
+The unsieved counts $|T_C|$ alone do not provide this lower bound.
+
+\paragraph{Including the actual small rows in the hyperbola bound.}
+There is an $\eta>0$ depending only on $\beta$ for which (SH), with
+$T_C$ replaced by $S\cap T_C$, has the additional multiplicative
+factor
+\[
+ V_C=\prod_{\substack{r\le x^\eta,\ r\ {\rm prime}\\
+                         C+a_r\not\equiv0\bmod r}}
+                 \left(1-\frac1{r-1}\right).
+\]
+If the factor at $2$ vanishes then $S\cap T_C$ is empty.
+For a box $I\times J$ as above sieve the variables $(v,w)$ modulo
+each small prime $r$. Forbid either coordinate zero and forbid
+$vw=C+a_r\bmod r$. The surviving density at $r$ is
+$(1-1/r)^2$ for a zero product residue and
+$(1-1/r)^2(1-1/(r-1))$ otherwise. Write $g(r)$ for the
+complementary density and $g(d)=\prod_{r\mid d}g(r)$ for squarefree
+$d$. The Chinese remainder theorem gives $d^2g(d)\le 3^{\omega(d)}d$
+bad residue pairs simultaneously at the primes dividing $d$.
+
+On the nonzero product hyperbola modulo $\ell$, count each prescribed
+pair $v\equiv i,\ w\equiv j\bmod d$ by substituting $v=ds+i$,
+$w=dt+j$. The resulting equation is a modular hyperbola after
+translating the two divided intervals by $i/d,j/d$ modulo $\ell$.
+Replacing their lengths by $|I|/d,|J|/d$ costs
+$O_a((f/d+1)/\ell)$ in the main term for one pair. Thus the
+simultaneous count equals
+\[
+ \frac{\ell-1}{\ell^2}|I||J|\,g(d)
+ +O_a\left(3^{\omega(d)}\left(d x^{1/2+o(1)}
+                                  +(f+d)/\ell\right)\right).
+\]
+Choose a fixed $\theta>0$ with $2\theta+1/2<2\beta-1$.
+At level $x^\theta$ the sum of these errors, even with a fixed
+divisor-function weight, is $o(f^2/(x(\log x)^3))$.
+The upper-bound sieve of dimension at most three applies since
+$g(r)\le3/r+O(1/r^2)$ and the local factors are positive after
+handling parity. Take the sifting limit $x^\eta$ with $\theta/\eta$
+a sufficiently large fixed constant. The main term is
+$O_{a,\beta}(f^2 V_C/(\ell(\log x)^2))$ by Mertens' theorem,
+and $V_C\gg 1/\log x$ whenever it is positive. Summing boxes
+gives the claimed saving. This argument uses only small classes on
+the product and is uniform in their chosen residues.
+
+On an aligned terminal row, sieve its single cofactor interval
+by the forbidden residues $0$ and $(C+a_r)/p\bmod r$. Its surviving
+density at $r$ is $(1-1/r)$ times the same factor in $V_C$.
+The interval discrepancies are $O(2^{\omega(d)})$ at squarefree
+$d$; the dimension-two upper sieve thus gives
+$O_{a,\beta}(V_C H/(p\log x))$ on reducing $\eta$ if necessary.
+Dividing each test by its own $V_C$ now yields for any $k$ distinct
+shifts as in (SM) with $V_C>0$, whenever the full interval is covered,
+\[
+ \frac1k\sum_C\frac{|S\cap T_C|}{V_C}
+ \ll_{a,\beta}\frac{H}{k(\log x)^2}+\frac{H}{(\log x)^3}.
+\]
+At $k\ge\log x$ the first term is at most the second one. The
+weights make explicit how much ordinary sifting by the prescribed
+small rows is already allowed for on the right-hand side.
+
+\paragraph{The endpoints of the length-6315 witness.}
+At $x=1583$, fixing the witness residues for every prime through
+$1049$ precludes covering $[0,6315]$. Fixing them through $1051$
+precludes covering $[1,6316]$. Each statement quantifies over
+all residue assignments beyond its cutoff. Separate cases on
+selected later residues and assign nonnegative integer weights to
+the early survivors on each branch. The sum of the maximal allowed
+row loads falls strictly below the total weight at all two left
+leaves and all five right leaves. The proofs use the same anchored
+residues, so neither exclusion is an upper bound on $Y(1583)$.

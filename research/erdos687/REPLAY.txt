@@ -2049,3 +2049,18 @@ Shared prime labels and the one-site extension at 1223
   distinct divisors in the large-sieve denominator. MotifsSondes687.lean
   checks the forbidden residues and the positive numerical slack.
   The asymptotic applications of these five modules are on paper.
+
+  DoublesSemipremiers687.lean checks the factorization at rough sites,
+  the two prime owners of a semiprime, the union bound obtained by
+  subtracting one previous intersection per row and its edge budget.
+  The sections beginning "A common shift with an asymptotically exact
+  factor of two" in couverture_par_echelles_687.tex give the short
+  interval prime counts and the modular hyperbola and sieve estimates.
+  (SH), (ST) and (SM) apply to unrestricted terminal assignments.
+
+  Run python -B formaliser_bords_branches_6315.py in this directory to
+  replay the two exact integer trees, enumerate all surviving sites,
+  check the choices at every branch and regenerate BrancheGauche6315
+  and BrancheDroite6315. This replay uses only the Python standard
+  library. The intervals are inclusive and the pinned residues come
+  from Plein1583_6315.At250.residue.
