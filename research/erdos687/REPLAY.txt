@@ -2039,3 +2039,13 @@ Shared prime labels and the one-site extension at 1223
   CapaciteMenu687.lean checks the integer cross-difference identity
   and transfers the joint menu capacity and the remaining row charges
   to the cardinality of the entire survivor set in a complete cover.
+
+  TripletsProprietaires687.lean uses Mathlib's Roth number to bound
+  the remainder after packing disjoint three-term progressions.
+  PasPrimoriel687.lean checks the modular step obstruction and the
+  common construction on all large primes. SondesPremieres687.lean
+  checks the finite incidence and congruence arguments for prime
+  probes. RenfortGrandCrible687.lean checks the weighted sum over
+  distinct divisors in the large-sieve denominator. MotifsSondes687.lean
+  checks the forbidden residues and the positive numerical slack.
+  The asymptotic applications of these five modules are on paper.

@@ -12037,3 +12037,232 @@ inequality. Even arbitrary terminal reassignments remove only
 $O_a(H/(\log x\log f))$ further survivors by the general upper sieve.
 The uniform joint-hit maximum for unrelated terminal classes and the
 prefix stock for unrestricted full covers remain undetermined.
+
+\paragraph{Packing in equally spaced triples for unrestricted terminal rows.}
+Let $S$ be any finite stock in $[1,H]$, $P$ a set of terminal primes,
+and choose any residue at every $p\in P$. Give each distinct hit one
+of its owners. In the quotient of its row, the owner's sites lie in
+an interval of length $J_p=\lfloor H/p\rfloor+1$. Fix positive
+integers $W,K$. Split the indices by residue modulo $W$ and then
+into blocks of $K$ consecutive indices in each such progression.
+There are at most $J_p/K+W$ nonempty blocks (rounding up each
+class separately). In a block, greedily take disjoint nonconstant
+three-term progressions until the remaining set is progression free.
+At most $r_3(K)$ sites remain, where $r_3$ is the Roth number.
+Consequently, if $U$ is the maximum number of distinct hits and $T$
+the maximum number of disjoint triples in $S$ obtained from such
+blocks, using only one chosen residue for each prime, then
+\[
+  0\le U-3T\le r_3(K)\sum_{p\in P}(J_p/K+W).
+\]
+Lifting a triple back gives step $pWd$ with $1\le d<K$; all three
+sites have the same owner. The finite greedy packing and sum over
+cells are \texttt{TripletsProprietaires687.tile} and \texttt{cells}.
+The argument applies without change after deleting any sites from $S$.
+
+For $z=\lfloor ax\rfloor$, $P=(z,x]\cap\mathbb P$, fixed $0<a<1$,
+$H=\lfloor xf\rfloor$, $f\to\infty$, take
+$K=\lceil\exp((\log\log f)^{10})\rceil$. For all $1\le W\le f/K$
+the error is $o_A(H/(\log x\,(\log f)^A))$ for every fixed $A$.
+Indeed $\sum_p J_p\ll_a H/\log x$ and the Bloom--Sisask bound gives
+$r_3(K)/K\ll\exp(-c(\log K)^{1/9})$.
+\url{https://arxiv.org/abs/2309.02353}.
+As a concrete check on the limits of this criterion, take the
+earlier thin-band zero-terminal example with $f=o(x)$: it admits
+$\asymp_a H/(\log x\log f)$ distinct hits and hence this order of
+disjoint triples, although even after terminal reassignment it leaves
+$\gg H/\log H$ holes. Many such triples by themselves do not certify
+a complete cover.
+
+\paragraph{The longest progression in a row and simultaneous realizability.}
+For $k\le z<p$, $p$ prime, put $W_k=\prod_{q\le k}q$ over primes.
+A nonconstant increasing $k$-term progression of early survivors
+lying on a single $p$-row has difference divisible by $pW_k$.
+Indeed its difference is divisible by $p$, and if a prime $q\le k$
+does not divide the difference then the first $q$ sites meet every
+residue modulo $q$. Hence its span is at least $(k-1)pW_k$.
+For a single row this span is attainable: take the sites
+$1+jpW_k$, $0\le j<k$. For $q\le k$ avoid their unique residue;
+for $k<q\le z$ choose a residue outside the at most $k$ sites.
+At $k=3$ the least interval length is exactly $12p+1$.
+This accounts for a feature of the certificate at $x=1583$:
+all 236 early survivors through $791$ are covered, and 16 of the
+chosen late rows contain three of them, yet none of those triples
+is equally spaced. Here even $12\cdot 797+1>6315$.
+
+One common prescription works for every $p>z$ at once with almost
+the same span bound. Take $1\bmod q$ for $q\le k$, $0\bmod q$ for
+$k<q\le z$ and zero terminal rows. Every $j p W_k$, $1\le j\le k$,
+survives the prefix since its only prime factors are $p$ and primes
+through $k$. The finite modular and simultaneous assertions are
+\texttt{PasPrimoriel687.divides\_step} and \texttt{simultaneous}.
+For $z\asymp x$, $H/p\asymp f\to\infty$, $f=o(x)$, choosing the
+largest $k$ with $kW_k\le H/x$ gives $(1+o(1))\log f$ terms per
+prime, by the prime number theorem. The span bound gives the same
+upper equivalent uniformly. Such a simultaneous pattern is much
+more restrictive in a \emph{full} cover, as the following test shows.
+
+\paragraph{What a full cover must do to affine prime probes.}
+Take $H=\lfloor x^{19/10}\rfloor$, $b\in[1,H]$ integral, and arbitrary
+early and terminal classes. Let $Z$ count the uncovered sites in
+$[1,H]$. There are fixed $c_0,\delta>0$ such that, for all large $x$,
+\[
+ Z\log H/H+M\ge c_0,\qquad
+ M=\sum_{\substack{H^\delta<q\le H^{6/25}\\
+             q\ {\rm prime},\ a_q\not\equiv b\bmod q}}1/(q-1).
+                                                               \tag{PM}
+\]
+This is the earlier free-small-row discrepancy inequality with
+$\alpha=19/10$, $\eta=6/25$: before the arbitrary slack its right
+side is $1-\log(2500/972)>0$. One may take $c_0=1/25$ by fixing
+the slack sufficiently small. In particular every full cover has
+positive discrepancy in a band ending at $x^{0.456}$.
+
+Fix $0<a<1$, $C>0$, and any nonzero signed integer $|t|\le x^C$.
+A positive proportion of the primes $ax<p\le x$ must, in a full
+cover, have $b+tp$ hit by a prime in the band of (PM) which
+disagrees with $b$. The bound is uniform even when $t,b$ are chosen
+after the classes. To see the quantitative assertion, drop the
+$O_{C,\delta}(1)$ primes dividing $t$, losing $o(1)$ reciprocal
+mass. Write $P_x=\pi(x)-\pi(ax)$ and let $N(p)$ count the remaining
+mismatches hitting $b+tp$. Each is one reduced residue on $p$.
+Bombieri--Vinogradov, since $q\le x^{0.456}$, gives
+$\sum_p N(p)=(M+o(1))P_x$, uniformly. For distinct $q,r$ the
+joint condition is one reduced class modulo $qr\le x^{0.912}$.
+Brun--Titchmarsh therefore gives
+$\sum_p N(p)^2\le P_x(M+C_aM^2+o(1))$.
+Cauchy--Schwarz on the nonempty support shows that its prime density
+is $\gg_{a,\delta}M-o(1)$, since $M$ is bounded by Mertens.
+The finite counting inequality \texttt{SondesPremieres687.hit\_count}
+uses the actual pairwise intersections, including the diagonal.
+Together with (PM) this is a stock-versus-shape alternative: if an
+assignment preserves all but $o(x/\log x)$ of these probe sites
+through the middle band, its full interval has $\gg H/\log H$ holes.
+Only probes lying inside the interval are claims about sites of that
+interval. For instance take $b=1$ and prime multipliers
+$x^{9/10}/4<t<x^{9/10}/2$. Their product sites $1+tp$ are all
+distinct across multipliers and primes. A full cover must have
+already erased $\gg_a H/(\log x)^2$ of these sites through the
+middle band, regardless of which late classes it will use.
+
+There is a simultaneous two-probe test on the larger prime scale.
+At $X=H/4$ take $X/2<s\le X$ prime and two nonzero signed
+multipliers bounded by $x^C$. In a full cover partition the
+mismatches of (PM), excluding divisors of the multipliers, into
+two disjoint sets each of reciprocal mass $\gg c_0$; individual
+summands are $o(1)$. Write $N_i(s)$ for the count in family $i$
+hitting its probe. The mean of $N_1N_2$ over these primes is the
+product of the two reciprocal masses plus $o(1)$: the squarefree
+moduli $q_1q_2\le H^{12/25}$ are within Bombieri--Vinogradov, and
+the factor in each family is unique. The second moment is $O(1)$.
+Indeed, for each ordered quadruple, identify repeats in its own
+family; the remaining squarefree modulus is at most $H^{24/25}$.
+Brun--Titchmarsh bounds its count by $O(X/(\varphi(d)\log X))$.
+The summed reciprocal totients are at most
+$(M_1+M_1^2)(M_2+M_2^2)$. Cauchy--Schwarz gives a positive prime
+density where both probes are hit by distinct middle primes, for
+example $b-s,b+s$ with $b=\lfloor H/2\rfloor$.
+
+\paragraph{Most terminal primes must lose a site of any prescribed long pattern.}
+In the preceding setting take $k$ distinct nonzero signed
+multipliers $t_1,\ldots,t_k$ of absolute value $\le x^C$, where
+$1\le k\le(\log x)^A$ for a fixed $A$. In a full cover at most
+\[
+                  O_{a,C,A,\delta}(x/(k\log x))                \tag{IP}
+\]
+primes $ax<p\le x$ have \emph{all} $b+t_jp$ surviving the middle
+band. To prove this, discard primes dividing some $t_j$ or nonzero
+$t_i-t_j$, costing $O_{C,\delta}(k^2/H^\delta)=o(1)$ in reciprocal
+mass. For every remaining mismatched $q$ there are $k$ distinct
+forbidden reduced classes on $p$. Set $Q=\lfloor\sqrt{x}\rfloor$,
+and choose $\epsilon>0$ with $\epsilon<\min(19\delta/10,0.04)$.
+Primality forbids zero at each sieve prime through $x^\epsilon$.
+In the large-sieve denominator keep all squarefree $d\le x^\epsilon$,
+and $qd$ for each remaining mismatched $q$ and each such $d$.
+They are distinct and $\le Q$. The small-divisor weight is at least
+$1/\varphi(d)$; multiplying by $q$ increases it by a factor at
+least $k/(q-k)$. Thus the denominator is
+$\gg_\epsilon (1+k(M-o(1)))\log x$: the small harmonic sum is
+$\gg\log(x^\epsilon)$ even using only $\mu^2(d)/d$.
+The numerator is at most $x+Q^2$. Apply the standard arithmetic
+large sieve, e.g. Montgomery and Vaughan, \emph{The large sieve},
+\url{https://doi.org/10.1112/S0025579300004708}. This proves (IP)
+using $M\ge c_0$. More generally a fixed positive proportion of
+intact primes with $k\to\infty$ forces $M=o(1)$ and hence
+$Z\gg H/\log H$ under every completion.
+
+This conclusion applies in particular to the simultaneous long
+progressions above, translated by $b$ with $t_j=jW_k$ and
+$kW_k\le(H-b)/x$. Although almost maximal progressions can be
+realized in every terminal row, in a full cover at this scale only
+$O(1/k)$ of the terminal primes can keep such a prescribed pattern
+intact through the middle primes. The statement concerns the same
+multiplier list and center for all tested primes. An unrestricted
+terminal class need not contain this pattern. The test alone cannot
+give the missing upper bound: for instance choose a prime
+$2H<s<5H$ and put every row through $s+1$. For every $b\in[1,H]$,
+the agreeing middle primes divide $s+1-b\ne0$, so their reciprocal
+mass is $o(1)$ uniformly, and (IP) applies. Yet site $1$ survives
+all rows since its displacement has absolute value $s>x$.
+
+\paragraph{A restriction on every individual terminal residue, without a common center.}
+The cofactor may itself serve as the prime probe. This change of
+variable permits a different residue for \emph{each} terminal prime.
+Keep $H=\lfloor x^{19/10}\rfloor$ but now use $\eta=23/100$ in (PM).
+The slack before $\xi$ is $1-\log(5000/1863)>1/200$, as checked by
+\texttt{MotifsSondes687.margin}. Choose $\delta,\xi$ so that for
+every local center the sum of the uncovered fraction normalized by
+$\log H$ and the middle discrepancy mass is at least $1/200$.
+Set $y=H^\eta=x^{0.437+o(1)}$. If the interval is fully covered,
+there is an absolute $c>0$ such that, for every prime $x/2<p\le x$
+and every representative $1\le b_p\le p$, at least
+\[
+        c\,\frac{H/p}{\log(H/p)}
+\]
+of the sites $b_p+p\ell$, with $\ell$ prime in $(H/(4p),H/(2p)]$,
+are hit by a mismatched prime $H^\delta<q\le y$. All these sites
+are inside $[1,H]$. This holds simultaneously for the actual
+terminal residues, even if they are completely unrelated.
+Indeed the first- and second-moment proof above now runs on
+$\ell$ at scale $X=H/(2p)\asymp x^{0.9}$. The first-moment moduli
+are below $X^{1/2}$ by a fixed power; the pair moduli are below
+$X$ by a fixed power. The multiplier $p$ itself is invertible
+at every middle modulus. Both estimates and the original discrepancy
+bound are uniform in $p,b_p$, with no union bound over the rows.
+
+The probes may also be chosen to avoid the very small rows from
+the outset. For a prescribed terminal residue use a representative
+$b'_p=b_p+h p$ satisfying $b'_p\equiv a_q\bmod q$ for every
+prime $q\le w=(4/5)\log x$. The Chinese remainder theorem supplies
+$0\le h<\prod_{q\le w}q=x^{0.8+o(1)}$, so $b'_p\le H/4$
+eventually. All $b'_p+p\ell$ in the above cofactor interval
+lie in $[1,H]$ and avoid every row through $w$, since neither
+$p$ nor $\ell$ is such a prime. The positive-proportion loss at
+the middle primes persists, as (PM) holds for this representative
+as well. The argument does not assert uniqueness of the prime
+which subsequently covers a probe.
+
+Likewise choose any $1\le k\le(\log x)^A$ distinct positive multipliers
+$j_1,\ldots,j_k\le(\log x)^B$ for fixed $A,B$. They too may be chosen
+separately in every terminal row. Set $X=H/(2p\max j_i)$.
+Of the prime cofactors $\ell\in(X/2,X]$, at most $O_{A,B}(X/(k\log X))$
+have all $b_p+p j_i\ell$ survive the middle band. Here every $q$
+in the band exceeds all $j_i$ and their nonzero differences. All $k$
+residues on $\ell$ are distinct at a mismatch by
+\texttt{MotifsSondes687.forbidden}. In the proof of (IP) take the small
+divisor cutoff $x^\epsilon$ with
+$\epsilon<\min(19\delta/10,0.01)$; then $y x^\epsilon<\sqrt X$.
+The finite denominator comparison is \texttt{RenfortGrandCrible687.lower}.
+For example taking $j_i=iW_k$ with $k\asymp\log\log x$ tests genuine
+admissible progressions (their physical step contains every prime
+through $k$), using only middle primes for the losses.
+
+There is a converse usable on even one row. If, for a sequence
+$x\to\infty$ and a freely chosen $(p,b_p)$ on each instance,
+all but $o(X/\log X)$ single prime probes avoid that middle
+band, or a fixed positive fraction of the $k$-site patterns
+survive intact for $k\to\infty$, the discrepancy mass there
+tends to zero. Then \emph{every} continuation of that prefix
+leaves $\gg H/\log H$ integers uncovered. An unrestricted cover
+may instead cover that row's other multipliers or let other primes
+cover its sites. Bounding that possibility is still required.
