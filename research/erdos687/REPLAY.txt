@@ -2149,3 +2149,14 @@ Shared prime labels and the one-site extension at 1223
   x^1.996 use additional analytic estimates on paper. In particular
   this does not certify Y(x) < x^1.996. The comparison between the
   four-hit event and genuinely uncovered sites remains open.
+
+  Run python essai_quatre_couvrants.py 503 1021 1543 (NumPy).
+  It evaluates the selected four-hit event and all uncovered sites on
+  the entire [1,floor(x^1.996)] for four deterministic assignments.
+  At x=1543 the (uncovered, selected-four) counts are (170096,469)
+  for zero rows, (171294,328) for greedy rows, (171286,329) with
+  zero lower rows and greedy upper rows, and (172740,607) when
+  upper rows prioritize completing selected quartets. The last case
+  has 4914 eligible sites before the upper rows. Independent direct
+  enumeration at x=503 matched the three baseline counts. These
+  fixed assignments do not test the maximum over all assignments.
