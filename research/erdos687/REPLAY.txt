@@ -2221,3 +2221,14 @@ Shared prime labels and the one-site extension at 1223
   BudgetEntierAdmissible687 verifies the integer inverse recurrence and
   the fact that its trailing primes above the admissible cap plus one
   do not affect the computation.
+  DensitePrivee687 imports TransfertAdmissible687 and checks the
+  double-count of private and raw hits, omission in translated
+  quotient blocks, the thinning bound and all seven rational
+  margins used in (UP), (UX) and the table for exponent 1.996.
+  The asymptotic sieve and integrals are in the manuscript.
+  IterationBuchstab687 imports only Init. Its kernel decision checks
+  the 700-cell, eight-step lower certificate for the conditional
+  exponent 327/200 in (IB) and its perturbed certificate (IL).
+  DensitePrivee687 also checks the finite first-removal partition
+  and the residue equivalence in each quotient. The sieve estimates
+  and the analytic validity of the iteration (IR) are in the manuscript.

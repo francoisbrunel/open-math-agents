@@ -14870,6 +14870,237 @@ precise by \href{https://doi.org/10.4064/aa201002-25-6}{Granville,
 Sieving intervals and Siegel zeros, Corollary 3}: infinitely many
 Siegel zeros would imply that the global limsup actually equals two.
 
+\paragraph{Private sites constrain admissible sets beyond the covering scale.}
+Along any sequence of full covers of length $H=x^{2+o(1)}$, for every
+fixed $1\le b\le3/2$ and $M=\lfloor x^b\rfloor$ one has
+\[
+        \liminf \frac{\rho(M)\log M}{M}\ \ge\ \frac{2}{b}. \tag{UP}
+\]
+All these inequalities use the same sequence of cutoffs. The proof
+also gives a lower bound strictly greater than $1.13$ at $b=1.52$.
+
+Put $L=\log x$, $\theta=\log H/L$, $a=\theta/4$ and let $S$
+be the survivors through $x^a$. For each $p=x^t>x^a$ count all its
+hits in $S$ in $A_p$, and count in $V_p$ just the sites hit solely
+by $p$ among the remaining primes up to $x$. A site hit $k\ge1$
+times contributes $k+\mathbf1_{k=1}\ge2$. Hence
+\[
+       2|S|\le\sum_{x^a<p\le x}(A_p+V_p).
+\]
+Crucially the raw counts themselves obey
+$A_p\le(2/(\theta-t)+o(1))H/(pL)$: sieve with the common prefix
+$x^a$, truncating it at the square root of the quotient length
+if necessary. The sieve parameter stays between $2-o(1)$ and $3+o(1)$.
+The stock lower bound and raw upper integral from (AT) apply unchanged.
+Thus, if $v(t)$ is a better cap on $V_p$ on a band, the integrated
+saving over the raw envelope cannot exceed
+$(4/\theta)\log(1/(\theta-1))+o(1)$ for fixed $1<\theta<2$;
+for $\theta\to2$ it is $o(1)$. Units are $H/L$ throughout.
+
+For a private site $n=r_p+pj$, the quotient indices $j$ omit a
+residue at every prime $q\le x$ other than $p$ itself: otherwise
+$n$ would also be covered there. Partition the quotient interval
+into blocks of at most $M$ indices, and translate each to $[1,M]$.
+Remove a least frequent residue at $p$ and at the primes $x<q\le M$.
+If $p>M$ the extra deletion is harmless. By Mertens' formula the
+retained proportion is at least $\min(1,1/b)+o(1)$ uniformly in $p$.
+The resulting subset is admissible. For $D$ a subsequential limit of
+$\rho(M)\log M/M$, this bounds the private row by
+$(D/\min(1,b)+o(1))H/(pL)$ uniformly on compact bands where
+$t<\theta-b$; the number of blocks is $(1+o(1))H/(pM)$.
+For $1\le b<3/2$ and $1/2<t<2-b$, a strict gap
+$D<2/(2-t)$ on any band would contradict the vanishing saving budget.
+Letting $t$ approach $2-b$ proves (UP) in the interior.
+
+For the endpoint and a small range beyond it, fix $1/3<a<1/2$,
+independently of $\theta\to2$. With limiting parameter $s=(2-t)/a$
+the raw caps need the upper linear sieve up to $s=5$. Its differential
+equations in the reference above give, for $3\le s\le5$,
+\[
+ \frac{sF(s)}{2e^\gamma}=1+\int_3^s\frac{\log(v-2)}{v-1}\,dv
+ \le 1+(s-3)^2/4 .
+\]
+They also give $s f(s)/(2e^\gamma)\ge\log(s-1)$ for $2<s\le6$
+by integration of $(sf(s))'=F(s-1)$. The stock is therefore at
+least $(\log((2-a)/a)-o(1))H/L$, exactly the integral of the
+baseline $u(t)=2/(2-t)$ on $[a,1]$ in measure $dt/t$. The
+excess of the raw upper integral over this baseline is at most
+\[
+ E(a)=\frac{(2-4a)^3}{6a^3(2-a)}.
+\]
+Indeed integrate $(2-3a-t)_+^2/(2a^2 t(2-t))$, using
+$t(2-t)\ge a(2-a)$. For $1\le b$, $v=2-b>a$, and any fixed
+$d\le u(a)$ for which $\rho(M)\log M/M\to D\le d$ along a
+subsequence, the incidence inequality gives
+\[
+        2E(a)\ \ge\ \int_a^v (u(t)-d)\,\frac{dt}{t}
+        \ \ge\ \frac{v-a}{v}\left(\frac{2}{2-(a+v)/2}-d\right).
+ \tag{UX}
+\]
+The last step uses positivity and convexity; take a compact subband
+first to handle the rounding at $v$. At $b=3/2$ take $a=1/2-\delta$.
+Then $E(a)=O(\delta^3)$, while the right side is of order $\delta$
+for any fixed $d<4/3$. This proves the endpoint. At $b=1.52$,
+$a=0.471$, $d=1.13$, the rational lower estimate already exceeds
+$2E(a)$, with positive margin.
+
+At the fixed exponent $\theta=1.996$, the private-site budget similarly
+imposes the following strict lower bounds on the liminf along any
+sequence of such full covers:
+\[
+\begin{array}{c|rrrrrr}
+b &1&1.1&1.2&1.3&1.4&1.45\\ \hline
+\rho(\lfloor x^b\rfloor)\log(\lfloor x^b\rfloor)/\lfloor x^b\rfloor
+ &1.827&1.669&1.538&1.427&1.333&1.265
+\end{array}
+\]
+For each column let $d$ be the listed threshold, $r=\theta-b$ and
+choose the respective left endpoint $l=0.9025,0.8,0.696,0.596,0.499,0.499$.
+Throughout $[l,r]$ the raw envelope exceeds $d$. Divide into four
+equal subintervals $[v,w]$. If $D\le d$, convexity bounds the
+saving below by the sum of
+$(w-v)(2/(\theta-(v+w)/2)-d)/w$. In each column this exceeds
+$4/(\theta\cdot249)$, which itself exceeds the allowed budget since
+$\log(250/249)<1/249$. Strictness persists under a small increase
+in $d$. The finite incidence, private-set thinning, and rational
+comparisons are verified in \texttt{DensitePrivee687}. The linear
+sieve estimates and the limiting statements use the arguments above.
+
+\paragraph{Feeding an admissible-set upper bound back into the linear sieve.}
+Assume the conjectural upper estimate $\rho(N)\le(1+o(1))N/\log N$.
+Then for large $x$, every choice of residue classes through $x$
+leaves at least
+\[
+        (0.0020358-o(1))\,\frac{H}{\log H}
+        \qquad\text{sites of }[1,H],\quad H=\lceil x^{327/200}\rceil .
+        \tag{IB}
+\]
+In particular $Y(x)<x^{1.635}$ eventually under this hypothesis.
+This improves the conditional $1+e/4$ exponent in (AT).
+
+Write $s=\log N/\log z$ for the sieve parameter in an interval of
+length $N$ with cutoff $z$. Normalize counts by $N/\log N$.
+The classical upper and lower envelopes are
+$U_0(s)=e^{-\gamma}sF(s)$ and $L_0(s)=e^{-\gamma}sf(s)$.
+Use $U_0(s)=2$ even for $s<1$, by truncating the upper sieve at
+$N^{1/2}$. The meaning of an upper or lower envelope throughout is
+a bound up to $o(1)$ uniform over the chosen residue classes. The
+linear-sieve bounds hold uniformly on each compact parameter range
+used here, by the interval remainder estimate preceding (AT).
+
+The assumed density bound and finite thinning give the extra upper
+saving $D(s)=(2-\max(1,s))_+$ against $U_0(s)$. For $s<1$ the
+survivors are already admissible; for $1\le s\le2$ thin at primes
+from $z$ to $N$, retaining a proportion $1/s+o(1)$.
+Write $A(s)\ge0$ for an additional certified upper saving, so the
+upper bound is $U_0-D-A$. Write $B(s)\ge0$ for a certified
+improvement of the lower bound above $L_0$. Only improvements on
+$[1.5,5]$ are stored; use zero outside for $A,B$.
+
+The following successive lower bounds for the improvements can be
+used on this compact range:
+\[
+\begin{split}
+ B_{\rm new}(s)&=\left(h(s)+\int_{s-1}^\infty A(t)\frac{dt}{t}\right)_+,\\
+ A_{\rm new}(s)&=\left(\int_{s-1}^\infty B_{\rm new}(t)\frac{dt}{t}
+                              -D(s)\right)_+,\\
+ h(s)&=
+ \begin{cases}
+ \log(4(s-1))-1 & 1.5\le s\le2,\\
+ s-3+2\log(2/(s-1)) & 2\le s\le3,\\
+ 0 & s\ge3 .
+ \end{cases}
+\end{split}                                                    \tag{IR}
+\]
+For justification, start with the classical bound of the required
+sign at parameter $7$, and increase the sieving cutoff to
+$N^{1/s}$. The difference of the counts is the sum, over newly
+added primes $q$, of the sites they remove first. Each row is an
+interval of $N/q+O(1)$ quotient indices sieved by all primes
+strictly below $q$, with one induced excluded residue at each.
+Consequently either a uniform lower \emph{or} an upper bound applies
+to the whole quotient sieve. If $v=\log N/\log q$, its parameter is
+$v-1+o(1)$ and the normalized sum integrates the corresponding
+envelope in $dt/t$ for $t=v-1$. This change of variable follows
+from Mertens' reciprocal-prime formula and
+$\log(N/q)=(v-1)\log N/v$. The endpoint prime, rounding of the
+interval length, and finitely many step discontinuities contribute
+$o(1)$: trim a fixed neighborhood of each discontinuity, apply the
+uniform bounds on the remaining compact pieces, and then shrink
+the neighborhoods. Equivalently all constants on trimmed cells
+may first be weakened by an arbitrarily small fixed tolerance.
+
+Subtracting improved row upper bounds from the lower starting
+bound gives the first line of (IR). For $s\ge2$ the classical
+contribution returns $L_0(s)$ by the sieve differential equations.
+For $1.5\le s<2$ it returns the signed extension $2\log(s-1)$;
+one can still take the maximum with the trivial lower bound zero.
+Integrating $D$ gives exactly the displayed signed difference $h$.
+In the opposite direction, subtract improved row lower bounds from
+the upper starting bound. The classical terms return $U_0(s)$
+also for $s<3$ because $L_0(t)=0$ for $t\le2$. This gives the
+second line after taking the better of the new and existing
+$D$ savings. The anchor at $7$ is beyond every stored improvement
+and $D$ is supported below $2$. These are finite iterations; no
+convergence of a recursive sieve is assumed.
+
+Here are reproducible lower sums for (IR). Use $K=10^7$ and the
+700 cells $[i/200,(i+1)/200]$, $i=300,\ldots,999$. Use a lower
+value $b_i/K$ for $h$ over each cell. Below $2$, take the left
+endpoint $s$, set $z=(4(s-1)-1)/(4(s-1)+1)$, and sum
+$2z^j/j$ for $j=1,3,\ldots,15$, rounding each term down in
+units of $1/K$, then subtract $1$. This underestimates the
+logarithm by its odd-power expansion. On cells between $2$ and
+$3$, take the right endpoint $s$, set $z=(3-s)/2$, and sum
+$2z^j/j$ for $2\le j\le6$, with the same rounding. Here
+$h=2(-z-\log(1-z))$. Above $3$ use zero.
+
+For any nonnegative integer array $v$, replace its integral from
+$s-1$ on cell $i$ by
+\[
+      T_i(v)=\sum_{j=\max(300,i+1-200)}^{999}
+                   \left\lfloor\frac{v_j}{j+1}\right\rfloor .
+\]
+The sum uses whole cells, the smaller reciprocal weight at the right
+endpoint, and zero beyond the stored range. Starting with $a_i=0$,
+repeat $l_i=\max(0,b_i+T_i(a))$ and
+$a_i=\max(0,T_i(l)-50000(400-i)_+)$, using $D$ at the left
+endpoint for an upper bound on the amount subtracted. At the eighth
+lower step $l_{327}=20358$. This exact integer calculation is checked
+by the Lean kernel in \texttt{IterationBuchstab687}. Since
+$L_0(327/200)=0$, it proves (IB) together with the sieve argument.
+
+There is an unconditional, localized consequence even at this lower
+exponent. For all sufficiently large $x$ admitting a cover of length
+$H=\lceil x^{327/200}\rceil$, there must be some integer
+\[
+        H^{1/4000}\le M\le H,\qquad
+        \frac{\rho(M)\log M}{M}>1.001 .                    \tag{IL}
+\]
+Indeed suppose the reverse density bound holds throughout that
+window. With $\eta=0.001$ the available initial upper saving is
+$D_\eta(t)=(2-(1+\eta)\max(1,t))_+$; it differs from $D$ by at
+most $\eta\max(1,t)$ on $t\le2$ and is unchanged for $t>2$.
+The signed input $h$ therefore decreases by at most
+$\eta(1+\log(1/(s-1)))\le\eta/(s-1)$ for $1.5\le s<2$,
+by at most $\eta(3-s)$ for $2\le s\le3$, and by zero for $s\ge3$.
+For cell $i$, round this loss upwards at its left endpoint in
+units of $1/K$. These penalties are $\lceil2000000/(i-200)\rceil$
+below $400$ and $50(600-i)_+$ thereafter. Retaining $D$ instead
+of $D_\eta$ in the subtraction of the upper step only weakens the
+certificate. The same eight lower steps now give $l_{327}=480$,
+also checked by the kernel. This is a positive margin.
+Along a branch of the finite iteration there are at most fifteen
+quotient passages before the density input is read. A child of
+parameter $t$ has length $V^{t/(1+t)+o(1)}$ for parent length $V$.
+All intermediate children used by a stored correction have
+$t\ge1.5$ up to vanishing endpoint errors, hence exponent at
+least $3/5-o(1)$. The final density input can have $t$ as small
+as $0.5$, giving exponent at least $1/3-o(1)$.
+The product $(3/5)^{14}/3>1/4000$ allows all rounding errors.
+No child exceeds its parent length. This proves the window suffices;
+the uniform $o(1)$ errors persist through only finitely many levels.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
