@@ -14371,6 +14371,131 @@ $k-2$ distinct primes outside $\{p,q\}$ are required for every
 one of these clusters. Here the number of phases is fixed and
 their separations are absolute constants.
 
+\paragraph{Every short window of shifts crosses the square-root cutoff.}
+Keep $H=\lfloor x^{499/250}\rfloor$, $P=\sqrt H=x^{\alpha+o(1)}$,
+$\alpha=499/500$, and the two prime-factor ranges in (RL).
+Let $M$ denote their product of cardinalities. For every interval
+$I$ of $K=\lfloor x^{8/25}\rfloor$ consecutive allowed shifts,
+every squarefree $1\le l\le x^{1001/1000}$ and every residue $b$,
+\[
+ A(l,b):=\#\{(p,q,C): C\in I,\ pq-C\equiv b\bmod l\}
+      ={MK\over l}\big(1+O(x^{-1/1000})\big).               \tag{BW}
+\]
+The implied constant is uniform in the window, modulus and residue.
+For $K=\lfloor x^{49/100}\rfloor$ the same conclusion holds through
+$l\le x^{1.04}$ with relative error $O(x^{-1/200})$.
+
+Here are details including moduli sharing a factor with a probe
+product. Let $M_l$ count the pairs with $(pq,l)=1$. All prime
+factors of a probe product are $\asymp P$, and $l=o(P^2)$, so at
+most one prime in the two probe ranges can divide $l$. Accordingly
+$M-M_l=O(P/\log x)$, and it vanishes unless $l\gg P$. For the
+excluded pairs to contribute it is necessary that $b+C$ vanish
+modulo this prime. As $K=o(P)$ at most one $C$ qualifies.
+Their total contribution is $O(P/\log x)$, which is within the
+stated error even at the largest $l$ (compare $MK/l$).
+
+On the unit pairs expand by multiplicative character orthogonality.
+The principal character contributes
+\[
+ {M_l\over\phi(l)}
+       \left(K{\phi(l)\over l}+O(\tau(l))\right).
+\]
+Use inclusion-exclusion here; the interval need not start at zero.
+For every nonprincipal character modulo $l$, with $v\ge2$ fixed,
+the Burgess estimate gives
+\[
+ \left|\sum_{C\in I}\chi(b+C)\right|
+ \ll_{\varepsilon,v} x^\varepsilon
+        K^{1-1/v}l^{(v+1)/(4v^2)}.
+\]
+Indeed induce from its primitive character of conductor $h\mid l$.
+Remove primes of $l/h$ by inclusion-exclusion. Each divisor $e$
+leaves a consecutive interval of length at most $K/e+1$ after
+factoring out $e$; since $l$ is squarefree, $(h,e)=1$.
+Apply the primitive cube-free Burgess bound to that interval and
+absorb the divisor count in $x^\varepsilon$. For instance see
+Heath-Brown and Pierce, \emph{Burgess bounds for short mixed
+character sums}, introduction, for the classical bound.
+
+Write $S_1(\chi),S_2(\chi)$ for the two prime sums. Orthogonality
+at this \emph{one} modulus gives
+\[
+ {1\over\phi(l)}\sum_{\chi\bmod l}|S_1(\chi)S_2(\chi)|
+       \ll (1+P/l)\sqrt M .
+\]
+In fact each second moment counts pairs of primes sharing a unit
+class, and every class occurs $O(1+P/l)$ times. Apply
+Cauchy--Schwarz. Dividing the resulting nonprincipal contribution
+by $MK/l$ gives
+\[
+ \ll_{\varepsilon,v} x^\varepsilon(\log x)
+          K^{-1/v}l^{(v+1)/(4v^2)}(1+l/P).
+\]
+Use $v=7$ in the first case: the saving in the exponent before
+absorbing logs is $0.32/7-1.001(8/196)-(1.001-0.998)>0.001$.
+Use $v=2$ in the second:
+$0.49/2-1.04(3/16)-(1.04-0.998)>0.005$. Increasing $\varepsilon$
+from zero by a sufficiently small fixed amount preserves the
+displayed errors. The modulus $l=1$ counts exactly $MK$.
+
+In particular (BW) estimates reuse by each individual terminal
+row even at moduli $r>x/2$ and simultaneously after imposing
+arbitrary small squarefree divisor conditions coprime to $r$
+whose product with $r$ stays below the stated level. Applied
+to the rows of an arbitrary assignment, each squarefree $l$
+forbids one simultaneous CRT class. The total absolute remainder
+through this level is $O(MKx^{-\eta}\log x)$, with the appropriate
+$\eta$ above. The dimension-one lower linear sieve therefore
+leaves $\gg MK/\log x$ incidences surviving every prime through
+$x^{2001/4000}$ in each window of length $x^{0.32}$:
+the level-to-cutoff logarithmic ratio is strictly greater than
+two. For the length $x^{0.49}$ window the cutoff can instead be
+$x^{0.519}$. The constants may be small but are fixed.
+
+For either choice, applying the short-interval upper sieve to
+the $K$ consecutive sites of any one product bounds its
+survivors by $O(K/\log K)$. It follows that a positive fraction
+of all products have $\gg K/\log x$ surviving sites in
+\emph{every prescribed window} (the products may depend on the
+window). In a hypothetical full cover these sites need distinct
+primes larger than the indicated cutoff, at most two of them
+their own factors. This crosses $\sqrt{x}$ before any averaging
+over the location of the window. It still leaves the contribution
+of all the larger covering primes together to be controlled.
+
+One can remove an entire terminal range including both probe
+factors. In every window of length $K=\lfloor x^{0.49}\rfloor$,
+for every assignment, at least
+\[
+ {MK\over200\log x}
+\]
+incidences $(p,q,C)$ eventually avoid \emph{all} rows through
+$x^{0.501}$ and \emph{all} rows above $x^{0.9975}$ through $x$.
+Indeed the lower linear sieve at level $x^{1.04}$ and the
+first cutoff leaves, in units $MK/\log x$, at least
+$(2/1.04)\log(539/501)-o(1)$, by the explicit formula for
+$f(s)$ on $2<s<3$. On a prescribed terminal row modulo $r$,
+apply (BW) to the simultaneous row modulo $rd$ for squarefree
+$d\le x^{0.0398}$ of small primes. These moduli are within
+the level and coprime to $r$. Their main terms are $MK/(rd)$,
+and their summed errors are $O((MK/r)x^{-1/200}\log x)$.
+The upper linear sieve to $x^{0.0199}$ at logarithmic parameter
+two bounds the contribution of this row by $51MK/(r\log x)$
+eventually, since its limiting coefficient is $2/0.0398<51$.
+This upper bound includes all sites surviving the stronger cutoff.
+The terminal reciprocal sum tends to $\log(400/399)\le1/399$.
+Using $\log(539/501)\ge38/539$ leaves a strict margin above
+$1/200$. All constants are uniform in the window and the rows.
+
+Consequently, a positive fraction of the $M$ products in each
+such window would need $\gg K/\log x$ distinct primes
+\emph{all inside} $(x^{0.501},x^{0.9975}]$ for full coverage.
+Both prime factors of every probe product exceed the upper end
+for all sufficiently large $x$, since $P/3\asymp x^{0.998}$.
+The unsolved step is to control the combined contribution of
+this middle range on the sites that avoid both ends.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

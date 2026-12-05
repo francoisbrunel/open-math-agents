@@ -2196,3 +2196,7 @@ Shared prime labels and the one-site extension at 1223
   owners other than the two factors, for a cluster shorter than
   its smallest possible owner. The final product-probe section
   explains the sieve estimates needed to produce those clusters.
+  BurgessSondes687 checks the residue occupancy and character-sum
+  moment inequalities and both strict exponent budgets in (BW).
+  The paper supplies the orthogonality expansion, primitive Burgess
+  input, imprimitive reduction, nonunit terms and lower sieve.
