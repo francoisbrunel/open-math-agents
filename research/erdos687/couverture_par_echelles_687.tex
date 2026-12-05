@@ -14496,6 +14496,57 @@ for all sufficiently large $x$, since $P/3\asymp x^{0.998}$.
 The unsolved step is to control the combined contribution of
 this middle range on the sites that avoid both ends.
 
+\paragraph{A bias condition for every ordering of the middle primes.}
+For $K=\lfloor\sqrt{x}\rfloor$, the proof of (BW) gives level
+$x^{1.05}$ and relative error $O(x^{-1/2000})$, since
+$1/4-1.05(3/16)-(1.05-0.998)>1/2000$. Put $z=x^{0.5001}$ and
+$w=x^{0.99795}$. Fix any window, the rows through $z$, and any
+ordering of the primes in $(z,w]$. Let $S_0$ count the probe
+incidences surviving the small rows; let $S_{r-}$ be the count
+just before the middle row $r$, and $D_r$ the count it removes.
+Full coverage would require, in \emph{every} such window and
+\emph{every} such ordering,
+\[
+ \sum_{\substack{z<r\le w\\
+ D_r>S_{r-}/r+MK/(1200r\log x)}} {1\over r}>{1\over50000}.
+ \tag{MB}
+\]
+Both factors of each original probe product are outside this band.
+
+The lower sieve gives
+$S_0\ge [(2/1.05)\log(5499/5001)-o(1)]MK/\log x$. For every
+$r>z$ an upper sieve on its row at level $x^{0.049}$ to cutoff
+$x^{0.0245}$ gives the uniform bound $41MK/(r\log x)$ even
+before using any other middle prime. These follow from (BW)
+as above. The product $V_{\rm mid}=\prod_{z<r\le w}(1-1/r)$
+tends to $0.5001/0.99795>1/2$. For arbitrary rows at $w<r\le x$
+the tail removes at most $[41\log(20000/19959)+o(1)]MK/\log x$.
+Under full coverage the surviving incidence count $S_{\rm end}$
+after the middle rows would therefore fall below $S_0V_{\rm mid}$
+by more than $MK/(600\log x)$. Use
+$\log(5499/5001)\ge498/5499$ and $\log(20000/19959)\le41/19959$.
+The recurrence $S_{\rm next}=S_{r-}-D_r$ bounds this deficit
+above by $\sum_r(D_r-S_{r-}/r)_+$. The middle reciprocal sum
+tends to $\log(0.99795/0.5001)<1$, so primes below the
+displayed excess threshold contribute at most $MK/(1200\log x)$.
+Each other excess is at most $41MK/(r\log x)$, proving (MB).
+
+Sample only the middle rows independently and uniformly. Except
+with probability $\exp(-\Omega(z\log x))$, \emph{every} choice
+of the small and tail rows, even after the sample, leaves at
+least $MK/(1000\log x)$ genuinely uncovered incidences on
+\emph{every} allowed window of length $K$. For fixed prefix and
+window the mean after the middle rows equals $S_0V_{\rm mid}$.
+Changing one row changes the count in absolute value by at most
+$82MK/(r\log x)$. The sum of the squares of these bounds is
+$O((MK/\log x)^2/(z\log x))$ by the prime number theorem.
+Bounded differences makes a downward deviation of $MK/(2000\log x)$
+have probability $\exp(-\Omega(z\log x))$. There are $\exp(O(z))$
+prefixes and $O(H)$ windows, and the tail bound is already
+uniform. The margin $1/600-1/2000>1/1000$ finishes the proof.
+The unrestricted extremal question still permits exceptional
+middle assignments.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

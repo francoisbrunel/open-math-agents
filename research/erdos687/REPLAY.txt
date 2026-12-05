@@ -2200,3 +2200,6 @@ Shared prime labels and the one-site extension at 1223
   moment inequalities and both strict exponent budgets in (BW).
   The paper supplies the orthogonality expansion, primitive Burgess
   input, imprimitive reduction, nonunit terms and lower sieve.
+  BiaisMilieu687.cumulative verifies the excess-removal recurrence
+  for any ordering; margins checks the constants in (MB). The
+  manuscript gives the sieve input and concentration argument.
