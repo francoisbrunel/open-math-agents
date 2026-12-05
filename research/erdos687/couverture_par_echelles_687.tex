@@ -14693,6 +14693,183 @@ error-mass and step estimates are in \texttt{PropagationPrefixe687}.
 This gives a conditional reconstruction rule. Excluding all
 initial prefixes that would permit full coverage remains open.
 
+\paragraph{A density obstruction from admissible sets.}
+Let $\rho(N)$ be the largest size of a subset of $[1,N]$ omitting
+some residue modulo every prime. Its inverse, up to the endpoint
+convention, is the minimum diameter of an admissible tuple; see
+\href{https://doi.org/10.1186/s40687-014-0012-7}{D.H.J. Polymath,
+section 10}, and \href{https://www.erdosproblems.com/1204}{Erd\H{o}s problem 1204}.
+Gordon and Rodemich, \emph{Dense admissible sets}, section 2.1,
+recall an earlier implication in the other direction: long intervals
+that can be covered help show when the survivors of a truncated
+sieve are already admissible.
+For $1\le C\le2$, the following implication concerns the maximum
+over \emph{all} covers in 687(i):
+\[
+ \limsup_{N\to\infty}\frac{\rho(N)\log N}{N}\le C
+ \quad\Longrightarrow\quad
+ \limsup_{x\to\infty}\frac{\log Y(x)}{\log x}
+ \le 1+\exp\left(\frac{2-C-2\log(2/C)}{C}\right).
+ \tag{AT}
+\]
+In particular the conjectured leading constant $C=1$ gives exponent
+$1+e/4$. Every $C<2$ saves a fixed power since
+$-\log v>1-v$ for $0<v<1$. The unconditional admissible-set
+upper constant $2$ gives exponent $2$ by this argument.
+
+Fix $1<\theta<2$, $H=\lfloor x^\theta\rfloor$, $L=\log x$,
+$a=\theta/4$. Sieve the interval by the prescribed classes through
+$x^a$. At least $(2\log(3)/\theta-o(1))H/L$ sites survive:
+use the lower linear sieve at limiting parameter $4$, with level
+$H/L^B$ for sufficiently large fixed $B$. For each squarefree
+modulus $d$, the prescribed classes intersect in exactly one
+class modulo $d$ by the Chinese remainder theorem. Thus an
+interval of length $V$ contributes $V/d+O(1)$ uniformly in its
+origin and all classes. This gives the required level both here
+and in quotient intervals. Equivalently one can first take
+level $V^{1-\delta}$ and then let $\delta\downarrow0$, using
+continuity of the sieve functions. Suppose a full cover exists.
+Assign each survivor to its least covering prime $p=x^t$, $a<t\le1$.
+Writing its sites as $n=r_p+pj$ places $j$ in at most
+$N=\lceil H/p\rceil$ consecutive integers. For each prime $q<p$
+these indices omit a residue, because $p$ is invertible modulo $q$
+and $n$ escaped its prescribed class. The upper linear sieve bounds
+the number of indices by $(2/(\theta-t)+o(1))H/(pL)$. Indeed one
+may sieve up to $\min(p,N^{1/2})$, omitting $p$ if necessary, with
+level $N/(\log N)^B$. The limiting parameter stays between $2$
+and $3$; use the continuous upper sieve function at the endpoints.
+These linear sieve functions are given, for instance, in
+\href{https://doi.org/10.1017/S0305004125000258}{Matom\"aki and
+Zuniga-Alterman, Weighted sieves with switching, equations (2.4)--(2.5)}.
+
+Translate the indices to $[1,N]$. For every prime $p\le q\le N$,
+discard a least frequent residue from the current set; this retains
+at least a proportion $1-1/q$ each time. Earlier omissions persist
+and primes above $N$ automatically miss a residue. Thus a fully
+admissible subset retains at least a proportion
+$\prod_{p\le q\le N}(1-1/q)=\min(1,t/(\theta-t))+o(1)$,
+including the empty product when $p>N$. This is uniform by
+Mertens' product formula since both endpoints grow at least as
+fixed positive powers of $x$. The hypothesis on $\rho$ now gives
+a second upper cap $(C/\min(t,\theta-t)+o(1))H/(pL)$.
+
+Sum the smaller cap over $p$, using reciprocal prime density $dt/t$.
+The first cap alone integrates to
+$(2/\theta)(\log 3+\log(1/(\theta-1)))$ in units $H/L$.
+The second improves it from $t_0=C\theta/(2+C)$ to $1$, with the
+switch in its denominator at $\theta/2$. Integrating the saving over
+$[t_0,\theta/2]$ gives
+$(2\log(2/C)-(2-C))/\theta$.
+Over $[\theta/2,1]$ it gives
+$(2-C)\log(1/(\theta-1))/\theta$.
+The total saving cannot exceed the difference between the first
+cap and the lower survivor bound. Consequently
+\[
+ 2\log(2/C)-(2-C)\le C\log(1/(\theta-1)).
+\]
+Solving and using the unconditional quadratic upper bound for
+$Y$ gives (AT). For example arbitrarily large full covers with
+$H=\lfloor x^{1.996}\rfloor$ require an admissible-set limsup
+strictly above $1.83$: at $C=1.83$ the left side is at least
+$(2-C)^2/(2+C)>C/249$, by $\log u\ge2(u-1)/(u+1)$ for $u\ge1$,
+while $\log(250/249)<1/249$. Strictness persists by continuity.
+
+\paragraph{The obstruction occurs at the covering scale.}
+If along some sequence $x\to\infty$ there are full covers of
+length $H=x^{2+o(1)}$, put $M=\lfloor x^b\rfloor$. Along this
+very sequence one has
+\[
+ \liminf \frac{\rho(M)\log M}{M}\ \ge\
+ \begin{cases}
+ 2b & 1/2<b\le1,\\
+ 2(2-b)/b & 1<b<4/3 .
+ \end{cases}
+ \tag{AS}
+\]
+In particular at $b=1$ the ratio converges to $2$, the unconditional
+upper sieve constant. To see the scale dependence, repeat the
+first-owner argument with $\theta=\log H/\log x\to2$ and
+$a=\theta/4$. The upper linear-sieve envelope integrates to the
+lower survivor bound up to $o(H/L)$, also if $\theta$ approaches
+two from above. Hence on every fixed positive-width band strictly
+inside $(1/2,1)$ the total positive deficit from the envelope is
+$o(H/L)$ (uniform upper errors contribute $o(H/L)$).
+
+On a fixed band with $t<2-b$ bounded away from $2-b$, divide the
+quotient interval for $p$ into $\lceil N/M\rceil$ blocks, each
+of length at most $M$. The rounding cost relative to $N/M$ is
+$o(1)$ uniformly. Thin each block only by primes from $p$ to $M$,
+as above. Along any subsequence on which $\rho(M)\log M/M\to D$,
+the resulting upper cap in units $H/(pL)$ is
+$D/\min(t,b)+o(1)$. It cannot be strictly below $2/(2-t)$ on
+any such band: that would give a positive integrated deficit.
+Continuity therefore gives $D\ge2\min(t,b)/(2-t)$ for every
+$1/2<t<\min(1,2-b)$. Let $t$ increase to that endpoint to obtain
+(AS). This argument localizes the obstruction without assuming
+the admissible-tuple conjecture. Whether such covers exist, or
+whether an unconditional density saving rules them out, is open.
+The finite thinning theorem, the algebraic inversion in (AT) and
+the displayed rational margin are checked in
+\texttt{TransfertAdmissible687}; the sieve inputs and limits are
+the paper arguments above.
+
+The finite criterion can also be used without taking limits.
+Put $J_p=\lfloor H/p\rfloor+1$ and
+$w_p=\prod_{p\le q\le J_p,\ q\ {\rm prime}}(1-1/q)$.
+Let $R_p$ bound the size of every admissible subset of $[1,J_p]$.
+For $z\le x$, any full cover with prescribed classes $a$ satisfies
+\[
+ \#\{1\le n\le H:n\not\equiv a_q\bmod q\text{ for primes }q\le z\}
+ \ \le\ \sum_{z<p\le x}\frac{R_p}{w_p}.
+\]
+Each survivor belongs to the row of its least covering prime;
+the quotient indices omit a residue at every smaller prime.
+If the left side exceeds this budget for every prefix, then
+$Y(x)\le H-1$. The Lean theorem \texttt{BudgetAdmissible687.upper}
+proves this implication for the covering function, including the
+assignment to first primes and the progression-index comparison.
+For finite calculations the product bound admits integer rounding at
+every stage. Given a list $q_1,\ldots,q_m$ of remaining primes, start
+at the full-admissibility bound $K_m=R_p$ and run backwards:
+\[
+                K_{i-1}=K_i+\left\lfloor K_i/(q_i-1)\right\rfloor .
+\]
+Then $K_0$ bounds the original row size and $K_0\le R_p/w_p$ for
+the list above. Indeed removal of a least frequent residue from
+$s$ sites leaves at least $\lceil (q-1)s/q\rceil$ sites, whose
+size bounded by $K$ implies $s\le K+\lfloor K/(q-1)\rfloor$.
+For an increasing list all primes $q>R_p+1$ at the end can be
+skipped. \texttt{BudgetEntierAdmissible687} verifies the recursion and
+the large-modulus rule.
+
+There is a fixed-exponent version of the same-scale test. Put
+$u=\theta-1$. Along any sequence of full covers of length
+$\lfloor x^\theta\rfloor$ with
+$\rho(\lfloor x\rfloor)\log x/x\to D<2u$, it is necessary that
+\[
+               2\log(2u^2/D)+D/u-2\le0.                 \tag{AF}
+\]
+Indeed for $t<u$ the quotient interval is longer than $x$ by a
+power, uniformly on compact subintervals. Block subdivision
+at $M=\lfloor x\rfloor$ yields the cap $D/t$. It saves over the
+original cap on $[t_0,u)$ with $t_0=D\theta/(2+D)$.
+Here $t_0\ge a$ follows from $D\ge1$: the primes in
+$(2M/\log M,M]$ give an admissible set of size
+$(1+o(1))M/\log M$. Sum first on
+$[t_0,u-\delta]$, then let $\delta\downarrow0$. The saving,
+multiplied by $\theta$, is $2\log(2u/D)+\theta D/u-(2+D)$;
+it cannot exceed $2\log(1/u)$. This simplifies to (AF).
+At $\theta=1.996$, every such sequence of covers therefore
+satisfies $\liminf\rho(\lfloor x\rfloor)\log x/x>1.815$.
+Indeed the left side in (AF) decreases in $D$ up to $2u$, and at
+$D=1.815$ even the rational lower estimate
+$4(r-1)/(r+1)+D/u-2$ is positive, where $r=2u^2/D>1$.
+The numerical comparison is kernel-checked. A difficulty with
+establishing a global $C<2$ purely from admissibility is made
+precise by \href{https://doi.org/10.4064/aa201002-25-6}{Granville,
+Sieving intervals and Siegel zeros, Corollary 3}: infinitely many
+Siegel zeros would imply that the global limsup actually equals two.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

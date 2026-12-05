@@ -2210,3 +2210,14 @@ Shared prime labels and the one-site extension at 1223
   The third verifies the stability estimates for decoding a suffix
   in stages along a hypothetical sequence of near-quadratic covers.
   The linear sieve and limiting arguments are given in the manuscript.
+  TransfertAdmissible687 checks the product bound for making a set omit
+  a residue at each listed modulus, the inversion of the integrated
+  budget, the Elliott exponent identity and the rational margins for
+  1.83 globally and 1.815 at the covering scale. The applications
+  (AT), (AS) and (AF) use the classical linear sieve in the manuscript.
+  BudgetAdmissible687 imports BorneNative687 and TransfertAdmissible687.
+  Its upper theorem connects the finite admissible-size criterion to
+  Erdos687.Y via first covering primes and the verified quotient injection.
+  BudgetEntierAdmissible687 verifies the integer inverse recurrence and
+  the fact that its trailing primes above the admissible cap plus one
+  do not affect the computation.
