@@ -13293,6 +13293,51 @@ on $S_{x^\lambda}$, so (FT) transfers all grid points simultaneously
 with error $o(M/L)$ in probability. The denominator is $\gg M/L$,
 and monotonicity and continuity again give the uniform assertion.
 
+\paragraph{Positive overlap below the half-exponent.}
+Conversely, take $H=x^{\theta+o(1)}$, $1<\theta\le2$, an integer
+$h\ge1$, and $0<q<\theta/(h+2)$. There exists a fixed
+$\epsilon>0$ such that, for every assignment, on almost every
+compatible shift a positive proportion of $S_{x^q}\cap R_C$ is
+hit by \emph{exactly} $h$ of the chosen rows in
+$x^q<r\le x^{q+\epsilon}$. Other rows outside this band may also
+hit these sites. The proportion is bounded below independently
+of $x$ and of the assignment. In particular at near-quadratic
+lengths, two late hits occur on a positive proportion whenever
+$q<1/2$, while a hypothetical full cover forces their proportion
+to vanish for each $q\ge1/2$ with $q<1$.
+
+Write $d(n)$ for the number of hits in the band, and use the same
+model normalization $mD_b(q)$. The $j$th binomial moment on the
+early stock is the sum of loads of intersections of $j$ distinct
+band rows. By CRT each intersection is a single progression
+modulo $R=r_1\cdots r_j$. In the preceding binwise argument
+replace $r$ by $R$, still sieving to $x^q$. Choose $\epsilon_0>0$
+with $\theta-(h+1)(q+\epsilon_0)>q$ and
+$\theta-h(q+\epsilon_0)>2q$, with $q+\epsilon_0<1$.
+For all $0<\epsilon\le\epsilon_0$ the lower sieve for $j=h$
+gives normalized load at least $c/R$ for every such tuple, and
+the upper sieve for $j=h+1$ gives at most $K/R$. The constants
+$c>0,K<\infty$ can be chosen independently of $\epsilon$ by the
+strict margins, using levels $H/(WRL^6)$ and elementary CRT
+discrepancies. The band reciprocal mass converges to
+$b=\log((q+\epsilon)/q)$; the sum over unordered sets of $j$
+distinct band primes of $1/R$ converges to $b^j/j!$, since
+$\sum_{r>x^q}r^{-2}=o(1)$.
+
+Pointwise,
+\[
+ {\bf1}_{d=h}\ \ge\ {d\choose h}-(h+1){d\choose h+1}.
+\]
+For $d>h$ this follows from
+$(h+1){d\choose h+1}=(d-h){d\choose h}$.
+The normalized mass of the indicated event is consequently at least
+$(c-Kb)b^h/h!+o(1)$. Fix $\epsilon$ with $Kb<c/2$. The full
+early stock has model mass $O(mD_b(q))$ by the ordinary upper sieve.
+Applying (FT) to the two indicators of the event inside the early
+stock and of the whole stock transfers the positive proportion to
+the actual product tests. In the case $h=2$, this proves the claimed
+positive side without a full-cover hypothesis.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
