@@ -13154,6 +13154,145 @@ once on $[1,H]$, because the distance between two common sites would
 be a multiple of their product. A large excess in such a family is
 necessary. No contradiction with arbitrary assignments follows here.
 
+\paragraph{Distribution of the first covering prime at near-quadratic lengths.}
+Consider any sequence of hypothetical full covers with
+$H\le x^2$, $\log H/\log x\to2$. Fix $2/3<\lambda<1$ and let
+$y=x^\lambda$. Give each $n\in S_y$ to its smallest covering prime
+$r>y$, writing $O_{u,v}$ for the sites owned by
+$x^u<r\le x^v$, $\lambda\le u<v\le1$. For a proportion tending
+to one of compatible $|C|\le H/10$, the following law holds:
+\[
+ \frac{|O_{u,v}\cap R_C|}{|S_y\cap R_C|}
+ =
+ \frac{\log\!\big(v(2-u)/(u(2-v))\big)}
+      {\log\!\big((2-\lambda)/\lambda\big)}+o(1).
+ \tag{FP}
+\]
+The error tends to zero uniformly in both endpoints (in probability
+over these shifts). In particular all fixed logarithmic prime bands
+have prescribed owned shares. There is also a deterministic model
+statement, valid on every compatible shift, as follows.
+
+Use $Z=L^{3/4}$, $W$, $B_0$, $A_b$, $D_b$ as in (ML), and write
+$V(t)=\prod_{p\le t}(1-1/p)$, $m=\int v(t)\,dt\sim M$.
+Normalize the measure $B_0(n+C)$ by $mD_b$.
+Writing $\mu_C$ for this normalized measure, the ordinary lower
+linear sieve gives $\mu_C(S_y)\ge f(2/\lambda)-o(1)$.
+The ordinary upper linear sieve on one additional row gives,
+uniformly for $y<r\le x$, $t_r=\log r/L$,
+\[
+ \mu_C(S_y\cap[a_r]_r)
+ \le r^{-1}\big(F((2-t_r)/\lambda)+o(1)\big).
+\]
+Here is the normalization and error check for both assertions.
+Divide the range of $n+C$ into $O(L)$ equal intervals of length
+$\asymp H/L$ spanning the support of $v$, which lies entirely inside
+the translated window. On each interval sandwich $v$ by its infimum
+and supremum. The combined upper and lower Riemann sums differ by
+$O(m/L)$ since $v$ has bounded variation $O(L^{-2})$.
+In each allowed progression modulo $W$, or modulo $Wr$ for the
+single-row bound, use progression coordinates. For $p>Z$ through
+$y$ exactly one index residue is forbidden. Add independently chosen
+uniform auxiliary forbidden index residues at all $p\le Z$.
+Expectation multiplies the true sifted count by $V(Z)$, while the
+ordinary sieve for each auxiliary assignment has density $V(y)$
+and absolute remainder at most one per squarefree divisor.
+Use levels $H/(WL^6)$ and $H/(WrL^6)$ respectively, rounding down.
+Their logarithms divided by $\log y$ tend uniformly to $2/\lambda$
+and $(2-t_r)/\lambda$, respectively, in the sense of an additive
+$o(1)$. The upper parameters stay in a compact subinterval of
+$(1,2)$, and the lower parameter is in $(2,3)$. The summed
+remainders per bin are negligible relative to its length in
+progression coordinates times $V(y)$. Averaging out the auxiliaries,
+summing over $A_b$ residues, and multiplying by $W/\phi(W)$ gives
+the factor $D_b=(A_b/\phi(W))V(y)/V(Z)$. This establishes both
+inequalities with errors uniform in $C$ and in prescribed residues.
+
+On these ranges $F(s)=2e^\gamma/s$ and
+$f(s)=2e^\gamma\log(s-1)/s$. Partial summation over the primes gives
+the upper bound
+\[
+ U(u,v)=2e^\gamma\lambda\int_u^v\frac{dt}{t(2-t)}
+ =e^\gamma\lambda\log\frac{v(2-u)}{u(2-v)}
+\]
+up to $o(1)$ for the sum of the normalized row loads of a fixed
+band. Exactly $U(\lambda,1)=f(2/\lambda)$. Since ownership partitions
+the entire stock, the stock and the sum of all row loads must both
+tend after normalization to this common value. Applying the upper
+bound also to the complementary bands forces
+$\mu_C(O_{u,v})=U(u,v)+o(1)$. It also shows that the normalized
+total of all duplicate hits, counted with multiplicity beyond the
+first, tends to zero. These statements hold for every compatible
+shift in the model.
+
+For any fixed finite exponent grid, apply (FT) to the stock and
+its disjoint owner bins. Since $|S_y|\ll H/L$ and $Z=L^{3/4}$,
+outside $o(H)$ shifts every bin error is $o(M/L)$, for example with
+threshold $M/L^{1+1/8}$. The denominator is $\gg M/L$ because
+$D_b\gg1/L$. Division proves (FP) on the grid. Monotonicity of the
+cumulative owner masses and uniform continuity of the displayed
+limiting cumulative distribution extend convergence in probability
+to the supremum over all endpoints. The set of sites in $S_y$ hit
+by at least two late primes has model mass bounded by the duplicate
+mass above. Applying (FT) once to its indicator therefore shows
+that a proportion $1-o(1)$ of the actual stock has exactly one late
+covering prime, in probability over the shifts. In particular (FP)
+holds for any ownership convention. This argument transfers the
+indicator without summing errors over individual prime pairs.
+The law gives a necessary condition on any near-quadratic covering
+sequence, and does not exclude such a sequence.
+
+\paragraph{Buchstab partition down to every fixed positive exponent.}
+In fact (FP), including uniqueness in probability, extends to
+$1/2\le\lambda<1$: the same formula for $F(s)$ holds through $s=3$
+and the same formula for $f(s)$ through $s=4$. For arbitrary fixed
+$0<\lambda<1$, keep the \emph{smallest} covering prime as owner.
+For every compatible shift in the model and in probability on the
+actual prime-product tests one has, uniformly in $\lambda\le u\le1$,
+\[
+ \frac{|S_{x^u}\cap R_C|}{|S_{x^\lambda}\cap R_C|}
+   =\frac{\lambda f(2/u)}{u f(2/\lambda)}+o(1).
+ \tag{BC}
+\]
+The numerator at $u=1$ is zero under the full-cover hypothesis.
+In the model replace counts by sums of $B_0$. Taking differences
+gives the limiting first-prime distribution also below exponent
+$1/2$, without asserting uniqueness there.
+
+Indeed, in an owner row $r$ the earlier primes to be sieved out
+are exactly those strictly below $r$, because this is the first
+covering prime. Write $q$ for a fixed cutoff exponent in $(0,1)$,
+$D_b(q)=(A_b/\phi(W))V(x^q)/V(Z)$. For $q<t_r\le1-\delta$ with
+$\delta>0$ fixed, the same binwise progression upper bound as
+above, now with cutoff $r^-$, gives for this disjoint row at most
+\[
+  \frac{mD_b(q)}r\left(\frac{q}{t_r}
+                  F(2/t_r-1)+o(1)\right).
+\]
+This uses $V(r^-)/V(x^q)=q/t_r+o(1)$ uniformly, the level
+$H/(WrL^6)$, and a compact range of upper-sieve parameters above
+one. For $1-\delta<t_r\le1$, bound instead by sieving to a fixed
+$x^\eta$ with $0<\eta<q/2$. This gives
+$O_q(m D_b(q)/r)$ uniformly for $0<\delta<(1-q)/2$; summing
+costs $O_q(\delta+o(1))m D_b(q)$. The stock after $x^q$ is the
+disjoint union of all these owner rows under a full cover. Its mass
+in units $mD_b(q)$ is at least $f(2/q)-o(1)$ by the lower sieve.
+The upper bound after letting $\delta\downarrow0$ is
+\[
+ q\int_q^1 F(2/t-1)\frac{dt}{t^2}
+ =\frac q2\int_2^{2/q} F(s-1)\,ds
+ =f(2/q),
+\]
+where the last equality is the linear-sieve delay identity
+$(s f(s))'=F(s-1)$ for $s>2$, with $f(2)=0$.
+Thus each fixed cutoff saturates its lower-sieve bound uniformly in
+the compatible phase. Taking the ratio for $q=u,\lambda$ gives (BC)
+in the model, since $D_b(u)/D_b(\lambda)=\lambda/u+o(1)$.
+The numerator for every fixed grid point is an indicator supported
+on $S_{x^\lambda}$, so (FT) transfers all grid points simultaneously
+with error $o(M/L)$ in probability. The denominator is $\gg M/L$,
+and monotonicity and continuity again give the uniform assertion.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
