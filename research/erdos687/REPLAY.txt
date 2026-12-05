@@ -2137,3 +2137,15 @@ Shared prime labels and the one-site extension at 1223
   all three. No local research modules are needed for this file.
   Formula (PH) in the paper gives the conditional joint distribution
   of a first hitting prime and one later hit, counted with multiplicity.
+
+  December 5, subsequent session. Lean 4.34.1 checks
+  TroisiemeCouvrant687 (live_iff, step, partition, delay_integral)
+  independently. QuatreCouvrants687 (excess, distinct_mass, window)
+  compiles before BudgetQuatre687 (projection, alternative).
+  These nine declarations use only standard Lean axioms. The standalone
+  BoitesQuatre687 uses only Init. Its integer_sum and strict_budget
+  have no axioms; they evaluate the rational grid bound by kernel
+  reduction. The manuscript's (TH), four-hit law and alternative at
+  x^1.996 use additional analytic estimates on paper. In particular
+  this does not certify Y(x) < x^1.996. The comparison between the
+  four-hit event and genuinely uncovered sites remains open.
