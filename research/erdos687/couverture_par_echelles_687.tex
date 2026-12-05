@@ -13926,6 +13926,32 @@ since its maximal endpoint is strictly below one there. Applying
 the mixed-moment bound and transferring the two bounded event
 indicators proves the alternative.
 
+For example $10^{-30}$ is a valid eventual lower bound for the
+fraction of the stock in the union of the two events at
+$\theta=1.996$, on almost all compatible shifts. Indeed $h'>300$
+implies $Z+1\le299$ and $j>i\ge0$ implies $h'\le593$. With
+$\alpha=\theta/2$, products of up to four tagged primes or up to
+two high primes leave progression length at least
+$x^{\alpha/150+o(1)}$ after imposing the small-prime phase.
+Sieve these progressions to $x^{\alpha/600}$ at level
+$x^{\alpha/300}$; the factor relative to the stock's density
+is $200+o(1)$ and $F(2)=e^\gamma<3$. Each distinct product $R$
+therefore contributes at most $601/R$ in normalized model units
+eventually. Both band reciprocal sums are less than one.
+Expanding powers into falling factorials gives
+$\int d_J^4<10000$ from coefficients $1,7,6,1$,
+and $\int d_K^2<2000$ from coefficients $1,1$.
+The certified margin implies
+$2U+\int_E d_Jd_K\ge10^{-4}$ eventually, since
+$2e^\gamma/3$ times $(420254614/10^{11}-1/249)$ exceeds $10^{-4}$.
+Hence $U\ge1/40000$ or
+$\mu(E)\ge (1/20000)^4/(10000\cdot2000^2)>10^{-28}$.
+The stock has normalized model mass at most seven eventually
+(for example sieve to half its cutoff exponent at level equal to
+the original cutoff). The $o(1)$ normalized errors in transferring
+the event indicators and stock then give the claimed fraction.
+This statement gives no explicit starting value of $x$.
+
 The same certificate works for every fixed
 $1+\exp(-420254614/10^{11})<\theta\le2$. At $\theta=1.996$
 its normalized margin over $1/249$ is exactly
@@ -13941,6 +13967,143 @@ number of comparable subwindows; the normalized deficit calculation
 is identical with the factor $V(x^{\theta/6})$ as the density.
 This comparison of $E$ to holes has not been proved. A power saving
 of this kind would itself still fall short of the order in 687(i).
+
+\paragraph{Nearby holes under exact conditioning on all center hits.}
+Fix any assignment through $x$, put $P_x=\prod_{p\le x}p$, and
+choose the center $n$ uniformly modulo $P_x$. Write $A(n)$ for
+the entire set of primes hitting $n$. For every fixed $\epsilon>0$
+and every prescribed mask $A$ not containing 2,
+\[
+ \Pr\bigl(\exists\,1\le k\le\lfloor\epsilon\log_2 x\rfloor:
+        A(n+2^k)=\varnothing\ \big|\ A(n)=A\bigr)
+       \gg_\epsilon 1. \tag{NH}
+\]
+Here $\log_2$ denotes logarithm to base two. Thus in a full period
+this holds for a positive fraction of \emph{distinct} selected
+four-hit centers, irrespective of how their masks are distributed.
+
+Conditioning on $A$ preserves independence of the CRT coordinates:
+at a hit prime the coordinate is prescribed, at a missed prime it
+is uniform on the other $p-1$ possibilities. Every offset is even.
+Odd hit primes automatically miss $n+2^k$. For an odd missed
+prime the probability to miss the neighbor is $(p-2)/(p-1)$.
+The single-neighbor hole probability is therefore exactly
+\[
+ s_A=\prod_{2<p\le x,\ p\notin A}(p-2)/(p-1)\gg 1/\log x .
+\]
+The lower bound follows from Mertens since the ratio of each factor
+to $1-1/p$ is $1-1/(p-1)^2$. For distinct indices $i,j$ the
+two-neighbor hole probability divided by $s_A^2$ is at most
+$G(|i-j|)=\prod_{p\mid 2^{|i-j|}-1}(1+1/(p-2))$. Indeed if
+the two residues differ the normalized local factor is at most one,
+and coincident residues cost at most $(p-1)/(p-2)$.
+
+The mean of $G(k)$ up to $K$ is bounded absolutely. For completeness
+its ratio to $\prod_{p\mid 2^k-1}(1+1/p)$ is bounded by the
+convergent product of $1+2/((p-2)(p+1))$ over odd primes.
+Expanding the latter divisor sum and averaging reduces the bound
+to $\sum_{d\ {\rm odd}}\mu^2(d)/(d\,\mathrm{ord}_d(2))<\infty$,
+with $d=1$ treated separately. For $\mathrm{ord}_d(2)\le T$,
+$d$ divides $Q=\prod_{j\le T}(2^j-1)$, with $\log Q=O(T^2)$.
+The sum of $\mu^2(d)/d$ over these $d$ is at most
+$\prod_{p\mid Q}(1+1/p)\ll\log(2T)$: split at $T^3$, use Mertens
+below it and $\sum_{p\mid Q,\,p>T^3}1/p\ll1/T$ above it.
+Dyadic summation proves convergence. This is the order-of-two
+series used in Romanoff's argument; see also
+\href{https://www.renyi.hu/~p_erdos/1971-14.pdf}{Erd\H{o}s on its convergence}.
+The count $X$ of successful offsets now has
+$\mathbb EX=Ks_A$ and $\mathbb EX^2\le Ks_A+O(K^2s_A^2)$.
+Cauchy--Schwarz gives (NH) because $Ks_A\gg_\epsilon1$.
+
+For comparison, one fixed center need not have any of these holes.
+Prescribe four hits there from the selected bands, and for each
+$k$ assign a different fresh prime in $(x/2,x]$ to $n+2^k$.
+For large $x$ these primes can be chosen outside the four named
+ones. None hits $n$. Give all other primes a residue missing $n$.
+This keeps the exact four-hit center and covers every tested
+neighbor. The remaining question is simultaneous behavior at the
+many centers in a short interval of length $H$, where the full
+primorial-period conditional probability does not directly apply.
+Even one successful offset from a central four-hit site would
+contradict a full cover when $x^\epsilon=o(H)$.
+
+For four-hit centers the same full-period comparison is much
+stronger and needs no sparse sequence of offsets. Let $K$ be an
+integer with $K/\log x\to\infty$ and $K\le x^{\theta/6}$.
+For every prescribed center mask $A$ avoiding all primes through
+$K$, on a proportion $1-o(1)$ of its full-period realizations
+the next $K$ integers contain $\gg K/\log x$ genuine holes.
+The error is uniform over these masks. In particular one may take
+$K=\lceil\log x\log\log x\rceil$ for the selected four-hit centers.
+
+Take $w=(\log K)/4$ and first expose the coordinates of the center
+through $w$ in addition to conditioning on $A$. Each exposed prime
+removes one class of offsets, so the set $S\subset[1,K]$ passing
+these rows has $s\asymp K/\log w$ elements uniformly: the period
+$W_0=\prod_{p\le w}p=K^{1/4+o(1)}$ fits many times. Hit primes
+above $w$ are all larger than $K$ and cannot kill these offsets.
+Set $V_A=\prod_{w<p\le x,\,p\notin A}(p-2)/(p-1)
+\gg\log w/\log x$. For an offset $h\in S$, missed primes dividing
+$h$ are harmless and all other unexposed missed primes have the
+displayed survival factor. Its hole probability is therefore between
+$V_A$ and $(1+O(1/\log w))V_A$: there are at most
+$\log K/\log w$ distinct prime divisors of $h$ above $w$, each
+costing a factor at most $1+1/(w-2)$.
+
+For two distinct offsets the joint probability divided by their
+individual probabilities is at most
+$\prod_{p>w,\,p\mid(h-h')}(1+1/(p-2))=1+O(1/\log w)$.
+The local ratio is one if either offset is zero modulo the missed
+prime, at most one for distinct nonzero residues, and $(p-1)/(p-2)$
+for equal nonzero residues. The uniform product bound again follows
+from $0<|h-h'|\le K$. If $N$ counts holes, then
+$\mathbb EN\gg K/\log x$ and
+\[
+  \frac{\operatorname{Var}N}{(\mathbb EN)^2}
+       \ll \frac{\log x}{K}+\frac1{\log w}.
+\]
+Chebyshev proves the assertion even conditional on the exposed
+small coordinates. Mixing over masks gives it for the selected
+four-hit event. For one exceptional center, even the entire
+short window can be covered: prescribe its four hits, choose
+$K$ distinct fresh primes larger than $K$ to cover the $K$
+neighbors one at a time, and assign all other rows to miss the
+center. This applies to the polylogarithmic choice of $K$ above.
+Thus full-period concentration does not yet exclude simultaneous
+exceptional behavior at the many centers of a hypothetical long gap.
+
+At polynomial neighborhood length one gets an exponential exception
+bound even after exposing arbitrary small rows. More precisely fix
+$K=\lfloor x^\beta\rfloor$ with $0<\beta<\theta/6$, fix
+$0<\eta<1/2$, and additionally prescribe all center coordinates
+through $z=K^\eta$ consistently with a mask avoiding primes through
+$K$. The probability, among the remaining conditional CRT phases,
+of fewer than $c_{\eta,\beta}K/\log x$ holes in the next $K$ sites
+is at most $\exp(-c'_{\eta,\beta}K^\eta/(\log x)^2)$.
+
+Indeed the ordinary lower linear sieve on the offset interval
+with level $K/(\log K)^4$ gives $s\gg_\eta K/\log K$ candidates
+after the exposed rows, uniformly, since the parameter tends
+to $1/\eta>2$. Each candidate survives the remaining coordinates
+with probability at least $\prod_{z<p\le x}(p-2)/(p-1)
+\gg_\eta\log K/\log x$, so the conditional mean $m\gg K/\log x$.
+Expose the remaining random rows in order and take the martingale
+of conditional expected final hole count. For $z<p\le K$ changing
+the residue changes the count by at most $2(\lceil K/p\rceil+1)$.
+Their total conditional variances are $O(K^2/z)$ by summing
+squares. For $p>K$ the new residue can remove at most one site.
+With conditional probability at most $s/(p-1)$ it hits any of
+the original $s$ candidates; otherwise its conditional expectation
+is the same as if this row were omitted. Its conditional variance
+is therefore at most $s/(p-1)$, regardless of earlier choices.
+Deterministically fixed hit rows larger than $K$ cost zero. Since
+$\sum_{K<p\le x}1/(p-1)=O_\beta(1)$, total predictable variance
+is $O_\beta(K^2/z)$ and the jump bound is $O(K/z)$.
+The bounded-jump martingale Bernstein inequality at deviation
+$m/2$ gives the claim, using $m\le K$. This conditional count
+is over an entire CRT period, including exceedingly rare choices
+of the center mask. It supplies no independence between nearby
+centers of one adversarial interval.
 
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through

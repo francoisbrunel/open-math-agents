@@ -2160,3 +2160,14 @@ Shared prime labels and the one-site extension at 1223
   has 4914 eligible sites before the upper rows. Independent direct
   enumeration at x=503 matched the three baseline counts. These
   fixed assignments do not test the maximum over all assignments.
+
+  Compile LogBoites687 after BoitesQuatre687. It certifies the real
+  logarithm minorant, the pointwise lower envelope on a full rectangle
+  and the strict analytic budget log(250/249). VoisinsMasque687 is
+  independent. It verifies the local distinct/equal residue bounds
+  and the weighted variance inequality controlling the lower tail.
+  All six passed Lean with the three standard axioms. The resulting
+  manuscript gives an eventual fraction of at least 10^(-30) for the
+  four-hit-or-hole event at x^1.996. Its nearby-hole conditional
+  estimates apply over a full primorial period; a fixed short block
+  inside that period can behave differently.
