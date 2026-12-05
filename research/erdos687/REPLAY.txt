@@ -2203,3 +2203,10 @@ Shared prime labels and the one-site extension at 1223
   BiaisMilieu687.cumulative verifies the excess-removal recurrence
   for any ordering; margins checks the constants in (MB). The
   manuscript gives the sieve input and concentration argument.
+  Compile ClassesForcees687, PrefixePredicteur687 and PropagationPrefixe687.
+  The first checks the finite forced-residue test and all 49 bands with
+  their exteriors fixed. The second checks both Darboux sums and the
+  1/15 prediction margin when only primes through x^0.89 are fixed.
+  The third verifies the stability estimates for decoding a suffix
+  in stages along a hypothetical sequence of near-quadratic covers.
+  The linear sieve and limiting arguments are given in the manuscript.

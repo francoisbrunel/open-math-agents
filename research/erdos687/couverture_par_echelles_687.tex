@@ -14547,6 +14547,152 @@ uniform. The margin $1/600-1/2000>1/1000$ finishes the proof.
 The unrestricted extremal question still permits exceptional
 middle assignments.
 
+\paragraph{Classes determined by the exterior of a band.}
+Let $H=\lfloor x^\theta\rfloor$, $\theta=499/250$, and $L=\log x$.
+Give every prime at most $x$ one residue. For any one of the 49
+bands $B=(x^a,x^b]$ of primes, $a=j/100$, $b=(j+1)/100$,
+$50\le j\le98$, fix only the residues outside $B$. Suppose a
+completion covers the entire interval $[1,H]$. Some primes in
+$B$ then have the same prescribed residue in \emph{every}
+completion, and the exterior alone identifies them and their
+residues. Their sum of $1/p$, as a fraction of the sum over $B$,
+eventually exceeds $3/4$ for $50\le j\le95$, $2/3$ for
+$j=96,97$, and $2/5$ for $j=98$. Each band uses its own exterior.
+All estimates below are uniform in the chosen classes.
+
+Write $S_a$ for the sites missing all rows through $x^a$ and $T$
+for the sites missing \emph{all} exterior rows. The lower
+linear sieve on $[1,H]$, followed by an upper bound on the rows
+above $x^b$, gives
+\[
+ |T|\ge (E-o(1))H/L,\qquad
+ E={2\over\theta}\log {(\theta-a)(\theta-1)b\over a(\theta-b)} .
+\]
+Indeed the lower coefficient for $S_a$ is
+$(2/\theta)\log((\theta-a)/a)$ since $2<\theta/a\le4$.
+On a row of exponent $t\ge a$ the upper coefficient in units
+$H/(pL)$ is $2/(\theta-t)$: the remaining indices avoid one
+class per prime below $x^a$, and $(\theta-t)/a\le3$.
+When the ratio is below two, sieve only to the square root
+of the available level. Mertens' theorem gives the integrated
+tail coefficient $\int_b^1 2\,dt/[t(\theta-t)]$. The sieve
+levels here and on product rows can be taken to be the
+progression length divided by $L^{10}$, with interval remainder
+at most one per squarefree divisor. Endpoint primes which also
+divide a row modulus are omitted; with modulus primes above
+$x^a$ this is automatic.
+
+For $p\in B$, count the points of $T$ in each candidate class
+$c\bmod p$. If a full completion chooses another class at $p$,
+every one of these points must be covered by a different
+$r\in B$. Its intersection with one $r$-row is a progression
+modulo $pr$ sifted by the prefix. The same upper sieve bounds
+it by $(2/(\theta-2b)+o(1))H/(prL)$, uniformly since $2b<\theta$
+and one can sieve to the square root of the reduced level.
+Let
+\[
+ k=(b-a)/a,\quad
+ C=2k/(\theta-2b)+10^{-4},\qquad U=2/(\theta-b)+10^{-4}.
+\]
+Since $\sum_{r\in B}1/r=\log(b/a)+o(1)<k$ eventually, any class
+with count $>CH/(pL)$ is forced. Two such classes at a prime
+exclude any completion. Every single-row count is at most
+$UH/(pL)$. If $F$ denotes the detected primes, a full cover
+must satisfy $|T|L/H\le C\sum_{B}1/p+(U-C)\sum_{F}1/p$.
+Use $\log(1+v)\ge v/(1+v)$ to lower bound $E$ by
+\[
+ {2\over\theta}\left({\theta-2\over\theta-1}
+             +{b-a\over b}+{b-a\over\theta-a}\right).
+\]
+For each claimed fraction $t$ this last number strictly exceeds
+$[tU+(1-t)C]k$. The finite proof and all 49 rational
+comparisons are in \texttt{ClassesForcees687}.
+
+\paragraph{Reading future rows from the prefix alone.}
+Keep $\theta=1.996$ and fix \emph{only} the prefix through
+$x^a$, $a=0.89$. In the band with upper endpoint $b=0.92$,
+more than $1/15$ of the reciprocal mass has a residue forced in
+every full completion, even allowing the entire tail above
+$x^b$ to vary. Here the detector counts $S_a$ rather than $T$.
+For $p=x^s$ declare a residue forced if its $S_a$ count exceeds
+\[
+  \big(c_a(s)+10^{-5}\big){H\over pL},\qquad
+ c_a(s)=\int_a^1 {2\,dt\over t(\theta-s-t)}
+       ={2\over\theta-s}\log{\theta-s-a\over a(\theta-s-1)} .
+\]
+Indeed, for a wrong class every point must be covered by a prime
+$r>x^a$, $r\ne p$. The pair progression upper sieve above
+applies with coefficient $2/(\theta-s-t)$ for every such $r=x^t$,
+since $\theta-b-1>0$. Partial summation over $r$ gives $c_a(s)+o(1)$
+uniformly, irrespective of all the unknown future rows.
+
+The sum of the actual chosen row counts on $S_a$ in this band
+must be at least $(E-o(1))H/L$ by the same tail bound. Each
+count is at most $1.86H/(pL)$. The false-class thresholds cost
+at most $\int_a^b c_a(s)\,ds/s +10^{-5}(b-a)/a+o(1)$ in total,
+in units $H/L$. The integrand in the double integral,
+$2/[st(\theta-s-t)]$, is increasing in both variables throughout
+this rectangle. A right-endpoint mesh of width $1/1000$, rounding
+each contribution up to a billionth, bounds the double integral
+by $0.055823546$. The analogous left sum in $t$ alone at $s=a$,
+rounding down to hundred-millionths, gives $c_a(s)\ge1.49373983$.
+If the detected fraction were at most $1/15$, the excess over
+the thresholds would therefore be at most
+$(1.86-1.49)(b-a)/(15a)+o(1)$. This contradicts $E$ even on
+replacing its logarithm $\log(1+v)$ by $v-v^2/2$.
+See \texttt{PrefixePredicteur687} for the integer sums and strict margin.
+
+\paragraph{Stable recovery on a sequence of near-quadratic covers.}
+Suppose $H=x^{2-o(1)}$, with $\log H/\log x\to2$, and a full
+cover exists along a sequence $x\to\infty$. A prefix through
+$x^a$, for any fixed $a>2/e$ below one, determines the rest
+in the following asymptotic sense. Given even an approximate
+prefix whose incorrect primes have total reciprocal mass $o(1)$,
+a deterministic procedure predicts the rows through any fixed
+$x^d$, $a<d<1$, with error still $o(1)$ in this metric.
+In particular two full covers of the same interval whose prefixes
+are this close have total reciprocal distance $o(1)$ through $x$.
+
+For the true prefix, the single-row upper envelope is
+$u(s)=2/(2-s)$ in units $H/(pL)$ on $a<s\le b<1$. Moreover
+the true classes attain this envelope apart from a positive
+deficit of total $o(H/L)$: the sum of their loads is bounded
+below by $(E_2-o(1))H/L$, with $E_2$ obtained by setting
+$\theta=2$ in $E$ above. But $E_2=\int_a^b u(s)\,ds/s$,
+exactly the integrated upper envelope. The uniform $o(1)$ in
+each scaled cap justifies taking the positive part of the deficit.
+Consequently for any fixed tolerance, primes with larger deficit
+have reciprocal mass $o(1)$. In contrast every wrong class
+has load at most $(c_a(s)+o(1))H/(pL)$ with $\theta=2$.
+There is a uniform positive gap $u(s)-c_a(s)$ on $[a,b]$
+provided $(2-b-a)/(a(1-b))<e$.
+
+Replacing the prefix changes every candidate count by
+$o(H/(pL))$ uniformly. For either sign of the discrepancy, a
+lost site lies on a changed prime row $r\le x^a$ and survives
+the prefix on the counted side. On its intersection with the
+$p$-row sieve by that side's primes through $x^\delta$, omitting
+$r$, for fixed $0<2\delta<\min(a,2-a-b)$. This costs
+$O(H/(prL))$ per changed prime; removing the factor at $r$
+loses at most two. Sum the assumed reciprocal error. Choosing
+a residue of largest measured count (break ties by smallest
+residue), using this same prefix for the entire next band,
+must therefore give the true row outside a set of reciprocal
+mass $o(1)$.
+
+For iteration, fix $\eta>0$ small enough that
+$(2-\eta)/(a(1-\eta))<e$, and repeatedly move the endpoint
+$v$ to $v+\eta(1-v)$. The gap condition continues to hold as
+$v$ increases. Every fixed endpoint below one is reached in
+finitely many stages, shortening the final stage if necessary.
+For example $a=3/4$ permits $\eta=1/40$ since $316/117<e$.
+For the two-cover assertion, use the same predicted suffix for
+both and let the fixed endpoint $d\uparrow1$; the remaining
+reciprocal mass tends to $-\log d$. The finite perturbation,
+error-mass and step estimates are in \texttt{PropagationPrefixe687}.
+This gives a conditional reconstruction rule. Excluding all
+initial prefixes that would permit full coverage remains open.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
