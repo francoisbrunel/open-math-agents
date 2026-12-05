@@ -13556,6 +13556,376 @@ $O(L/Z^2)=o(1)$ relative to $(M/L)^2$. Division by $mD_b(q)\gg M/L$
 proves transfer to actual shifts. Approximation by a finite grid
 proves the assertion for the region with a fixed positive margin.
 
+\paragraph{A first hit and two later hits.}
+Assume the near-quadratic full covers of (BC), fix $0<q<1$, and
+count one tuple for each site surviving through $x^q$, its first
+hitting prime of exponent $u$, and two distinct later hitting primes
+of exponents $z<t$. In units $mD_b(q)$ the limiting model density on
+$q<u<z<t<1$, $3z+t<2$, is
+\[
+     \frac qu F\!\left(\frac{2-t-z-u}{u}\right)
+                \frac{du}{u}\frac{dz}{z}\frac{dt}{t}. \tag{TH}
+\]
+The two later hits need not be consecutive. The formula holds on
+fixed boxes whose closures stay in the indicated region (also with
+left endpoint $q$). The limiting density for actual test sites is
+the same in probability over compatible shifts.
+
+Fix a compact box for the two later exponents, separated from
+$3z+t=2$, and write $A=2-z-t$. Its prescribed pair of rows has a
+load after $x^q$ that splits into two parts: sites still surviving
+all primes below $x^z$, and sites whose earliest hitting exponent
+is $q<u<z$. The first contribution, aggregated over the pair box,
+has density $(q/z) f(A/z)$ in $dz/z\,dt/t$ by (PH).
+The lower sieve at the fixed cutoff $x^q$ bounds the full pair
+load from below by the integral of $f(A/q)$ in these units.
+For a triple of primes the CRT progression and upper sieve up to
+the first prime give an upper contribution with the integrand in
+(TH). Indeed the index level is $H/(Wp_1p_2p_3L^6)$, its logarithm
+divided by $\log p_1$ is $A/u-1+o(1)>1$ uniformly, and the density
+ratio is $q/u+o(1)$. The earlier binwise argument and prime partial
+summation apply. Including the whole range $q<u<z$ exhausts the
+lower bound exactly, since $A/z>2$ and
+\[
+      (q/z)f(A/z)+q\int_q^z F(A/u-1)\,du/u^2=f(A/q).
+\]
+Thus the nonnegative deficit in the triple upper bound tends to
+zero in total, and on each smaller fixed box. This proves (TH)
+uniformly in the compatible model phases. Prime equalities are
+excluded; they have vanishing reciprocal weight.
+
+For transfer, let $J,K$ be the two later bands and let $d_J,d_K$
+count their hits at a site. The compactness and ordering imply
+$4\sup J<2$ and $2\sup K<2$ in exponent coordinates. On the early
+stock, the unweighted sums of $d_J^4$ and $d_K^2$ are both
+$O(H/L)$, and their model sums are $O(mD_b(q))$. Expand the
+powers, collecting repeated primes, then sieve in each resulting
+CRT progression by a fixed small power of $x$ below $x^q$. All
+tuple products are below $H$ by a fixed power of $x$, so this
+upper sieve is uniform and each additional distinct prime costs
+its reciprocal in the bound. The model proof first splits into
+allowed classes modulo $W$, as in (ML). By H\"older the same bounds
+hold for $(d_Jd_K)^{4/3}$. For a fixed truncation level $T$ the
+truncated tuple multiplicity transfers by (FT), since its squared
+site sum is $O(T^2H/L)$. The model tail in normalized units is
+$O(T^{-1/3})$. For the actual tail, each site belongs to at most
+$M$ shifted tests; the ordinary moment estimate gives average
+tail $O(M/(LT^{1/3}))$ over the shift interval. Use
+$mD_b(q)\gg M/L$, Markov, then $T\to\infty$ to conclude.
+
+\paragraph{Four distinct primes arbitrarily close in exponent to one half.}
+For any fixed $0<q<1/2$ and $\eta>0$, a hypothetical near-quadratic
+full cover must, on almost every compatible shift, hit a positive
+proportion of $S_{x^q}\cap R_C$ with at least four distinct primes
+in $(x^{1/2-\eta},x^{1/2+\eta})$, two below $\sqrt x$ and two
+above it. The proportion may depend on
+$q,\eta$. For $q\ge1/2$ the earlier uniqueness result instead
+applies to primes above $x^q$ for $q<1$.
+
+Choose a sufficiently small fixed $\delta>0$ with $q_0=1/2-\delta>q$.
+For the first prime and the two later primes take respectively bands
+$I,J,K$ whose exponents are $q_0+\delta i$, $q_0+\delta j$,
+$q_0+\delta k$, with
+\[
+ 0<i\le1/20,\qquad 1/10<j\le1/5,\qquad 11/10<k\le33/10 .
+\]
+Choosing $2.3\delta<\eta$ puts every band in the stated window;
+$3j+k\le39/10<4$ keeps the box in (TH). On sites surviving
+through $x^{q_0}$ write $P={\bf1}_{\{\mathrm{first}\in I\}}d_J$
+and $T=P d_K$. Use model measure normalized by $mD_b(q_0)$.
+The limits of their integrals, first taking $x\to\infty$, follow
+from (PH) and (TH). As $\delta\downarrow0$, after division by
+$8e^\gamma\delta^3$, they tend respectively to
+\[
+   \int_I\!\int_J(4-3i-j)\,dj\,di,\qquad
+   2\int_I\!\int_J\!\int_K dk\,dj\,di ,
+\]
+where these integrals use the displayed offset intervals. This
+uses $f(2+h)=e^\gamma h+O(h^2)$ as $h\downarrow0$ and
+$F(1+h)=2e^\gamma+O(h)$; both arguments stay on the required
+side. The limiting ratio of the second to the first is at least
+$2(33/10-11/10)/4=11/10$. Hence for small fixed $\delta$ and large
+$x$, $\int(T-P)$ is bounded below by a positive constant
+independently of the phase.
+
+There is an explicit choice without taking the small-window limit.
+For $0<\delta\le1/50$, fix first and tagged exponents $u,z$ in
+$I,J$, set $B=2-u-z$, and let $l,h$ be the endpoints of $K$.
+The ratio of the limiting triple density integrated over $K$ to
+the limiting pair density at $u,z$ is exactly
+\[
+   \frac{\displaystyle\int_l^h B\,dt/[t(B-t)]}
+        {\displaystyle \log((B-u)/u)}.
+\]
+Indeed throughout the box the upper parameter of (TH) is between
+one and three, and the lower parameter of (PH) is between two
+and four. Use $t(B-t)\le B^2/4$ and $\log(1+s)\le s$ to bound
+the ratio below by $4(h-l)u/[B(2-3u-z)]$. Since
+$h-l=11\delta/5$, $u\ge1/2-\delta$, $B\le1+19\delta/10$ and
+$2-3u-z\le39\delta/10$, this exceeds $26/25$ for
+$0<\delta\le1/50$. In particular the exponents may be fixed at
+$(0.480,0.481]$, $(0.482,0.484]$ and $(0.502,0.546]$.
+
+In the small-$\delta$ limit the surplus in these units is even
+$(e^\gamma/40+o(1))\delta^3$: the difference of the two offset
+integrals above is $1/320$. It lower bounds the mass of simultaneous
+quartets, counted with their multiplicity, since
+$P\binom{d_K}{2}\ge P(d_K-1)$ pointwise. The product of the
+singleton reciprocal masses for $I,J$ and the distinct-pair
+reciprocal mass for $K$ is only $O(\delta^4)$. Thus the required
+quartet intersection mass exceeds this independent reference
+by at least a constant times $1/\delta$ in the normalized model.
+
+Let $E$ be the sites with first hit in $I$, $d_J\ge1$, and $d_K\ge2$.
+Only $E$ can contribute positively to $T-P$. The fourth and second
+moment bounds above, now at $q_0$, and H\"older with exponents
+$4,2,4$ give
+\[
+     0<c_\delta\le\int(T-P)\le\int_E d_Jd_K
+        \le \big(\int d_J^4\big)^{1/4}
+            \big(\int d_K^2\big)^{1/2}\mu(E)^{1/4}.
+\]
+Thus the count concerns a positive mass of distinct sites.
+Transfer the indicator of $E$ directly by (FT). By (BC) the
+ratio of the stocks at $q_0$ and $q$ tends to a positive constant.
+Disjointness of the three bands gives four different primes per
+site. This necessary condition is compatible with the full-cover
+hypothesis; it does not yet rule one out.
+
+\paragraph{Three hits below exponent one half.}
+For fixed $1/3<q<v<1/2$ count, at sites of $S_{x^q}$, the number
+$D$ of hits in $(x^q,x^v]$. Under the same near-quadratic cover
+hypothesis, on almost every compatible test shift a positive
+proportion of this stock has $D=3$, and a proportion tending to zero
+has $D\ge4$. For the proof sum over triples with logarithmic
+exponents $q<b<c<d<v$ and set $A=2-b-c-d$. The upper model bound
+for their simultaneous load at the fixed cutoff $x^q$ is the
+integral of $F(A/q)$ in $db/b\,dc/c\,dd/d$, in units $mD_b(q)$
+(the subscript of $D_b(q)$ denotes the small-prime phase).
+The normalized simultaneous contribution for which $b$ is the
+first hitting exponent is the integral of $(q/b)F(A/b)$ by (TH).
+Uniformly $1<A/b\le A/q<3$ and $3c+d<2$. The two integrands
+are equal, since $sF(s)=2e^\gamma$ throughout this range.
+Ordered simplices can be exhausted by separated boxes: triples in
+a strip of logarithmic width $\rho$ against a diagonal have model
+mass $O_{q,v}(\rho)+o(1)$ by the uniform upper sieve on triple
+progressions and prime partial summation.
+
+At a single site the number of unanchored triples (whose least
+member is later than the site's first hit) is $\binom{D-1}{3}$
+for $D\ge1$ and zero otherwise. The preceding equality gives
+$o(1)$ normalized model mass for these triples. For $D\ge4$ even
+$\binom D3\le4\binom{D-1}3$. The positive triple mass from (TH)
+must therefore come from a positive model mass of sites of exact
+degree three. Transfer the two bounded event indicators by (FT)
+to obtain both conclusions. Thus the four-hit theorem above
+genuinely uses a window reaching exponent one half.
+
+As a check on the obstruction, the classical even-Liouville
+weighted example can actually realize the four exponents in the
+preceding construction. In the offset coordinates take small
+disjoint intervals around $i=1/40$, $j=3/20$, $k_1=37/20$.
+Then $4-i-j-k_1$ is close to $79/40$, also inside $K$ but outside
+the first $K$ interval. For every choice of three primes in those
+bands, restrict the fourth to
+$(x^2/(3p_1p_2p_3),x^2/(2p_1p_2p_3)]$. Its exponent belongs to
+the fourth band for large $x$. The prime number theorem uniformly
+gives $\gg x^2/(p_1p_2p_3\log x)$ choices. The bands distinguish
+the factors uniquely. Prime partial summation gives $\gg_\delta
+x^2/\log x$ distinct products in the model interval, all with
+weight two. This explains why forcing four nearby prime factors
+on its own cannot exclude the parity example.
+
+\paragraph{Four hits and genuine holes on the same product tests.}
+There is an example using unit weights and actual test sites.
+Take $x$ integral, $H=x^2$ and prescribe $a_p=0$ at every prime.
+Fix $0<q<1/2$ and $\eta>0$. On a proportion tending to one of
+compatible shifts, a positive proportion of $S_{x^q}\cap R_C$
+consists of sites hit by four distinct primes in the preceding
+bands (two on each side of $\sqrt x$). On these same shifts
+another positive proportion consists of primes $n>x$ missed by
+\emph{every} row. Thus forbidding the required four-hit pattern
+in every assignment cannot by itself prove a power saving.
+
+Work in $J_0=[0.47H,0.48H]$. Put $w=c\log L$ with fixed $c>0$,
+$W_0=\prod_{p\le w}p$. For any unit residue modulo $W_0$, the
+prime number theorem in arithmetic progressions (Siegel--Walfisz)
+gives $\gg H/(\phi(W_0)L)$ primes in $J_0$ in this residue.
+For the four-factor sites take the same three disjoint offset
+intervals just used, and the fourth factor in $J_0/(p_1p_2p_3)$.
+Once the first three factors are fixed, the class of the fourth
+modulo $W_0$ giving a prescribed unit product is unique. Its
+interval has endpoints comparable with a fixed positive power
+of $x$ on the logarithmic scale, and length comparable with its
+upper endpoint. As $W_0=L^{c+o(1)}$, the same theorem with a
+sufficient log saving gives $\gg H/(p_1p_2p_3\phi(W_0)L)$ choices
+uniformly. The reciprocal sums over all three bands are bounded
+below for fixed $\delta$, and the disjoint bands ensure unique
+products. In each of these two separate sets retain the same number
+of sites in every unit class, leaving size $s\gg H/L$ in each.
+
+For clarity, track the phase factor in the transfer proof of (BL).
+Write $b=C\bmod W_0$ and let $A_b(w)$ count its admissible
+classes satisfying also $(n+C,W_0)=1$. Set
+$D_b^{(w)}=(A_b(w)/\phi(W_0))V(x^q)/V(w)$. The exact balanced
+size gives $s_b=sA_b(w)/\phi(W_0)$. Thus the conditional model
+lower bound $\gg Ms_b/(HV(w))$ from (BL) is $\gg M D_b^{(w)}$
+for each set on almost all compatible shifts. Use its proof with
+$Z=L^{3/4}$, which suffices since $s\gg H/L$. The actual Fourier
+error is $o(M/L)$ in probability. The full stock has model upper
+bound $O(MD_b^{(Z)})$ by the ordinary upper sieve used in (ML),
+with the same actual transfer. Here $D_b^{(Z)}$ uses the class of
+$C$ modulo the full $W$. Upon increasing the cutoff from $w$ to
+$Z$, the local factor in $D_b^{(Z)}/D_b^{(w)}$ is at most one
+if $p\nmid C$, and equals $p/(p-1)$ otherwise. Over compatible
+shifts the mean of $\sum_{w<p\le Z,\,p\mid C}1/p$ is
+$O(\sum_{p>w}p^{-2}+H^{-1}\sum_{p\le Z}1/p)=o(1)$.
+Consequently $D_b^{(Z)}\le(1+o(1))D_b^{(w)}$ in probability.
+Since $D_b^{(w)}\gg1/L$, the two lower bounds give the stated
+simultaneous positive proportions after division by the stock.
+
+\paragraph{A fixed subquadratic alternative, without assuming coverage.}
+Let $\theta=2-10^{-9}$, $H=\lfloor x^\theta\rfloor$,
+$\alpha=\theta/2$, and scale the three explicit exponent windows
+$(0.480,0.481]$, $(0.482,0.484]$, $(0.502,0.546]$ by $\alpha$.
+Set $q=0.480\alpha$. For every assignment, on almost every
+compatible product test a positive proportion of the sites
+surviving to $x^q$ satisfy at least one of the following:
+they are missed by every row through $x$, or their first hit is
+in the first window, they have a hit in the second, and at least
+two distinct hits in the third. The constant is independent of
+the assignment. Thus the four-prime alternative applies at a fixed
+power below two, with the exact no-hit event as the other term.
+
+Here are the error budgets. All measures below are in model units
+$mD_b(q)$. Let $U$ be the mass of fully uncovered sites.
+For first-owner rows the total integrated upper bound exceeds the
+lower bound $f(\theta/q)$ on the stock by
+\[
+ \Delta=q\int_q^1 F(\theta/t-1)\frac{dt}{t^2}-f(\theta/q)
+       =\frac{2e^\gamma q}{\theta}\log\frac1{\theta-1}.
+\]
+For an owner row whose index-sieve parameter $s=\theta/t-1$
+is near or below one, the upper bound $2e^\gamma/s$ used here
+follows by sieving to a smaller cutoff: for $s<2$ use primes
+through $x^{(\theta-t)/2}$ and sieve level $H/(WrL^6)$, whose
+logarithmic ratio at that cutoff tends uniformly to 2. Mertens
+supplies the factor $2/s$ relative to sieving through the row.
+The cap calculation elsewhere is as in (BC). Complementing a
+first-owner band therefore gives a lower bound equal to its upper
+integral minus at most $\Delta+U+o(1)$.
+
+Write $P_\theta,T_\theta$ for the pair and triple integrals above
+with $2$ in the sieve arguments replaced by $\theta$. On the bands
+needed here, the pair lower bound still holds directly by sieving,
+using zero where the lower function vanishes. For a rectangle
+with late exponent $t$ in a prescribed compact band below
+$\theta/2$, its upper bound is $P_\theta+\Delta+U+o(1)$.
+Indeed subtract the lower bound on own first-owner rows and the
+lower bounds on complementary pair regions from the raw single-row
+cap on that late band. The accounting identity in (PH) is unchanged
+with $2-t$ replaced by $\theta-t$; its smallest upper-function
+argument $(\theta-t)/t$ exceeds one. Next use the raw pair lower
+bound on the second and third bands, subtract their pair-owner
+upper bound and the upper bounds for earlier triples outside
+the first band. The identity in (TH), where $A=\theta-z-t>2z$,
+gives triple mass at least $T_\theta-\Delta-U-o(1)$.
+Consequently, for the four-hit event $E$ above,
+\[
+      2U+\int_E d_Jd_K\ \ge\
+             T_\theta-P_\theta-2\Delta-o(1).
+\]
+These bounds sum individual uniform sieve errors; they hold for
+arbitrary choices of rows and uniformly in each compatible phase.
+
+Scaling all band exponents and $q$ by the same $\alpha$ preserves
+the numerical pair and triple integrals. The $26/25$ bound thus
+applies. In the unscaled coordinates $q/u>0.9$, $1/(uz)>4$,
+and $2.15<(2-u-z)/u<2.2$ throughout the pair rectangle.
+There $f(s)>0.1$, by $\log(s-1)\ge(s-2)/(s-1)$.
+Its area is $2\cdot10^{-6}$, so $P_\theta>7.2\cdot10^{-7}$.
+Hence $T_\theta-P_\theta>2.88\cdot10^{-8}$, while
+$2\Delta<6\cdot10^{-9}$ using $e^\gamma<3$ and
+$-\log(1-10^{-9})<2\cdot10^{-9}$. The normalized right side
+is bounded below by $2\cdot10^{-8}$ eventually. The mixed-moment
+inequality above yields $U+\mu(E)\gg1$: $4\sup J<\theta$ and
+$2\sup K<\theta$ still hold, as required for the fourth and second
+moment bounds. Transfer both bounded indicators with (FT) and use
+the ordinary upper model bound on the stock to obtain the assertion.
+
+\paragraph{A larger subquadratic range with an integer certificate.}
+The alternative persists at $\theta=499/250=1.996$ using several
+bands together. Take $H=\lfloor x^\theta\rfloor$ and cutoff
+$x^{\theta/6}$. For every assignment, on almost every compatible
+test shift a positive proportion of the surviving sites are either
+uncovered through $x$, or have at least two distinct hitting primes
+with exponents in $(\theta/6,\theta/4)$ and at least two more in
+$(\theta/4,\theta/2)$. In the second event the first hit lies in
+the lower range. These are counts of distinct integers.
+
+Use unscaled coordinates, multiplying every exponent below by
+$\theta/2$ in the actual prime bands; thus $q=1/3$ in the formulas
+with limiting height exponent two. Choose any finite collection
+of disjoint cells for the first two exponents $u,z$ with
+$1/3<u<z<1/2$. For each cell choose the later exponent range
+$l<t<h$, where $l=1/2$ and $h<2-3\sup z$. Count a tagged pair
+once per eligible tagged prime $z$, with the first exponent $u$
+fixed by the site. Count its triples once per additional prime
+in the chosen later range. Positive excess requires two such later
+primes for at least one tagged pair.
+
+The deficiency allowance $2(\Delta+U)$ applies once to this whole
+selection. To see the additivity, partition the finitely many
+larger-exponent bands at all boundaries. On each, the single-owner
+upper integral minus the observed first-owner mass is nonnegative
+up to $o(1)$, and their sum over disjoint bands is at most
+$\Delta+U+o(1)$. Likewise pair mass minus its lower integral is
+nonnegative up to $o(1)$ on each piece. Its sum over any selected
+pair pieces is at most $\Delta+U+o(1)$, by the raw single-row caps
+and complementary lower bounds as in (PH). For triple pieces the
+upper integral minus observed mass is nonnegative up to $o(1)$.
+Split the projection onto $(z,t)$ into disjoint pieces; on each
+the sum of triple deficiencies over the selected $u$ bins is at
+most the pair excess on that piece, by the raw pair lower bound
+and the (TH) identity. Summation gives a single $\Delta+U+o(1)$
+allowance for all selected triples and another for all selected
+pairs. No factor equal to the number of cells is involved.
+
+Put $B=2-u-z$. At a fixed $(u,z)$ the normalized reference
+triple surplus, after dividing by $2e^\gamma q$, has integrand
+\[
+ \frac{\log R}{uzB},\qquad
+ R=\frac{h(B-l)u}{l(B-h)(B-u)}.
+\]
+This follows by integrating (TH) in $t$ and subtracting (PH);
+the lower parameter stays between 2 and 4 and the upper between
+1 and 3. In these units $2\Delta$ equals $\log(1/(\theta-1))$.
+
+Use mesh $1/600$. The lower endpoints of $u,z$ are $U/600,Z/600$
+with $U=200+i$, $Z=200+j$, $0\le i<j<100$. Set $h'=1200-3(Z+1)-1$
+and $h=h'/600$; discard a cell if $h'\le300$. Write
+$B'=1200-U-Z$, $a=h'(B'-2-300)U$,
+$b=300(B'-h')(B'-U)$. On this cell $R\ge a/b$ by bounding each
+positive factor separately. Select only cells with $a>b$.
+Since $\log r\ge2(r-1)/(r+1)$ for $r\ge1$ (the derivative of
+the difference is $(r-1)^2/[r(r+1)^2]$), a lower bound for its
+integral, rounded down in units $10^{-11}$, is
+\[
+ \left\lfloor
+ \frac{10^{11}\,1200(a-b)}
+ {(a+b)(U+1)(Z+1)B'}\right\rfloor .
+\]
+The sum of these integers is $420254614$; the exact comparison is
+$249\cdot420254614>10^{11}$. Hence the normalized surplus exceeds
+$1/249\ge\log(250/249)=\log(1/(\theta-1))$. All cells are fixed
+before $x$ tends to infinity. The fourth-moment bound for the
+lower tagged band is uniform on the finite union of selected
+cells, whose maximal endpoint is strictly below $1/2$ in unscaled
+coordinates. The second-moment bound for the upper band holds
+since its maximal endpoint is strictly below one there. Applying
+the mixed-moment bound and transferring the two bounded event
+indicators proves the alternative.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
