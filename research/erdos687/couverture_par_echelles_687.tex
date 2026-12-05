@@ -12824,6 +12824,336 @@ Thus merely interchanging these two sums leaves a single weighted
 residue-distribution problem on the actual early survivors. Any gain
 from the individual shifts must use more than this first moment.
 
+\paragraph{Replacing the rectangle on most actual shifts.}
+Keep $H=\lfloor x^{1.9}\rfloor$, $P=\sqrt H$, $y=x^{0.47}$ and the
+two prime intervals in (RL). Put $L=\log x$, $Z=L^{3/4}$, and
+$W=\prod_{p\le Z}p=\exp(O(Z))$. Write $B=I\cdot J$ and $M=|B|$.
+The following explicit nonnegative weight needs no primality tests
+on the two factors:
+\[
+ v(t)=\frac{1}{(\log P)^2}\int_{P/3}^{P/2}
+           {\bf1}_{P<t/u\le5P/4}\frac{du}{u},
+ \qquad B_0(t)=v(t)\frac W{\phi(W)}{\bf1}_{(t,W)=1}.
+\]
+Extend both sequences by zero outside their support. The function
+$v$ is supported on $[H/3,5H/8]$, has supremum and total variation
+$O(L^{-2})$, and integral $(1+O(1/L))M$ by the prime number theorem.
+For example the variation bound follows by integrating the variation
+of each interval indicator against $du/u$. Uniformly for real $\xi$,
+with $e(t)=\exp(2\pi i t)$,
+\[
+ \left|\sum_n({\bf1}_B(n)-B_0(n))e(n\xi)\right|\ll M/Z.
+ \tag{FM}
+\]
+The supremum has order $M/Z$ at these parameters.
+
+Here are details of the minor arcs. Dirichlet approximation supplies
+$(a,q)=1$, $q\le H/L^{24}$ and $|\xi-a/q|\le 2L^{24}/(qH)$, also
+$|\xi-a/q|\le q^{-2}$ when using the exact integer Dirichlet cutoff.
+If $q>L^{24}$, expand the square of the inner prime sum after
+Cauchy--Schwarz in the first factor and extend its resulting sum of
+squares to the entire first interval. Each nonzero difference of
+second factors has at most $O(P)$ representations. The geometric
+sum bound gives
+\[
+ |\widehat{{\bf1}_B}(\xi)|^2
+ \ll P^3+P^2\sum_{1\le h\le 2P}\min(P,\|h\xi\|^{-1})
+ \ll P^3+P^2(P/q+1)(P+q\log(2q)).
+\]
+For the second inequality split the $h$ interval into blocks of
+length at most $q/2$. Distinct frequencies in one block are separated
+by at least $1/(2q)$ since the approximation differs from $a/q$ by at
+most $q^{-2}$. The term nearest zero costs $P$ and the remaining
+terms sum to $O(q\log(2q))$. The bound for the transform is
+$O(H/L^{10})$ throughout this range.
+
+For $q\le L^{24}$ write $\gamma=\xi-a/q$. Siegel--Walfisz in each
+of the two factor intervals, with partial summation for the phase
+$e(\gamma uv)$, gives
+\[
+ \widehat{{\bf1}_B}(\xi)
+   =\frac{\mu(q)}{\phi(q)}\int_{\mathbb R}v(t)e(\gamma t)\,dt+O(M/L).
+\]
+Indeed unit product residues are uniform on the units; their mean
+additive character is $\mu(q)/\phi(q)$. The prime-counting errors
+can save arbitrarily many powers of $L$, absorbing the number of
+residue pairs and the polynomial in $1+|\gamma|H$ from the two
+partial summations. Replacing the two reciprocal prime logarithms
+by $1/\log P$ costs $O(M/L)$ in absolute value before integration.
+
+For the model the normalized unit indicator modulo $W$ has exact
+Fourier coefficient $\mu(d)/\phi(d)$ at each reduced frequency of
+denominator $d\mid W$. This follows by CRT, since the nonconstant
+Fourier coefficients of the normalized nonzero residues at a prime
+$p$ are $-1/(p-1)$. On a major arc of denominator $q\le L^{24}$
+one can instead average the periodic part times $e(at/q)$ over
+$\operatorname{lcm}(q,W)$. Its mean is $\mu(q)/\phi(q)$ if $q\mid W$,
+and zero otherwise. Partial summation costs at most
+$O(qW(W/\phi(W))(1+|\gamma|H)L^{-2})=H^{o(1)}$, also replacing
+the sum of the smooth weight by its integral. For squarefree
+$q\nmid W$ a prime divisor exceeds $Z$, so $\phi(q)\ge Z-1$.
+For nonsquarefree $q$ the true main term vanishes. This proves (FM)
+on the major arcs.
+
+To bound the model away from \emph{all} these major arcs, expand
+its periodic factor on the $1/W$ grid. Apart from the closest
+frequency the contributions total $O(W\log(2W)/L^2)$, by the
+variation bound and geometric summation. At the closest frequency,
+of reduced denominator $d$, the coefficient is at most $1/\phi(d)$.
+For $d>L^{24}$ use $\phi(d)\gg\sqrt d$ and the trivial $O(M)$ bound.
+If $d\le L^{24}$ and the distance exceeds $2L^{24}/(dH)$, the bound
+is $O(Md/(\phi(d)L^{24}))$. A point lying on a small-denominator
+major arc is handled by the preceding major-arc formula regardless
+of which Dirichlet approximation was chosen. This completes the upper
+bound. For the lower bound choose $\xi=1/r$ with prime $Z<r\le2Z$.
+The model has zero periodic mean there, whereas the true coefficient
+is $-M/(r-1)+O(M/L)$. Since $Z=o(L)$ this gives $\gg M/Z$.
+
+There is a direct consequence for assignments of the original
+interval. Let $f_1,\ldots,f_K$ be disjoint site indicators supported
+on $S_y$, chosen after the assignment but independently of $C$. Set
+$G_j(C)=\sum_n f_j(n){\bf1}_B(n+C)$ and define $G_j^0$ using $B_0$.
+On a cyclic group of order $N=4H+1$ embed both finite sequences by
+zero extension. The correlations equal the integer counts for
+$|C|\le H/10$. Parseval and (FM) give
+\[
+ \sum_{C\bmod N}\sum_j|G_j(C)-G_j^0(C)|^2
+ \ll (M/Z)^2\sum_j\sum_n |f_j(n)|^2
+ \ll HM^2/(LZ^2).
+ \tag{FT}
+\]
+The last step uses the ordinary upper sieve $|S_y|\ll H/L$ for
+arbitrary early residues. By (RL), $|U_C|\gg M/L$ for each compatible
+shift. Hence at all but an $O(K^2L/Z^2)$ fraction of those shifts
+every group's error is at most $\delta |U_C|/K$, for any fixed
+$\delta>0$ (the constant can depend on $\delta$). For example take
+$K=\lfloor L^{1/8}\rfloor$ to get an $O(L^{-1/4})$ exceptional
+fraction. The argument also covers $f={\bf1}_{S_y}$ separately.
+It does not give a relative approximation for a single prime row
+of expected mass $|U_C|/r$.
+
+In particular, actual shifts inside a fixed residue class modulo $W$
+are strongly correlated at the scale of these groups. Partition the
+compatible shift interval into consecutive intervals of length
+$D=\lfloor H/L^2\rfloor$ (the last may be shorter), then partition each
+by residue modulo $W$. Call the nonempty parts cells. There are
+$O(WL^2)=x^{o(1)}$ cells. For $C,C'$ in the same cell the periodic
+factors of $B_0(n+C)$ and $B_0(n+C')$ agree. The integral defining $v$
+is a clipped logarithm of the ratio of two endpoints; it is continuous
+and piecewise differentiable with $|v'|\ll1/(HL^2)$. It follows that
+the sum of the absolute changes in all $G_j^0$ is
+$O(M\log(2Z)/L^3)$, using disjointness and the upper bound for $|S_y|$.
+Let $T(C)=|U_C|$ and $T^0(C)$ its model. For any fixed $\delta>0$,
+outside $O_\delta(K^2 L/Z^2)$ of compatible shifts, (FT) bounds each
+of $|G_j(C)-G_j^0(C)|$ and $|T(C)-T^0(C)|$ by $\delta T(C)/K$.
+At all such shifts the vector of shares $G_j(C)/T(C)$ is within
+$O(\delta/K)+O(\log(2Z)/L^2)$ in each coordinate of the single
+vector of model shares at a representative of its cell. Indeed $T^0$
+at that representative is $\gg M/L$ as soon as the cell contains
+one such shift. Nonnegativity and disjointness bound each model
+numerator by its denominator.
+
+For a covering assignment, order the middle primes in advance and
+give each site in $S_y$ hit by them to its first such prime. Partition
+the middle primes into $K=\lfloor L^{1/8}\rfloor$ consecutive bands
+of approximately equal reference mass $\sum_{r}1/(r-1)$: choosing
+the endpoints by cumulative mass costs at most $O(1/y)$ per band.
+Let the $f_j$ be the disjoint indicators for these owners. Their
+total share at every compatible shift is $1-O(1/L)$, since the total
+terminal contribution is $O(T(C)/L)$. In any cell containing a
+nonexceptional shift, the model's total owned share at a representative
+is at least $1-O(\delta)-O(K\log(2Z)/L^2)$. Choose the largest model
+band at that representative, arbitrarily breaking ties. For a fixed
+sufficiently small $\delta$ and all sufficiently large $x$, that same
+band has actual owned share at least $0.96/K$ at every nonexceptional
+shift of the cell. Empty or entirely exceptional cells can use any
+band. The band's reference mass is $(\log(100/47)+o(1))/K$, so the
+chosen band exceeds $5/4$ of its reference mass. Thus one assignment
+of a band to each of $x^{o(1)}$ cells predicts this excess on all but
+$O(L^{-1/4})$ of the compatible shifts. The choice uses disjoint
+owners; merely summing hits could count the same site repeatedly.
+This proves persistence of the excess within cells under full cover.
+Whether all assignments must admit a shift violating the covering
+budget is still unresolved.
+
+\paragraph{Crossing the fourth-root cutoff for almost every shift.}
+In fact fix any $1<\theta<2$, $H=\lfloor x^\theta\rfloor$,
+$0<\lambda<\theta/2$, and now take the early cutoff $y=x^\lambda$.
+Use the same factor intervals, weights, shifts and $Z=L^{3/4}$.
+The harmonic estimates (FM) and (FT) remain valid: the proof of
+(FM) only uses $P=\sqrt H$ and $\log P\asymp_\theta L$.
+In (FT), $|S_y|\ll_{\theta,\lambda}H/L$ follows from the ordinary
+upper sieve. The lower bound (RL) for \emph{every} shift is no longer
+being used. Instead the model has an ordinary-sieve lower bound for
+every compatible shift, and (FT) transfers it to actual prime products
+for almost all such shifts.
+
+Specifically let $b=C\bmod W$, and let $A_b$ be the number of residues
+$s\bmod W$ such that $s\ne a_p\bmod p$ for every $p\mid W$ and
+$(s+b,W)=1$. Set
+\[
+ D_b=\frac{A_b}{\phi(W)}\prod_{Z<p\le y}(1-1/p).
+\]
+At each $p\mid W$, its contribution to $A_b/\phi(W)$ is one if the
+two forbidden residues coincide, and $(p-2)/(p-1)$ otherwise.
+Compatible parity and Mertens' theorem therefore give $D_b\gg1/L$.
+For $T^0(C)=\sum_{n\in S_y} B_0(n+C)$ one has
+\[
+ T^0(C)\gg_{\theta,\lambda} M D_b.
+ \tag{ML}
+\]
+To see this take $0.43H<n+C<0.46H$, where $v(n+C)\gg L^{-2}$;
+these $n$ are inside $[1,H]$. In each of the $A_b$ progressions
+modulo $W$, a squarefree product $d$ of primes between $Z$ and $y$
+has one forbidden conjunction, with interval discrepancy at most one.
+Apply the lower linear sieve at level $H/(WL^6)$. The level ratio
+to $y$ in logarithms tends to $\theta/\lambda>2$, its positive
+lower function is uniform over these progressions, and the sum of
+errors is $O(H/(WL^6))$. The sieve density from $Z$ to $y$ is
+$\asymp\log Z/L$. Summing and applying the normalization of $B_0$
+proves (ML).
+
+Let $E$ be the sites of $S_y$ hit by any of the prescribed rows with
+$x/2<r\le x$. For every compatible $C$,
+\[
+ \sum_{n\in E} B_0(n+C)\ll_{\theta,\lambda} M D_b/L .
+ \tag{MU}
+\]
+Indeed, in an allowed progression modulo $W$ and one specified row
+modulo $r$ the interval length in progression coordinates is
+$O(H/(Wr)+1)$. For an upper bound extend to an interval of length
+$\asymp H/(Wr)$. Sieve by $Z<p\le x^\eta$ for a fixed sufficiently
+small $0<\eta<\min(\lambda,(\theta-1)/4)$. The elementary discrepancies
+are again at most one, the upper sieve has bounded constant, and
+the product of its local densities is within a fixed factor of
+$\prod_{Z<p\le y}(1-1/p)$. Sum over the $A_b$ progressions, use
+$v\ll L^{-2}$, then sum $1/r$ over the terminal octave.
+
+Apply (FT) to the two indicators of $S_y$ and $E$ separately. For
+all but an $O(L^{-1/4})$ fraction of compatible $|C|\le H/10$, the
+errors for both are $O(M/L^{1+1/8})$: Chebyshev gives
+$O(L^{1+2/8}/Z^2)=O(L^{-1/4})$. Equations (ML) and (MU) now imply
+\[
+ |S_y\cap R_C|\gg_{\theta,\lambda} M D_b,\qquad
+ \frac{|E\cap R_C|}{|S_y\cap R_C|}\ll_{\theta,\lambda}L^{-1/8}.
+ \tag{AL}
+\]
+These two statements allow arbitrary prescribed residues and do
+not assume a full cover. In particular for $\theta=1.9$ the cutoff
+can now be $y=x^{0.94}$, or any fixed power below $x^{0.95}$.
+The estimates concern actual distinct semiprime test sites.
+
+Under a full cover, at least $1-O(L^{-1/8})$ of that surviving
+stock must be hit by $x^{0.94}<r\le x/2$. This band has total
+reference mass $\log(50/47)+o(1)<1/16$. Thus on almost all
+compatible shifts at least one of its rows hits more than
+$16/(r-1)$ of the stock. This argument counts the terminal union
+once and permits the middle rows to overlap. The stronger common
+band conclusion also persists: partition these middle primes into
+$K=\lfloor L^{1/8}\rfloor$ equal-reference-mass bands and assign
+first owners. Under a full cover their model shares sum to at least
+$1-O(1/L)$ at every cell representative by (ML)--(MU). Some band
+there has model share at least $(1-O(1/L))/K$. Using (FT) for
+the $K$ owner indicators and the denominator, and the same Lipschitz
+bound within cells, one obtains a band selected once per cell
+whose actual owned share exceeds $16$ times its reference mass
+off an $O(L^{-1/4})$ fraction of all compatible shifts. Here
+the fixed error parameter is chosen smaller than a constant multiple
+of $1-16\log(50/47)>0$. The ordinary lower sieve in (ML) has no
+positive uniform lower function at $\lambda=\theta/2$; the argument
+does not pass through that endpoint or rule out the required bias.
+
+\paragraph{Actual prime-product tests beyond the square root.}
+Still fix $1<\theta<2$. Put $\ell=\log L$, $d=8/125$, and
+$y=\lfloor\sqrt H L^\sigma\rfloor$ for any fixed $0\le\sigma<1+d$.
+For every assignment, on a proportion $1-o(1)$ of compatible shifts,
+\[
+ |S_y\cap R_C|\gg_{\theta,\sigma} M\ell/L^2,\qquad
+ |S_y\cap R_C\cap{\textstyle\bigcup_{x/2<r\le x}}[a_r]_r|
+      \ll \ell^{-1/2}|S_y\cap R_C|.
+ \tag{BL}
+\]
+The terminal union is over primes. This uses the earlier ordinary
+survivor theorem \texttt{StockFinalQuantifie687.explicit}, at length
+$N_y\asymp y^2/(\log y)^{2+2d}$ with survivor density
+$\gg\ell/L^2$. No distribution assertion for the prime factors
+in residue classes of modulus $y$ is needed.
+
+Choose $0<c<2(1+d-\sigma)$, $w=c\ell$, $W_0=\prod_{p\le w}p$,
+$Z=L/\ell^{1/4}$, and $W=\prod_{p\le Z}p$. Thus $W_0=L^{c+o(1)}$,
+$W=x^{o(1)}$, and $Z=o(L)$. The proof of (FM) still gives
+$\|\widehat{{\bf1}_B}-\widehat B_0\|_\infty\ll M/Z$ with this $Z$.
+Take the fixed interval $J=[0.47H,0.48H]$. In each residue class
+$s\bmod W_0$ avoiding the early rows through $w$, the indices
+of sites in $J$ range over $\asymp H/W_0$ consecutive integers.
+This is $\gg N_y$ with ratio tending to infinity. In these indices
+the rows $w<p\le y$ each exclude one residue class. Tile with
+intervals of length $N_y$. Impose auxiliary independent uniform rows
+at $p\le w$ on the indices; the ordinary lower bound holds for every
+auxiliary choice. Upon averaging, each site that survives the actual
+index rows is counted with probability $V(w)=\phi(W_0)/W_0$. Thus
+there are $\gg H\ell/(W_0 V(w)L^2)$ actual survivors per allowed
+class. Retain exactly $m=\lfloor c_1 H\ell/(W_0 V(w)L^2)\rfloor$
+from each for a sufficiently small fixed $c_1>0$. The resulting
+subset $S$ of actual early survivors has size $s=m\phi(W_0)
+\asymp H\ell/L^2$ and is independent of the test shift.
+
+Condition first on $C=b\bmod W_0$ of compatible parity. Write $S_b$
+for the sites of $S$ with $(n+b,W_0)=1$. By construction its size
+$s_b$ is $mA_b$ with the earlier formula for $A_b$, now at cutoff $w$.
+Uniformly $s_b\gg s/\log(2w)\gg H/L^3$ and
+$s_b/V(w)\gg s$. Let $W_1=W/W_0$, $V_1=\phi(W_1)/W_1$.
+Over one full period of the progression of shifts, the uniform
+expectation of
+\[
+ X_b(C)=\sum_{n\in S_b} V_1^{-1}{\bf1}_{(n+C,W_1)=1}
+\]
+is $s_b$. Its second moment is at most $(1+o(1))s_b^2$ uniformly.
+For a nonzero site difference $h$ the pair expectation is at most
+$G(h)=\prod_{w<p\le Z,\ p\mid h}(1+1/(p-2))$ by CRT. The diagonal
+contributes $s_b/V_1=o(s_b^2)$. Put
+$k=\lfloor w\sqrt{\log w}\rfloor$. There are at most $2s_b$ ordered
+pairs for each positive absolute difference. Expanding $G(h)^k$ by
+divisors and using $\lfloor H/d'\rfloor\le H/d'$ for nonzero
+differences gives, by the power-mean inequality,
+\[
+ \frac{1}{s_b^2}\sum_{n\ne n'\in S_b}G(|n-n'|)
+ \le
+ \left[\frac {2H}{s_b}
+ \prod_{w<p\le Z}
+ \left(1+\frac{(1+1/(p-2))^k-1}{p}\right)\right]^{1/k}=1+o(1).
+\]
+Indeed $\log(2H/s_b)=O(\ell)=o(k)$, and the log of the Euler product
+divided by $k$ is $O(\exp(3k/(w-2))/w)=o(1)$ by summing $1/p^2$
+over all integers above $w$. Truncating the period average to the
+specified shift interval costs $O((W/H)V_1^{-2})=o(1)$ for either
+normalized moment. Chebyshev gives $X_b(C)\ge s_b/2$ for all but
+$o(1)$ of shifts in each such progression, uniformly in $b$.
+Since $n\in J$ ensures $0.37H\le n+C\le0.58H$, the smooth weight
+there is $\gg M/H$. On this set of shifts the model mass from $S$
+is $\gg (M/H)s_b/V(w)\gg Ms/H$.
+
+Now apply Parseval and (FM) to the indicator of the selected $S$.
+The mean squared error divided by $(Ms/H)^2$ is
+$O(H/(s Z^2))=O(\ell^{-1/2})$. Hence the \emph{actual} distinct
+prime products hit $S$ at least $\gg Ms/H$ times for all but
+$o(1)$ of compatible shifts. For the terminal bound, even the full
+early survivor set has $O(H/L^2)$ sites on the terminal union:
+each terminal progression has $O(H/(rL))$ survivors by sieving
+through a sufficiently small fixed power of $x$ and their reciprocal
+mass is $O(1/L)$. Any one such site occurs in at most $M$ shifted
+tests. Markov's inequality at level $M\sqrt\ell/L^2$ completes (BL).
+
+For example $\theta=1.9$, $\sigma=1$ gives $y=\lfloor\sqrt H\log x\rfloor$.
+If the interval is covered, then for almost every compatible shift
+the band $y<r\le x/2$ must cover $1-o(1)$ of this actual remaining
+stock. Its reference mass tends to $\log(20/19)<1/19$; some row
+has greater than $19$ times its reference fraction $1/(r-1)$.
+Moreover any two distinct prime rows in this band intersect at most
+once on $[1,H]$, because the distance between two common sites would
+be a multiple of their product. A large excess in such a family is
+necessary. No contradiction with arbitrary assignments follows here.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$
