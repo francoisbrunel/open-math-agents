@@ -45,7 +45,7 @@ def assignment(primes, height, fixed_through):
     return rows, live.size
 
 
-def count_event(primes, rows, bins, height):
+def selected_sites(primes, rows, bins, height):
     # Arrays use site indices 1 through height.
     first = np.zeros(height + 1, dtype=np.int32)
     high1 = np.zeros_like(first)
@@ -73,7 +73,11 @@ def count_event(primes, rows, bins, height):
         stripe = slice(rows[p] or p, None, p)
         second = high2[stripe]
         found[stripe] |= owners[first[stripe]] & (second > 0) & (second <= 1200 - 3 * (201 + j) - 1)
-    return int(np.count_nonzero(found))
+    return found
+
+
+def count_event(primes, rows, bins, height):
+    return int(np.count_nonzero(selected_sites(primes, rows, bins, height)))
 
 
 def favor_four(primes, bins, height):

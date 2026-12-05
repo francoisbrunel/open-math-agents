@@ -14105,6 +14105,272 @@ is over an entire CRT period, including exceedingly rare choices
 of the center mask. It supplies no independence between nearby
 centers of one adversarial interval.
 
+\paragraph{A long covered block with many of the certified centers.}
+For $\theta=1.996$, every fixed $0<c<\theta$, and all sufficiently
+large $x$, there is an actual assignment covering an interval of
+length $\lfloor cx\rfloor$ with $\gg_c x/\log x$ selected
+four-hit sites in its middle third. In particular every one of
+these sites can have a linear-length neighborhood entirely free
+of holes on both sides. This is compatible with (NH). It shows
+why a uniform assertion about exceptional centers needs a scale
+larger than these examples.
+
+Put $H=\lfloor x^\theta\rfloor$, $\alpha=\theta/2$, and freeze the
+zero rows through $\lfloor\sqrt H\rfloor$. In the grid certificate
+the cell $i=10,j=16$ is selected: $U=210$, $Z=216$, $B'=774$,
+$h'=548$, and $548\cdot472\cdot210>300\cdot226\cdot564$.
+Choose very small fixed unscaled exponent bands strictly inside
+that cell for the first two primes, centered at $210.5/600$ and
+$216.5/600$. Choose a third near $0.63$. As in the preceding
+four-factor construction, choose a fourth prime so the product
+lies in $[0.47H,0.48H]$. Its unscaled exponent is close to
+$2-210.5/600-216.5/600-0.63$, strictly between $0.63$ and
+$548/600$. All exponents are multiplied by $\alpha$ in the actual
+prime ranges. Disjointness and the prime number theorem give
+$\gg H/\log x$ distinct selected products. Their status uses
+only the frozen rows. In this part of $[1,H]$, the sites missed
+by all frozen rows are precisely primes larger than $\sqrt H$.
+
+Let $B=\lfloor cx\rfloor$ and average intervals of length $B$
+with integer starts in $[0.46H,0.49H]$. The mean number of those
+products in the middle third is $\gg B/\log x$ by double counting.
+In every individual interval their count is $O(B/\log x)$, since
+all are rough through $x^{\theta/6}$ and the ordinary upper sieve
+at a fixed smaller power gives this bound. The prime number theorem
+in almost all short intervals gives $(1+o(1))B/\log H$ primes
+for all but $o(H)$ starts here; $B=H^{1/\theta+o(1)}$ is well
+above the $H^{1/6+\epsilon}$ range. See
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa84/aa8432.pdf}{Primes in almost all short intervals}.
+The exceptional starts contribute only $o(B/\log x)$ to the mean
+product count. Choose a remaining interval with $\gg B/\log x$
+selected products in its middle third. Its prime count is
+$(c/\theta+o(1))x/\log x$, strictly smaller than the number of
+primes in $(\sqrt H,x]$, which is $(1+o(1))x/\log x$.
+Use a separate fresh prime row for each of these uncovered sites,
+as in \texttt{Extension687.assign\_images}. Larger rows preserve
+the selected hits and their first owner. Translating the whole
+assignment places the covered interval at any desired origin.
+
+\paragraph{Planting four hits on the superlinear lower-bound scale.}
+Let $\theta=1.996$, $\alpha=\theta/2$, and write $F=H/x$.
+Suppose $x\le H\le x\log x$ and there is a full cover of $[1,H]$
+using primes through $x/2$. Then a full cover using primes through
+$x$ has $\gg H/(F^4\log x)$ selected four-hit sites in its middle
+third. The implied constant is absolute. In particular every fixed
+$F\ge1$ is allowed for large enough $x$. One can also take
+$F=c\log x\log_3 x/\log_2 x$ for a sufficiently small fixed
+$c>0$, by the lower bound on $Y(x/2)$ of Ford, Green, Konyagin,
+Maynard and Tao (\emph{Long gaps between primes}, (1.2) and
+its deduction from Theorem 2 in Section 3).
+
+Use the cell $i=10,j=16$ above. Choose four fixed, disjoint
+exponent intervals for $\log p/(\alpha\log x)$, the first two
+strictly inside $(210/600,211/600)$ and $(216/600,217/600)$,
+and the last two strictly inside $(0.52,0.54)$ and $(0.55,0.57)$.
+The two latter intervals lie above $1/2$ and below $548/600$.
+Within each interval retain a set of primes of reciprocal mass
+between $\delta$ and $2\delta$, where $\delta=d/F$ and $d>0$
+is a sufficiently small absolute constant. This is possible by
+Mertens' theorem, since the total mass in each interval tends
+to a positive constant and each individual term is $o(1/\log x)$.
+Call the four sets $M_1,\ldots,M_4$. Reassign their rows
+independently and uniformly. No other old row is reassigned.
+
+The number of possibly lost sites is $O(H\delta/\log x)$
+uniformly in all these choices. Indeed fix a changed prime $p$.
+Lost sites formerly on its row must avoid the unchanged rows
+for $q\le x^{1/10}$. On the index interval of this progression
+each such prime removes one residue, since $q<p$. Its length
+$N\asymp H/p$ is $\gg x^{0.43}$. The one-dimensional upper sieve
+therefore bounds the surviving indices by $O(N/\log x)$,
+uniformly in the residues (one can take level $N^{1/2}$).
+Sum over the changed primes. For $d$ small this damage can be
+repaired using a different prime in $(x/2,x]$ for every lost
+site. These repairs preserve all four specified bands.
+
+In the middle third take the sites missing all old rows through
+$x^{211\alpha/600}$. The lower linear sieve at level
+$H/(\log x)^{10}$ gives $\gg H/\log x$ such sites uniformly:
+the logarithmic level-to-cutoff ratio exceeds $2$ by a fixed
+amount, and the interval has remainder at most one per squarefree
+modulus by CRT. For any one of these sites, the chance of a new
+hit from each $M_j$ is at least $(1-e^{-\delta})^4\gg\delta^4$.
+Whenever this happens its earliest prime is in the first
+specified bin (the only rows changed below its upper edge are
+in $M_1$). The other three hits qualify it for the selected
+cell. By linearity of expectation one choice has the asserted
+count. Adding the repair rows above $x/2$ preserves the earliest
+prime and these hits. This construction limits local tests on
+the known lower-bound scale. The positive-density alternative
+at length $x^{1.996}$ involves a much longer interval.
+
+At that same superlinear length there also exists a full cover
+with \emph{no} selected four-hit site anywhere. Indeed use the
+unmodified construction in Section 3 of the cited paper at
+parameter $t\asymp x$ with a sufficiently small implied constant
+so that its final primes are all at most $x$. In the construction's
+original coordinates $t<n\le y=O(t\log t)$, all primes between
+its subpower cutoff $z=t^{o(1)}$ and $t/2$ have residue zero.
+This range contains every selected prime for large $x$: all of
+them exceed $x^{\theta/6}$ and are at most $x^{\theta/2}$ with
+$\theta/2<1$. Four selected hits would give four distinct prime
+divisors of $n$ whose product is larger than
+$x^{2\theta/6+2\theta/4}=x^{5\theta/6}>y$, a contradiction.
+Unused rows above the construction's cutoff are too large to
+affect the selected event. Translating and truncating gives the
+same $[1,H]$ as in the planted construction if $c$ is small enough.
+
+There is an exact finite illustration for $x=1543$. The interval
+$[516966,521765]$ has length $4800$ and is entirely covered.
+In its middle third the sites $518719,519593,519061,519707,518687,
+519571,520013$ have respectively the four witness primes
+$(19,23,47,53),(19,23,59,61),(17,19,67,71),(17,19,73,79),
+(13,17,83,89),(13,17,97,101),(13,17,103,107)$.
+In each tuple the first prime is the earliest covering prime.
+The replay checks the bins by exact integer power comparisons.
+
+\paragraph{A parity obstruction on the actual translated tests.}
+Fix $1<\theta<2$, $H=\lfloor x^\theta\rfloor$, $L=\log H$,
+and let $\mathcal B$ be any family of at most $L^K$ predetermined
+subsets of $[1,H]$, each of size $M_B\ge H/L^K$, for fixed $K$.
+Set $D=\lfloor H\exp(-\sqrt L)\rfloor$. For every fixed $A>0$,
+all but $O_{A,K}(H/L^A)$ integers $C\in[H,2H]$ simultaneously satisfy
+\[
+ \sum_{d\le D}\left|\sum_{\substack{n\in B\\d\mid n+C}}\lambda(n+C)\right|
+       \le M_B/L^A \qquad(B\in\mathcal B).
+ \tag{PT}
+\]
+Here $\lambda(m)=(-1)^{\Omega(m)}$. In particular both nonnegative
+site weights $1\pm\lambda(n+C)$ reproduce the unit weights'
+divisor counts on each actual probe with this total absolute
+error. The classes in these counts are exactly the simultaneous
+classes of the assignment $a_p=-C\bmod p$. Arbitrary divisor
+coefficients of absolute value at most one can be chosen after
+the probe counts are known.
+
+Work on the cyclic group of order $N=8H+1$ and extend by zero.
+Write $f_d(m)={\bf1}_{1\le m\le3H}{\bf1}_{d\mid m}\lambda(m)$.
+Complete multiplicativity and Davenport's uniform exponential
+sum estimate for $\lambda$ give, for every fixed $J$,
+\[
+ \|\widehat f_d\|_\infty\ll_J (H/d)L^{-J}\quad(d\le D).
+\]
+Indeed the summation length after factoring out $d$ is
+$\lfloor3H/d\rfloor$, whose logarithm exceeds $\sqrt L$;
+one uses exponent $2J$ in the classical bound. See Matom\"aki,
+Radziwi{\l}{\l} and Tao, \emph{An averaged form of Chowla's
+conjecture}, Section 1. For a fixed $B$ and $d$,
+Parseval bounds the sum of squares over all shifts by
+$M_B\|\widehat f_d\|_\infty^2$. The mean absolute value over
+the $H+1$ shifts in question is consequently
+$\ll_J\sqrt{H M_B}\,L^{-J}/d$. Summing harmonically, applying
+Markov's inequality and taking a union bound over the family
+proves (PT), on choosing $J>2A+2K+3$.
+
+Nevertheless \emph{every} positive-weight site for the plus sign
+is covered by these rows: $n+C>1$ then has an even number of
+prime factors and its least prime factor is at most
+$\sqrt{3H}<x$ eventually. The unit-weight interval contains
+$\gg H/\log H$ genuine holes, since the primes in $(C,C+H]$
+are all greater than $x$ for large $x$, uniformly in this range
+of $C$, by the prime number theorem. The minus sign gives each
+such prime weight two. For $\theta=1.996$ the minus sign gives
+every selected four-hit site weight zero. In fact its four
+distinct prime factors include an earliest prime above
+$x^{\theta/6}$, a second tagged prime above
+$x^{\theta/6+\alpha/600}$ (the grid has $i<j$, $\alpha=\theta/2$)
+and two above $x^{\theta/4}$. A fifth prime factor, counted with
+multiplicity, would be at least the earliest prime and would
+make the product exceed $x^{\theta+\alpha/600}>3H$.
+
+The estimate also applies with the assignment fixed at zero
+and a fixed dense probe translated through shifts: restrict
+$f_d$ to a fixed subinterval of $[H/4,H]$ instead and take
+the shifts on the whole group. Subtraction of the two prefix
+sums gives the same Fourier bound, and restriction to any
+positive-density family of shifts preserves the exceptional-set
+conclusion. This includes the translated semiprime tests on
+a fixed interior window for almost every compatible shift.
+The exceptional qualifier matters: for the probe consisting of
+semiprimes in an interior window and the aligned shift zero,
+the discrepancy at $d=1$ equals the entire probe size. Thus
+uniformity on most translates, even with an almost full
+aggregate divisor level, cannot alone distinguish the two
+parities. The comparison uses weighted examples; the original
+problem gives every integer unit weight.
+
+\paragraph{Two exceptional shifts and neighboring product probes.}
+At $\theta=1.996$ any two specified compatible-parity shifts
+$C_1,C_2$ in $[-H/10,H/10]$ can both have zero holes and zero
+selected quartets on their respective product probes under
+\emph{one} assignment. Give the lower selected band through
+$x^{\theta/4}$ residue $-C_1$ and the upper selected band from
+$x^{\theta/4}$ through $x^{\theta/2}$ residue $-C_2$. Give
+the second probe factors $P<q\le 5P/4$, $P=\sqrt H$, residue
+$-C_1$. These primes exceed $x^{\theta/2}$ since their squares
+are integers greater than $\lfloor x^\theta\rfloor$. The first
+probe factors $P/3<p\le P/2$ lie in the prescribed upper band
+for all large $x$. Both factor ranges are below $x$. On the
+first shift $q$ covers every product site and neither factor
+is in the lower band. On the second $p$ covers every site and
+is the only possible upper-band hit. Choose the row at $2$ to
+make the common parity compatible. Formula (RL) then gives
+a large surviving stock on \emph{each} probe. Thus even a
+pair of predetermined shifts cannot replace the almost-everywhere
+qualifier in the hole-or-four-hit alternative.
+
+Conversely choose any short interval of $K$ consecutive shifts
+in the allowed range. Write $z=x^{\theta/6}$ and let $M$ be the
+number of distinct products $m=pq$ from the two probe ranges.
+For every assignment, if $K$ is sufficiently large and $K\le z$,
+then at least $\gg M\log K/\log x$ of these products have
+$\gg K/\log x$ sites $m-C$ surviving all rows through $z$.
+Indeed (RL) for each of the compatible shifts gives a total
+$\gg MK/\log x$, since at primes above $2$ the local surviving
+factor is at least $1-1/(r-1)$, with product $\gg1/\log x$.
+In (RL) one may take any fixed exponent strictly between $1/6$
+and $1/4$ to absorb flooring. For each fixed product the surviving
+sites form a subset of a length-$K$ interval sifted by the
+assigned rows through $K^{1/4}$, hence number $O(K/\log K)$
+uniformly by the upper sieve. Discarding products with count
+below a suitably small constant times $K/\log x$ proves the claim.
+
+If the entire original interval is covered, each of these sites
+needs a prime greater than $z$ and no two can use the same prime:
+their positive difference is less than $K\le z$. At most two
+can use one of $p,q$. For $K=x^\gamma$ with any fixed
+$0<\gamma<\theta/6$, a positive proportion of all probe products
+thus require $\gg K/\log x$ \emph{distinct primes other than
+their own factors}, in every such shift interval. Other primes
+may serve different products. A bound on that reuse would be
+needed for a contradiction.
+
+For three individual nearby phases one can also keep the product
+fixed while imposing early avoidance on \emph{all} three sites.
+More generally fix $k\ge3$ and $W=\prod_{r\le2k+1}r$ over primes.
+Use shifts $C_j=C_0+jW$, $0\le j<k$, of compatible parity in the
+allowed range. There exists $\epsilon_k>0$ such that at least
+$\gg_k H/(\log x)^{k+2}$ probe products avoid every row through
+$x^{\epsilon_k}$ at all $k$ sites. To see this, at a prime $r$
+delete the unit residues of $m$ among $a_r+C_j$. Below $2k+1$
+there is at most one such residue and at $2$ there is none.
+At larger primes at most $k$ of the $r-1$ units are deleted.
+The local product through $z'=x^{\epsilon_k}$ is therefore
+$\gg_k(\log x)^{-k}$ and satisfies the dimension-$k$ upper
+product condition by Mertens' theorem. The bilinear mean
+discrepancy preceding (RL) has level $P/(\log x)^B$ with
+arbitrary logarithmic saving. The CRT weights $k^{\omega(d)}$
+do not spoil this: apply Cauchy--Schwarz to the sum of weighted
+absolute discrepancies, using the unweighted saving and the
+pointwise bound $O(H\tau(d)/d)$ there (each product is a distinct
+integer in $[1,H]$). For fixed $k$ the squared weights times
+$\tau(d)/d$ have only a polylogarithmic sum. The fundamental
+lemma of the dimension-$k$ sieve now gives the lower bound by
+choosing $\epsilon_k$ small enough. In a full cover at least
+$k-2$ distinct primes outside $\{p,q\}$ are required for every
+one of these clusters. Here the number of phases is fixed and
+their separations are absolute constants.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

@@ -2171,3 +2171,28 @@ Shared prime labels and the one-site extension at 1223
   four-hit-or-hole event at x^1.996. Its nearby-hole conditional
   estimates apply over a full primorial period; a fixed short block
   inside that period can behave differently.
+
+  Run python cert_bloc_quatre1543.py --emit-lean to reconstruct the
+  common CRT residue and every certificate word from the greedy rule.
+  At x=1543 one assignment covers [516966,521765]. Seven sites in
+  its middle third have selected quartets. The generated module
+  BlocQuatre1543 imports TemoinIntervalle687 and BoitesQuatre687.
+  Its five statements check the interval, its prime-cover consequence,
+  the marked first owners and primes, the positive grid cells, and all
+  prime-bin memberships by exact powers. No floating result is trusted.
+
+  PlantationQuatre687.reassign checks the finite reserve-prime repair
+  while leaving every prescribed row outside the reserve fixed.
+  The manuscript uses that lemma, upper and lower sieve estimates and
+  the FGKMT lower bound to construct two full covers at the same
+  superlinear scale, one with no selected quartet and the other with
+  many. The asymptotic sieve application is given on paper.
+
+  Compile PariteSondes687 after FourierDecalages687. Its finite
+  Fourier operator and exceptional-set estimates are the finite steps
+  of (PT). The manuscript invokes Davenport's classical exponential
+  sum estimate for Liouville to obtain the asymptotic bound.
+  SondesVoisines687.outside_factors verifies the count of distinct
+  owners other than the two factors, for a cluster shorter than
+  its smallest possible owner. The final product-probe section
+  explains the sieve estimates needed to produce those clusters.
