@@ -13338,6 +13338,160 @@ stock and of the whole stock transfers the positive proportion to
 the actual product tests. In the case $h=2$, this proves the claimed
 positive side without a full-cover hypothesis.
 
+\paragraph{A Fourier model for tests of arbitrarily small logarithmic density.}
+Fix $K>0$, set $Z=L^K$, and retain the rough indicator up to $Z$.
+Replace the smooth factor by the log-integral density
+\[
+ v_*(t)=\int_{P/3}^{P/2}{\bf1}_{P<t/u\le5P/4}
+                 \frac{du}{u\log u\log(t/u)} .
+\]
+Then (FM) holds with error $O_K(M/L^K)$ for the model
+$B_*(n)=v_*(n){\bf1}_{(n,W)=1}/V(Z)$, even if $W>H$.
+The exact logarithms eliminate the earlier $O(M/L)$ approximation.
+As before $\|v_*\|_\infty+\operatorname{Var}(v_*)=O(L^{-2})$:
+for each $u$ the integrand in $t$ is an interval indicator times a
+monotone positive weight. Its integral is $M(1+O_A(L^{-A}))$
+for every fixed $A$, by the prime number theorem.
+
+Put $j=\lceil C\log L\rceil$ for fixed sufficiently large $C$.
+Truncate inclusion-exclusion for the rough indicator at degree $j$.
+The pointwise absolute error is bounded by the sum of all
+$(j+1)$-fold divisibility indicators. Its total on $[1,H]$ is
+$O_A(H L^{-A})$ for every fixed $A$ as $x\to\infty$:
+the main term is bounded by
+$H(\sum_{p\le Z}1/p)^{j+1}/(j+1)!$, and even allowing one unit
+of discrepancy per divisor costs only $Z^{j+1}=H^{o(1)}$.
+The same estimate holds in relative mean over a full period.
+Allowing two forbidden residues per prime changes $1/p$ to $2/p$
+and the discrepancy per term to at most $2^{j+1}$. These bounds
+still save every fixed power of $L$. They also hold on an interval
+of length $H^{1-o(1)}$ in progression coordinates when the step
+is invertible at the sieving primes.
+
+Use the Dirichlet cutoff $\lfloor H/L^D\rfloor$ with $D>4K+30$.
+The earlier bilinear minor-arc bound for $\mathbf1_B$ saves more
+than $L^{K+2}$ against $H$. For the truncated model, every term
+is a progression modulo $d\le T=Z^{j+1}=H^{o(1)}$, with
+coefficient of modulus at most one before the factor $1/V(Z)$.
+Partial summation costs $O(L^{-2})$ times the geometric sum bound.
+For a reduced Dirichlet approximant of denominator
+$L^D<Q\le H/L^D$, the relevant sum is bounded by
+\[
+ \sum_{d\le T}\min(H/d+1,\|d\xi\|^{-1})
+ \ll (H/Q+Q+T)(\log H)^2.
+\]
+For $d<Q/2$ the distances to zero and pairwise spacings on the
+circle are at least $1/(2Q)$. For a dyadic segment $U\le d<2U$
+with $U\ge Q/4$, split into blocks of length at most $Q/2$.
+The closest term per block costs $O(H/U+1)$, all other terms
+cost $O(Q\log(2Q))$. Summation proves the displayed bound.
+The positive normalization $1/V(Z)=O_K(\log L)$ is harmless.
+
+On a major arc $a/Q+\gamma$, $Q\le L^D$, the true transform has
+the Ramanujan main term with $v_*$ and error $O_A(M/L^A)$ by
+Siegel--Walfisz as in (FM). For the truncated model average each
+term times $e(an/Q)$ modulo $\operatorname{lcm}(d,Q)$. Its
+partial-summation error is $O(Qd(1+|\gamma|H)L^{-2})$; the total
+is $H^{o(1)}$ even after normalization. In the resulting main
+term we may restore the untruncated mean with error $O_A(M/L^A)$
+by the full-period truncation estimate. CRT gives coefficient
+$\mu(Q)/\phi(Q)$ for $Q\mid W$ and zero otherwise. The mismatch
+is at most $1/(Z-1)$ by the same prime-divisor argument as in
+(FM). This establishes the uniform Fourier bound without
+requiring a period of length at most $H$.
+
+Consequently, suppose a central set $S\subset[0.47H,0.48H]$ has
+$s\gg H/L^A$ sites for a fixed $A$ and is spread in exactly equal
+numbers over the classes avoiding the prescribed rows through
+$w=c\log L$, for some fixed $c>0$, with no sites in other classes.
+For any $K>A/2$, a proportion tending to one of compatible
+shifts has $|S\cap R_C|\gg Ms/H$. Indeed the small-prime
+conditioning and the difference-moment argument in (BL) apply
+unchanged: after fixing $C\bmod W_0$, evaluate the one-site and
+two-site rough indicators over the actual interval of shifts by
+the preceding two-residue truncation, in place of completing a
+period of $W/W_0$. The mean errors after normalization
+by $V_1^{-2}$ still save every fixed log power; the diagonal and
+the Euler-product estimate are as in (BL), now with
+$\log(2H/s_b)=O_A(\log L)$. Thus the model correlation is
+$\gg Ms/H$ in probability. The Fourier variance divided by this
+squared threshold is $O_K(H/(sL^{2K}))=o(1)$.
+
+\paragraph{Exact multiplicity at and beyond the positive-overlap endpoint.}
+Let $h\ge1$ be fixed, $d=8/125$, $H=x^{\theta+o(1)}$ with
+$1<\theta\le2$, and define $z=\lfloor H^{1/(h+2)}L^a\rfloor$
+for $0\le a<(2+2d)/(h+2)$. There is a fixed $\kappa>0$ such
+that in every assignment, on almost every compatible shift, at least
+\[
+           \gg_{h,\theta,a} M\frac{(\log L)^{h+1}}{L^{h+2}}
+\]
+distinct actual test sites survive to $z$ and have exactly $h$
+hits from $z<r\le zL^\kappa$. This is an absolute count, with a
+smaller density than the positive proportion below the endpoint.
+
+Choose fixed $c,\kappa_0>0$ with
+$(h+2)a+h\kappa_0+c<2+2d$, put $w=c\log L$, and work in each
+allowed residue modulo $W_0=\prod_{p\le w}p$ within the central
+interval. For a tuple of $h$ band primes with product $R$, the
+length in progression indices is $\asymp H/(W_0R)$, much larger
+than $z^2/(\log z)^{2+2d}$ by a power of $L$, uniformly for
+$0<\kappa\le\kappa_0$. Tiling with the ordinary stock theorem
+used in (BL) and averaging auxiliary rows through $w$ gives
+at least $c_1H\log L/(W_0R V(w)L^2)$ survivors there.
+For a tuple of $h+1$ band primes the length is still
+$x^{\theta/(h+2)+o(1)}$. The ordinary upper sieve to a fixed
+sufficiently small power of $x$ and the same auxiliary averaging
+bound its load by $c_2H/(W_0R V(w)L)$. Both constants are
+uniform in $\kappa\le\kappa_0$. The band mass is
+$b_x\sim ((h+2)/\theta)\kappa\log L/L$ by the prime number
+theorem with logarithmic savings. For fixed $j$, the reciprocal
+sum over distinct unordered $j$-tuples is
+$(1+o(1))b_x^j/j!$ since $\sum_{r>z}r^{-2}\ll 1/z$.
+Use the pointwise binomial inequality above. Choosing $\kappa$
+sufficiently small makes the subtracted $(h+1)$st moment cost
+at most half the $h$th moment lower bound. Retain the same number
+of the resulting sites in each allowed class. Their total is
+$s\gg H(\log L)^{h+1}/L^{h+2}$, so the preceding transfer with
+$K>(h+2)/2$ proves the assertion. For $h=2$, this forces some
+double hits even slightly above the fourth root of $H$, while the
+near-quadratic full-cover law permits only a vanishing fraction
+at the fixed cutoff $x^{1/2}$. These bounds do not yet contradict
+one another.
+
+\paragraph{A parity test for the first-owner argument.}
+The classical Selberg parity example gives a precise limitation on
+deductions from the ordinary divisor estimates alone (see
+\href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{the linear sieve and its parity examples}).
+Take $H=\lfloor x^2\rfloor$, $H/3<n\le H/2$, and give site $n$
+weight $1+\lambda_{\rm L}(n)$, where
+$\lambda_{\rm L}(n)=(-1)^{\Omega(n)}$. The zero residues at primes
+through $x$ cover the entire positive-weight support: every such
+integer is composite and its least prime factor is at most $\sqrt n$.
+Nevertheless the total weight on multiples of each $d$ equals
+$H/(6d)+E_d$, with
+\[
+ \sum_{d\le H\exp(-\sqrt{\log H})}|E_d|
+        \ll_A H(\log H)^{-A}\qquad(A>0).
+\]
+Indeed write $n=dm$ and use complete multiplicativity. The
+unweighted discrepancy per $d$ is $O(1)$. The quantitative prime
+number theorem for the Liouville function bounds the remaining
+sum by $O_B((H/d)(\log(H/d))^{-B})$, and throughout this range
+$\log(H/d)\ge\sqrt{\log H}$. Summing with $B>2A+4$ suffices.
+
+The same estimate holds on a specified prime row $r$ using
+divisors $d\le (H/r)\exp(-\sqrt{\log H})$ and counting multiples
+of $rd$. The total error there is $\ll_A(H/r)L^{-A}$ uniformly.
+The ordinary (unweighted-by-$B_0$) disjoint first-owner argument
+therefore gives the very same limiting survivor ratios (BC) for
+this weighted support, with sieve levels of unchanged logarithmic
+ratios. Thus these one-dimensional asymptotics by themselves are
+compatible with full coverage of a nonnegative sequence having
+the ordinary main term on divisor classes. A proof for every
+integer must exploit an additional property of the unit site
+weights or finer uniform information. This example does not model
+all the translated semiprime test correlations.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

@@ -2114,3 +2114,18 @@ Shared prime labels and the one-site extension at 1223
   OptimaliteAncree1039. The printed dependencies of these results,
   the two matching lemmas, and the formal rectangle and excess
   lemmas consist only of propext, Classical.choice and Quot.sound.
+
+  December 5. FourierDecalages687.lean and RecouvrementsExacts687.lean
+  compile independently against mathlib with Lean 4.34.1. The first
+  checks Parseval with counting measure on ZMod N, translation of the
+  kernel, the transform of a correlation, and the bound transfer.
+  The second checks exact_hits, the binomial inequality for the event
+  that a site is hit exactly h times. All five declarations print only
+  propext, Classical.choice and Quot.sound. In the paper, (BL) is the
+  survivor and terminal-row estimate beyond the square root, (FP) is
+  the explicit first-prime law, and (BC) extends it to all positive
+  fixed cutoff exponents. The paper also treats the positive and
+  logarithmic endpoint multiplicity estimates and the Selberg parity
+  example. The asymptotic sieve and prime-distribution arguments for
+  these new results are written proofs. The original 687(i) remains
+  unresolved.
