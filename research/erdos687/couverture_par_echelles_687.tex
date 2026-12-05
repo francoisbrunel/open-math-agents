@@ -13492,6 +13492,70 @@ integer must exploit an additional property of the unit site
 weights or finer uniform information. This example does not model
 all the translated semiprime test correlations.
 
+\paragraph{Joint law of the first hit and a later hit.}
+Return to the near-quadratic full-cover hypothesis of (BC). Fix
+$0<q<v<1$. For a survivor to $x^q$, let $p$ be its first hitting
+prime above $x^q$. Count one ordered pair $(p,r)$ for each additional
+hitting prime with $p<r\le x^v$. Put $z=\log p/L$, $t=\log r/L$.
+On the triangle $q<z<t<v$ the pair measure, in model units
+$mD_b(q)$, converges on rectangles intersected with this triangle to
+\[
+        \frac{q}{z}\,f\!\left(\frac{2-t-z}{z}\right)
+                  \frac{dz}{z}\frac{dt}{t}.
+ \tag{PH}
+\]
+Extend $f$ by zero up to argument $2$. On actual compatible test
+shifts the same convergence holds in probability in these units.
+In particular a positive proportion of the surviving stock cannot
+have a first hit and a later hit with $3z+t>2+\epsilon$ in this
+range for any fixed $\epsilon>0$. The pair density is positive on
+the opposite open region $3z+t<2$.
+
+To prove this, fix a later row $r$. Its load after $x^q$ partitions
+exactly into its own first-owner load and the portions whose earlier
+owner is $p<r$. A pair portion lies in both prescribed rows and
+avoids all primes below $p$. CRT gives one progression modulo $Wpr$
+for each allowed small residue. Where $(2-t-z)/z>2$, the ordinary
+lower sieve on that progression gives in normalized units at least
+\[
+       \frac1{pr}\left(\frac qz f((2-t-z)/z)-o(1)\right).
+\]
+Use level $H/(WprL^6)$, as in the binwise proof. Uniformity first
+holds a fixed distance above parameter 2. At smaller parameters use
+nonnegativity; continuity and then a shrinking fixed margin recover
+the full lower integral. Partial summation over the two distinct
+primes gives its Riemann integral. The diagonal has reciprocal
+weight $o(1)$. The own first-owner mass on each fixed $r$-band is
+known from (BC), or equivalently the disjoint row proof of (BC).
+Its density in $t$ is $(q/t)F((2-t)/t)\,dt/t$.
+
+The upper sieve for the entire row $r$ after the fixed cutoff $x^q$
+gives normalized upper bound $(F((2-t)/q)+o(1))/r$. It equals
+the sum of the two lower contributions after integration, since
+\[
+ \frac qt F((2-t)/t)
+  +q\int_q^t f((2-t)/z-1)\frac{dz}{z^2}
+  = F((2-t)/q).
+\]
+Indeed substitute $s=(2-t)/z$ and use $(sF(s))'=f(s-1)$ for
+$s>1$. Thus the total pair mass cannot exceed its lower integral
+by any fixed positive amount. Applying the same lower bounds on
+the complement of a subrectangle proves (PH). This also determines
+the raw hit mass in every fixed $r$-band below exponent one.
+
+For transfer, the pair count at a site is bounded by the number
+$D(n)$ of prescribed rows in $x^q<r\le x^v$ that hit it, because
+its first owner is unique. On the early stock,
+$\sum_{n\in S_{x^q}}D(n)^2\ll_{q,v}H/L$.
+For each single or double row, its progression has length at least
+$x^{2-2v+o(1)}$. Sieve by a fixed small power of $x$ below $x^q$;
+the ordinary upper sieve gives $O(H/(rL))$ and
+$O(H/(rr'L))$ uniformly. Summation gives the bound. Thus the
+original (FM) suffices, with normalized mean squared error
+$O(L/Z^2)=o(1)$ relative to $(M/L)^2$. Division by $mD_b(q)\gg M/L$
+proves transfer to actual shifts. Approximation by a finite grid
+proves the assertion for the region with a fixed positive margin.
+
 \paragraph{The endpoints of the length-6315 witness.}
 At $x=1583$, fixing the witness residues for every prime through
 $1049$ precludes covering $[0,6315]$. Fixing them through $1051$

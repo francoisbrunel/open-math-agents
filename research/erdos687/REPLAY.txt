@@ -2129,3 +2129,11 @@ Shared prime labels and the one-site extension at 1223
   example. The asymptotic sieve and prime-distribution arguments for
   these new results are written proofs. The original 687(i) remains
   unresolved.
+
+  MomentsDecalages687.lean checks differences (the positive-difference
+  sum on a finite set), atypical (a common exceptional set of shifts),
+  and centered (a variance bound from the first two moments). Lean
+  4.34.1 printed only propext, Classical.choice and Quot.sound for
+  all three. No local research modules are needed for this file.
+  Formula (PH) in the paper gives the conditional joint distribution
+  of a first hitting prime and one later hit, counted with multiplicity.
